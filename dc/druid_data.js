@@ -2,8 +2,8 @@
 window.DC={
  "name": "德魯伊",
  "source": "Druid Classic（約 8.1 萬人）",
- "updated": "2026-11-26 14:20",
- "run": "2026-11-26",
+ "updated": "2026-11-30 08:10",
+ "run": "2026-11-30",
  "kw": {},
  "topics": [
   {
@@ -61,13 +61,13 @@ window.DC={
    "st": "ok",
    "ch": "forever-bear-compendium",
    "h": "熊坦技巧：手動懲戒錘、開怪前先存怒氣",
-   "p": "熊整理頻道的進階技巧：主武器秒傷低於約 64 時，開場用手動懲戒錘再換回主武器有一點點增益（最多約 1.8%）。開怪前用狼頭之盔＋Enraged Idol 搭配狂怒，再喝強效怒氣藥水，幾乎可以滿怒開怪。",
-   "det": "<ul><li><b>11/26：</b>模擬器作者 11/25～11/26 在 forever-feral-tank 又釘選了四則（都是圖片，內容要到 DC 看），大家在問該用 11/17 還是 11/23 釘選的權重。警惕護符（10 力量）和競技場飾品（7 耐力）哪個好也在吵。還有人在問聯盟拿不拿得到 Ouroboros 戒指（英文名）。</li></ul><ul><li><b>11/24：</b>熊坦釘選有「純熊」和「混合熊」兩套配裝：純熊給整場都在熊形態的戰鬥，混合熊給可以切貓打輸出的戰鬥。奧特蘭克山谷崇拜的錘子附魔選十字軍比 25 敏捷好（力量觸發＋回血）。</li><li><a href=\"https://www.wowhead.com/forever/tw/item=9449\" target=\"_blank\" rel=\"noopener\">手動懲戒錘</a>：換武器會重置揮擊，最後一次用完要盡快換回去；有 64 DPS 以上的武器就不用了。</li><li>開怪前 10 秒放狂怒（+30）、<a href=\"https://www.wowhead.com/forever/tw/item=8345\" target=\"_blank\" rel=\"noopener\">狼頭之盔</a>（+5）、Enraged Idol（+10），馬上換回原本的頭和神像。</li><li><a href=\"https://www.wowhead.com/forever/tw/item=4264\" target=\"_blank\" rel=\"noopener\">野人腰帶</a>有 30 怒氣、5 分鐘冷卻，也可以拿來用。</li><li>巨集：熊貓人共用一鍵（<code>/cast [form:1] 熊技能; [form:3] 貓技能; 人形技能</code>）、潛行時貓躍、旅行形態、變形換形、標記骷髏＋ping。</li><li>顯示仇恨百分比：<code>/console threatShowNumeric 1</code>。</li><li>戰士 DC 那邊抱怨熊仇恨太高、雙坦搶不過熊（熊形態仇恨加成 115%）。</li><li><b>11/23：</b>坦克頻道：割裂值得點 1 點，疊到 5 層後單體比揮擊強，之後空檔再用揮擊補。很多人覺得熊坦仇恨比防騎還穩，打黑石塔上層常常搶走聖騎的仇恨。有人自我增益後 7.7k 血、9k 護甲。</li><li><b>11/23：</b>還沒答案的問題：60 級屬性優先順序、要不要堆防禦、T0.5 值不值得。</li></ul>",
+   "p": "熊整理頻道的進階技巧（手動懲戒錘、開怪前存怒）仍在下方。11/29 熊坦頻道在吵武器附魔：「恢復」還是十字軍？模擬器作者用「死亡機率」來衡量，模擬結果是恢復比十字軍更能保命；但也有人覺得實戰常常變成過量治療。團本還沒開，現在的共識是先堆坦度。",
+   "det": "<ul><li>11/29：恢復 vs 十字軍：模擬說恢復提高存活率，反對的人說治療會被補師的大補蓋掉；整個團本下來其實補了不少。</li><li>11/29：有人考慮第一週團本的天賦拿掉割裂，前提是隊上有別人能上流血。</li><li><b>11/26：</b>模擬器作者 11/25～11/26 在 forever-feral-tank 又釘選了四則（都是圖片，內容要到 DC 看），大家在問該用 11/17 還是 11/23 釘選的權重。警惕護符（10 力量）和競技場飾品（7 耐力）哪個好也在吵。還有人在問聯盟拿不拿得到 Ouroboros 戒指（英文名）。</li></ul><ul><li><b>11/24：</b>熊坦釘選有「純熊」和「混合熊」兩套配裝：純熊給整場都在熊形態的戰鬥，混合熊給可以切貓打輸出的戰鬥。奧特蘭克山谷崇拜的錘子附魔選十字軍比 25 敏捷好（力量觸發＋回血）。</li><li><a href=\"https://www.wowhead.com/forever/tw/item=9449\" target=\"_blank\" rel=\"noopener\">手動懲戒錘</a>：換武器會重置揮擊，最後一次用完要盡快換回去；有 64 DPS 以上的武器就不用了。</li><li>開怪前 10 秒放狂怒（+30）、<a href=\"https://www.wowhead.com/forever/tw/item=8345\" target=\"_blank\" rel=\"noopener\">狼頭之盔</a>（+5）、Enraged Idol（+10），馬上換回原本的頭和神像。</li><li><a href=\"https://www.wowhead.com/forever/tw/item=4264\" target=\"_blank\" rel=\"noopener\">野人腰帶</a>有 30 怒氣、5 分鐘冷卻，也可以拿來用。</li><li>巨集：熊貓人共用一鍵（<code>/cast [form:1] 熊技能; [form:3] 貓技能; 人形技能</code>）、潛行時貓躍、旅行形態、變形換形、標記骷髏＋ping。</li><li>顯示仇恨百分比：<code>/console threatShowNumeric 1</code>。</li><li>戰士 DC 那邊抱怨熊仇恨太高、雙坦搶不過熊（熊形態仇恨加成 115%）。</li><li><b>11/23：</b>坦克頻道：割裂值得點 1 點，疊到 5 層後單體比揮擊強，之後空檔再用揮擊補。很多人覺得熊坦仇恨比防騎還穩，打黑石塔上層常常搶走聖騎的仇恨。有人自我增益後 7.7k 血、9k 護甲。</li><li><b>11/23：</b>還沒答案的問題：60 級屬性優先順序、要不要堆防禦、T0.5 值不值得。</li></ul>",
    "heat": 2,
    "vol": "11/23 坦克頻道一小時十幾則",
    "first": "2026-11-22",
-   "upd": "2026-11-26",
-   "d": "11/21～11/26",
+   "upd": "2026-11-30",
+   "d": "11/21～11/30",
    "kw": []
   },
   {
@@ -78,12 +78,12 @@ window.DC={
    "ch": "forever-boomkin-compendium（11/6 更新）",
    "h": "平衡重做上線：梟獸形態增傷 10%、星火術變快",
    "p": "11/25 熱修平衡大改：梟獸形態給秘法和自然傷害 +10%；強化憤怒改名，改成縮短星火術施法時間（點滿 3.0 秒）；強化月火術改名，給星火術 50%／100% 不被推遲；強化星火術改成 2 點（點了 3 點以上的人天賦會被重置）；蝕星蔽月額外給憤怒 +7／13／20% 致命率；月之狂怒拿掉，換成「夢境」：對別人放啟動時自己也回 20～100% 的效果；生生不息現在會加成颶風和寧靜（之前沒效）。",
-   "det": "<ul><li><b>11/26：</b>玩家實測：練功時「憤怒、憤怒、上 DoT、憤怒連打」很順，模擬說只打憤怒大約比完整手法少 6%；有人說自然集中 5 點浪費。梟獸還是不能範圍刷怪；練功速度仍比不上貓。單手武器附魔建議「啟示」或智力（「啟示」範圍判定被削，颶風只吃第一跳）。</li></ul><ul><li><b>11/24：</b>鳥德：有一套「不做 T0.5」的配裝效果差不多，不用硬刷。飾品模擬起來都差不多，<a href=\"https://www.wowhead.com/forever/tw/item=272438\" target=\"_blank\" rel=\"noopener\">弱點分析器</a>加任一個都行；<a href=\"https://www.wowhead.com/forever/tw/item=13965\" target=\"_blank\" rel=\"noopener\">黑手飾物</a>反而是唯一比較低的。</li><li>荊棘在永恆是動態吃法傷（不是放的當下鎖定），係數 6%，所以鳥德是最適合幫人上荊棘的。</li><li>精靈之火不跟詛咒疊、破甲和暴露不疊，但兩組之間可以疊。</li><li>什麼時候開始放星火：保險的說法是 5/5 強化星火＋3/3 日蝕之後，但更早就值得放。</li><li>練功：貓最快（迅捷豹天賦現在室內也有效），鳥練也沒問題，看喜好。</li><li>60 級最佳天賦還不確定，要看裝備、魔力和仇恨。</li><li>模擬器只認 WoWSims；在頻道引用沒核可的模擬器算散播錯誤資訊，會被禁言。</li><li><b>11/23：</b>頻道提到 Podcast：鳥德可能會有一些改動，但不影響滿級。</li></ul>",
+   "det": "<ul><li>11/29：法術穿透值多少？頻道說沒有固定答案，直接把自己的裝備丟模擬器；也有人質疑首領抗性還不知道，模擬怎麼算。</li><li>11/29：範圍打法：有人每波怪對 3 隻上持續傷害，也有人覺得 3 隻以上上 DoT 是輸出損失。</li><li>11/29：32 級沒魔的人在問要直衝 40 級梟獸形態還是先點反射，頻道多數建議照整理頻道的練功天賦。</li><li><b>11/26：</b>玩家實測：練功時「憤怒、憤怒、上 DoT、憤怒連打」很順，模擬說只打憤怒大約比完整手法少 6%；有人說自然集中 5 點浪費。梟獸還是不能範圍刷怪；練功速度仍比不上貓。單手武器附魔建議「啟示」或智力（「啟示」範圍判定被削，颶風只吃第一跳）。</li></ul><ul><li><b>11/24：</b>鳥德：有一套「不做 T0.5」的配裝效果差不多，不用硬刷。飾品模擬起來都差不多，<a href=\"https://www.wowhead.com/forever/tw/item=272438\" target=\"_blank\" rel=\"noopener\">弱點分析器</a>加任一個都行；<a href=\"https://www.wowhead.com/forever/tw/item=13965\" target=\"_blank\" rel=\"noopener\">黑手飾物</a>反而是唯一比較低的。</li><li>荊棘在永恆是動態吃法傷（不是放的當下鎖定），係數 6%，所以鳥德是最適合幫人上荊棘的。</li><li>精靈之火不跟詛咒疊、破甲和暴露不疊，但兩組之間可以疊。</li><li>什麼時候開始放星火：保險的說法是 5/5 強化星火＋3/3 日蝕之後，但更早就值得放。</li><li>練功：貓最快（迅捷豹天賦現在室內也有效），鳥練也沒問題，看喜好。</li><li>60 級最佳天賦還不確定，要看裝備、魔力和仇恨。</li><li>模擬器只認 WoWSims；在頻道引用沒核可的模擬器算散播錯誤資訊，會被禁言。</li><li><b>11/23：</b>頻道提到 Podcast：鳥德可能會有一些改動，但不影響滿級。</li></ul>",
    "heat": 3,
    "vol": "boomkin、general 都在討論",
    "first": "2026-11-22",
-   "upd": "2026-11-26",
-   "d": "11/21～11/26",
+   "upd": "2026-11-30",
+   "d": "11/21～11/30",
    "kw": []
   },
   {
@@ -94,12 +94,12 @@ window.DC={
    "ch": "forever-resto-compendium（11/16 更新）",
    "h": "恢復練功三套天賦，裝備看 Wowhead 清單",
    "p": "恢復整理頻道 11/16 給了三套練功天賦：純恢復（只想補）、Hots'n'Dots（想用鳥單練又能補）、Restocat（想用貓單練又能補）。專精其實影響不大，換裝就能補；補不動再拿 Bloom 或迅癒。",
-   "det": "<ul><li><b>11/26：</b>恢復頻道：精神很重要（反射、活化精神、「洞察」、啟動、綻放都吃精神），新的團隊前清單更重回魔，因為預期團本戰鬥更久。綻放在團本好不好用大家存疑。60 級地城的小怪幾乎都會斷法或燃燒法力，要站在最遠距離補；通靈學院的大骷髏要叫隊友暈。目前內容其實很少需要降級治療，多數打完還有魔；想刷節能施法可以用 1 級回春術。</li></ul><ul><li><b>11/24：</b>恢復：釘選的 BiS 偏向精神，因為還不知道團本要多少治療；降級施法看個人，有人整場只用 R7 癒合、R2 野性痊癒。<a href=\"https://www.wowhead.com/forever/tw/item=812\" target=\"_blank\" rel=\"noopener\">亮木法杖</a>＋100 治療附魔和單手＋副手比，多數人認為單手副手較好。另有人回報持續治療每跳都扣魔的 bug。</li><li><a href=\"https://www.wowhead.com/forever/talent-calc/druid/vkndmh55002001--5553005103113051_t0/0A2ADcchggccmKcnPgRsgg0Ebbbhbb2B\" target=\"_blank\" rel=\"noopener\">純恢復</a>（英文）、<a href=\"https://www.wowhead.com/forever/talent-calc/druid/vkndmh5530203110021--505300510311103_t0/0A2ADcch0EbbbhGbjbCpN2cccgmKgngggprrr\" target=\"_blank\" rel=\"noopener\">Hots'n'Dots</a>（英文）、<a href=\"https://www.wowhead.com/forever/talent-calc/druid/vkndmh-55200032123012125001-05333001001_t0/1AC2BDeeh1bbbHjKMpQrSgTzbb2ecccm1gg\" target=\"_blank\" rel=\"noopener\">Restocat</a>（英文）。</li><li>團隊前 BiS：<a href=\"https://www.wowhead.com/forever/guide/classes/druid/restoration/bis-gear\" target=\"_blank\" rel=\"noopener\">Wowhead 恢復德 BiS</a>（英文）。</li><li>練功比裝備的 Pawn 權重：治療 1、每 5 秒回魔 3、致命 10、精神 2、智力 1；分數接近時拿治療量高的。</li><li>迅癒不能吃別的德魯伊的 HoT，要自己的。治療之觸還有用，但降級施法有懲罰，經典版那套打法會少很多。</li><li>內建的冷卻管理（CDM）可以取代 WeakAuras 主群組，用插件改外觀。</li><li><b>11/23：</b>新手補師問降級施法要做到多細：老手說地城只要放 1 級回春就夠，不用一排不同等級；也有人平常用降級的主治療，大傷再用最高級。目前沒有專門的降級指南。</li></ul>",
+   "det": "<ul><li>11/29：同屬性的增益通常不能疊；藥劑會跟團隊增益衝突（魔血藥水除外）。鯨魚藥劑、貓頭鷹藥劑只有精神／智力衝突，致命那部分還是有效。</li><li>11/29：有人說颶風太強，連恢復都打很痛；也有人發現一鍵巨集現在要按兩次才會放。</li><li><b>11/26：</b>恢復頻道：精神很重要（反射、活化精神、「洞察」、啟動、綻放都吃精神），新的團隊前清單更重回魔，因為預期團本戰鬥更久。綻放在團本好不好用大家存疑。60 級地城的小怪幾乎都會斷法或燃燒法力，要站在最遠距離補；通靈學院的大骷髏要叫隊友暈。目前內容其實很少需要降級治療，多數打完還有魔；想刷節能施法可以用 1 級回春術。</li></ul><ul><li><b>11/24：</b>恢復：釘選的 BiS 偏向精神，因為還不知道團本要多少治療；降級施法看個人，有人整場只用 R7 癒合、R2 野性痊癒。<a href=\"https://www.wowhead.com/forever/tw/item=812\" target=\"_blank\" rel=\"noopener\">亮木法杖</a>＋100 治療附魔和單手＋副手比，多數人認為單手副手較好。另有人回報持續治療每跳都扣魔的 bug。</li><li><a href=\"https://www.wowhead.com/forever/talent-calc/druid/vkndmh55002001--5553005103113051_t0/0A2ADcchggccmKcnPgRsgg0Ebbbhbb2B\" target=\"_blank\" rel=\"noopener\">純恢復</a>（英文）、<a href=\"https://www.wowhead.com/forever/talent-calc/druid/vkndmh5530203110021--505300510311103_t0/0A2ADcch0EbbbhGbjbCpN2cccgmKgngggprrr\" target=\"_blank\" rel=\"noopener\">Hots'n'Dots</a>（英文）、<a href=\"https://www.wowhead.com/forever/talent-calc/druid/vkndmh-55200032123012125001-05333001001_t0/1AC2BDeeh1bbbHjKMpQrSgTzbb2ecccm1gg\" target=\"_blank\" rel=\"noopener\">Restocat</a>（英文）。</li><li>團隊前 BiS：<a href=\"https://www.wowhead.com/forever/guide/classes/druid/restoration/bis-gear\" target=\"_blank\" rel=\"noopener\">Wowhead 恢復德 BiS</a>（英文）。</li><li>練功比裝備的 Pawn 權重：治療 1、每 5 秒回魔 3、致命 10、精神 2、智力 1；分數接近時拿治療量高的。</li><li>迅癒不能吃別的德魯伊的 HoT，要自己的。治療之觸還有用，但降級施法有懲罰，經典版那套打法會少很多。</li><li>內建的冷卻管理（CDM）可以取代 WeakAuras 主群組，用插件改外觀。</li><li><b>11/23：</b>新手補師問降級施法要做到多細：老手說地城只要放 1 級回春就夠，不用一排不同等級；也有人平常用降級的主治療，大傷再用最高級。目前沒有專門的降級指南。</li></ul>",
    "heat": 1,
    "vol": "11/23 恢復頻道十幾則",
    "first": "2026-11-22",
-   "upd": "2026-11-26",
-   "d": "11/21～11/26",
+   "upd": "2026-11-30",
+   "d": "11/21～11/30",
    "kw": []
   },
   {
