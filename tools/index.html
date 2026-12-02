@@ -193,8 +193,7 @@ footer{margin-top:30px;color:var(--dim);font-size:13.5px;text-align:center}
  <footer>菲比鳩比公會自用工具頁 · 有問題到公會 DC 問</footer>
 </div>
 <div id="lb" role="dialog" aria-label="步驟圖解"><span>✕ 點任意處關閉</span><img alt=""></div>
-<script src="ct_version.js"></script>
-<script src="ct_history.js"></script>
+<script>/* 12/2：加時間戳，避免瀏覽器把舊的版本資料留 10 分鐘 */(function(){var t=Date.now();document.write('<script src="ct_version.js?t='+t+'"><\/script><script src="ct_history.js?t='+t+'"><\/script>');})();</script>
 <script>
 (function(){
   var lb=document.getElementById('lb'),li=lb.querySelector('img');
