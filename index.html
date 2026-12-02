@@ -163,7 +163,7 @@ details.sec.sub>.body{padding:0 12px 6px}
 <label>你的名字（選填）</label><input id="rpName" maxlength="40">
 <div class="rp-row"><span class="msg" id="rpMsg"></span><button id="rpCancel">取消</button><button class="go" id="rpSend">送出</button></div>
 </div></div>
-<script src="data.js?v=4e29c44e"></script>
+<script src="data.js?v=ca73144c"></script>
 <script>
 (function(){
   const G = window.GUIDES || [];
@@ -193,6 +193,7 @@ details.sec.sub>.body{padding:0 12px 6px}
   function noLink(en){ const k = (en || '').trim().toLowerCase(); return NOLINK.has(k) || (NOLINK_SLUG[CURSLUG] || []).indexOf(k) >= 0; }
   // 統一配色（照遊戲）：物品依品質、技能天賦金黃、職業依職業色、地點副本青色
   const QCOL = ['#9d9d9d', '#ffffff', '#1eff00', '#3d8bff', '#b154ff', '#ff8000'];
+  const MQCOL = {'#9d9d9d': 0, '#ffffff': 1, '#1eff00': 2, '#0070dd': 3, '#a335ee': 4, '#ff8000': 5};
   const CLSCOL = {Warrior:'#c69b6d', Paladin:'#f48cba', Hunter:'#aad372', Rogue:'#fff468', Priest:'#ffffff', Shaman:'#0070dd', Mage:'#3fc7eb', Warlock:'#8788ee', Druid:'#ff7c0a'};
   let KINDS = {};
   function kindColor(key, txt){
@@ -230,6 +231,8 @@ details.sec.sub>.body{padding:0 12px 6px}
     let [icon, col] = v.split('|');
     const kc = kindColor(key, txt) || (sb ? kindColor(sb, sb) : '');
     // 11/15 夜間驗收：Mobalytics 預設的金色（#f2bf43）不是品質色 → 永恆新物品（inv_ 圖示、語庫沒有品質）用白色；沒圖示的（首領名）不上色
+    // 12/3 夜間驗收：原站給的物品品質色（遊戲原色 #0070dd…）→ 換成本站配色（藍色在深色底改亮一點）
+    if (!kc && MQCOL[(col || '').toLowerCase()] !== undefined && (/^inv_/.test(icon || '') || /\/icons\/items\//.test(v.split('|')[2] || ''))) col = QCOL[MQCOL[(col || '').toLowerCase()]];
     if (!kc && /^#f2bf43$/i.test(col || '')) { if (/^inv_/.test(icon || '') || /\/icons\/items\//.test(v.split('|')[2] || '')) col = QCOL[1]; /* 11/17：原站物品路徑的圖示（Riptear's Spare Arm 用 spell_ 圖）也算物品 */ else if (!icon) col = ''; else if (/\/icons\/bosses\//.test(v.split('|')[2] || '')) col = ''; /* 11/29 夜間驗收：首領頭像（Interrogator Vishas）不是技能，不上金色 */ }
     col = kc || col;
     // 圖示直接引用 Wowhead 圖庫（不存到本站）
@@ -238,7 +241,8 @@ details.sec.sub>.body{padding:0 12px 6px}
     const img = icon ? '<img class="ic" src="https://wow.zamimg.com/images/wow/icons/small/' + icon + '.jpg"' + (alt ? ' data-alt="' + alt + '"' : '') + ' onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.removeAttribute(\'data-alt\')}else this.style.display=\'none\'" alt="">' : '';
     if (item) return '<a class="w it" href="https://foreverchanges.pro/zh-tw/item/' + item + '" target="_blank" rel="noopener" title="查看物品資料"' + (col ? ' style="color:' + col + '"' : '') + '>' + img + txt + '</a>';
     if (whq) return '<a class="w it" href="https://www.wowhead.com/forever/search?q=' + encodeURIComponent(whq) + '" target="_blank" rel="noopener" title="在 Wowhead 查這個物品"' + (col ? ' style="color:' + col + '"' : '') + '>' + img + txt + '</a>';
-    if (/^[A-Za-z][A-Za-z' :\-]+$/.test(key)) return '<a class="w it" href="https://www.wowhead.com/forever/search?q=' + encodeURIComponent(key) + '" target="_blank" rel="noopener" title="在 Wowhead 查「' + key.replace(/"/g, '') + '」"' + (col ? ' style="color:' + col + '"' : '') + '>' + img + txt + '</a>';
+    // 12/3 夜間驗收：原文給了空圖示的首領名（普希林、囚禁者伊姆潘）沒圖、沒種類 → 跟其他語庫查不到的名詞一樣用後備樣式（fb），不要像物品連結
+    if (/^[A-Za-z][A-Za-z' :\-]+$/.test(key)) return '<a class="w it' + (!icon && !kc ? ' fb' : '') + '" href="https://www.wowhead.com/forever/search?q=' + encodeURIComponent(key) + '" target="_blank" rel="noopener" title="在 Wowhead 查「' + key.replace(/"/g, '') + '」"' + (col ? ' style="color:' + col + '"' : '') + '>' + img + txt + '</a>';
     return '<b class="w"' + (col ? ' style="color:' + col + '"' : '') + '>' + img + txt + '</b>';
   }
   // 沒標粗體的「中文（English）」也套圖示：只處理不在標籤裡、不在 b.w 裡的純文字
