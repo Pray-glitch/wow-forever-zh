@@ -163,7 +163,7 @@ details.sec.sub>.body{padding:0 12px 6px}
 <label>你的名字（選填）</label><input id="rpName" maxlength="40">
 <div class="rp-row"><span class="msg" id="rpMsg"></span><button id="rpCancel">取消</button><button class="go" id="rpSend">送出</button></div>
 </div></div>
-<script src="data.js?v=06f5feb1"></script>
+<script src="data.js?v=e064e05b"></script>
 <script>
 (function(){
   const G = window.GUIDES || [];
@@ -184,12 +184,14 @@ details.sec.sub>.body{padding:0 12px 6px}
   const ZONES = new Set(["ashenvale", "tirisfal glades", "darkshore", "silverpine forest", "westfall", "ironforge", "stormwind", "stormwind city", "orgrimmar", "thunder bluff", "undercity", "darnassus", "desolace", "felwood", "dun morogh", "booty bay", "elwynn forest", "loch modan", "redridge mountains", "duskwood", "wetlands", "arathi highlands", "hillsbrad foothills", "alterac mountains", "stranglethorn vale", "swamp of sorrows", "blasted lands", "badlands", "searing gorge", "burning steppes", "western plaguelands", "eastern plaguelands", "hinterlands", "durotar", "mulgore", "barrens", "stonetalon mountains", "thousand needles", "dustwallow marsh", "tanaris", "feralas", "un'goro crater", "silithus", "winterspring", "azshara", "moonglade", "teldrassil", "deadwind pass", "lakeshire", "ratchet", "rachet", "gadgetzan", "goldshire", "moonbrook", "southshore", "tarren mill", "menethil harbor", "theramore", "astranaar", "auberdine", "darkshire", "everlook", "light's hope chapel", "steamwheedle port", "zoram strand", "lake everstill", "tinker town", "dwarven district", "whelgar's excavation site", "thandol span", "crossroads", "razor hill", "sentinel hill", "nijel's point", "camp taurajo", "brackenwall village", "kargath", "stonard", "hammerfall", "refuge pointe", "aerie peak", "revantusk village", "chillwind camp", "chillwind point", "bloodvenom post", "talonbranch glade", "cenarion hold", "marshal's refuge", "thorium point", "morgan's vigil", "flame crest", "nethergarde keep", "grom'gol base camp", "feathermoon stronghold", "camp mojache", "freewind post", "sun rock retreat", "splintertree post", "kalimdor", "eastern kingdoms", "azeroth", "nesingwary expedition", "nesingwary's expedition", "nesingwary camp", /* 11/18 夜間驗收：沒有對應副本頁的副本／團本總稱也用地點青色 */ "stratholme", "dire maul", "molten core", "blackwing lair", "onyxia's lair", "zul'gurub", "ahn'qiraj", "ruins of ahn'qiraj", "temple of ahn'qiraj", "naxxramas", "blackrock spire", "blackrock mountain", "scarlet monastery", /* 11/29 夜間驗收 */ "sepulcher", "southern barrens", "northern barrens", "valley of bones", "mount hyjal", "caer darrow", "bulwark", "cleft of shadow", "valley of wisdom", "lake lordamere", "lordamere lake"]);
   function zoneHref(en){ const k = (en || '').trim().toLowerCase().replace(/^the /, ''); return ZONES.has(k) ? 'https://www.wowhead.com/forever/search?q=' + encodeURIComponent((en || '').trim()) : ''; }
   // 11/16：一般詞、介面選項、傳承天賦不做名詞連結（Bind on Pickup、QoL、DoT、Keeps…）；有些只在特定攻略算一般詞
-  const NOLINK = new Set(['bind on pickup','bind on equip','bop','boe','qol','dot','dots','hot','hots','wow forever','wow classic','leveling walkthrough','keeps','outposts','resource bars','aurabuff reminders','buff reminders','instant quest text','personal resource display','target of target','melee','spell','spellpower coefficient','retail','damage meter','nameplates','swing timer','cooldown manager','essential cooldowns','utility cooldowns','tracked buffs','tracked bars','not displayed','status text','target frame status text']); // 11/26：懲戒聖騎介面設定、一般詞
+  const NOLINK = new Set(['bind on pickup','bind on equip','bop','boe','qol','dot','dots','hot','hots','wow forever','wow classic','leveling walkthrough','keeps','outposts','resource bars','aurabuff reminders','buff reminders','instant quest text','personal resource display','target of target','melee','spell','spellpower coefficient','retail','damage meter','nameplates','swing timer','cooldown manager','essential cooldowns','utility cooldowns','tracked buffs','tracked bars','not displayed','status text','target frame status text','alternative','alternative bis','recommended bis','absolute bis']); // 11/26：懲戒聖騎介面設定、一般詞；12/4：裝備表分類字（替代、推薦畢業裝…）
   const NOLINK_SLUG = {'addons-and-settings': ['combat'], 'legacy-system-guide': ['field guide', 'blizzard']}; // 11/26：傳承系統的 Blizzard 指暴雪公司
   // 介面設定／插件功能名稱一大堆的攻略：語庫查不到的名詞不做 Wowhead 後備連結
   const NOFB = new Set(['addons-and-settings', 'top-10-addons-for-wow-forever-for-beginners-redcloud', 'legacy-system-guide']);
   // 同時是技能和物品、攻略裡指的是物品（施法材料）→ 物品色
   const ITEMKIND = new Set(['Blinding Powder', 'Flash Powder', "Thieves' Tools"]);
+  // 12/4 夜間驗收：同時是技能和物品、攻略裡指的是技能（獵人鷹眼術，語庫另有灰色物品「鷹眼」）→ 技能色、不連物品
+  const SPELLKIND = new Set(['Eagle Eye']);
   function noLink(en){ const k = (en || '').trim().toLowerCase(); return NOLINK.has(k) || (NOLINK_SLUG[CURSLUG] || []).indexOf(k) >= 0; }
   // 統一配色（照遊戲）：物品依品質、技能天賦金黃、職業依職業色、地點副本青色
   const QCOL = ['#9d9d9d', '#ffffff', '#1eff00', '#3d8bff', '#b154ff', '#ff8000'];
@@ -199,6 +201,7 @@ details.sec.sub>.body{padding:0 12px 6px}
   function kindColor(key, txt){
     const k = KINDS[key] || KINDS[(txt||'').trim()] || '';
     if (ITEMKIND.has(key)) return QCOL[1];
+    if (SPELLKIND.has(key)) return '#ffd100';
     if (k[0] === 'i') return QCOL[+k.slice(1)] || QCOL[1];
     if (k === 's') return '#ffd100';
     if (k === 'c') return CLSCOL[key] || CLSCOL[(key || '').split(' ').pop()] || '';
@@ -219,7 +222,7 @@ details.sec.sub>.body{padding:0 12px 6px}
     // 11/21 畫面檢查：隨機詞綴裝（Master's Hat of Shadow Wrath）圖示表只有本體（Master's Hat）→ 用本體的圖
     const sb = (!ICONS[key] && !ICONS[txt.trim()] && !ITEMS[key]) ? sfxBase(key) : '';
     const v = ICONS[key] || ICONS[txt.trim()] || (sb ? ICONS[sb] : '') || '';
-    const item = ITEMS[key] || ITEMS[txt.trim()];
+    const item = SPELLKIND.has(key) ? '' : (ITEMS[key] || ITEMS[txt.trim()]);
     const whq = !item && (WHQ.has(key) || WHQ.has(txt.trim())) ? (WHQ.has(key) ? key : txt.trim()) : '';
     if (noLink(key)) return '<b>' + txt + '</b>';
     if (/暴雪/.test(txt) && !/暴風雪/.test(txt)) return '<b>' + txt + '</b>'; // 11/26：Blizzard 指遊戲公司（暴雪）時不掛法師技能「暴風雪」的圖示
