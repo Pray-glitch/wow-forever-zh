@@ -128,7 +128,8 @@ footer{margin-top:30px;color:var(--dim);font-size:13.5px;text-align:center}
   <details><summary>密語沒有翻譯（有裝 WIM 的人）</summary><p>WIM 設定 → 視窗 → 彈出規則，把各分頁的「僅在 WIM 中顯示」取消。</p></details>
   <details><summary>有用 EllesmereUI、米利 UI（Chattynator）的聊天框</summary><p>公會版已經支援這兩種聊天框，不用關掉它們。EllesmereUI 聊天框一樣有「譯」按鈕；Chattynator（米利 UI 的「聊天視窗增強」）會在訊息後面多一個可以點的 <b>[譯]／[自]／[回]</b>。沒出現的話，先照上面的方法更新到最新的懶人包。</p></details>
   <details><summary>ChatTranslate.bat 裡的「7. 更新插件」可以按嗎?</summary><p><b>不要用它更新。</b>那個選項會換成原作者的版本，公會版多的功能（免費機翻備援、EllesmereUI／Chattynator 聊天框等）會不見。要更新就回這個網頁重新下載懶人包覆蓋。不小心按了也沒關係，重新下載懶人包覆蓋一次就好。</p></details>
-  <details><summary>戰場、競技場裡不會翻譯</summary><p>對戰中暴雪不讓插件讀聊天內容，所以進戰場會跳提醒、這段期間不翻，出來就恢復。地城和團隊副本不受影響。在戰場裡你打中文先翻成英文再送出，還是可以用。</p></details>
+  <details><summary>戰場、競技場裡也能翻譯了（要自己打開）</summary><p>對戰中暴雪不讓插件讀聊天內容，原本進戰場就不翻。現在有「戰場翻譯」：遊戲裡打 <code>/ctbg on</code> 開啟（預設關閉，打 <code>/ctbg off</code> 關掉）。開了以後，戰場裡有人講英文時，畫面左上角會閃約 1 秒的黑白點陣，翻譯工具從畫面讀回那句話、翻好，譯文會直接取代原文並標「(譯文)」，滑鼠移到旁邊的按鈕上可以看英文原文。</p><p>注意：翻譯工具要開著（ChatTranslate.bat 選 1）；中文訊息不會翻，照原樣顯示。想確認有沒有在動，打 <code>/ctbg test</code>；一直說讀不到點陣，打 <code>/ctbg px 4</code> 把點陣調大。在戰場裡你打中文先翻成英文再送出，本來就可以用。</p></details>
+  <details><summary>戰場開場一直洗「N個玩家加入戰鬥」</summary><p>這是遊戲本身的問題：開場合併「誰加入戰場」的訊息卡住，同一行一直重印、錯誤視窗衝上萬次。新版懶人包偵測到會自動停掉（聊天框會提示一次），那場只是不顯示誰加入或離開。</p></details>
   <details><summary>想自己調設定、想移除</summary><p>遊戲裡打 <code>/ct</code> 可以改所有設定。要移除：打開 <code>ChatTranslate\Tool\ChatTranslate.bat</code>，選「8. 解除安裝」。</p></details>
   <p class="tip">這個插件是巴哈玩家 amosa 做的 ChatTranslate。懶人包是經原作者同意、給公會用的修改版：加了一鍵設定、AI 額度用完自動改用免費機翻、支援 EllesmereUI／Chattynator 聊天框等（改了什麼看上面的「更新紀錄」）。<a href="https://forum.gamer.com.tw/C.php?bsn=5219&snA=681644" target="_blank" rel="noopener">原作者說明（巴哈）</a></p>
  </div>
