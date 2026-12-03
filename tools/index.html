@@ -120,15 +120,17 @@ footer{margin-top:30px;color:var(--dim);font-size:13.5px;text-align:center}
   <details><summary>已經裝過了，怎麼更新到新版?</summary><p>原作者出新版、或我們修好問題後，這裡的懶人包會自動跟上（改了什麼看上面的「更新紀錄」）。更新方法：<b>先關遊戲</b> → 重新下載懶人包 → 解壓縮 → 把裡面的 <code>ChatTranslate</code> 資料夾放進 AddOns，<b>覆蓋</b>舊的 → <b>電腦重新開機一次</b>（讓背景的翻譯工具換成新版）。金鑰和設定都會保留，不用再跑一鍵設定。</p></details>
   <details><summary>進遊戲沒有翻譯</summary><p>先確認插件有打開：角色選擇畫面左下角「插件」，「聊天翻譯」要打勾。再到遊戲裡打 <code>/reload</code>。還是不行，打 <code>/ct</code> 開設定，按「完整檢查」，照它說的做。</p></details>
   <details><summary>玩到一半突然不翻了</summary><p>遊戲畫面<b>最上面那一條</b>不能被別的視窗蓋住（它靠讀畫面頂端一條很細的色塊運作）。把蓋住的視窗移開，再打 <code>/reload</code>。</p></details>
-  <details><summary>提示「快取只剩幾百個」</summary><p>找個不在戰鬥的空檔打 <code>/reload</code>，就會補滿。</p></details>
+  <details><summary>提示「快取只剩幾百個」</summary><p>會跳出一個視窗，按「重新載入」就會補滿（戰鬥中會等脫離戰鬥才跳）。按了「等一下」的話，之後找空檔自己打 <code>/reload</code>。</p></details>
   <details><summary>我想看原本的英文</summary><p>每句話右邊有個「自」或「譯」的小按鈕，點它就能看原文，也能在裡面打中文回話。</p></details>
   <details><summary>公會頻道打中文會被翻成英文嗎?</summary><p>不會。懶人包已經把第一個聊天分頁的公會設成不翻譯。你自己另外開的分頁要自己設，看下一題。其他頻道臨時不想翻，在中文前面加一個 <code>!</code> 就會直接送出。</p></details>
   <details><summary>免費額度用完了怎麼辦?</summary><p>不用做任何事。Gemini 免費額度用完(或一分鐘內翻太多句)時，會<b>自動改用免費的 Google 機翻</b>，譯文後面標「（機翻）」，品質比較普通但能繼續用;過一陣子額度恢復就自動換回 AI。<br>如果你是在 11/23 以前下載的懶人包，重新下載一次，把裡面的 <code>ChatTranslate</code> 資料夾覆蓋舊的就好，不用重新設定金鑰。</p></details>
   <details><summary>公會的話被翻譯了 / 想在別的分頁看公會但不要翻</summary><p>分頁上有「自」的(自動翻譯分頁)，會把它顯示的<b>所有頻道</b>都翻譯，包括公會。如果你把公會頻道加進這種分頁(例如自己開的隊伍頁)，公會的英文也會被翻。<br>解法:在那個分頁上按右鍵 →「設定」→ 把「<b>公會對話</b>」那一列的「自動翻譯」取消勾選。公會照樣顯示，只是不翻，你在公會打中文也會直接送出。<br><b>每個開了自動翻譯的分頁都要各自設定一次</b>(懶人包只幫第一個分頁設好)。中文訊息本來就不會翻。</p></details>
   <details><summary>密語沒有翻譯（有裝 WIM 的人）</summary><p>WIM 設定 → 視窗 → 彈出規則，把各分頁的「僅在 WIM 中顯示」取消。</p></details>
-  <details><summary>有用 EllesmereUI 的聊天框</summary><p>譯文可能不會顯示在聊天框。打 <code>/ct</code>，把「點『譯』之後」改成開翻譯視窗，或關掉 EllesmereUI 的聊天模組。</p></details>
+  <details><summary>有用 EllesmereUI、米利 UI（Chattynator）的聊天框</summary><p>公會版已經支援這兩種聊天框，不用關掉它們。EllesmereUI 聊天框一樣有「譯」按鈕；Chattynator（米利 UI 的「聊天視窗增強」）會在訊息後面多一個可以點的 <b>[譯]／[自]／[回]</b>。沒出現的話，先照上面的方法更新到最新的懶人包。</p></details>
+  <details><summary>ChatTranslate.bat 裡的「7. 更新插件」可以按嗎?</summary><p><b>不要用它更新。</b>那個選項會換成原作者的版本，公會版多的功能（免費機翻備援、EllesmereUI／Chattynator 聊天框等）會不見。要更新就回這個網頁重新下載懶人包覆蓋。不小心按了也沒關係，重新下載懶人包覆蓋一次就好。</p></details>
+  <details><summary>戰場、競技場裡不會翻譯</summary><p>對戰中暴雪不讓插件讀聊天內容，所以進戰場會跳提醒、這段期間不翻，出來就恢復。地城和團隊副本不受影響。在戰場裡你打中文先翻成英文再送出，還是可以用。</p></details>
   <details><summary>想自己調設定、想移除</summary><p>遊戲裡打 <code>/ct</code> 可以改所有設定。要移除：打開 <code>ChatTranslate\Tool\ChatTranslate.bat</code>，選「8. 解除安裝」。</p></details>
-  <p class="tip">這個插件是巴哈玩家做的 ChatTranslate（GPL-3.0），懶人包裡是原作者的版本，加了一個幫你設定好的小工具，以及「AI 額度用完自動改用免費機翻」的小改動（改過的原始碼就在懶人包的 chat_translate.py 裡）。<a href="https://forum.gamer.com.tw/C.php?bsn=5219&snA=681644" target="_blank" rel="noopener">原作者說明（巴哈）</a></p>
+  <p class="tip">這個插件是巴哈玩家 amosa 做的 ChatTranslate。懶人包是經原作者同意、給公會用的修改版：加了一鍵設定、AI 額度用完自動改用免費機翻、支援 EllesmereUI／Chattynator 聊天框等（改了什麼看上面的「更新紀錄」）。<a href="https://forum.gamer.com.tw/C.php?bsn=5219&snA=681644" target="_blank" rel="noopener">原作者說明（巴哈）</a></p>
  </div>
 
  <div class="pane" id="voice">
