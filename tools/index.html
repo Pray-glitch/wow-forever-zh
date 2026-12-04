@@ -93,7 +93,7 @@ footer{margin-top:30px;color:var(--dim);font-size:13.5px;text-align:center}
   <p class="lead">遊戲聊天框裡老外打的英文，直接變成中文。你打中文，按 Enter 會先變成英文，再按一次 Enter 送出。 <a class="pic" href="step_c1.png" data-alt="打中文，自動翻成英文送出 示意圖">🖼 看圖解</a></p>
   <img class="shot" src="ct_result.png" alt="聊天框裡的英文變成中文，後面標註（譯文）" loading="lazy">
   <div class="upd"><b>🔄 已經裝過的人：更新只要覆蓋，不用重新設定</b><span id="ctver2"></span>
-   <p>關遊戲 → 重新下載 → 把裡面的 <code>ChatTranslate</code> 資料夾放進 AddOns 選「取代」→ 電腦重開機一次。金鑰和遊戲裡的設定都會留著，<b>不用再跑一鍵設定</b>。</p></div>
+   <p><b>12/4 起會自動更新：</b>手動更新到 12/4 以後的版本一次，之後懶人包有新版，翻譯工具會自己下載更新，不用再回來下載（插件的部分下次登入或 /reload 生效）。</p><p>手動更新方法：關遊戲 → 重新下載 → 把裡面的 <code>ChatTranslate</code> 資料夾放進 AddOns 選「取代」→ 電腦重開機一次。金鑰和遊戲裡的設定都會留著，<b>不用再跑一鍵設定</b>。</p></div>
   <details class="hist" id="cthist" open><summary>📜 更新紀錄（改了什麼）</summary><div id="cthistlist"><p class="tip">讀取中…</p></div></details>
   <details class="hist" id="ctdc"><summary>📣 更新公告（複製貼到 DC）</summary><textarea id="ctdctext" readonly rows="9"></textarea><button type="button" id="ctdccopy">複製公告</button><span id="ctdcok" class="tip"></span></details>
   <div class="need">需要：<b>Windows 電腦</b>、<b>Google 帳號</b>（申請免費金鑰用，不用信用卡）。全部做完大約 5 分鐘。</div>
@@ -117,7 +117,7 @@ footer{margin-top:30px;color:var(--dim);font-size:13.5px;text-align:center}
   <div class="need"><b>📌 進遊戲後要注意:公會不要翻</b><br>分頁上有「自」的(自動翻譯分頁)會翻它顯示的<b>所有頻道</b>，包括公會。懶人包只幫第一個分頁設好公會不翻;你如果自己另外開分頁(例如隊伍頁)又把公會加進去，要在<b>那個分頁按右鍵 →「設定」→「公會對話」那一列取消「自動翻譯」</b>。幹部對話也建議一起取消。 <a class="pic" href="step_guild.png" data-alt="在分頁按右鍵 → 設定，取消公會對話、幹部對話的自動翻譯">🖼 看圖解</a></div>
 
   <h2>常見問題</h2>
-  <details><summary>已經裝過了，怎麼更新到新版?</summary><p>原作者出新版、或我們修好問題後，這裡的懶人包會自動跟上（改了什麼看上面的「更新紀錄」）。更新方法：<b>先關遊戲</b> → 重新下載懶人包 → 解壓縮 → 把裡面的 <code>ChatTranslate</code> 資料夾放進 AddOns，<b>覆蓋</b>舊的 → <b>電腦重新開機一次</b>（讓背景的翻譯工具換成新版）。金鑰和設定都會保留，不用再跑一鍵設定。</p></details>
+  <details><summary>已經裝過了，怎麼更新到新版?</summary><p>原作者出新版、或我們修好問題後，這裡的懶人包會自動跟上（改了什麼看上面的「更新紀錄」）。更新方法：<b>先關遊戲</b> → 重新下載懶人包 → 解壓縮 → 把裡面的 <code>ChatTranslate</code> 資料夾放進 AddOns，<b>覆蓋</b>舊的 → <b>電腦重新開機一次</b>（讓背景的翻譯工具換成新版）。金鑰和設定都會保留，不用再跑一鍵設定。</p><p>裝了 12/4 以後的版本就會<b>自動更新</b>：翻譯工具每次啟動、之後每 3 小時檢查一次，有新版就自己下載覆蓋。不想自動更新的話，在 <code>ChatTranslate\Tool</code> 資料夾放一個叫 <code>不要自動更新.txt</code> 的空檔案。</p></details>
   <details><summary>進遊戲沒有翻譯</summary><p>先確認插件有打開：角色選擇畫面左下角「插件」，「聊天翻譯」要打勾。再到遊戲裡打 <code>/reload</code>。還是不行，打 <code>/ct</code> 開設定，按「完整檢查」，照它說的做。</p></details>
   <details><summary>玩到一半突然不翻了</summary><p>遊戲畫面<b>最上面那一條</b>不能被別的視窗蓋住（它靠讀畫面頂端一條很細的色塊運作）。把蓋住的視窗移開，再打 <code>/reload</code>。</p></details>
   <details><summary>提示「快取只剩幾百個」</summary><p>會跳出一個視窗，按「重新載入」就會補滿（戰鬥中會等脫離戰鬥才跳）。按了「等一下」的話，之後找空檔自己打 <code>/reload</code>。</p></details>
