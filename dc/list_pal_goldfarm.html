@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>防騎單刷賺金手冊（永恆 60 級）</title>
+<style>
+/* 跟拍賣場／聲望頁同一套深色金色樣式；單欄，上方篩選，下面依類別分段，每個主題一張卡 */
+:root{--bg:#0d0b0a;--panel:#17130f;--line:#3a2e20;--gold:#e8c26b;--gold2:#b8913f;--text:#ece3d2;--dim:#a8998a;--up:#4fc46a;--down:#e06054;--blue:#9fd3ff;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg) radial-gradient(ellipse at top,#2a1d10 0,#0d0b0a 60%) fixed;color:var(--text);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.6;font-size:15px}
+a{color:var(--gold);word-break:break-word}
+.wrap{max-width:1100px;margin:0 auto;padding:16px 16px 60px}
+h1{color:var(--gold);margin:6px 0 2px;font-size:28px}
+h2{color:var(--gold);font-size:19px;margin:24px 0 8px}
+h2 small{color:var(--dim);font-size:13px;font-weight:400;margin-left:8px}
+h3{color:var(--gold);font-size:16px;margin:0;line-height:1.45}
+.dim{color:var(--dim);font-size:13px}
+.note{background:#17130f;border-left:3px solid var(--gold2);padding:8px 12px;border-radius:4px;color:var(--dim);font-size:13.5px;margin:10px 0}
+.note b{color:var(--text)}
+.filters{padding:6px 0;margin:6px 0 0}
+.tabs{position:sticky;top:0;z-index:5;background:#0d0b0af2;padding:8px 0;border-bottom:1px solid var(--line);margin-bottom:8px}
+.tabc{font-weight:700;font-size:15px}
+.desc{margin:6px 0 10px}
+.pager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:16px 0 0}
+.chip:disabled{opacity:.35;cursor:default}
+.cards h4{grid-column:1/-1;margin:8px 0 0}
+.row{display:flex;gap:8px;overflow-x:auto;padding:4px 0;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:#1f1913;color:var(--dim);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;user-select:none;white-space:nowrap}
+.chip[aria-pressed="true"]{border-color:var(--gold2);color:var(--gold);background:#2b2014}
+.chip:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-width:0}
+.card p{margin:6px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font-size:12px;margin-bottom:6px}
+.tag,.st{display:inline-block;border:1px solid currentColor;border-radius:4px;padding:0 6px;white-space:nowrap}
+.tag{color:var(--blue)}
+.st.ok{color:var(--up)}.st.warn{color:#ffb35c}.st.wait{color:#c79bff}
+.when{color:var(--dim)}
+details{margin-top:8px;border-top:1px solid #ffffff12;padding-top:6px}
+summary{cursor:pointer;color:var(--gold);font-size:13.5px}
+.det{font-size:14px;padding-top:4px}
+.det p{margin:8px 0 4px}
+.det ul,.det ol{margin:4px 0;padding-left:20px}
+.det li{margin:4px 0}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+th,td{padding:5px 6px;border-top:1px solid #ffffff12;text-align:left;vertical-align:top;white-space:nowrap}
+th{color:var(--dim);font-weight:500;font-size:12.5px}
+td.w{white-space:normal;min-width:160px}
+td.n,th.n{text-align:right}
+code{background:#0b0907;border:1px solid var(--line);padding:1px 5px;border-radius:4px;font-size:12.5px;word-break:break-all}
+.links{display:flex;flex-direction:column;gap:4px}
+.empty{color:var(--dim);text-align:center;padding:24px 0}
+footer{color:var(--dim);font-size:13px;border-top:1px solid var(--line);padding-top:12px;margin-top:24px}
+@media (max-width:700px){.cards{grid-template-columns:1fr}}
+h4{color:var(--dim);font-size:14px;font-weight:500;margin:16px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.st.new{color:#0d0b0a;background:var(--gold);border-color:var(--gold);font-weight:700}
+.st.hot{color:var(--down)}
+.hotlist{margin:0;padding:8px 12px 8px 34px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.hotlist li{margin:6px 0}
+.card{scroll-margin-top:70px}
+.card.flash{border-color:var(--gold)}
+</style>
+</head><body><div class="wrap">
+<h1>防騎單刷賺金手冊（永恆 60 級）</h1>
+<div class="dim"><a href="paladin.html">← 回聖騎 DC 重點</a></div>
+<div class="note">整理自兩支英文 YouTube 影片，內容是影片作者的做法，不是官方數據：<br>
+<b>① Jampanos</b>〈How BROKEN Is Level 60 Prot Paladin AoE Farming? - Full Guide〉（11/27，20 分鐘，有完整講解）：<a href="https://www.youtube.com/watch?v=yJ69DtNVafg" target="_blank" rel="noopener">影片（英文）</a><br>
+<b>② Halliptic_Profession</b>〈107 gold/hour prot paladin farm〉（11/30，克羅多克要塞刷前三王，沒有旁白，重點都在影片說明欄）：<a href="https://www.youtube.com/watch?v=1RwFlAORdJA" target="_blank" rel="noopener">影片（英文）</a><br>
+裝備、技能用台服名稱；查不到台服名的保留英文。標「名稱未確認」的是自動字幕聽出來的拼法，沒辦法對到物品。</div>
+
+<h2>先看結論</h2>
+<ul>
+<li><b>原理：</b>一次拉一大群怪，靠格擋補血（克羅多克套裝、光明聖印、吸血裝）撐住，用奉獻、懲戒光環、盾刺和反傷裝把怪磨死。</li>
+<li><b>生存第一、傷害第二。</b>最有效的增傷其實是「一次拉更多怪」，所以先堆防禦、閃避、招架、格擋。</li>
+<li><b>絕對不能背對怪。</b>背後的攻擊沒辦法閃、招架、格擋，一轉身血就崩。拉怪的路上也要面向牠們。</li>
+<li><b>每小時賺多少：</b>影片 ② 標題寫 107 金，但作者自己加了引號：那是把掉的可交易裝備照拍賣場價格算進去的數字，他也說 RP-PvP 伺服器的經濟很亂，實際會不一樣。影片 ① 沒有報每小時金額。</li>
+<li><b>賺錢的瓶頸是背包和盾牌耐久。</b>越少跑回去賣東西、修裝，賺越多。多帶幾面盾、換大背包。</li>
+<li>副本重置上限是每小時 5 次（11/20 熱修）。一趟不到 12 分鐘就會撞到上限。</li>
+</ul>
+
+<h2>必備裝備<small>影片 ① 說少了這幾件玩法就不成立</small></h2>
+<div class="tw"><table><tr><th class="">部位</th><th class="">裝備</th><th class="w">為什麼要</th><th class="w">怎麼拿</th></tr><tr><td class="">肩、手、腿、頭</td><td class="">克羅多克戰鬥裝 4 件（Krol'dok Battlegear）</td><td class="w">套裝效果：每次格擋有機會補血，內建冷卻 1 秒，被一群怪打時等於每秒補一次。地城大多算「要塞」，效果加倍。</td><td class="w">肩、手、腿在拍賣場買，價格不貴；頭盔打克羅多克要塞（Krol'dok Stronghold）的王（字幕念作 Nark，名稱未確認），防騎可以單刷。影片建議第一件先拿這頂頭盔。</td></tr><tr><td class="">胸</td><td class=""><a href="https://www.wowhead.com/forever/tw/item=12628" target="_blank" rel="noopener">魔鑄胸甲</a></td><td class="w">吸血效果一次共吸 240 血，占總補血量不少。所以胸不穿克羅多克那件。</td><td class="w">拍賣場，偏貴。便宜的替代品是<a href="https://www.wowhead.com/forever/tw/item=7939" target="_blank" rel="noopener">真銀胸甲</a>，效果類似但弱一點。</td></tr><tr><td class="">腰</td><td class="">Girdle of Extracted Answers（英文，查不到台服名）</td><td class="w">效果跟瑟銀盾刺一樣：格擋時反傷。傷害提升很大。</td><td class="w">阿爾卡茲監獄（Alcaz Prison）的審問者王，只要清一波怪就到，很好刷。</td></tr><tr><td class="">飾品 1</td><td class=""><a href="https://www.wowhead.com/forever/tw/item=11302" target="_blank" rel="noopener">烏瑟的力量</a></td><td class="w">觸發的護盾覆蓋率很高，在血色修道院這類地方效果加倍。</td><td class="w">拍賣場藍裝，通常不貴。</td></tr><tr><td class="">飾品 2</td><td class=""><a href="https://www.wowhead.com/forever/tw/item=10455" target="_blank" rel="noopener">被禁錮的伊蘭尼庫斯精華</a></td><td class="w">不加生存，但傷害高到幾乎必帶。冷卻 10 分鐘。</td><td class="w">沉沒的神廟伊蘭尼庫斯掉的任務。<b>注意：</b>拿到後悲傷沼澤有個後續任務會收走這個飾品，不要接。</td></tr></table></div>
+
+<h2>其他部位</h2>
+<div class="tw"><table><tr><th class="">部位</th><th class="w">選擇</th><th class="w">說明</th></tr><tr><td class="">項鍊</td><td class="w"><a href="https://www.wowhead.com/forever/tw/item=13177" target="_blank" rel="noopener">閃避護符</a>（黑石塔下層 指揮官沃恩）</td><td class="w">沒有的話，拍賣場隨便一條「閃避」綠裝也夠用。</td></tr><tr><td class="">戒指</td><td class="w">Zarmok's Plated Signet（克羅多克要塞第一王）、<a href="https://www.wowhead.com/forever/tw/item=11669" target="_blank" rel="noopener">阿格曼奇之戒</a>（黑石深淵 魔像領主阿格曼奇）、<a href="https://www.wowhead.com/forever/tw/item=272409" target="_blank" rel="noopener">警覺戒指</a>（用失色的地底礦幣買）</td><td class="w">Zarmok 那顆是少見的格擋值裝，刷頭盔時順便拿。阿格曼奇之戒兼防禦和反傷。影片還提到剃刀沼澤護送任務給的一顆加格擋機率的戒指（字幕念作 Boar's Signet，名稱未確認）。</td></tr><tr><td class="">鞋、護腕、披風</td><td class="w"><a href="https://www.wowhead.com/forever/tw/item=14549" target="_blank" rel="noopener">閃避之靴</a>；護腕字幕念作 Ironrod Cuffs（名稱未確認）；披風用「防禦」綠裝，想多點傷害可用<a href="https://www.wowhead.com/forever/tw/item=14134" target="_blank" rel="noopener">火焰披風</a></td><td class="w">這三格拍賣場的高等「防禦」綠裝就夠。107 金影片的作者鞋子穿<a href="https://www.wowhead.com/forever/tw/item=13381" target="_blank" rel="noopener">炮手長靴</a>（斯坦索姆活人區，格擋機率 +1%）。</td></tr><tr><td class="">飾品替換</td><td class="w">伊蘭尼庫斯精華冷卻時換上：<a href="https://www.wowhead.com/forever/tw/item=15873" target="_blank" rel="noopener">約翰的無盡之杯</a>、<a href="https://www.wowhead.com/forever/tw/item=13164" target="_blank" rel="noopener">龍鱗之心</a>、<a href="https://www.wowhead.com/forever/tw/item=11810" target="_blank" rel="noopener">意志之力</a>、<a href="https://www.wowhead.com/forever/tw/item=272440" target="_blank" rel="noopener">防衛者抓握穩定器</a>；要傷害可用<a href="https://www.wowhead.com/forever/tw/item=13171" target="_blank" rel="noopener">煙鬼的打火器</a></td><td class="w">意志之力是黑石深淵掉的，被打時有機會減傷。</td></tr><tr><td class="">武器</td><td class="w">最好是<a href="https://www.wowhead.com/forever/tw/item=2243" target="_blank" rel="noopener">愛德華之手</a>，但貴到不實際。其餘原則：<b>選慢速武器</b>。Jampanos 用<a href="https://www.wowhead.com/forever/tw/item=13361" target="_blank" rel="noopener">斬骨劍</a>（有吸血）。</td><td class="w">光明聖印是按「每分鐘觸發次數」算的，武器越慢每一下觸發機率越高；而清算加上招架加速讓你實際揮得很快，慢武器白賺。</td></tr><tr><td class="">盾</td><td class="w"><a href="https://www.wowhead.com/forever/tw/item=14002" target="_blank" rel="noopener">達隆郡之盾</a>（通靈學院任務線）、<a href="https://www.wowhead.com/forever/tw/item=13243" target="_blank" rel="noopener">黎明守護者</a>（斯坦索姆任務）先頂著；之後刷 1～3 面<a href="https://www.wowhead.com/forever/tw/item=13375" target="_blank" rel="noopener">懲戒之盾</a>（斯坦索姆亡靈區 吞咽者拉姆斯登），是傷害最高的盾。防禦向可用<a href="https://www.wowhead.com/forever/tw/item=18499" target="_blank" rel="noopener">荊棘盾牌</a>（厄運之槌貢品）或<a href="https://www.wowhead.com/forever/tw/item=19321" target="_blank" rel="noopener">無法撼動之物</a>（奧特蘭克山谷聲望）。</td><td class="w"><a href="https://www.wowhead.com/forever/tw/item=1168" target="_blank" rel="noopener">骨火</a><b>不是必要</b>：Jampanos 花 500 金買來測，法術強度加成大多被拿掉了，只算加分。黎明守護者的效果有隱藏次數，一下就用完，實際覆蓋率很低。帶反傷的低等盾護甲和格擋值掉太多，不划算。</td></tr></table></div>
+
+<h2>附魔</h2>
+<ul>
+<li>盾：<a href="https://www.wowhead.com/forever/tw/item=12645" target="_blank" rel="noopener">瑟銀盾刺</a>（每面盾都要）。</li>
+<li>武器：<a href="https://www.wowhead.com/forever/tw/item=6041" target="_blank" rel="noopener">鋼質武器鏈</a>。被繳械通常就死了（不能招架、不能用神聖打擊）。</li>
+<li>胸：吸收。影片 ① 估大約等於每秒補 10 血。</li>
+<li>鞋：初級速度或移動速度（這套天賦沒有正義追擊）。</li>
+<li>項鍊：偏斜；護腕：超強偏斜（便宜版用偏斜）；手套：敏捷 +7。</li>
+<li>影片 ② 的武器附魔是十字軍（靠觸發補血和加格擋值）。</li>
+</ul>
+
+<h2>天賦</h2>
+<ul>
+<li><b>影片 ②：</b>0/34/17（防護 34、懲戒 17）。</li>
+<li><b>影片 ①：</b>防護點到底拿生存，再點神聖撐法力，懲戒只點偏斜。作者沒有唸出點數，下面是他講的重點天賦：</li>
+</ul>
+<div class="tw"><table><tr><th class="">天賦</th><th class="w">作用</th></tr><tr><td class="">盾牌壁壘</td><td class="w">被打的次數太多，就算只有 5 次充能，覆蓋率也很高。</td></tr><tr><td class="">盾牌專精</td><td class="w">加格擋值，而且是主要的回魔來源。</td></tr><tr><td class="">聖殿騎士之壁壘</td><td class="w">開著時幾乎無敵，還能繼續靠格擋回血回魔、傷害不中斷。</td></tr><tr><td class="">清算</td><td class="w">格擋觸發的部分有冷卻，不用點滿，省下的點數給懲戒的偏斜。</td></tr><tr><td class="">鐵之教條＋盾牌之誓</td><td class="w">神聖打擊後減傷 6%；盾牌之誓讓神聖打擊冷卻少 4 秒，減傷可以全程維持，還會觸發盾牌專精回魔。所以神聖打擊是第一優先。</td></tr><tr><td class="">精神集中（神聖）</td><td class="w">配專注光環，補血不會被打斷延遲。</td></tr><tr><td class="">崇敬＋神聖導體（神聖）</td><td class="w">讓你能更常放奉獻，傷害差很多。</td></tr><tr><td class="">神恩術（神聖）</td><td class="w">保命用：聖盾術裡放一發必爆的聖光術，直接滿血。</td></tr><tr><td class="">精確</td><td class="w">這套玩法用不到，只是順便可以坦一般地城；不坦的話這幾點可以挪走。</td></tr></table></div>
+<p class="dim">這套沒有正義追擊，跑路慢。影片 ① 的做法是用雙天賦：要回城賣東西、修裝時切回主天賦再跑。</p>
+
+<h2>怎麼打</h2>
+<ol>
+<li>進本前：上好增益，開<b>懲戒光環</b>，吃消耗品，開<b>光明聖印</b>。</li>
+<li>拉怪：一路面向怪，順手打旁邊的怪，光明審判冷卻好了就審判打得到的那隻。拉怪時可以先拿一面不心疼的盾。</li>
+<li>集合：找牆角讓怪疊在一起；有法系怪就躲到牠們看不到你的地方，逼牠們走過來。</li>
+<li>站定後換上傷害盾、開飾品，循環只有：<b>神聖打擊、奉獻冷卻好就按</b>，光明聖印和光明審判不能斷，而且要確定自己有在普攻（怪跑位時普攻會停，裝一個揮擊計時插件看）。</li>
+<li>神聖之盾平常不放（只有 4 次充能，效果小又耗魔），等怪快死完、魔還很多時再放來收尾。</li>
+<li>怪少了可以換智慧聖印回魔，多放幾次奉獻。剩沒幾隻就邊撿邊讓奉獻燒完。</li>
+</ol>
+<p><b>影片 ② 的循環：</b>光明審判＋憤怒聖印；奉獻用低等級輪著放，維持傷害不斷；穿插智慧聖印確保一直放得出奉獻。位置不對就重站，不要讓怪打到背後。</p>
+
+<h2>保命技能<small>只在危急時用</small></h2>
+<ul>
+<li><b>聖盾術＋神恩術＋聖光術：</b>一發補滿。</li>
+<li><b>聖殿騎士之壁壘：</b>還能繼續回血、傷害不斷；但怪會打斷施法的話就不能補血，比聖盾術弱一點。</li>
+<li><b>保護祝福：</b>受到的傷害幾乎都是物理，所以等於另一個聖盾術。</li>
+<li><b>聖療術：</b>會抽乾法力，但冷卻只有 20 分鐘，魔很快回來，不要捨不得用。</li>
+<li><b><a href="https://www.wowhead.com/forever/tw/item=241650" target="_blank" rel="noopener">極效透明治療藥水</a>：</b>補血量接近聖療術，副作用可以自己驅散掉，便宜好用。</li>
+<li>這些技能大多共用自律，等於共用約 50 秒冷卻。兩次保命之間你要能自己撐 40 秒以上。</li>
+</ul>
+
+<h2>消耗品<small>看價錢，別把賺的錢都吃掉</small></h2>
+<div class="tw"><table><tr><th class="">消耗品</th><th class="w">用途</th></tr><tr><td class=""><a href="https://www.wowhead.com/forever/tw/item=9187" target="_blank" rel="noopener">強效敏捷藥劑</a></td><td class="w">便宜，閃避加很多。</td></tr><tr><td class=""><a href="https://www.wowhead.com/forever/tw/item=13445" target="_blank" rel="noopener">強效防禦藥劑</a></td><td class="w">便宜，加不少護甲。</td></tr><tr><td class=""><a href="https://www.wowhead.com/forever/tw/item=12217" target="_blank" rel="noopener">龍息紅椒</a></td><td class="w">便宜，可以跟其他食物增益疊，被打時觸發範圍傷害。</td></tr><tr><td class=""><a href="https://www.wowhead.com/forever/tw/item=287973" target="_blank" rel="noopener">嫩狼肉排</a></td><td class="w">主食，很便宜，加敏捷。</td></tr><tr><td class="">各種炸彈（不是工程師可用<a href="https://www.wowhead.com/forever/tw/item=6714" target="_blank" rel="noopener">簡易投擲炸彈</a>）</td><td class="w">便宜，每分鐘多一次傷害。</td></tr><tr><td class=""><a href="https://www.wowhead.com/forever/tw/item=8956" target="_blank" rel="noopener">獻祭之油</a></td><td class="w">傷害高，價錢低才值得；很占背包，長時間刷不適合。</td></tr><tr><td class=""><a href="https://www.wowhead.com/forever/tw/item=287976" target="_blank" rel="noopener">自由行動藥劑</a></td><td class="w">有些怪會暈人，被暈基本上就死了。</td></tr></table></div>
+<p class="dim">影片 ②：有雷德的增益（酋長的祝福）更好，但不是必要；能疊的便宜消耗品都可以吃。</p>
+
+<h2>屬性怎麼看</h2>
+<ul>
+<li>1 點防禦約等於 0.16% 減傷（分在閃避、招架、格擋和怪打不中）；10 點防禦約 1.6%。</li>
+<li>20 點敏捷約等於 1% 閃避，所以閃避護符這類裝很強。</li>
+<li>力量加的格擋值非常少，可以不看。</li>
+<li>耐力幾乎沒用：血多只是緩衝，補不贏傷害的話血再多也會死。</li>
+<li>你每比怪高 1 級，等於多 5 點防禦。60 級打 40 級的怪，光等級差就多大約 16% 迴避。所以怪等級越高越難刷。</li>
+</ul>
+<div class="tw"><table><tr><th class="">影片 ② 作者的數字（克羅多克要塞）</th><th class="w">數值</th></tr><tr><td class="">格擋機率</td><td class="w">裝備約 11%；開神聖之盾 41%；加上幾乎全程都有的盾牌壁壘 71%</td></tr><tr><td class="">格擋值</td><td class="w">裝備 107，十字軍觸發時約 111</td></tr><tr><td class="">損益點</td><td class="w">格擋值大約 105 時，食人魔打你剛好 0 傷害</td></tr><tr><td class="">盾牌耐久</td><td class="w">清一趟大約掉 20%，建議帶 2 面盾</td></tr></table></div>
+<p class="dim">影片 ② 作者的裝備：克羅多克套裝 4/5、盾 Bloodfur Bulwark（黑喉要塞，格擋值 +15、格擋機率 +2%，上瑟銀盾刺）、單手 Scaleguard Scimitar（Shaper's Terrace，格擋值 +12）、意志之力、Zarmok's Plated Signet（格擋值 +11）、阿格曼奇之戒、炮手長靴、Girdle of Extracted Answers。他說這不一定是最佳配置，還要測魂鑄套裝和堆法術強度哪個好。</p>
+
+<h2>刷哪裡</h2>
+<h3>血色修道院（影片 ① 示範）</h3>
+<ul>
+<li><b>軍械庫：</b>整個副本一波拉完。站在窗邊那個位置，法系怪看不到你會自己走過來，怪也疊得好。血色防衛者血少會逃跑，牠一跑就按 Tab 或 Esc 換目標，保持一直有在打怪。出去的路上找武器箱和寶箱（各固定有一個）；護甲箱通常不值得開。</li>
+<li><b>大教堂：</b>只拉外面整個庭院。裡面的勇士有神聖打擊，打人太痛，而且怪會補血拖很久，作者覺得不值得進去。這裡的怪會緩速，被緩就用清潔術解掉。法師怪沒魔之後會自己走進來近戰。</li>
+<li>賣東西、修裝：切回主天賦跑去亡靈壁壘（The Bulwark），賣完修完再進。</li>
+</ul>
+<h3>克羅多克要塞（影片 ②）</h3>
+<ul>
+<li>刷前三個王。打的是食人魔，格擋值夠高就幾乎不掉血（見上面的損益點）。</li>
+<li>重置：找公會朋友的第二個帳號把你傳出去，或自己跑出去重置。</li>
+<li>爐石設在附近；要去奧格瑪拿雷德的增益時才方便回來。部落的墓地就在商人和修理旁邊。</li>
+<li>Wowhead 11/21 的新聞提到，克羅多克要塞這條路線一趟大約 5 分鐘，所以很容易撞到每小時 5 次的上限。</li>
+</ul>
+<h3>其他</h3>
+<ul>
+<li>影片 ② 的作者說接下來要測阿爾卡茲監獄能拉到什麼程度（還沒有結果）。</li>
+</ul>
+
+<h2>小技巧</h2>
+<ul>
+<li>把「與滑鼠指向的目標互動」綁在滑鼠滾輪上，撿屍體快很多。</li>
+<li>背包清空再出門、換大背包、多帶盾。盾在這種刷法下壞得非常快。</li>
+<li>沒用到的飾品冷卻好了就開，尤其是怪集合好的時候。</li>
+</ul>
+
+<h2>要注意的事</h2>
+<ul>
+<li>官方一直在砍單刷賺金：黑喉要塞刷法 11/16 被削、每小時副本上限 11/20 從 10 次降到 5 次、厄運之槌貢品增益 12/3 改成死亡就消失。這套刷法之後也可能被改。</li>
+<li>12/1 熱修把 50 級以上地城的怪傷害調高 10%（低等地城不變），聖騎 DC 12/3 也有人說範圍刷怪變難了。兩支影片都是 11 月底拍的。【推測】血色修道院不受這次影響；克羅多克要塞如果算 50 級以上地城，現在會比影片裡痛一點。建議先從血色修道院練起。</li>
+</ul>
+<footer>整理時間：2026/12/4。內容來自上面兩支影片的字幕和說明欄；物品名稱依語庫的台服名稱。</footer>
+</div></body></html>
