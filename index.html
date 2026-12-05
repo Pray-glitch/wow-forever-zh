@@ -163,7 +163,7 @@ details.sec.sub>.body{padding:0 12px 6px}
 <label>你的名字（選填）</label><input id="rpName" maxlength="40">
 <div class="rp-row"><span class="msg" id="rpMsg"></span><button id="rpCancel">取消</button><button class="go" id="rpSend">送出</button></div>
 </div></div>
-<script src="data.js?v=272c12a8"></script>
+<script src="data.js?v=24ce0da7"></script>
 <script>
 (function(){
   const G = window.GUIDES || [];
@@ -483,6 +483,8 @@ details.sec.sub>.body{padding:0 12px 6px}
     { const h2 = md.search(/^## /m); const head = h2 < 0 ? md : md.slice(0, h2); const nh = head.replace(/^由 [^\n]*提供[\s\u3000∙·]*(?:更新於|Updated)[^\n]*$/m, ''); if (nh !== head) md = nh + md.slice(head.length); }
     md = md.replace(/^#{1,3}\s*(目錄|目次|Table of Contents|最新攻略|熱門攻略|相關攻略|推薦攻略|Trending Guides|Related Guides|Latest Guides|留言|評論|Comments)\s*$[\s\S]*?(?=^#{1,2}\s|$(?![\s\S]))/gmi, '');
     md = md.replace(/<([a-z_]*reminder|system[a-z_]*)>[\s\S]*?<\/([a-z_]*reminder|system[a-z_]*)>/g, '');
+    // 12/5 全站掃描：標題寫成「English（中文）」（首領名、任務名、巨集名，約 100 個）→ 跟其他地方一樣改成「中文（English）」。分頁標題（▸）不動，天賦圖要靠它對名字
+    md = md.replace(/^(#{1,4} )(\*\*)?([A-Z][A-Za-z' :,\-]{1,48})（([\u4e00-\u9fff][\u4e00-\u9fff0-9·・、 ]{0,24})）(\*\*)?[ \t]*$/gm, (m, h, b1, en, zh, b2) => h + (b1 || '') + zh + '（' + en + '）' + (b2 || ''));
     // 修掉抓取時誤判的小標題：「### ### X」「- ### X」「| ### X |」
     md = md.replace(/^(#{1,3}) (?:#{1,3} )+/gm, '$1 ').replace(/^(\s*(?:-|\*) )#{1,3} (.+)$/gm, '$1**$2**').replace(/(\|[ \t]*)#{1,3} ([^|\n]+?)[ \t]*\|/g, '$1**$2** |');
     // 整理翻譯時亂掉的星號：「**中文**（English）」→「**中文（English）**」，多餘的 ** / **** 拿掉
