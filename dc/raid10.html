@@ -84,8 +84,6 @@
       </div>
       <table class="slots" id="slots"></table>
       <p class="hint">勾「通常可以」的就好，偶爾有事沒關係。</p>
-      <label class="f" style="margin:14px 0 4px"><span>一週可以打幾次</span></label>
-      <div class="chips" id="times"></div>
     </section>
 
     <section>
@@ -136,7 +134,6 @@
     box.innerHTML = items.map(v => '<label class="chip"><input type="'+type+'" name="'+name+'" value="'+v+'"><span>'+v+'</span></label>').join('');
   }
   chips($('lvl'), 'lvl', 'radio', ['已經 60', '55～59，快到了']);
-  chips($('times'), 'times', 'radio', ['1 次', '2 次', '3 次以上']);
   chips($('flex'), 'flex', 'checkbox', ['坦克', '治療', '輸出']);
 
   for (const sel of [$('cls'), $('alt')]) for (const c in CLASSES) sel.add(new Option(c, c));
@@ -172,7 +169,6 @@
     return {
       char: $('char').value.trim(), dc: $('dc').value.trim(), cls: $('cls').value, spec: $('spec').value,
       lvl: (document.querySelector('[name=lvl]:checked') || {}).value || '',
-      times: (document.querySelector('[name=times]:checked') || {}).value || '',
       flex: [...document.querySelectorAll('[name=flex]:checked')].map(x => x.value),
       alt: $('alt').value, altspec: $('altspec').value, note: $('note').value.trim(),
       slots: cells().filter(c => c.checked).map(c => c.dataset.d + '-' + c.dataset.s)
@@ -185,7 +181,7 @@
     $('char').value = s.char || ''; $('dc').value = s.dc || ''; $('note').value = s.note || '';
     $('cls').value = s.cls || ''; $('cls').onchange(); $('spec').value = s.spec || '';
     $('alt').value = s.alt || ''; $('alt').onchange(); $('altspec').value = s.altspec || '';
-    document.querySelectorAll('[name=lvl],[name=times]').forEach(r => r.checked = (r.value === s.lvl || r.value === s.times));
+    document.querySelectorAll('[name=lvl]').forEach(r => r.checked = (r.value === s.lvl));
     document.querySelectorAll('[name=flex]').forEach(c => c.checked = (s.flex || []).includes(c.value));
     cells().forEach(c => c.checked = (s.slots || []).includes(c.dataset.d + '-' + c.dataset.s));
   }
@@ -205,7 +201,7 @@
     const L = [];
     L.push('【十人新團本調查】' + s.char + (s.dc ? '（DC：' + s.dc + '）' : ''));
     L.push('職業：' + s.cls + '／' + s.spec + '　等級：' + s.lvl);
-    L.push('可以打：' + slotText(s).join('；') + (s.times ? '　一週 ' + s.times : ''));
+    L.push('可以打：' + slotText(s).join('；'));
     L.push('可以補：' + (s.flex.length ? s.flex.join('、') : '沒有') + (s.alt ? '　第二隻 60：' + s.alt + (s.altspec ? '／' + s.altspec : '') : ''));
     if (s.note) L.push('備註：' + s.note);
     return L.join('\n');
