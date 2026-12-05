@@ -163,7 +163,7 @@ details.sec.sub>.body{padding:0 12px 6px}
 <label>你的名字（選填）</label><input id="rpName" maxlength="40">
 <div class="rp-row"><span class="msg" id="rpMsg"></span><button id="rpCancel">取消</button><button class="go" id="rpSend">送出</button></div>
 </div></div>
-<script src="data.js?v=40d6ed15"></script>
+<script src="data.js?v=272c12a8"></script>
 <script>
 (function(){
   const G = window.GUIDES || [];
@@ -209,6 +209,8 @@ details.sec.sub>.body{padding:0 12px 6px}
     return '';
   }
   function sfxBase(k){ const m = (k || '').match(/^(.+?) of (?:the )?[A-Z][A-Za-z']+(?: [A-Z][A-Za-z']+)?$/); const v = m ? (ICONS[m[1]] || '') : ''; return /^inv_/.test(v.split('|')[0] || '') || /\/icons\/items\//.test(v.split('|')[2] || '') ? m[1] : ''; } // 只認物品本體，技能（Judgement of Fury）不套
+  // 屬性名（widget 刻意當一般粗體；畫面檢查也要跳過，12/5 晚）
+  const STATRE = /^(?:Hit|Hit Rating|Crit|Critical Strike|Haste|Spell Haste|Spell Power|Spellpower|Spell Damage|Hit Chance|Spell Hit|Spell Crit|Critical Strike Chance|Crit Chance|Attack Power|Intellect|Int|Spirit|Stamina|Agility|Strength|Armor|Armour|Expertise|Mp5|MP5|Healing|Healing Power|Shadow Power|Defense|Dodge|Parry|Block|Block Value|Resilience)$/i;
   function widget(txt){
     // 星號配錯對、把一整句包成粗體的（含句讀又很長）→ 當一般文字
     if (txt.length > 18 && /[，。；]/.test(txt) && !/（[A-Za-z][^）]*）\s*$/.test(txt)) return txt;
@@ -226,7 +228,7 @@ details.sec.sub>.body{padding:0 12px 6px}
     const whq = !item && (WHQ.has(key) || WHQ.has(txt.trim())) ? (WHQ.has(key) ? key : txt.trim()) : '';
     if (noLink(key)) return '<b>' + txt + '</b>';
     // 12/5 畫面檢查：屬性名（精神、耐力、命中…）原站有時給了空圖示，會變成沒圖示的名詞連結 → 當一般粗體
-    if (!item && !(v.split('|')[0]) && /^(?:Hit|Hit Rating|Crit|Critical Strike|Haste|Spell Haste|Spell Power|Spellpower|Spell Damage|Hit Chance|Spell Hit|Spell Crit|Critical Strike Chance|Crit Chance|Attack Power|Intellect|Int|Spirit|Stamina|Agility|Strength|Armor|Armour|Expertise|Mp5|MP5|Healing|Healing Power|Shadow Power|Defense|Dodge|Parry|Block|Block Value|Resilience)$/i.test(key)) return '<b>' + txt + '</b>';
+    if (!item && !(v.split('|')[0]) && STATRE.test(key)) return '<b>' + txt + '</b>';
     if (/暴雪/.test(txt) && !/暴風雪/.test(txt)) return '<b>' + txt + '</b>'; // 11/26：Blizzard 指遊戲公司（暴雪）時不掛法師技能「暴風雪」的圖示
     const dh = dungeonHref(key);
     if (dh) return aTag(dh, txt, 'w zone');
@@ -850,6 +852,8 @@ details.sec.sub>.body{padding:0 12px 6px}
   // 拿掉底下沒有內容的章節標題（原文是影片、表格之類抓不到的東西）
   function tidyDom(el){ el.querySelectorAll('h2').forEach(h => { const n = h.nextElementSibling; if (!n || n.tagName === 'H2') h.remove(); }); }
   // ===== 自我檢查：把每一篇實際畫出來，抓畫面上的問題（機器人每輪用瀏覽器呼叫）=====
+  // 12/5 晚：屬性說明清單（「精神（Spirit）：提供法力回復…」）是 widget 刻意不掛圖的屬性名，不算「名詞沒圖示」
+  function isStatB(t){ const m = t.match(/（([^（）]+)）\s*$/) || t.match(/\(([^()]+)\)\s*$/); return STATRE.test((m ? m[1] : t).trim()); }
   window.__auditAll = function(){
     const out = [], box = document.createElement('div');
     G.forEach(g => {
@@ -895,7 +899,7 @@ details.sec.sub>.body{padding:0 12px 6px}
       if (g.cat !== '官方情報') { const secs = []; let cur = { y: 0, n: 0, ex: '' }; secs.push(cur);
         box.querySelectorAll('h2, li').forEach(el => { if (el.tagName === 'H2') { cur = { y: 0, n: 0, ex: '', h: el.textContent.trim() }; secs.push(cur); return; }
           const f = el.firstElementChild; if (!f || el.textContent.trim().indexOf(f.textContent.trim()) !== 0) return;
-          if (f.querySelector('img.ic')) cur.y++; else if (f.tagName === 'B' && !/\d|[：:]$|時間|站位|冷卻|消耗|距離|傷害|效果|注意|提示|優點|缺點|範圍|階段|位置|機制|長靴|頭盔|頭部|護肩|肩膀|胸甲|胸部|手套|手部|腰帶|腰部|護腿|腿部|護腕|手腕|披風|背部|戒指|飾品|武器|副手|腳部/.test(f.textContent.trim())) { cur.n++; if (!cur.ex) cur.ex = f.textContent.trim(); } });
+          if (f.querySelector('img.ic')) cur.y++; else if (f.tagName === 'B' && !isStatB(f.textContent.trim()) && !/\d|[：:]$|時間|站位|冷卻|消耗|距離|傷害|效果|注意|提示|優點|缺點|範圍|階段|位置|機制|長靴|頭盔|頭部|護肩|肩膀|胸甲|胸部|手套|手部|腰帶|腰部|護腿|腿部|護腕|手腕|披風|背部|戒指|飾品|武器|副手|腳部/.test(f.textContent.trim())) { cur.n++; if (!cur.ex) cur.ex = f.textContent.trim(); } });
         secs.forEach(c => { if (c.y >= 3 && c.n >= 2 && c.y >= c.n) add('「' + (c.h || '開頭') + '」裡有 ' + c.n + ' 個名詞沒圖示，例：' + c.ex); }); }
       let bad = 0; box.querySelectorAll('a').forEach(a => { const h = a.getAttribute('href') || ''; if (!h || /undefined|null|NaN/.test(h)) bad++; });
       if (bad) add(bad + ' 個連結是壞的');
