@@ -286,7 +286,7 @@ window.DC={
    "ch": "forever-sims-info",
    "h": "模擬器更新：時間軸可以點、戰鬥怒吼等級可選",
    "p": "WoWSims 模擬器 11/27～11/29 的更新：11/28 介面會標出「對某類怪／某區域加成」的裝備效果有沒有生效（永恆新加的加成類型很多人問）；11/29 新增從官方英雄榜匯入角色，自己或別人的角色都能直接匯進模擬器。也順手修了聖騎、術士的多項模擬細節。",
-   "det": "<ul><li>11/29：新功能「英雄榜匯入」：可以把官方英雄榜上的角色直接匯入模擬器（英文介面）。</li><li>11/28：裝備頁和物品選擇器會標示「對某類怪加成」的效果，並顯示目前設定的戰鬥情境有沒有吃到。</li><li><b>11/26：</b>模擬器公告 11/25 兩次更新（熱修同步、平衡德魯伊重做、各職業修正），詳細見「11/25 改動」那則。</li></ul><ul><li><a href=\"https://www.wowsims.com/forever/warrior/dps/\" target=\"_blank\" rel=\"noopener\">戰士輸出模擬器</a>（英文）</li><li>團隊戰鬥怒吼有四種設定：關、6 級（預設）、7 級、7 級＋T2。</li><li>11/19：修正魯莽揮擊、怒不可遏、Gore Drinker；重傷改用副手武器傷害計算（不含攻強、沒有雙持懲罰）。</li></ul>",
+   "det": "<ul><li>11/29：新功能「英雄榜匯入」：可以把官方英雄榜上的角色直接匯入模擬器（英文介面）。</li><li>11/28：裝備頁和物品選擇器會標示「對某類怪加成」的效果，並顯示目前設定的戰鬥情境有沒有吃到。</li><li><b>11/26：</b>模擬器公告 11/25 兩次更新（熱修同步、平衡德魯伊重做、各職業修正），詳細見「11/25 改動」那則。</li></ul><ul><li><a href=\"https://www.wowsims.com/forever/warrior/dps/\" target=\"_blank\" rel=\"noopener\">戰士輸出模擬器</a>（英文）</li><li>團隊戰鬥怒吼有四種設定：關、6 級（預設）、7 級、7 級＋T2。</li><li>11/19：修正魯莽揮擊、怒不可遏、Gore Drinker；重傷改用副手武器傷害計算（不含攻強、沒有雙持懲罰）。</li></ul><p>WoWSims 官網目前列出的模擬器（12/5 看官網首頁整理，英文；不是 DC 釘選）：<a href=\"https://www.wowsims.com/forever/warrior/dps/\" target=\"_blank\" rel=\"noopener\">WoWSims 狂怒／武器</a> <a href=\"https://www.wowsims.com/forever/warrior/protection/\" target=\"_blank\" rel=\"noopener\">WoWSims 防戰</a></p>",
    "heat": 2,
    "vol": "forever-sims-info 11/27～11/29 四則公告",
    "first": "2026-11-20",
