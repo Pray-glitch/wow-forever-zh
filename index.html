@@ -163,7 +163,7 @@ details.sec.sub>.body{padding:0 12px 6px}
 <label>你的名字（選填）</label><input id="rpName" maxlength="40">
 <div class="rp-row"><span class="msg" id="rpMsg"></span><button id="rpCancel">取消</button><button class="go" id="rpSend">送出</button></div>
 </div></div>
-<script src="data.js?v=6e9afe46"></script>
+<script src="data.js?v=3c2a73b9"></script>
 <script>
 (function(){
   const G = window.GUIDES || [];
@@ -258,6 +258,13 @@ details.sec.sub>.body{padding:0 12px 6px}
       const wholeB = inB && /^[\u4e00-\u9fff][\u4e00-\u9fff0-9·・]{0,15}（[A-Za-z][A-Za-z' :\-]{1,40}）$/.test(p);
       out += p.replace(/([\u4e00-\u9fff][\u4e00-\u9fff0-9·・]{0,15})（([A-Za-z][A-Za-z' :\-]{1,40})）/g, (m, zh, en) => {
           if (noLink(en)) return m;
+          // 12/5：全站別處有比較短的寫法（「奧杜亞（Ulduar）」），這裡是「自奧杜亞（Ulduar）」→ 前面多的字先切掉（規則見 sitefix22.go）
+          let pre0 = '';
+          if (!wholeB) { const cs = (window.CSUF || {})[en.toLowerCase()]; if (cs) { const me = (cs.find(x => x[0] === zh) || [0, 0])[1]; const minL = /[ :\-]/.test(en) ? 3 : 2; const hit = cs.find(x => x[0].length >= minL && x[0].length < zh.length && zh.endsWith(x[0]) && (x[1] > me || (x[1] === me && zh.length - x[0].length >= 4)) && !/[·・]$/.test(zh.slice(0, zh.length - x[0].length))); if (hit) { pre0 = zh.slice(0, zh.length - hit[0].length); zh = hit[0]; } } }
+          if (pre0) { const r = one(zh, en); return r === null ? m : pre0 + r; }
+          const r0 = one(zh, en); return r0 === null ? m : r0;
+        function one(zh, en){
+          const m = null;
           const known = ICONS[en] || ITEMS[en] || DMAP[en] || DMAP[en.toLowerCase()] || WHQ.has(en) || zoneHref(en);
           // 語庫沒有的專有名詞（新物品、首領）：英文是「每個字大寫」的名稱 → 至少給 Wowhead 連結
           // 11/11：縮寫（PUG、PPM）、介面名稱、章節名（Spell Overview、Edit Mode、Lockpicking Cap、Notable Trash Mob Loot…）不做 Wowhead 連結
@@ -266,8 +273,10 @@ details.sec.sub>.body{padding:0 12px 6px}
           if (!known && /^(?:BiS|Hit|Hit Rating|Crit|Critical Strike|Haste|Spell Haste|Spell Power|Spellpower|Spell Damage|Hit Chance|Spell Hit|Spell Crit|Spell Critical Strike(?: Chance)?|Critical Strike Chance|Crit Chance|Attack Power|Intellect|Int|Spirit|Stamina|Agility|Strength|Armor|Expertise|Mp5|Always Be Casting|ABC|Kill on Sight|KOS|Battle Elixirs?|Guardian Elixirs?|Flasks?)$/i.test(en)) return m;
           if (!known && !/^[A-Z][A-Za-z']*(?:[ :\-]+(?:[A-Z][A-Za-z']*|of|the|and|to|in|on|a|an|for|from|with))*$/.test(en)) return m;
           // 「和磨刀石」「搭配風怒」：前面的連接詞不算名字
-          const lead = (zh.match(/^(?:帶你去|帶你到|叫做|名為|透過|經由|前去|而|請去|再補上|補上|依循|級的|級|包括|包含|例如|像是|搭配|使用|以及|還有|和|與|或|及|跟|用|把|將|對|在|從|的|施放|解除|受到|請先完成|完成|搭船到|搭船前往|靠|以)(?=[\u4e00-\u9fff]{2})/) || [''])[0];
+          const lead = (zh.match(/^(?:請參閱|請閱讀|請參考|請用|找到|找|帶你去|帶你到|叫做|名為|透過|經由|前去|而|請去|再補上|補上|依循|級的|級|包括|包含|例如|像是|搭配|使用|以及|還有|和|與|或|及|跟|用|把|將|對|在|從|的|施放|解除|受到|請先完成|完成|搭船到|搭船前往|靠|以)(?=[\u4e00-\u9fff]{2})/) || [''])[0];
           let pre = lead, name = zh.slice(lead.length);
+          // 12/5：「向莉亞德琳（Liadrin）」的「向」不算名字；任務名「向怒吼回報（Report to Rageroar）」不拆
+          if (!pre && /^向[\u4e00-\u9fff]{2}/.test(zh) && !/^(?:Report|Speak|Talk|Return|Bring|Deliver|Seek|Find|To|Toward)/i.test(en) && !/(?:回報|報告|報到)$/.test(zh)) { pre = '向'; name = zh.slice(1); }
           // 11/29 夜間驗收：單字名詞「而劍（Swords）」「與斧（Axes）」：前面的連接詞不算名字
           if (!pre && zh.length === 2 && /^[而與和或及並]/.test(zh)) { pre = zh[0]; name = zh.slice(1); }
           // 「此懲罰仍適用於暴風雪」「暴風雪觸發祕法集中」：句子黏在名字前面 → 只取最後一個虛詞後面的部分當名字
@@ -279,7 +288,7 @@ details.sec.sub>.body{padding:0 12px 6px}
           // 11/10：「掉落自死亡礦坑」「打開盧修斯的鎖箱」「八個海盜保險箱」「一些水下呼吸藥劑」「旁邊的收割者」：動詞、數量詞、方位詞不算名字（放在「的」拆完之後，免得「前往幽暗城的赫伯特」少拆）
           { const q = name.match(/^(?:由|隨著|隨|掉落自|來自|前往|進入|打開|開啟|[一二三四五六七八九十兩幾數]+(?:個|隻|把|件|瓶|張|顆|份|種|根|塊)|一些|一點|旁邊的|附近的|身上的|裡面的)(?=[\u4e00-\u9fff]{2})/); if (q) { pre += q[0]; name = name.slice(q[0].length); } }
           // 11/29 夜間驗收：前面黏著動詞（「擊殺巴札蘭」「集火提米」「留意貪食爪擊」「應該立即前往灰谷」「本攻略依照懲戒」）→ 動詞和前面的字不算名字
-          { const v = name.match(/^(.*(?:前往|交給|交回|擊殺|殺死|擊敗|留意|注意|集火|驅除|焚燬|焚毀|燒毀|看到|看見|名叫|依照))(?=[\u4e00-\u9fff·・]{2,}$)/); if (v) { pre += v[1]; name = name.slice(v[1].length); } }
+          { const v = name.match(/^(.*(?:請參閱|請閱讀|請參考|參閱|走到|切換到|學習|解鎖|提供|找到|前往|交給|交回|擊殺|殺死|擊敗|留意|注意|集火|驅除|焚燬|焚毀|燒毀|看到|看見|名叫|依照))(?=[\u4e00-\u9fff·・]{2,}$)/); if (v) { pre += v[1]; name = name.slice(v[1].length); } }
           // 11/11：用語.json／語庫確定的中文名在最後面 → 只包那個名字（「任務族長之廳」「小鎮月溪鎮」「前往沼澤的旅程」）
           { const kz = (window.KZH || {})[en]; if (kz && zh.endsWith(kz)) { pre = zh.slice(0, zh.length - kz.length); name = kz; }
             // 11/17 夜間驗收：同篇別處「單獨出現」（前面是標點、空白、** 或行首）的「中文（English）」當這個名詞的寫法 →
@@ -290,6 +299,7 @@ details.sec.sub>.body{padding:0 12px 6px}
           if (!known && NOFB.has(CURSLUG)) return m;
           if (!known) return pre + '<a class="w it fb" href="https://www.wowhead.com/forever/search?q=' + encodeURIComponent(en) + '" target="_blank" rel="noopener" title="在 Wowhead 查「' + en.replace(/"/g, '') + '」">' + name + '（' + en + '）</a>';
           return pre + widget(name + '（' + en + '）');
+        }
         })
         .replace(/(^|[^A-Za-z'])([A-Z][A-Za-z' :\-]{1,40})（([\u4e00-\u9fff][\u4e00-\u9fff0-9]{0,15})）/g, (m, pre, en, zh) => (ICONS[en.trim()] ? pre + widget(en + '（' + zh + '）') : m));
     }
