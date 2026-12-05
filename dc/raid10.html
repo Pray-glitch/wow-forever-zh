@@ -45,6 +45,7 @@
   .send{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:6px}
   .send button{background:var(--gold);color:var(--gold-ink);border:0;border-radius:9px;padding:12px 28px;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
   .send button[disabled]{opacity:.5;cursor:default}
+  .send a.ghost{color:var(--ink);border:1px solid var(--line);border-radius:9px;font-size:15px;padding:10px 16px;text-decoration:none}
   .send button.ghost{background:none;color:var(--ink);border:1px solid var(--line);font-weight:400;font-size:15px;padding:10px 16px}
   #msg{font-size:15px}
   #msg.ok{color:var(--ok)} #msg.bad{color:var(--bad)}
@@ -58,7 +59,7 @@
 <body>
 <main>
   <h1>十人新團本調查</h1>
-  <p class="lead">公會要開十人新團本，先調查滿 60 的人。大約 1 分鐘填完，送出後團長會收到。時間都是台灣時間。</p>
+  <p class="lead">公會要開十人新團本，先調查滿 60 的人。大約 1 分鐘填完，送出後會自動出現在結果頁。時間都是台灣時間。 <a href="raid10_result.html" style="color:var(--gold)">看目前結果</a></p>
 
   <form id="f" novalidate>
     <section>
@@ -113,6 +114,7 @@
     <pre id="preview"></pre>
     <div class="send" style="justify-content:center">
       <button type="button" class="ghost" id="copy">複製這段文字</button>
+      <a class="ghost" id="toResult" href="raid10_result.html">看大家填的結果</a>
       <button type="button" class="ghost" id="again">再填一份（第二個人或要修改）</button>
     </div>
   </section>
@@ -242,10 +244,11 @@
     }
     msg.textContent = '';
     $('doneText').textContent = sent
-      ? '團長已經收到你的回覆。要改的話重填一次就好，以最後一次為準。'
+      ? '你的回覆大約 5 分鐘內會出現在結果頁。要改的話重填一次就好，以最後一次為準。'
       : '這次沒有自動送出去。請按「複製這段文字」，貼到公會 DC 給團長。';
     $('done').querySelector('h2').textContent = sent ? '收到了，謝謝' : '請把下面這段貼到 DC';
     $('done').querySelector('h2').style.color = sent ? '' : 'var(--gold)';
+    $('copy').style.display = sent ? 'none' : ''; $('preview').style.display = sent ? 'none' : '';
     $('f').style.display = 'none'; $('done').style.display = 'block';
     window.scrollTo(0, 0);
   });
