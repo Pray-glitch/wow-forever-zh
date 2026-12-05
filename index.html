@@ -163,7 +163,7 @@ details.sec.sub>.body{padding:0 12px 6px}
 <label>你的名字（選填）</label><input id="rpName" maxlength="40">
 <div class="rp-row"><span class="msg" id="rpMsg"></span><button id="rpCancel">取消</button><button class="go" id="rpSend">送出</button></div>
 </div></div>
-<script src="data.js?v=76f9c319"></script>
+<script src="data.js?v=950f521b"></script>
 <script>
 (function(){
   const G = window.GUIDES || [];
@@ -225,6 +225,8 @@ details.sec.sub>.body{padding:0 12px 6px}
     const item = SPELLKIND.has(key) ? '' : (ITEMS[key] || ITEMS[txt.trim()]);
     const whq = !item && (WHQ.has(key) || WHQ.has(txt.trim())) ? (WHQ.has(key) ? key : txt.trim()) : '';
     if (noLink(key)) return '<b>' + txt + '</b>';
+    // 12/5 畫面檢查：屬性名（精神、耐力、命中…）原站有時給了空圖示，會變成沒圖示的名詞連結 → 當一般粗體
+    if (!item && !(v.split('|')[0]) && /^(?:Hit|Hit Rating|Crit|Critical Strike|Haste|Spell Haste|Spell Power|Spellpower|Spell Damage|Hit Chance|Spell Hit|Spell Crit|Critical Strike Chance|Crit Chance|Attack Power|Intellect|Int|Spirit|Stamina|Agility|Strength|Armor|Armour|Expertise|Mp5|MP5|Healing|Healing Power|Shadow Power|Defense|Dodge|Parry|Block|Block Value|Resilience)$/i.test(key)) return '<b>' + txt + '</b>';
     if (/暴雪/.test(txt) && !/暴風雪/.test(txt)) return '<b>' + txt + '</b>'; // 11/26：Blizzard 指遊戲公司（暴雪）時不掛法師技能「暴風雪」的圖示
     const dh = dungeonHref(key);
     if (dh) return aTag(dh, txt, 'w zone');
@@ -270,7 +272,7 @@ details.sec.sub>.body{padding:0 12px 6px}
           // 11/11：縮寫（PUG、PPM）、介面名稱、章節名（Spell Overview、Edit Mode、Lockpicking Cap、Notable Trash Mob Loot…）不做 Wowhead 連結
           if (!known && (/^[A-Z]{2,5}$/.test(en) || /(?:^| )(?:Mode|Overview|Displayed|Buffs|Debuffs|Cap|Macros?|Loot|Settings|Options|Frames?|Tips|Guide|Rotation|Priority|Weights?|List|Section|Menu|Window|Panel|Tracker|Addons?|AddOns?|UI)$/.test(en))) return m;
           // 11/15：一般詞（畢業裝、屬性、口號、藥劑分類、見到即擊殺）不做 Wowhead 連結
-          if (!known && /^(?:BiS|Hit|Hit Rating|Crit|Critical Strike|Haste|Spell Haste|Spell Power|Spellpower|Spell Damage|Hit Chance|Spell Hit|Spell Crit|Spell Critical Strike(?: Chance)?|Critical Strike Chance|Crit Chance|Attack Power|Intellect|Int|Spirit|Stamina|Agility|Strength|Armor|Expertise|Mp5|Always Be Casting|ABC|Kill on Sight|KOS|Battle Elixirs?|Guardian Elixirs?|Flasks?)$/i.test(en)) return m;
+          if (!ICONS[en] && !ITEMS[en] && /^(?:BiS|Hit|Hit Rating|Crit|Critical Strike|Haste|Spell Haste|Spell Power|Spellpower|Spell Damage|Hit Chance|Spell Hit|Spell Crit|Spell Critical Strike(?: Chance)?|Critical Strike Chance|Crit Chance|Attack Power|Intellect|Int|Spirit|Stamina|Agility|Strength|Armor|Armour|Expertise|Mp5|Healing|Healing Power|Shadow Power|Defense|Always Be Casting|ABC|Kill on Sight|KOS|Battle Elixirs?|Guardian Elixirs?|Flasks?)$/i.test(en)) return m;
           if (!known && !/^[A-Z][A-Za-z']*(?:[ :\-]+(?:[A-Z][A-Za-z']*|of|the|and|to|in|on|a|an|for|from|with))*$/.test(en)) return m;
           // 「和磨刀石」「搭配風怒」：前面的連接詞不算名字
           const lead = (zh.match(/^(?:請參閱|請閱讀|請參考|請用|找到|找|帶你去|帶你到|叫做|名為|透過|經由|前去|而|請去|再補上|補上|依循|級的|級|包括|包含|例如|像是|搭配|使用|以及|還有|和|與|或|及|跟|用|把|將|對|在|從|的|施放|解除|受到|請先完成|完成|搭船到|搭船前往|靠|以)(?=[\u4e00-\u9fff]{2})/) || [''])[0];
