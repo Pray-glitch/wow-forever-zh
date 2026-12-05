@@ -149,7 +149,7 @@ window.DC={
    "ch": "forever-feral-dps 釘選（11/18）",
    "h": "德魯伊插件 Miao Litter：照模擬器提示撕扯、斜掠時機",
    "p": "有玩家做了德魯伊 HUD 插件 Miao Litter（猫砂），用模擬器的條件提示貓的撕扯、斜掠、兇猛撕咬時機，還會算你的魔還能變幾次形、偵測免疫的怪。熊、貓、鳥都能用。",
-   "det": "<ul><li><a href=\"https://www.curseforge.com/wow/addons/miao-litter\" target=\"_blank\" rel=\"noopener\">Miao Litter（CurseForge）</a>（英文）。</li><li><a href=\"https://www.wowsims.com/forever/druid/feralbear/\" target=\"_blank\" rel=\"noopener\">熊模擬器（11/16 上線）</a>（英文）。</li></ul>",
+   "det": "<ul><li><a href=\"https://www.curseforge.com/wow/addons/miao-litter\" target=\"_blank\" rel=\"noopener\">Miao Litter（CurseForge）</a>（英文）。</li><li><a href=\"https://www.wowsims.com/forever/druid/feralbear/\" target=\"_blank\" rel=\"noopener\">熊模擬器（11/16 上線）</a>（英文）。</li></ul><p>WoWSims 官網目前列出的模擬器（12/5 看官網首頁整理，英文；不是 DC 釘選）：<a href=\"https://www.wowsims.com/forever/druid/balance/\" target=\"_blank\" rel=\"noopener\">WoWSims 鳥德</a> <a href=\"https://www.wowsims.com/forever/druid/feralcat/\" target=\"_blank\" rel=\"noopener\">WoWSims 貓德</a> <a href=\"https://www.wowsims.com/forever/druid/feralbear/\" target=\"_blank\" rel=\"noopener\">WoWSims 熊坦</a> <a href=\"https://www.wowsims.com/forever/druid/restoration/\" target=\"_blank\" rel=\"noopener\">WoWSims 補德</a></p>",
    "heat": 0,
    "first": "2026-11-22",
    "upd": "2026-11-22",
