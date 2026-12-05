@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>十人新團本調查｜一輩子玩魔獸</title>
+<style>
+  :root{
+    --bg:#14110d; --panel:#1e1a14; --line:#3a3226; --ink:#ece3d0; --dim:#a89c84;
+    --gold:#e0b34a; --gold-ink:#1a1408; --ok:#7fc97f; --bad:#e2725b; --pick:#2c2516;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+  main{max-width:720px;margin:0 auto;padding:28px 16px 80px}
+  h1{font-size:26px;margin:0 0 6px;color:var(--gold);letter-spacing:.02em}
+  .lead{color:var(--dim);margin:0 0 22px}
+  section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 18px 14px;margin:0 0 16px}
+  h2{font-size:17px;margin:0 0 12px;display:flex;align-items:baseline;gap:8px}
+  h2 small{font-size:13px;color:var(--dim);font-weight:400}
+  h2 .req{color:var(--gold);font-size:13px;font-weight:400}
+  label.f{display:block;margin:0 0 12px}
+  label.f>span{display:block;font-size:14px;color:var(--dim);margin:0 0 4px}
+  input[type=text],select,textarea{width:100%;background:#120f0b;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;padding:9px 11px}
+  input[type=text]:focus,select:focus,textarea:focus,.chip input:focus-visible+span,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+  textarea{min-height:76px;resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{position:relative;cursor:pointer}
+  .chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+  .chip span{display:block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;background:#120f0b;user-select:none}
+  .chip input:checked+span{background:var(--gold);border-color:var(--gold);color:var(--gold-ink);font-weight:600}
+  table.slots{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed}
+  table.slots th{font-size:13px;color:var(--dim);font-weight:400;padding:2px 0}
+  table.slots th.day{text-align:left;width:4.2em;font-size:15px;color:var(--ink)}
+  table.slots td{padding:0}
+  .cell{position:relative;display:block;height:38px;cursor:pointer}
+  .cell input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+  .cell span{position:absolute;inset:0;border:1px solid var(--line);border-radius:7px;background:#120f0b;display:grid;place-items:center;color:transparent;font-size:15px}
+  .cell input:checked+span{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+  .cell input:focus-visible+span{outline:2px solid var(--gold);outline-offset:1px}
+  .hint{font-size:13px;color:var(--dim);margin:8px 0 0}
+  .quick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+  .quick button{background:none;border:1px dashed var(--line);color:var(--dim);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer}
+  .quick button:hover{color:var(--ink);border-color:var(--dim)}
+  .send{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:6px}
+  .send button{background:var(--gold);color:var(--gold-ink);border:0;border-radius:9px;padding:12px 28px;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+  .send button[disabled]{opacity:.5;cursor:default}
+  .send button.ghost{background:none;color:var(--ink);border:1px solid var(--line);font-weight:400;font-size:15px;padding:10px 16px}
+  #msg{font-size:15px}
+  #msg.ok{color:var(--ok)} #msg.bad{color:var(--bad)}
+  #done{display:none;text-align:center;padding:40px 18px}
+  #done h2{justify-content:center;font-size:22px;color:var(--ok)}
+  pre#preview{white-space:pre-wrap;word-break:break-word;background:#120f0b;border:1px solid var(--line);border-radius:8px;padding:12px;font:14px/1.6 inherit;text-align:left;margin:14px 0}
+  .err{border-color:var(--bad)!important}
+  @media (max-width:520px){.row{grid-template-columns:1fr}table.slots th.day{width:3.4em}}
+</style>
+</head>
+<body>
+<main>
+  <h1>十人新團本調查</h1>
+  <p class="lead">公會要開十人新團本，先調查滿 60 的人。大約 1 分鐘填完，送出後團長會收到。時間都是台灣時間。</p>
+
+  <form id="f" novalidate>
+    <section>
+      <h2>你是誰 <span class="req">必填</span></h2>
+      <div class="row">
+        <label class="f"><span>遊戲角色名稱</span><input type="text" id="char" maxlength="40" autocomplete="off"></label>
+        <label class="f"><span>DC 上的名字（方便找你）</span><input type="text" id="dc" maxlength="40" autocomplete="off"></label>
+      </div>
+      <div class="row">
+        <label class="f"><span>職業</span><select id="cls"><option value="">請選擇</option></select></label>
+        <label class="f"><span>主要專精</span><select id="spec"><option value="">先選職業</option></select></label>
+      </div>
+      <label class="f" style="margin-bottom:4px"><span>現在等級</span></label>
+      <div class="chips" id="lvl"></div>
+    </section>
+
+    <section>
+      <h2>可以打的時段 <span class="req">至少勾一格</span></h2>
+      <div class="quick">
+        <button type="button" data-q="wk">平日晚上全勾</button>
+        <button type="button" data-q="we">週末全勾</button>
+        <button type="button" data-q="none">清空</button>
+      </div>
+      <table class="slots" id="slots"></table>
+      <p class="hint">勾「通常可以」的就好，偶爾有事沒關係。</p>
+      <label class="f" style="margin:14px 0 4px"><span>一週可以打幾次</span></label>
+      <div class="chips" id="times"></div>
+    </section>
+
+    <section>
+      <h2>可以補的位置 <small>沒有就跳過</small></h2>
+      <label class="f" style="margin-bottom:4px"><span>這隻角色缺人時可以換專精當</span></label>
+      <div class="chips" id="flex"></div>
+      <div class="row" style="margin-top:14px">
+        <label class="f"><span>有第二隻 60 嗎？職業</span><select id="alt"><option value="">沒有</option></select></label>
+        <label class="f"><span>第二隻的專精</span><select id="altspec"><option value="">—</option></select></label>
+      </div>
+    </section>
+
+    <section>
+      <h2>想說的話 <small>選填</small></h2>
+      <textarea id="note" maxlength="400" placeholder="例如：週三要加班到 9 點、只能打前半、想跟某某同一團…"></textarea>
+    </section>
+
+    <div class="send">
+      <button type="submit" id="go">送出</button>
+      <span id="msg" role="status"></span>
+    </div>
+  </form>
+
+  <section id="done">
+    <h2>收到了，謝謝</h2>
+    <p id="doneText">團長已經收到你的回覆。要改的話重填一次就好，以最後一次為準。</p>
+    <pre id="preview"></pre>
+    <div class="send" style="justify-content:center">
+      <button type="button" class="ghost" id="copy">複製這段文字</button>
+      <button type="button" class="ghost" id="again">再填一份（第二個人或要修改）</button>
+    </div>
+  </section>
+</main>
+
+<script src="raid10_hook.js"></script>
+<script>
+(function(){
+  const CLASSES = {
+    '戰士':['防護','狂怒','武器'], '聖騎士':['防護','神聖','懲戒'], '獵人':['野獸控制','射擊','生存'],
+    '盜賊':['戰鬥','刺殺','敏銳'], '牧師':['神聖','戒律','暗影'], '薩滿':['恢復','元素','增強'],
+    '法師':['冰霜','火焰','秘法'], '術士':['痛苦','惡魔學識','毀滅'], '德魯伊':['恢復','平衡','野性（貓）','野性（熊坦）']
+  };
+  const DAYS = ['週一','週二','週三','週四','週五','週六','週日'];
+  const SLOTS = [['下午','14–18'],['晚上','20–23'],['深夜','23–02']];
+  const $ = id => document.getElementById(id);
+
+  function chips(box, name, type, items){
+    box.innerHTML = items.map(v => '<label class="chip"><input type="'+type+'" name="'+name+'" value="'+v+'"><span>'+v+'</span></label>').join('');
+  }
+  chips($('lvl'), 'lvl', 'radio', ['已經 60', '55～59，快到了']);
+  chips($('times'), 'times', 'radio', ['1 次', '2 次', '3 次以上']);
+  chips($('flex'), 'flex', 'checkbox', ['坦克', '治療', '輸出']);
+
+  for (const sel of [$('cls'), $('alt')]) for (const c in CLASSES) sel.add(new Option(c, c));
+  function fillSpec(cls, sel, empty){
+    sel.innerHTML = '';
+    sel.add(new Option(CLASSES[cls] ? '請選擇' : empty, ''));
+    (CLASSES[cls] || []).forEach(s => sel.add(new Option(s, s)));
+  }
+  $('cls').onchange = () => fillSpec($('cls').value, $('spec'), '先選職業');
+  $('alt').onchange = () => fillSpec($('alt').value, $('altspec'), '—');
+
+  let h = '<tr><th></th>' + SLOTS.map(s => '<th>'+s[0]+'<br>'+s[1]+'</th>').join('') + '</tr>';
+  DAYS.forEach((d, i) => {
+    h += '<tr><th class="day">'+d+'</th>' + SLOTS.map((s, j) =>
+      '<td><label class="cell"><input type="checkbox" data-d="'+i+'" data-s="'+j+'" aria-label="'+d+s[0]+'"><span>✓</span></label></td>').join('') + '</tr>';
+  });
+  $('slots').innerHTML = h;
+  const cells = () => [...document.querySelectorAll('#slots input')];
+  document.querySelectorAll('.quick button').forEach(b => b.onclick = () => {
+    const q = b.dataset.q;
+    cells().forEach(c => {
+      const d = +c.dataset.d, s = +c.dataset.s;
+      if (q === 'none') c.checked = false;
+      else if (q === 'wk' && d <= 4 && s === 1) c.checked = true;
+      else if (q === 'we' && d >= 5) c.checked = true;
+    });
+    save();
+  });
+
+  // 草稿：關掉頁面再回來還在（只存在自己這台裝置的瀏覽器）
+  const KEY = 'raid10_draft_v1';
+  function state(){
+    return {
+      char: $('char').value.trim(), dc: $('dc').value.trim(), cls: $('cls').value, spec: $('spec').value,
+      lvl: (document.querySelector('[name=lvl]:checked') || {}).value || '',
+      times: (document.querySelector('[name=times]:checked') || {}).value || '',
+      flex: [...document.querySelectorAll('[name=flex]:checked')].map(x => x.value),
+      alt: $('alt').value, altspec: $('altspec').value, note: $('note').value.trim(),
+      slots: cells().filter(c => c.checked).map(c => c.dataset.d + '-' + c.dataset.s)
+    };
+  }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state())); } catch (e) {} }
+  function load(){
+    let s; try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+    if (!s) return;
+    $('char').value = s.char || ''; $('dc').value = s.dc || ''; $('note').value = s.note || '';
+    $('cls').value = s.cls || ''; $('cls').onchange(); $('spec').value = s.spec || '';
+    $('alt').value = s.alt || ''; $('alt').onchange(); $('altspec').value = s.altspec || '';
+    document.querySelectorAll('[name=lvl],[name=times]').forEach(r => r.checked = (r.value === s.lvl || r.value === s.times));
+    document.querySelectorAll('[name=flex]').forEach(c => c.checked = (s.flex || []).includes(c.value));
+    cells().forEach(c => c.checked = (s.slots || []).includes(c.dataset.d + '-' + c.dataset.s));
+  }
+  load();
+  $('f').addEventListener('input', save);
+  $('f').addEventListener('change', save);
+
+  function slotText(s){
+    const out = [];
+    DAYS.forEach((d, i) => {
+      const got = SLOTS.filter((_, j) => s.slots.includes(i + '-' + j)).map(x => x[0]);
+      if (got.length) out.push(d + ' ' + got.join('、'));
+    });
+    return out;
+  }
+  function summary(s){
+    const L = [];
+    L.push('【十人新團本調查】' + s.char + (s.dc ? '（DC：' + s.dc + '）' : ''));
+    L.push('職業：' + s.cls + '／' + s.spec + '　等級：' + s.lvl);
+    L.push('可以打：' + slotText(s).join('；') + (s.times ? '　一週 ' + s.times : ''));
+    L.push('可以補：' + (s.flex.length ? s.flex.join('、') : '沒有') + (s.alt ? '　第二隻 60：' + s.alt + (s.altspec ? '／' + s.altspec : '') : ''));
+    if (s.note) L.push('備註：' + s.note);
+    return L.join('\n');
+  }
+
+  function check(s){
+    const bad = [];
+    const mark = (el, cond) => { el.classList.toggle('err', cond); if (cond) bad.push(el); };
+    mark($('char'), !s.char); mark($('cls'), !s.cls); mark($('spec'), !s.spec);
+    let why = '';
+    if (bad.length) why = '角色名稱、職業、專精要填';
+    else if (!s.lvl) why = '請選現在等級';
+    else if (!s.slots.length) why = '可以打的時段至少勾一格';
+    if (bad.length) bad[0].focus();
+    return why;
+  }
+
+  const HOOK = (window.RAID10_HOOK || '').trim();
+  const okHook = /^https:\/\/(?:[a-z]+\.)?discord(?:app)?\.com\/api\/webhooks\/\d+\/[\w-]+$/.test(HOOK);
+
+  $('f').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const s = state(), msg = $('msg'), why = check(s);
+    if (why) { msg.className = 'bad'; msg.textContent = why; return; }
+    const text = summary(s);
+    $('preview').textContent = text;
+    let sent = false;
+    if (okHook) {
+      $('go').disabled = true; msg.className = ''; msg.textContent = '送出中…';
+      try {
+        const r = await fetch(HOOK, {
+          method: 'POST', headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ username: '團本調查', content: text.slice(0, 1900), allowed_mentions: { parse: [] } })
+        });
+        sent = r.ok;
+      } catch (e) {}
+      $('go').disabled = false;
+    }
+    msg.textContent = '';
+    $('doneText').textContent = sent
+      ? '團長已經收到你的回覆。要改的話重填一次就好，以最後一次為準。'
+      : '這次沒有自動送出去。請按「複製這段文字」，貼到公會 DC 給團長。';
+    $('done').querySelector('h2').textContent = sent ? '收到了，謝謝' : '請把下面這段貼到 DC';
+    $('done').querySelector('h2').style.color = sent ? '' : 'var(--gold)';
+    $('f').style.display = 'none'; $('done').style.display = 'block';
+    window.scrollTo(0, 0);
+  });
+
+  $('copy').onclick = async () => {
+    const t = $('preview').textContent;
+    try { await navigator.clipboard.writeText(t); }
+    catch (e) { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); }
+    $('copy').textContent = '已複製';
+    setTimeout(() => $('copy').textContent = '複製這段文字', 1500);
+  };
+  $('again').onclick = () => {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    $('f').reset(); $('cls').onchange(); $('alt').onchange();
+    $('done').style.display = 'none'; $('f').style.display = ''; $('msg').textContent = '';
+    window.scrollTo(0, 0); $('char').focus();
+  };
+})();
+</script>
+</body>
+</html>
