@@ -163,7 +163,7 @@ details.sec.sub>.body{padding:0 12px 6px}
 <label>你的名字（選填）</label><input id="rpName" maxlength="40">
 <div class="rp-row"><span class="msg" id="rpMsg"></span><button id="rpCancel">取消</button><button class="go" id="rpSend">送出</button></div>
 </div></div>
-<script src="data.js?v=6052d9c9"></script>
+<script src="data.js?v=3d2f32c5"></script>
 <script>
 (function(){
   const G = window.GUIDES || [];
@@ -317,6 +317,24 @@ details.sec.sub>.body{padding:0 12px 6px}
     if (!slug) return '';
     const own = G.find(g => g.cat === '地城' && norm(g.url).indexOf(slug) >= 0);
     return own ? '#' + own.slug : 'https://foreverchanges.pro/zh-tw/dungeons/' + slug;
+  }
+  // 12/5k：表格格子裡的純中文地區、地城名（如「貧瘠之地、銀松森林」）也變青色連結
+  let ZHZONE = null, ZHZONERE = null;
+  function zoneCell(h){
+    if (!ZHZONE) {
+      ZHZONE = {};
+      const K = window.KZH || {};
+      Object.keys(K).forEach(en => { const zh = K[en]; if (!zh || zh.length < 2 || ZHZONE[zh]) return; const href = dungeonHref(en) || zoneHref(en); if (href) ZHZONE[zh] = href; });
+      (window.DUNGEONS || []).forEach(d => { if (d.zh && !ZHZONE[d.zh]) { const href = dungeonHref(d.en); if (href) ZHZONE[d.zh] = href; } });
+      const names = Object.keys(ZHZONE).sort((a, b) => b.length - a.length).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+      ZHZONERE = names.length ? new RegExp('(^|[、，,／/（(\\s])(' + names.join('|') + ')(?=$|[、，,／/（(）)\\s])', 'g') : null;
+    }
+    if (!ZHZONERE || h.indexOf('<a') >= 0) return h;
+    let inB = 0;
+    return h.split(/(<[^>]+>)/).map(seg => {
+      if (seg.charAt(0) === '<') { if (/^<(b|strong|span|code)\b/i.test(seg)) inB++; else if (/^<\/(b|strong|span|code)>/i.test(seg)) inB = Math.max(0, inB - 1); return seg; }
+      return inB ? seg : seg.replace(ZHZONERE, (_, pre, nm) => pre + aTag(ZHZONE[nm], nm, 'w zone'));
+    }).join('');
   }
   let CURSLUG = ''; // 11/14：目前顯示的攻略（同篇章節連結 → 站內捲動）
   function linkFor(text, href){
@@ -559,7 +577,7 @@ details.sec.sub>.body{padding:0 12px 6px}
           continue;
         }
         if (!inTable) { html += '<div class="tw"><table>'; inTable = true; }
-        html += '<tr>' + cells.map(c=>'<td>'+inline(c.trim()).replace(/&lt;br\s*\/?&gt;/gi, '<br>')+'</td>').join('') + '</tr>';
+        html += '<tr>' + cells.map(c=>'<td>'+zoneCell(inline(c.trim()).replace(/&lt;br\s*\/?&gt;/gi, '<br>'))+'</td>').join('') + '</tr>';
         continue;
       }
       if (l.startsWith('> ')) { flushP(); closeList(); closeTable(); html += '<blockquote>' + inline(l.slice(2)) + '</blockquote>'; continue; }
