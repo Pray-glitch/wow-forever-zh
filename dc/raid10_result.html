@@ -19,6 +19,10 @@
   .stat{background:#120f0b;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
   .stat b{display:block;font-size:26px;line-height:1.2;color:var(--gold);font-variant-numeric:tabular-nums}
   .stat span{font-size:13px;color:var(--dim)}
+  .concl p{margin:0 0 10px;line-height:1.7}
+  .concl p:last-child{margin-bottom:0}
+  .concl b{color:var(--gold)}
+  .concl .sub{font-size:13px}
   table{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed}
   table.heat th{font-size:13px;color:var(--dim);font-weight:400}
   table.heat th.day{text-align:left;width:4.2em;font-size:15px;color:var(--ink)}
@@ -50,6 +54,11 @@
 
   <div id="body" hidden>
     <section>
+      <h2>結論<small>依大家填的資料自動算，有人新填就會跟著變</small></h2>
+      <div id="concl" class="concl"></div>
+    </section>
+
+    <section>
       <h2>目前人數</h2>
       <div class="stats" id="stats"></div>
     </section>
@@ -80,11 +89,50 @@
   const noteOf = r => (r.note || '').replace(/^【20人：.+?】/, '');
   let rows = [], pick = '';
 
+  // 自動結論：時間、職業缺口、備註、20 人團
+  // 十人團的「2 坦 3 補 5 輸出」是一般常見配置（【推測】，不是公會規定）
+  const NEED = {坦克: 2, 治療: 3, 輸出: 5};
+  function conclusion(main, flex) {
+    const n = rows.length, out = [];
+    const dayCnt = DAYS.map(d => ({ d, n: rows.filter(r => (r.slots || []).some(s => s.startsWith(d + ' '))).length }));
+    const all = dayCnt.filter(x => x.n === n && n > 0).map(x => x.d);
+    const sorted = dayCnt.slice().sort((a, b) => b.n - a.n || DAYS.indexOf(a.d) - DAYS.indexOf(b.d));
+    const top = sorted.filter(x => x.n > 0).slice(0, 3);
+    let t = '📅 <b>時間</b>：';
+    if (all.length) t += all.join('、') + ' 晚上 <b>' + n + ' 人都能打</b>。';
+    else if (top.length) t += '沒有一天全員都能打，最多人的是 ' + top.map(x => x.d + '（' + x.n + ' 人）').join('、') + '。';
+    else t += '還沒有人勾時間。';
+    const rest = dayCnt.filter(x => !all.includes(x.d));
+    if (rest.length && n) t += '<br><span class="sub">其他天：' + rest.map(x => x.d + ' ' + x.n + ' 人').join('．') + '</span>';
+    const rec = (all.length ? all : top.map(x => x.d)).slice(0, 3);
+    if (rec.length) t += '<br>→ 建議先排 <b>' + rec.join('、') + '</b>（晚上 21–24）。';
+    out.push(t);
+
+    const lack = ['坦克', '治療', '輸出'].map(k => ({ k, need: Math.max(0, NEED[k] - main[k]) })).filter(x => x.need > 0);
+    let r = '⚔️ <b>職業</b>：坦克 ' + main.坦克 + '、治療 ' + main.治療 + '、輸出 ' + main.輸出;
+    const fx = ['坦克', '治療', '輸出'].filter(k => flex[k]).map(k => k + ' ' + flex[k] + ' 人');
+    if (fx.length) r += '（另外可以補：' + fx.join('、') + '）';
+    r += '。';
+    if (lack.length) r += '<br>照一般十人團 2 坦 3 補 5 輸出，還缺 <b>' + lack.map(x => x.k + ' ' + x.need).join('、') + '</b>' + (main.治療 === 0 ? '，<b>目前完全沒有治療</b>' : '') + '。';
+    else r += '<br>人數已經夠組一團十人。';
+    const lv60 = rows.filter(x => (x.lvl || '').includes('60')).length;
+    if (lv60 < n) r += '<br><span class="sub">' + lv60 + ' 人已經 60，' + (n - lv60) + ' 人還在練。</span>';
+    out.push(r);
+
+    const notes = rows.map(x => ({ x, t: noteOf(x).trim() })).filter(o => o.t && !/^(無|沒有|没有|none|no|-|—)$/i.test(o.t));
+    if (notes.length) out.push('💬 <b>大家的備註</b>：<br>' + notes.map(o => '・' + esc(o.t) + ' <span class="sub">（' + esc(o.x.cls) + '）</span>').join('<br>'));
+
+    const w = rows.filter(x => r20Of(x) === '想打').length, m = rows.filter(x => r20Of(x) === '看情況').length, no = rows.filter(x => r20Of(x) === '不打').length;
+    out.push('👥 <b>20 人團</b>（還不確定會不會開）：想打 ' + w + '、看情況 ' + m + '、不打 ' + no + '。');
+    return out.map(x => '<p>' + x + '</p>').join('');
+  }
+
   function draw() {
     $('empty').hidden = rows.length > 0; $('body').hidden = rows.length === 0;
     if (!rows.length) return;
     const main = {坦克:0, 治療:0, 輸出:0}, flex = {坦克:0, 治療:0, 輸出:0};
     rows.forEach(r => { main[roleOf(r)]++; (r.flex || '').split(/[、,，\s]+/).forEach(f => { if (f in flex && f !== roleOf(r)) flex[f]++; }); });
+    $('concl').innerHTML = conclusion(main, flex);
     $('stats').innerHTML = '<div class="stat"><b>' + rows.length + '</b><span>已填</span></div>' +
       ['坦克','治療','輸出'].map(k => '<div class="stat"><b>' + main[k] + '</b><span>' + k + (flex[k] ? '（另有 ' + flex[k] + ' 人可以補）' : '') + '</span></div>').join('');
     const want = rows.filter(r => r20Of(r) === '想打').length, maybe = rows.filter(r => r20Of(r) === '看情況').length;
