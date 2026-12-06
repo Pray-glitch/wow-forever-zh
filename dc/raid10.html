@@ -125,7 +125,7 @@
   </section>
 </main>
 
-<script src="raid10_hook.js"></script>
+<script>document.write('<script src="raid10_hook.js?t=' + Date.now() + '"><\/script>');</script>
 <script>
 (function(){
   const CLASSES = {
@@ -230,8 +230,18 @@
     return why;
   }
 
-  const HOOK = (window.RAID10_HOOK || '').trim();
-  const okHook = /^https:\/\/(?:[a-z]+\.)?discord(?:app)?\.com\/api\/webhooks\/\d+\/[\w-]+$/.test(HOOK);
+  // webhook 網址：頁面載入時讀一次；送出時如果還沒有，再抓一次最新的（手機常快取舊的空檔）
+  const HOOK_RE = /^https:\/\/(?:[a-z]+\.)?discord(?:app)?\.com\/api\/webhooks\/\d+\/[\w-]+$/;
+  async function getHook(){
+    let h = (window.RAID10_HOOK || '').trim();
+    if (HOOK_RE.test(h)) return h;
+    try {
+      const t = await (await fetch('raid10_hook.js?t=' + Date.now(), { cache: 'no-store' })).text();
+      const m = /https:\/\/(?:[a-z]+\.)?discord(?:app)?\.com\/api\/webhooks\/\d+\/[\w-]+/.exec(t);
+      if (m) { window.RAID10_HOOK = m[0]; return m[0]; }
+    } catch (e) {}
+    return '';
+  }
 
   $('f').addEventListener('submit', async ev => {
     ev.preventDefault();
@@ -240,7 +250,8 @@
     const text = summary(s);
     $('preview').textContent = text;
     let sent = false;
-    if (okHook) {
+    const HOOK = await getHook();
+    if (HOOK) {
       $('go').disabled = true; msg.className = ''; msg.textContent = '送出中…';
       try {
         const r = await fetch(HOOK, {
