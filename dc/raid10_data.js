@@ -1,1 +1,1 @@
-window.RAID10 = {"rows": []};
+window.RAID10 = {"rows": [{"char":"Oyster omelette","dc":"Kenny\u003c3","cls":"法師","spec":"秘法","lvl":"55～59，快到了","slots":["週一 晚上","週二 晚上","週三 晚上","週四 晚上","週五 晚上","週六 晚上","週日 晚上"],"flex":"輸出","note":"【20人：想打】","at":"12-06 14:10"}]};
