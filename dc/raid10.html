@@ -262,6 +262,7 @@
       } catch (e) {}
       $('go').disabled = false;
     }
+    if (sent) { try { localStorage.removeItem(KEY); } catch (e) {} location.href = 'raid10_result.html?sent=1'; return; }
     msg.textContent = '';
     $('doneText').textContent = sent
       ? '你的回覆大約 5 分鐘內會出現在結果頁。要改的話重填一次就好，以最後一次為準。'
