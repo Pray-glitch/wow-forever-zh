@@ -128,6 +128,9 @@
 <script>document.write('<script src="raid10_hook.js?t=' + Date.now() + '"><\/script>');</script>
 <script>
 (function(){
+  // 每台裝置只填一次：送出成功後記在這個瀏覽器，再開調查頁就直接帶去結果頁
+  //（網站沒有伺服器，看不到 IP；換瀏覽器或清除資料就擋不住。同一個角色名稱重填，結果頁只留最後一次）
+  try { if (localStorage.getItem('raid10_done')) { location.replace('raid10_result.html?done=1'); return; } } catch (e) {}
   const CLASSES = {
     '戰士':['防護','狂怒','武器'], '聖騎士':['防護','神聖','懲戒'], '獵人':['野獸控制','射擊','生存'],
     '盜賊':['戰鬥','刺殺','敏銳'], '牧師':['神聖','戒律','暗影'], '薩滿':['恢復','元素','增強'],
@@ -262,7 +265,7 @@
       } catch (e) {}
       $('go').disabled = false;
     }
-    if (sent) { try { localStorage.removeItem(KEY); } catch (e) {} location.href = 'raid10_result.html?sent=1'; return; }
+    if (sent) { try { localStorage.removeItem(KEY); localStorage.setItem('raid10_done', s.char + '|' + Date.now()); } catch (e) {} location.href = 'raid10_result.html?sent=1'; return; }
     msg.textContent = '';
     $('doneText').textContent = sent
       ? '你的回覆大約 5 分鐘內會出現在結果頁。要改的話重填一次就好，以最後一次為準。'
