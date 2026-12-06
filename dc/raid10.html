@@ -79,7 +79,7 @@
     <section>
       <h2>可以打的時段 <span class="req">至少勾一格</span></h2>
       <div class="quick">
-        <button type="button" data-q="wk">平日晚上全勾</button>
+        <button type="button" data-q="wk">平日全勾</button>
         <button type="button" data-q="we">週末全勾</button>
         <button type="button" data-q="none">清空</button>
       </div>
@@ -129,7 +129,7 @@
     '法師':['冰霜','火焰','秘法'], '術士':['痛苦','惡魔學識','毀滅'], '德魯伊':['恢復','平衡','野性（貓）','野性（熊坦）']
   };
   const DAYS = ['週一','週二','週三','週四','週五','週六','週日'];
-  const SLOTS = [['下午','14–18'],['晚上','20–23'],['深夜','23–02']];
+  const SLOTS = [['晚上','21–24']];
   const $ = id => document.getElementById(id);
 
   function chips(box, name, type, items){
@@ -159,14 +159,14 @@
     cells().forEach(c => {
       const d = +c.dataset.d, s = +c.dataset.s;
       if (q === 'none') c.checked = false;
-      else if (q === 'wk' && d <= 4 && s === 1) c.checked = true;
+      else if (q === 'wk' && d <= 4) c.checked = true;
       else if (q === 'we' && d >= 5) c.checked = true;
     });
     save();
   });
 
   // 草稿：關掉頁面再回來還在（只存在自己這台裝置的瀏覽器）
-  const KEY = 'raid10_draft_v1';
+  const KEY = 'raid10_draft_v1_v2';
   function state(){
     return {
       char: $('char').value.trim(), dc: $('dc').value.trim(), cls: $('cls').value, spec: $('spec').value,
