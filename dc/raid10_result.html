@@ -45,7 +45,7 @@
   <h1>十人團時間調查結果</h1>
   <p class="lead">大家填完會自動出現在這裡，大約 5 分鐘更新一次。<a href="raid10.html">我也要填</a></p>
 
-  <div id="sentNote" hidden style="border:1px solid var(--gold,#e0b34a);border-radius:10px;padding:12px 14px;margin:0 0 18px;color:var(--gold,#e0b34a)">已經收到你的回覆，大約 3～5 分鐘後會出現在下面名單（這頁每分鐘自己更新）。要修改的話<a href="raid10.html" style="color:inherit">重填一次</a>，以最後一次為準。</div>
+  <div id="sentNote" hidden style="border:1px solid var(--gold,#e0b34a);border-radius:10px;padding:12px 14px;margin:0 0 18px;color:var(--gold,#e0b34a)">已經收到你的回覆，大約 3～5 分鐘後會出現在下面名單（這頁每分鐘自己更新）。要修改請私訊團長。</div>
   <div id="empty" hidden>還沒有人填。<a href="raid10.html">去填第一份</a></div>
 
   <div id="body" hidden>
@@ -130,7 +130,14 @@
     s.onerror = () => { draw(); s.remove(); };
     document.head.appendChild(s);
   }
+  let done = ''; try { done = localStorage.getItem('raid10_done') || ''; } catch (e) {}
   if (/[?&]sent=1/.test(location.search)) $('sentNote').hidden = false;
+  else if (done) {
+    $('sentNote').textContent = '你已經填過了（' + done.split('|')[0] + '）。每人只填一次，要修改請私訊團長。';
+    $('sentNote').hidden = false;
+  }
+  // 填過的人不再顯示「我也要填」
+  if (done) document.querySelectorAll('a[href="raid10.html"]').forEach(a => a.remove());
   load(); setInterval(load, 60000);
 })();
 </script>
