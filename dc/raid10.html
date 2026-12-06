@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>團本時間調查｜一輩子玩魔獸</title>
+<title>十人團時間調查｜一輩子玩魔獸</title>
 <style>
   :root{
     --bg:#14110d; --panel:#1e1a14; --line:#3a3226; --ink:#ece3d0; --dim:#a89c84;
@@ -58,8 +58,8 @@
 </head>
 <body>
 <main>
-  <h1>團本時間調查</h1>
-  <p class="lead">20 人團還不確定會不會開，先統計大家能打的時間當備案（快滿 60 的也可以填）。大約 1 分鐘填完，送出後會自動出現在結果頁。時間都是台灣時間。 <a href="raid10_result.html" style="color:var(--gold)">看目前結果</a></p>
+  <h1>十人團時間調查</h1>
+  <p class="lead">公會確定要開十人團，請勾你晚上 21–24 能打的日子（快滿 60 的也可以填）。20 人團還不確定會不會開，最下面順便問想不想打，只是先調查、不一定會開。大約 1 分鐘填完，送出後會自動出現在結果頁。時間都是台灣時間。 <a href="raid10_result.html" style="color:var(--gold)">看目前結果</a></p>
 
   <form id="f" novalidate>
     <section>
@@ -95,6 +95,11 @@
         <label class="f"><span>有第二隻 60 嗎？職業</span><select id="alt"><option value="">沒有</option></select></label>
         <label class="f"><span>第二隻的專精</span><select id="altspec"><option value="">—</option></select></label>
       </div>
+    </section>
+
+    <section>
+      <h2>20 人團想打嗎？ <small>還不確定會不會開，只是先調查</small></h2>
+      <div class="chips" id="r20"></div>
     </section>
 
     <section>
@@ -137,6 +142,7 @@
   }
   chips($('lvl'), 'lvl', 'radio', ['已經 60', '55～59，快到了']);
   chips($('flex'), 'flex', 'checkbox', ['坦克', '治療', '輸出']);
+  chips($('r20'), 'r20', 'radio', ['想打', '看情況', '不打']);
 
   for (const sel of [$('cls'), $('alt')]) for (const c in CLASSES) sel.add(new Option(c, c));
   function fillSpec(cls, sel, empty){
@@ -171,6 +177,7 @@
     return {
       char: $('char').value.trim(), dc: $('dc').value.trim(), cls: $('cls').value, spec: $('spec').value,
       lvl: (document.querySelector('[name=lvl]:checked') || {}).value || '',
+      r20: (document.querySelector('[name=r20]:checked') || {}).value || '',
       flex: [...document.querySelectorAll('[name=flex]:checked')].map(x => x.value),
       alt: $('alt').value, altspec: $('altspec').value, note: $('note').value.trim(),
       slots: cells().filter(c => c.checked).map(c => c.dataset.d + '-' + c.dataset.s)
@@ -184,6 +191,7 @@
     $('cls').value = s.cls || ''; $('cls').onchange(); $('spec').value = s.spec || '';
     $('alt').value = s.alt || ''; $('alt').onchange(); $('altspec').value = s.altspec || '';
     document.querySelectorAll('[name=lvl]').forEach(r => r.checked = (r.value === s.lvl));
+    document.querySelectorAll('[name=r20]').forEach(r => r.checked = (r.value === s.r20));
     document.querySelectorAll('[name=flex]').forEach(c => c.checked = (s.flex || []).includes(c.value));
     cells().forEach(c => c.checked = (s.slots || []).includes(c.dataset.d + '-' + c.dataset.s));
   }
@@ -205,7 +213,8 @@
     L.push('職業：' + s.cls + '／' + s.spec + '　等級：' + s.lvl);
     L.push('可以打：' + slotText(s).join('；'));
     L.push('可以補：' + (s.flex.length ? s.flex.join('、') : '沒有') + (s.alt ? '　第二隻 60：' + s.alt + (s.altspec ? '／' + s.altspec : '') : ''));
-    if (s.note) L.push('備註：' + s.note);
+    // 20 人意願放在備註最前面「【20人：想打】」，機器人不用改；結果頁會拆出來算
+    if (s.r20 || s.note) L.push('備註：' + (s.r20 ? '【20人：' + s.r20 + '】' : '') + s.note);
     return L.join('\n');
   }
 
