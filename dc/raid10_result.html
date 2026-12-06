@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>團本時間調查結果｜一輩子玩魔獸</title>
+<title>十人團時間調查結果｜一輩子玩魔獸</title>
 <style>
   :root{--bg:#14110d;--panel:#1e1a14;--line:#3a3226;--ink:#ece3d0;--dim:#a89c84;--gold:#e0b34a;--gold-ink:#1a1408;--ok:#7fc97f}
   *{box-sizing:border-box}
@@ -15,7 +15,7 @@
   section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin:0 0 16px}
   h2{font-size:17px;margin:0 0 12px}
   h2 small{font-size:13px;color:var(--dim);font-weight:400;margin-left:8px}
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
   .stat{background:#120f0b;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
   .stat b{display:block;font-size:26px;line-height:1.2;color:var(--gold);font-variant-numeric:tabular-nums}
   .stat span{font-size:13px;color:var(--dim)}
@@ -42,7 +42,7 @@
 </head>
 <body>
 <main>
-  <h1>團本時間調查結果</h1>
+  <h1>十人團時間調查結果</h1>
   <p class="lead">大家填完會自動出現在這裡，大約 5 分鐘更新一次。<a href="raid10.html">我也要填</a></p>
 
   <div id="empty" hidden>還沒有人填。<a href="raid10.html">去填第一份</a></div>
@@ -74,6 +74,9 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   // 天賦 → 主要位置（只拿來算人數；「可以補」另外算）
   const roleOf = r => /坦|防護|熊/.test(r.spec) ? '坦克' : /治療|神聖|戒律|恢復|補/.test(r.spec) ? '治療' : '輸出';
+  // 20 人團意願：調查表把它放在備註最前面「【20人：想打】」
+  const r20Of = r => { const m = /^【20人：(.+?)】/.exec(r.note || ''); return m ? m[1] : ''; };
+  const noteOf = r => (r.note || '').replace(/^【20人：.+?】/, '');
   let rows = [], pick = '';
 
   function draw() {
@@ -83,6 +86,8 @@
     rows.forEach(r => { main[roleOf(r)]++; (r.flex || '').split(/[、,，\s]+/).forEach(f => { if (f in flex && f !== roleOf(r)) flex[f]++; }); });
     $('stats').innerHTML = '<div class="stat"><b>' + rows.length + '</b><span>已填</span></div>' +
       ['坦克','治療','輸出'].map(k => '<div class="stat"><b>' + main[k] + '</b><span>' + k + (flex[k] ? '（另有 ' + flex[k] + ' 人可以補）' : '') + '</span></div>').join('');
+    const want = rows.filter(r => r20Of(r) === '想打').length, maybe = rows.filter(r => r20Of(r) === '看情況').length;
+    $('stats').innerHTML += '<div class="stat"><b>' + want + '</b><span>20 人團想打' + (maybe ? '（另有 ' + maybe + ' 人看情況）' : '') + '</span></div>';
 
     const cnt = {}; let max = 0;
     rows.forEach(r => (r.slots || []).forEach(s => { cnt[s] = (cnt[s] || 0) + 1; max = Math.max(max, cnt[s]); }));
@@ -101,12 +106,12 @@
     const who = rows.filter(inPick);
     $('who').innerHTML = pick ? '<b>' + esc(pick) + '</b> 能打的 ' + who.length + ' 人：' + who.map(r => esc(r.char) + '（' + esc(r.cls) + '／' + esc(r.spec) + '）').join('、') : '';
 
-    let t = '<tr><th>角色</th><th>職業／天賦</th><th>等級</th><th>可以打</th><th>可以補</th><th>備註</th></tr>';
+    let t = '<tr><th>角色</th><th>職業／天賦</th><th>等級</th><th>可以打</th><th>可以補</th><th>20 人團</th><th>備註</th></tr>';
     rows.forEach(r => {
       const by = {}; (r.slots || []).forEach(s => { const [d, x] = s.split(' '); (by[d] = by[d] || []).push(x); });
       const sl = DAYS.filter(d => by[d]).map(d => '<span class="tag">' + d + ' ' + by[d].join('、') + '</span>').join('') || '<span class="sub">沒勾</span>';
       t += '<tr' + (inPick(r) ? '' : ' class="dimrow"') + '><td>' + esc(r.char) + (r.dc ? '<div class="sub">DC：' + esc(r.dc) + '</div>' : '') + '</td><td>' + esc(r.cls) + '／' + esc(r.spec) + '</td><td>' + esc(r.lvl) + '</td><td>' + sl + '</td><td>' +
-        (esc(r.flex) || '<span class="sub">—</span>') + (r.alt ? '<div class="sub">第二隻：' + esc(r.alt) + '</div>' : '') + '</td><td>' + esc(r.note) + '</td></tr>';
+        (esc(r.flex) || '<span class="sub">—</span>') + (r.alt ? '<div class="sub">第二隻：' + esc(r.alt) + '</div>' : '') + '</td><td>' + (esc(r20Of(r)) || '<span class="sub">—</span>') + '</td><td>' + esc(noteOf(r)) + '</td></tr>';
     });
     $('list').innerHTML = t;
   }
