@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新人一條龍｜永恆攻略中文版</title>
+<meta name="description" content="第一次玩美服？照順序做完這幾步，從申請帳號、裝翻譯到第一次報名團隊。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0b0a;--panel:#17130f;--panel2:#1f1913;--line:#3a2e20;--gold:#e8c26b;--gold2:#b8913f;--text:#ece3d2;--dim:#a8998a;--ok:#4fc46a;--warn:#e0a054;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg) radial-gradient(ellipse at top,#2a1d10 0,#0d0b0a 60%) fixed;color:var(--text);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.7;font-size:16.5px}
+a{color:var(--gold)}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 70px}
+.hero{border:1px solid var(--gold2);border-radius:10px;padding:20px 18px;background:linear-gradient(180deg,#24190e,#120d09);text-align:center}
+.hero small{display:block;color:var(--dim);letter-spacing:.2em;font-size:12px}
+.hero h1{font-family:Cinzel,"Noto Sans TC",serif;color:var(--gold);margin:6px 0;font-size:clamp(25px,5vw,36px)}
+.hero p{margin:0 0 10px;color:var(--dim)}
+.pill{display:inline-block;border:1px solid var(--line);background:#0009;border-radius:6px;padding:5px 12px;font-size:14px;margin:3px}
+.pill a{text-decoration:none}
+.prog{position:sticky;top:0;z-index:5;background:#0d0b0af2;padding:10px 0 8px;margin-top:14px}
+.bar{height:10px;border-radius:5px;background:#2a2118;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.prog span{display:block;font-size:14px;color:var(--dim);margin-top:4px}
+.step{display:flex;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+.step.done{border-color:#2f5a37;background:#121a13}
+.step.done h3{color:var(--ok)}
+.chk{flex:0 0 auto;width:30px;height:30px;margin-top:2px;border-radius:7px;border:2px solid var(--gold2);background:#0d0b0a;color:#0d0b0a;font-size:20px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.step.done .chk{background:var(--ok);border-color:var(--ok)}
+.body{flex:1;min-width:0}
+.step h3{margin:0 0 4px;font-size:18px;color:var(--gold)}
+.step h3 small{font-size:13px;color:var(--dim);font-weight:400;margin-left:6px}
+.step p{margin:4px 0;font-size:15.5px}
+.go{display:inline-block;margin:6px 6px 0 0;border:1px solid var(--gold2);color:var(--gold);text-decoration:none;border-radius:7px;padding:5px 14px;font-size:15px}
+.go:hover{background:#e8c26b22}
+.tip{font-size:14px;color:var(--dim)}
+h2{color:var(--gold);font-size:19px;margin:26px 0 6px}
+.fin{display:none;border:1px solid var(--ok);border-radius:10px;background:#0f1f13;padding:14px 16px;margin:16px 0;text-align:center}
+.fin b{color:var(--ok);font-size:19px}
+.reset{background:none;border:0;color:var(--dim);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="hero">
+  <small>WOW FOREVER · NEW PLAYER</small>
+  <h1>新人一條龍</h1>
+  <p>第一次玩美服？照順序做，做完一項就打勾。<br>不懂英文也沒關係，每一步都有中文教學。</p>
+  <span class="pill"><a href="../index.html">📖 永恆攻略網</a></span>
+  <span class="pill"><a href="../tools/index.html">🔤 美服翻譯工具</a></span>
+  <span class="pill"><a href="../en/index.html">🧭 美服英文生存包</a></span>
+ </div>
+
+ <div class="prog"><div class="bar"><i id="bar"></i></div><span id="ptxt"></span></div>
+
+ <h2>第一天：把遊戲裝好</h2>
+ <div class="step" data-id="acc"><button class="chk" aria-label="完成">✓</button><div class="body">
+  <h3>1. 申請美服帳號</h3>
+  <p>美服要另外申請一個 Battle.net 帳號，跟台服帳號分開。</p>
+  <p class="tip">教學在公會 DC 的「攻略題庫」頻道，找「美服帳號申請」那篇。</p></div></div>
+
+ <div class="step" data-id="game"><button class="chk" aria-label="完成">✓</button><div class="body">
+  <h3>2. 下載遊戲、建角色</h3>
+  <p>Battle.net 登入美服帳號，下載「魔獸世界：永恆」。我們公會在<b>美西、PvP、聯盟</b>。</p>
+  <p class="tip">伺服器名字不確定就先問團長，選錯就要重練。</p></div></div>
+
+ <div class="step" data-id="lag"><button class="chk" aria-label="完成">✓</button><div class="body">
+  <h3>3. 連線加速<small>覺得卡再裝</small></h3>
+  <p>台灣連美西比較慢，覺得延遲高（技能按了慢半拍）可以裝 ExitLag 這類加速器。</p>
+  <p class="tip">教學一樣在 DC「攻略題庫」。不卡就跳過，直接打勾。</p></div></div>
+
+ <h2>第二天：裝翻譯，看懂英文</h2>
+ <div class="step" data-id="ct"><button class="chk" aria-label="完成">✓</button><div class="body">
+  <h3>4. 裝文字翻譯（最重要）</h3>
+  <p>遊戲聊天框的英文直接變中文，你打中文也會幫你翻成英文。大約 5 分鐘裝好。</p>
+  <a class="go" href="../tools/index.html">去裝 → 選「文字翻譯」</a>
+  <p class="tip">要申請一把免費的 Google 金鑰，中途跳出英文視窗的話，網頁上有圖教你怎麼按。</p></div></div>
+
+ <div class="step" data-id="voice"><button class="chk" aria-label="完成">✓</button><div class="body">
+  <h3>5. 裝語音字幕<small>打團才需要</small></h3>
+  <p>團長在 DC 語音講英文，螢幕上會出現中文字幕。只打野外、副本的話可以先跳過。</p>
+  <a class="go" href="../tools/index.html">去裝 → 選「語音翻譯」</a></div></div>
+
+ <div class="step" data-id="addons"><button class="chk" aria-label="完成">✓</button><div class="body">
+  <h3>6. 裝幾個好用的小插件</h3>
+  <p>貼出去的連結變英文（老外看得懂）、滑鼠指著東西顯示英文名字（看得懂老外在講哪裡、哪隻怪）。</p>
+  <a class="go" href="../tools/index.html">去看 → 選「實用插件介紹」</a></div></div>
+
+ <h2>第三天：準備第一次打團</h2>
+ <div class="step" data-id="rules"><button class="chk" aria-label="完成">✓</button><div class="body">
+  <h3>7. 看懂美服的分裝規矩</h3>
+  <p>SR、MS>OS、+1 這些是什麼意思，還有幾種常見詐騙。看一次就好，5 分鐘。</p>
+  <a class="go" href="../en/index.html#culture">去看團隊規矩</a></div></div>
+
+ <div class="step" data-id="guild"><button class="chk" aria-label="完成">✓</button><div class="body">
+  <h3>8. 看公會的分裝制度</h3>
+  <p>我們自己的團用「許願保底制」：到 softres 填想要的裝備，沒拿到的下週加權。</p>
+  <p class="tip">完整說明在公會 DC「公會名冊與分裝」頻道。</p></div></div>
+
+ <div class="step" data-id="calls"><button class="chk" aria-label="完成">✓</button><div class="body">
+  <h3>9. 背幾個團長常喊的英文</h3>
+  <p>stack（集合）、spread（散開）、stop DPS（停手）…… 開團前看一眼就夠。</p>
+  <a class="go" href="../en/index.html#calls">去看團長口令</a></div></div>
+
+ <div class="step" data-id="join"><button class="chk" aria-label="完成">✓</button><div class="body">
+  <h3>10. 第一次報名</h3>
+  <p>公會團直接在 DC 報名。想跟老外打野團，用範本產生英文，複製貼上就好。</p>
+  <a class="go" href="../en/index.html#tpl">去用英文範本</a>
+  <p class="tip">不知道怎麼開口，就先打一句：Sorry, my English isn't great. I use a translator.（抱歉我英文不好，有用翻譯）</p></div></div>
+
+ <div class="fin" id="fin"><b>🎉 全部完成！</b><br>有問題到公會 DC「問題回報」頻道問，大家都會幫忙。</div>
+ <button class="reset" id="reset" type="button">全部取消勾選</button>
+</div>
+<script>
+(function(){
+ var KEY='start_done',done={};
+ try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){done={}}
+ var steps=[].slice.call(document.querySelectorAll('.step'));
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}}
+ function draw(){
+  var n=0;
+  steps.forEach(function(s){var d=!!done[s.dataset.id];s.classList.toggle('done',d);s.querySelector('.chk').setAttribute('aria-pressed',d);if(d)n++});
+  document.getElementById('bar').style.width=(n/steps.length*100)+'%';
+  document.getElementById('ptxt').textContent='已完成 '+n+' / '+steps.length+(n<steps.length?'　下一步：'+steps.filter(function(s){return!done[s.dataset.id]})[0].querySelector('h3').firstChild.textContent:'');
+  document.getElementById('fin').style.display=n==steps.length?'block':'none';
+ }
+ steps.forEach(function(s){s.querySelector('.chk').onclick=function(){done[s.dataset.id]=!done[s.dataset.id];save();draw()}});
+ document.getElementById('reset').onclick=function(){done={};save();draw()};
+ draw();
+})();
+</script>
+</body>
+</html>
