@@ -163,7 +163,7 @@ details.sec.sub>.body{padding:0 12px 6px}
 <label>你的名字（選填）</label><input id="rpName" maxlength="40">
 <div class="rp-row"><span class="msg" id="rpMsg"></span><button id="rpCancel">取消</button><button class="go" id="rpSend">送出</button></div>
 </div></div>
-<script src="data.js?v=8342d9aa"></script>
+<script src="data.js?v=cc374562"></script>
 <script>
 (function(){
   const G = window.GUIDES || [];
@@ -232,7 +232,7 @@ details.sec.sub>.body{padding:0 12px 6px}
     // 反過來寫的「Poised（沉著）」：括號裡是中文，就用前面的英文查
     if (m && /[\u4e00-\u9fff]/.test(m[1]) && /^[A-Za-z]/.test(txt)) key = txt.slice(0, txt.indexOf(m[0])).trim();
     // 只寫中文沒附英文（「求生意志」「強韌（被動）」）→ 用中英對照找英文
-    if (!ICONS[key] && !ICONS[txt.trim()]) { const z = txt.replace(/（(被動|Passive)）/g, '').replace(/\*\*/g, '').trim(); if (ZHEN[z]) key = ZHEN[z]; }
+    if (!ICONS[key] && !ICONS[txt.trim()]) { const z = txt.replace(/（(被動|Passive)）/g, '').replace(/\*\*/g, '').trim(); if (ZHEN[z]) key = ZHEN[z]; else if (!m && /^[\u4e00-\u9fff·・]{2,10}$/.test(z) && zhPlace(z)) key = zhPlace(z); } // 12/9 畫面檢查：只寫中文的副本／地區名（**厄運之槌**、**黑石塔**、**斯坦索姆**）這篇對照表沒有 → 用語庫地名（KZH）找英文，變地點連結
     // 11/21 畫面檢查：隨機詞綴裝（Master's Hat of Shadow Wrath）圖示表只有本體（Master's Hat）→ 用本體的圖
     const sb = (!ICONS[key] && !ICONS[txt.trim()] && !ITEMS[key]) ? sfxBase(key) : '';
     const v = ICONS[key] || ICONS[txt.trim()] || (sb ? ICONS[sb] : '') || '';
