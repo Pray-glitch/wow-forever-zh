@@ -163,7 +163,7 @@ details.sec.sub>.body{padding:0 12px 6px}
 <label>你的名字（選填）</label><input id="rpName" maxlength="40">
 <div class="rp-row"><span class="msg" id="rpMsg"></span><button id="rpCancel">取消</button><button class="go" id="rpSend">送出</button></div>
 </div></div>
-<script src="data.js?v=9ed0855f"></script>
+<script src="data.js?v=47da228f"></script>
 <script>
 (function(){
   const G = window.GUIDES || [];
@@ -184,8 +184,8 @@ details.sec.sub>.body{padding:0 12px 6px}
   const ZONES = new Set(["pit of refuse", "riverglades", "zephras isle", "dalaran", "alterac valley", "arathi basin", "warsong gulch", "farholde keep", "elder rise", "spirit rise", "middle rise", "first rise", "zoram'gar outpost", "maestra's post", "cenarion enclave", "skywatcher plateau", "skywatcher's plateau", "ruins of eldarath", "shadowprey village", "sen'jin village", "pyrewood village", "magram village", "shen'dar village", "stormwind keep", "hall of explorers", "valley of spirits", "royal quarter", "powderfuse port", "gol'bolar quarry", "fargodeep mine", "stonefield farm", "splithoof hold", "dragonmaw camp", "lordamere internment camp", "fallen sky lake", "sorrow hill", "tower of azora", "gillijim's isle", "caverns of time", "wildhammer keep", "frostwhisper gorge", "stonemaul ruins", /* ↑ 12/5k 補：永恆新地區、戰場、小地點 */ "ashenvale", "tirisfal glades", "darkshore", "silverpine forest", "westfall", "ironforge", "stormwind", "stormwind city", "orgrimmar", "thunder bluff", "undercity", "darnassus", "desolace", "felwood", "dun morogh", "booty bay", "elwynn forest", "loch modan", "redridge mountains", "duskwood", "wetlands", "arathi highlands", "hillsbrad foothills", "alterac mountains", "stranglethorn vale", "swamp of sorrows", "blasted lands", "badlands", "searing gorge", "burning steppes", "western plaguelands", "eastern plaguelands", "hinterlands", "durotar", "mulgore", "barrens", "stonetalon mountains", "thousand needles", "dustwallow marsh", "tanaris", "feralas", "un'goro crater", "silithus", "winterspring", "azshara", "moonglade", "teldrassil", "deadwind pass", "lakeshire", "ratchet", "rachet", "gadgetzan", "goldshire", "moonbrook", "southshore", "tarren mill", "menethil harbor", "theramore", "astranaar", "auberdine", "darkshire", "everlook", "light's hope chapel", "steamwheedle port", "zoram strand", "lake everstill", "tinker town", "dwarven district", "whelgar's excavation site", "thandol span", "crossroads", "razor hill", "sentinel hill", "nijel's point", "camp taurajo", "brackenwall village", "kargath", "stonard", "hammerfall", "refuge pointe", "aerie peak", "revantusk village", "chillwind camp", "chillwind point", "bloodvenom post", "talonbranch glade", "cenarion hold", "marshal's refuge", "thorium point", "morgan's vigil", "flame crest", "nethergarde keep", "grom'gol base camp", "feathermoon stronghold", "camp mojache", "freewind post", "sun rock retreat", "splintertree post", "kalimdor", "eastern kingdoms", "azeroth", "nesingwary expedition", "nesingwary's expedition", "nesingwary camp", /* 11/18 夜間驗收：沒有對應副本頁的副本／團本總稱也用地點青色 */ "stratholme", "dire maul", "molten core", "blackwing lair", "onyxia's lair", "zul'gurub", "ahn'qiraj", "ruins of ahn'qiraj", "temple of ahn'qiraj", "naxxramas", "blackrock spire", "blackrock mountain", "scarlet monastery", /* 11/29 夜間驗收 */ "sepulcher", "southern barrens", "northern barrens", "valley of bones", "mount hyjal", "caer darrow", "bulwark", "cleft of shadow", "valley of wisdom", "lake lordamere", "lordamere lake", /* 12/6 夜間驗收 */ "brill", "kharanos", "valley of honor"]);
   function zoneHref(en){ const k = (en || '').trim().toLowerCase().replace(/^the /, ''); return ZONES.has(k) ? 'https://www.wowhead.com/forever/search?q=' + encodeURIComponent((en || '').trim()) : ''; }
   // 11/16：一般詞、介面選項、傳承天賦不做名詞連結（Bind on Pickup、QoL、DoT、Keeps…）；有些只在特定攻略算一般詞
-  const NOLINK = new Set(['voidwalkers','bind on pickup','bind on equip','bop','boe','qol','dot','dots','hot','hots','wow forever','wow classic','leveling walkthrough','keeps','outposts','resource bars','aurabuff reminders','buff reminders','instant quest text','personal resource display','target of target','melee','spell','spellpower coefficient','retail','damage meter','nameplates','swing timer','cooldown manager','essential cooldowns','utility cooldowns','tracked buffs','tracked bars','not displayed','status text','target frame status text','alternative','alternative bis','recommended bis','absolute bis','los','line of sight','drain tanking','crowd control','cc','raw hps','vanilla','procs','proc','leveling','end game','endgame','offensive','general','season of discovery','auto shot mechanics','critical strike rating','imbuements','wanding','hardcore','pre-raid bis','transmog','reagent economy','legacy points','legacy talented points','key ingredients','attuned']);
-  const NOLINK2 = new Set(['hands','waist','feet','weapon','consumables','resistance','default','talented','rested xp','ley line','elixir','energy','swifty cd','world buff','weapon masters']); // 12/8 夜間驗收：部位、分類、一般詞；這篇有原文圖示（Talented 是傳承特權「天資聰穎」）照樣做連結 // 12/7 夜間驗收：統計、階段、分類用語不做 Wowhead 查詢連結 // 11/26：懲戒聖騎介面設定、一般詞；12/4：裝備表分類字（替代、推薦畢業裝…）
+  const NOLINK = new Set(['voidwalkers','bind on pickup','bind on equip','bop','boe','qol','dot','dots','hot','hots','wow forever','wow classic','leveling walkthrough','keeps','outposts','resource bars','aurabuff reminders','buff reminders','instant quest text','personal resource display','target of target','melee','spell','spellpower coefficient','retail','damage meter','nameplates','swing timer','cooldown manager','essential cooldowns','utility cooldowns','tracked buffs','tracked bars','not displayed','status text','target frame status text','alternative','alternative bis','recommended bis','absolute bis','los','line of sight','drain tanking','crowd control','cc','raw hps','vanilla','procs','proc','leveling','end game','endgame','offensive','general','season of discovery','auto shot mechanics','critical strike rating','imbuements','wanding','hardcore','pre-raid bis','transmog','reagent economy','legacy points','legacy talented points','key ingredients','attuned','pre-bis','pre bis','pre raid','easiest bis','best in slot','guide variants','spell coeffs','affliction wrack','avoidance']); // 12/9 夜間驗收：攻略用語、分頁名、屬性
+  const NOLINK2 = new Set(['hands','waist','feet','weapon','consumables','resistance','default','talented','rested xp','ley line','elixir','energy','swifty cd','world buff','weapon masters','mana','tier','legacy','forever','feral','resilience']); // 12/9 夜間驗收：資源、套裝、更新紀錄裡的一般詞（這篇有原文圖示照樣連） // 12/8 夜間驗收：部位、分類、一般詞；這篇有原文圖示（Talented 是傳承特權「天資聰穎」）照樣做連結 // 12/7 夜間驗收：統計、階段、分類用語不做 Wowhead 查詢連結 // 11/26：懲戒聖騎介面設定、一般詞；12/4：裝備表分類字（替代、推薦畢業裝…）
   const NOLINK_SLUG = {'addons-and-settings': ['combat'], 'legacy-system-guide': ['field guide', 'blizzard']}; // 11/26：傳承系統的 Blizzard 指暴雪公司
   // 介面設定／插件功能名稱一大堆的攻略：語庫查不到的名詞不做 Wowhead 後備連結
   const NOFB = new Set(['addons-and-settings', 'top-10-addons-for-wow-forever-for-beginners-redcloud', 'legacy-system-guide']);
@@ -273,7 +273,18 @@ details.sec.sub>.body{padding:0 12px 6px}
       if (inW) { out += p; continue; }
       // 11/29 夜間驗收：整段粗體就是「中文（English）」（**加瑞恩與索索斯（Jarien and Sothos）**）→ 粗體範圍就是名字，不再拆前面的字
       const wholeB = inB && /^[\u4e00-\u9fff][\u4e00-\u9fff0-9·・]{0,15}（[A-Za-z][A-Za-z' :\-]{1,40}）$/.test(p);
-      out += p.replace(/([\u4e00-\u9fff][\u4e00-\u9fff0-9·・]{0,15})（([A-Za-z][A-Za-z' :\-]{1,40})）/g, (m, zh, en) => {
+      // 12/9 夜間驗收：「厄運之槌 - 北方（Dire Maul North）」「血色修道院 - 圖書館（…）」：副本／地區名中間有「 - 」→ 整個當名字（以前只連到「北方」）
+      const dashW = [];
+      const p1 = p.replace(/([\u4e00-\u9fff]{2,10}) ?([-–－]) ?([\u4e00-\u9fff]{1,8})（([A-Za-z][A-Za-z' :\-]{1,40})）/g, (m, a, d, b, en) => {
+        if (noLink(en) || !(dungeonHref(en) || zoneHref(en))) return m;
+        let pa = '', na = '';
+        // 「34 級時留意血色修道院 - 圖書館」：前面只取對得到的副本／地區中文名（最長的那個），對不到就不動
+        for (let k = 0; k <= a.length - 2; k++) { const t = a.slice(k); if (zhPlace(t) || (window.DUNGEONS || []).some(x => x.zh === t)) { pa = a.slice(0, k); na = t; break; } }
+        if (!na) { const base = en.replace(/\s+\S+$/, ''), cand = [(window.KZH || {})[base]].concat(((window.CSUF || {})[base.toLowerCase()] || []).map(x => x[0])); cand.forEach(z => { if (z && z.length >= 2 && a.endsWith(z) && z.length > na.length) { pa = a.slice(0, a.length - z.length); na = z; } }); } // 英文前半（Scarlet Monastery）在語庫／全站的中文寫法
+        if (!na) return m;
+        dashW.push(widget(na + m.slice(a.length))); return pa + '\u0004' + (dashW.length - 1) + '\u0005';
+      });
+      out += p1.replace(/([\u4e00-\u9fff][\u4e00-\u9fff0-9·・]{0,15})（([A-Za-z][A-Za-z' :\-]{1,40})）/g, (m, zh, en) => {
           if (noLink(en)) return m;
           // 12/5：全站別處有比較短的寫法（「奧杜亞（Ulduar）」），這裡是「自奧杜亞（Ulduar）」→ 前面多的字先切掉（規則見 sitefix22.go）
           let pre0 = '';
@@ -291,7 +302,7 @@ details.sec.sub>.body{padding:0 12px 6px}
           if (!ICONS[en] && !ITEMS[en] && /^(?:BiS|Hit|Hit Rating|Crit|Critical Strike|Haste|Spell Haste|Spell Power|Spellpower|Spell Damage|Hit Chance|Spell Hit|Spell Crit|Spell Critical Strike(?: Chance)?|Critical Strike Chance|Crit Chance|Attack Power|Intellect|Int|Spirit|Stamina|Agility|Strength|Armor|Armour|Expertise|Mp5|Healing|Healing Power|Shadow Power|Defense|Always Be Casting|ABC|Kill on Sight|KOS|Battle Elixirs?|Guardian Elixirs?|Flasks?)$/i.test(en)) return m;
           if (!known && !/^[A-Z][A-Za-z']*(?:[ :\-]+(?:[A-Z][A-Za-z']*|of|the|and|to|in|on|a|an|for|from|with))*$/.test(en)) return m;
           // 「和磨刀石」「搭配風怒」：前面的連接詞不算名字
-          const lead = (zh.match(/^(?:請參閱|請閱讀|請參考|請用|找到|找|帶你去|帶你到|叫做|名為|透過|經由|前去|而|請去|再補上|補上|依循|級的|級|包括|包含|例如|像是|搭配|使用|以及|還有|和|與|或|及|跟(?!隨)|用|把|將|對|在|從|的|施放|解除|受到|請先完成|完成|搭船到|搭船前往|靠近|靠|以)(?=[\u4e00-\u9fff]{2})/) || [''])[0];
+          const lead = (zh.match(/^(?:因此|所以|因為|中由|請參閱|請閱讀|請參考|請用|找到|找|帶你去|帶你到|叫做|名為|透過|經由|前去|而|請去|再補上|補上|依循|級的|級|包括|包含|例如|像是|搭配|使用|以及|還有|和|與|或|及|跟(?!隨)|用|把|將|對|在|從|的|施放|解除|受到|請先完成|完成|搭船到|搭船前往|靠近|靠|以)(?=[\u4e00-\u9fff]{2})/) || [''])[0];
           let pre = lead, name = zh.slice(lead.length);
           // 12/5：「向莉亞德琳（Liadrin）」的「向」不算名字；任務名「向怒吼回報（Report to Rageroar）」不拆
           if (!pre && /^向[\u4e00-\u9fff]{2}/.test(zh) && !/^(?:Report|Speak|Talk|Return|Bring|Deliver|Seek|Find|To|Toward)/i.test(en) && !/(?:回報|報告|報到)$/.test(zh)) { pre = '向'; name = zh.slice(1); }
@@ -331,7 +342,8 @@ details.sec.sub>.body{padding:0 12px 6px}
           return pre + widget(name + '（' + en + '）');
         }
         })
-        .replace(/(^|[^A-Za-z'])([A-Z][A-Za-z' :\-]{1,40})（([\u4e00-\u9fff][\u4e00-\u9fff0-9]{0,15})）/g, (m, pre, en, zh) => (ICONS[en.trim()] ? pre + widget(en + '（' + zh + '）') : m));
+        .replace(/(^|[^A-Za-z'])([A-Z][A-Za-z' :\-]{1,40})（([\u4e00-\u9fff][\u4e00-\u9fff0-9]{0,15})）/g, (m, pre, en, zh) => (ICONS[en.trim()] ? pre + widget(en + '（' + zh + '）') : m))
+        .replace(/\u0004(\d+)\u0005/g, (_, i) => dashW[+i]);
     }
     return out;
   }
