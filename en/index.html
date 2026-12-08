@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>美服英文生存包｜永恆攻略中文版</title>
+<meta name="description" content="不懂英文也能玩美服：美服團隊規矩、可搜尋的縮寫字典、選一選就能複製的英文範本、團長口令小抄。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0b0a;--panel:#17130f;--panel2:#1f1913;--line:#3a2e20;--gold:#e8c26b;--gold2:#b8913f;--text:#ece3d2;--dim:#a8998a;--ok:#4fc46a;--warn:#e0a054;--blue:#9fd3ff;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg) radial-gradient(ellipse at top,#2a1d10 0,#0d0b0a 60%) fixed;color:var(--text);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.7;font-size:16px}
+a{color:var(--gold)}
+.wrap{max-width:900px;margin:0 auto;padding:16px 14px 70px}
+.hero{border:1px solid var(--gold2);border-radius:10px;padding:20px 18px;background:linear-gradient(180deg,#24190e,#120d09);box-shadow:inset 0 0 0 3px #0008,0 6px 24px #0008;text-align:center}
+.hero small{display:block;color:var(--dim);letter-spacing:.2em;font-size:12px}
+.hero h1{font-family:Cinzel,"Noto Sans TC",serif;color:var(--gold);margin:6px 0;font-size:clamp(25px,5vw,36px);text-shadow:0 2px 0 #000}
+.hero p{margin:0 0 10px;color:var(--dim)}
+.pill{display:inline-block;border:1px solid var(--line);background:#0009;border-radius:6px;padding:5px 12px;font-size:14px;margin:3px}
+.pill a{text-decoration:none}
+.tabs{display:flex;gap:6px;margin:20px 0 0;position:sticky;top:0;z-index:5;background:#0d0b0af0;padding-top:6px}
+.tab{flex:1;min-width:0;border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;background:var(--panel);color:var(--dim);padding:10px 4px;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.tab span{display:block;font-size:12px;font-weight:400}
+.tab.on{background:var(--panel2);color:var(--gold);border-color:var(--gold2)}
+@media(max-width:600px){.tab{font-size:14.5px;padding:8px 2px}.tab span{font-size:11px}}
+.pane{display:none;border:1px solid var(--gold2);border-radius:0 0 10px 10px;background:var(--panel2);padding:16px}
+.pane.on{display:block}
+h2{color:var(--gold);font-size:19px;margin:22px 0 8px}
+h2:first-child{margin-top:4px}
+.lead{margin:0 0 12px;color:var(--dim);font-size:15px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0}
+.card h3{margin:0 0 4px;font-size:16.5px;color:var(--gold)}
+.card h3 .en{color:var(--blue);font-weight:500;font-size:14px;margin-left:6px}
+.card p{margin:4px 0;font-size:15px}
+.card ul{margin:4px 0;padding-left:20px;font-size:15px}
+.warn{border-color:#7a4a22;background:#22150c}
+.warn h3{color:var(--warn)}
+.say{display:block;background:#0009;border:1px solid var(--line);border-radius:6px;padding:4px 10px;margin:6px 0;font-family:Consolas,monospace;color:#ffe9b0;font-size:14.5px}
+.say i{font-style:normal;color:var(--dim);font-family:"Noto Sans TC",sans-serif;font-size:13px;display:block}
+/* 字典 */
+#q{width:100%;font:inherit;font-size:17px;padding:10px 12px;border-radius:8px;border:1px solid var(--gold2);background:#0d0b0a;color:var(--text)}
+#q:focus{outline:2px solid var(--gold)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:#1f1913;color:var(--dim);border-radius:999px;padding:4px 12px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{border-color:var(--gold2);color:var(--gold);background:#2b2014}
+#cnt{color:var(--dim);font-size:13px;margin:2px 0 6px}
+.d{display:grid;grid-template-columns:112px 1fr;gap:2px 12px;padding:8px 2px;border-bottom:1px solid #ffffff10}
+.d b{color:var(--gold);font-family:Consolas,"Noto Sans TC",monospace;font-size:16px;word-break:break-word}
+.d .zh{font-size:15.5px}
+.d .full{color:var(--blue);font-size:13.5px;grid-column:2}
+.d .ex{color:var(--dim);font-size:13.5px;grid-column:2}
+.d .cat{font-size:11.5px;color:var(--dim);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:6px;white-space:nowrap;vertical-align:2px}
+mark{background:#e8c26b44;color:inherit;border-radius:2px}
+/* 範本 */
+.tpl{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:10px 0}
+.tpl h3{margin:0 0 8px;color:var(--gold);font-size:17px}
+.fields{display:flex;flex-wrap:wrap;gap:8px 10px;margin-bottom:8px}
+.fields label{font-size:13px;color:var(--dim);display:flex;flex-direction:column;gap:2px;flex:1 1 130px;min-width:0}
+.fields select,.fields input{font:inherit;font-size:15px;padding:6px 8px;border-radius:6px;border:1px solid var(--line);background:#0d0b0a;color:var(--text);width:100%}
+.out{background:#0009;border:1px solid var(--gold2);border-radius:6px;padding:8px 10px;font-family:Consolas,monospace;color:#ffe9b0;font-size:15px;word-break:break-word}
+.mean{color:var(--dim);font-size:13.5px;margin:4px 0 0}
+.copy{margin-top:8px;background:var(--gold);color:#1a1208;font:inherit;font-weight:700;font-size:15px;border:0;border-radius:6px;padding:7px 16px;cursor:pointer;box-shadow:0 2px 0 #7a5d22}
+.copy.ok{background:var(--ok)}
+/* 口令 */
+.c{display:grid;grid-template-columns:1fr;padding:8px 2px;border-bottom:1px solid #ffffff10}
+.c b{color:#ffe9b0;font-family:Consolas,"Noto Sans TC",monospace;font-size:15.5px}
+.c .zh{color:var(--gold);font-size:15px}
+.c .do{color:var(--dim);font-size:14px}
+@media(min-width:700px){.c{grid-template-columns:minmax(220px,1.2fr) 1fr 1.6fr;gap:0 12px;align-items:baseline}}
+.tip{font-size:14px;color:var(--dim)}
+code{background:#0009;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-family:Consolas,monospace;font-size:14px;color:#ffe9b0}
+.foot{margin-top:26px;text-align:center;color:var(--dim);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="hero">
+  <small>WOW FOREVER · US SURVIVAL KIT</small>
+  <h1>美服英文生存包</h1>
+  <p>英文不好也能玩美服：先看規矩，看不懂就查，要講話就複製</p>
+  <span class="pill"><a href="../index.html">📖 永恆攻略網</a></span>
+  <span class="pill"><a href="../tools/index.html">🔤 美服翻譯工具</a></span>
+  <span class="pill"><a href="../ah/index.html">💰 拍賣場</a></span>
+  <span class="pill"><a href="../dc/index.html">💬 DC 重點</a></span>
+ </div>
+
+ <div class="tabs" role="tablist">
+  <button class="tab on" data-p="culture" role="tab">團隊規矩<span>分裝、詐騙</span></button>
+  <button class="tab" data-p="dict" role="tab">縮寫字典<span>可搜尋</span></button>
+  <button class="tab" data-p="tpl" role="tab">英文範本<span>選了就複製</span></button>
+  <button class="tab" data-p="calls" role="tab">團長口令<span>開團前看</span></button>
+ </div>
+
+ <!-- ① 團隊規矩 -->
+ <div class="pane on" id="culture">
+  <h2>報名前先看懂：分裝方式</h2>
+  <p class="lead">美服開團一定會寫分裝規則，看不懂最容易吃虧或被踢。報名前先確認是哪一種。</p>
+  <div class="card"><h3>MS &gt; OS<span class="en">main spec over off spec</span></h3>
+   <p>主天賦優先。你現在打的位置（例如坦克）用得到才能先骰；副天賦想要，要等主天賦的人都不要。</p>
+   <p class="tip">不要用副天賦的需求去搶主天賦的人，會被當成沒禮貌。</p></div>
+  <div class="card"><h3>+1<span class="en">+1 rule</span></h3>
+   <p>拿到一件裝備後，你的骰子會被排到「還沒拿過的人」後面。目的是讓每個人都先拿一件。</p></div>
+  <div class="card"><h3>SR 許願<span class="en">soft reserve</span></h3>
+   <p>開打前到 softres.it 這類網站登記 1～2 件想要的裝備。掉了只有登記的人骰，沒人登記才公開骰。</p>
+   <p class="tip">團長會貼連結，記得填自己的角色名和職業。沒填就等於放棄許願。</p></div>
+  <div class="card"><h3>HR 保留<span class="en">hard reserve</span></h3>
+   <p>某件裝備已經先指定給某人（常常是團長或固定成員），其他人不能骰。開團訊息會寫「HR: 物品名」。</p></div>
+  <div class="card"><h3>GDKP 金幣競標<span class="en">gold DKP</span></h3>
+   <p>每件裝備用金幣喊價，最高價的人拿；全部金幣最後扣掉團長抽成，平分給所有人。</p>
+   <p class="tip">暴雪 2024 年曾在部分經典版本禁止 GDKP。永恆版能不能打，以官方公告為準，參加前自己評估風險。</p></div>
+  <div class="card"><h3>DKP、EPGP、LC<span class="en">points / loot council</span></h3>
+   <p>公會固定團常用：打團累積點數再拿點數換裝（DKP、EPGP），或由幹部討論決定給誰（LC，loot council）。野團很少用。</p></div>
+  <div class="card"><h3>副本 5 人本：需求、貪婪<span class="en">need / greed</span></h3>
+   <p>用得到才按「需求」，賣錢只能按「貪婪」。美服很在意這點，亂按需求會被罵 ninja，甚至被踢。</p></div>
+
+  <h2>美服團的規矩</h2>
+  <div class="card"><h3>時間</h3>
+   <ul><li>「8pm ST」的 ST 是伺服器時間。美西伺服器是太平洋時間，冬天比台灣慢 16 小時，夏天慢 15 小時。例：12 月的 8pm ST ＝台灣隔天中午 12 點。</li>
+   <li>通常開打前 15 分鐘開始組人，晚到可能被候補（bench）取代。</li></ul></div>
+  <div class="card"><h3>要帶的東西</h3>
+   <ul><li>寫「consumes required」就是要自己帶藥水、食物、精煉藥劑。</li>
+   <li>先修好裝備，帶夠修理費和復活用的跑屍時間。</li>
+   <li>DC 語音通常只要「聽」，不用開麥克風。聽不懂就看團隊頻道的文字。</li></ul></div>
+  <div class="card"><h3>打的時候</h3>
+   <ul><li>跟著標記打（💀先打）。坦克還沒拉，不要先動手。</li>
+   <li>要離開座位，先在團隊頻道打 <code>brb 2 min</code>；斷線回來打 <code>sorry dc</code>。</li>
+   <li>不確定就問：<code>sorry, what should I do?</code> 美國人大多會回答。</li></ul></div>
+  <div class="card"><h3>分到裝備之後</h3>
+   <ul><li>多數版本拾取的裝備 2 小時內可以交易給團裡的人。分錯了先私訊團長，不要急著裝上去或分解。</li>
+   <li>拿到裝備說一聲 <code>ty!</code>，是美服的基本禮貌。</li></ul></div>
+
+  <h2>常見詐騙</h2>
+  <div class="card warn"><h3>假 GM 密語</h3><p>官方 GM 不會用一般密語跟你要帳號、密碼或驗證碼，也不會叫你點外部網站。有人自稱 GM、Blizzard 要你「驗證帳號」，直接忽略並回報。</p></div>
+  <div class="card warn"><h3>交易視窗掉包</h3><p>按「交易」之前，再看一次對方放的東西和金額。對方臨時換東西，視窗會重新變回沒確認，要重看。</p></div>
+  <div class="card warn"><h3>先付錢再給</h3><p>「你先給錢，我等一下寄給你」很多是騙局。盡量一手交錢一手交貨，用交易視窗完成。</p></div>
+  <div class="card warn"><h3>GDKP 不分錢</h3><p>團長收完金幣就下線。參加 GDKP 前先問有沒有人打過他的團，或只跟熟人打。</p></div>
+  <div class="card warn"><h3>免費坐騎、金幣連結</h3><p>聊天裡「free mount」「免費金幣」的網址都是釣魚，不要點。</p></div>
+
+  <h2>英文不好也沒關係</h2>
+  <div class="card"><p>老實說就好，美國玩家大多能接受：</p>
+   <span class="say">Sorry, my English isn't great. I use a translator.<i>抱歉，我英文不太好，我有用翻譯。</i></span>
+   <p class="tip">更多句子在「英文範本」分頁，選一選就能複製。</p></div>
+ </div>
+
+ <!-- ② 縮寫字典 -->
+ <div class="pane" id="dict">
+  <input id="q" type="search" placeholder="打縮寫或中文，例如 LoS、仇恨、WTS" autocomplete="off" aria-label="搜尋縮寫">
+  <div class="chips" id="cats"></div>
+  <div id="cnt"></div>
+  <div id="dlist"></div>
+  <p class="tip" style="margin-top:14px">找不到的縮寫，可以到公會 DC「問題回報」頻道說，我們再補上。副本中文名以遊戲內為準。</p>
+ </div>
+
+ <!-- ③ 英文範本 -->
+ <div class="pane" id="tpl">
+  <p class="lead">選項選好，英文就會跟著變，按「複製」再貼到遊戲聊天框。下面灰字是中文意思。</p>
+  <p class="tip">用電腦開這頁最方便：按「複製英文」後，到遊戲聊天框按 Ctrl+V 貼上。</p>
+  <div id="tpls"></div>
+ </div>
+
+ <!-- ④ 團長口令 -->
+ <div class="pane" id="calls">
+  <p class="lead">開團前看一眼。團長喊的英文在左邊，中文意思和你要做的事在右邊。</p>
+  <div id="clist"></div>
+ </div>
+
+ <div class="foot">菲比鳩比公會整理 · 有錯字或想補的句子，到公會 DC「問題回報」頻道說</div>
+</div>
+
+<script src="en_data.js"></script>
+<script>
+(function(){
+ // ── 分頁（網址 #dict 之類可以直接開到該分頁）──
+ var tabs=[].slice.call(document.querySelectorAll('.tab'));
+ function show(id){
+  if(!document.getElementById(id))id='culture';
+  tabs.forEach(function(t){t.classList.toggle('on',t.dataset.p==id);t.setAttribute('aria-selected',t.dataset.p==id)});
+  [].forEach.call(document.querySelectorAll('.pane'),function(p){p.classList.toggle('on',p.id==id)});
+ }
+ tabs.forEach(function(t){t.onclick=function(){show(t.dataset.p);history.replaceState(null,'','#'+t.dataset.p)}});
+ show((location.hash||'').slice(1));
+ window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
+
+ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+ // ── 縮寫字典 ──
+ var CATS=['全部','聊天','團隊','戰鬥','戰場','職業','交易','分裝','副本'],cat='全部';
+ var cbox=document.getElementById('cats');
+ CATS.forEach(function(c){var b=document.createElement('button');b.className='chip';b.textContent=c;b.setAttribute('aria-pressed',c==cat);b.onclick=function(){cat=c;[].forEach.call(cbox.children,function(x){x.setAttribute('aria-pressed',x==b)});render()};cbox.appendChild(b)});
+ var q=document.getElementById('q'),dl=document.getElementById('dlist'),cnt=document.getElementById('cnt');
+ function hl(s,k){s=esc(s);if(!k)return s;var i=s.toLowerCase().indexOf(esc(k).toLowerCase());return i<0?s:s.slice(0,i)+'<mark>'+s.slice(i,i+esc(k).length)+'</mark>'+s.slice(i+esc(k).length)}
+ function render(){
+  var k=q.value.trim(),kl=k.toLowerCase(),out=[],n=0;
+  DICT.forEach(function(d){
+   if(cat!='全部'&&d[3]!=cat)return;
+   if(kl&&(d[0]+' '+d[1]+' '+d[2]+' '+(d[4]||'')).toLowerCase().indexOf(kl)<0)return;
+   n++;
+   out.push('<div class="d"><b>'+hl(d[0],k)+'</b><span class="zh">'+hl(d[2],k)+'<span class="cat">'+d[3]+'</span></span><span class="full">'+hl(d[1],k)+'</span>'+(d[4]?'<span class="ex">例：'+esc(d[4])+'</span>':'')+'</div>');
+  });
+  cnt.textContent=n?('共 '+n+' 個'):'';
+  dl.innerHTML=out.join('')||'<p class="tip">找不到「'+esc(k)+'」，換個寫法試試（例如去掉空格）。</p>';
+ }
+ q.oninput=render;render();
+
+ // ── 團長口令 ──
+ document.getElementById('clist').innerHTML=CALLS.map(function(g){
+  return '<h2>'+esc(g.t)+(g.note?' <span class="tip" style="font-weight:400">（'+esc(g.note)+'）</span>':'')+'</h2>'+
+   g.list.map(function(c){return '<div class="c"><b>'+esc(c[0])+'</b><span class="zh">'+esc(c[1])+'</span><span class="do">'+esc(c[2])+'</span></div>'}).join('');
+ }).join('');
+
+ // ── 英文範本 ──
+ var CLASS=[["Warrior","戰士"],["Paladin","聖騎士"],["Priest","牧師"],["Shaman","薩滿"],["Druid","德魯伊"],["Mage","法師"],["Warlock","術士"],["Hunter","獵人"],["Rogue","盜賊"]];
+ var ROLE=[["tank","坦克"],["healer","補師"],["DPS","輸出"]];
+ function opt(a){return a.map(function(x){return typeof x=='string'?[x,x]:x})}
+ var T=[
+  {t:'我英文不好',f:[{k:'lv',l:'程度',o:[['a','會用翻譯'],['b','只會一點點'],['c','聽得懂一點，不太會打']]}],
+   g:function(v){return {a:["Sorry, my English isn't great. I use a translator, so please be patient with me.","抱歉，我英文不太好，我有用翻譯，請多包涵。"],
+    b:["Sorry, I only speak a little English. Please use simple words.","抱歉，我只會一點英文，請用簡單的字。"],
+    c:["I can understand some English, but I'm slow at typing. Sorry!","我看得懂一些英文，但打字很慢，抱歉！"]}[v.lv]}},
+  {t:'報名隊伍、團隊',f:[{k:'c',l:'職業',o:CLASS},{k:'r',l:'位置',o:ROLE},{k:'d',l:'想打的副本',i:'MC'}],
+   g:function(v,z){return ["Hi! Level 60 "+v.c+" "+v.r+" here. Do you have room for me in your "+(v.d||'raid')+" group?","嗨！我是 60 級"+z.c+z.r+"，你們的 "+(v.d||'團')+" 還有位置嗎？"]}},
+  {t:'申請公會',f:[{k:'c',l:'職業',o:CLASS},{k:'g',l:'想找',o:[['raid','打團'],['level up together','一起練功'],['PvP','PvP'],['play casually','輕鬆玩']]},{k:'t',l:'上線時段',o:[['evenings','晚上'],['weekends','週末'],['mornings (server time)','伺服器時間早上']]}],
+   g:function(v,z){return ["Hi! I'm a "+v.c+" from Taiwan, looking for a friendly guild to "+v.g+". My English is basic, but I'm active on "+v.t+". Are you recruiting?","嗨！我是台灣的"+z.c+"，想找友善的公會一起"+z.g+"。我英文普通，但"+z.t+"常上線。你們有在招人嗎？"]}},
+  {t:'晚到、早退、暫離',f:[{k:'s',l:'狀況',o:[['late','會晚到'],['leave','等一下要離開'],['brb','暫離一下'],['dc','剛剛斷線']]},{k:'m',l:'幾分鐘',o:['5','10','15','30']}],
+   g:function(v){return {late:["Sorry, I'll be about "+v.m+" min late.","抱歉，我會晚大約 "+v.m+" 分鐘。"],
+    leave:["Heads up, I need to leave in "+v.m+" min.","先說一下，我 "+v.m+" 分鐘後要離開。"],
+    brb:["brb "+v.m+" min, sorry!","暫離 "+v.m+" 分鐘，抱歉！"],
+    dc:["Sorry, I disconnected. I'm back now.","抱歉剛剛斷線，我回來了。"]}[v.s]}},
+  {t:'買賣交易',f:[{k:'s',l:'要做什麼',o:[['wts','我要賣'],['wtb','我要買'],['offer','殺價'],['trade','請對方先放東西']]},{k:'i',l:'物品（英文名）',i:'Arcanite Bar'},{k:'p',l:'價格（金）',i:'50'}],
+   g:function(v){var i=v.i||'item',p=v.p||'?';return {wts:["WTS ["+i+"] "+p+"g, whisper me!","賣「"+i+"」"+p+" 金，有興趣密我！"],
+    wtb:["WTB ["+i+"], paying "+p+"g. Whisper me!","收「"+i+"」，出 "+p+" 金，密我！"],
+    offer:["Would you take "+p+"g for it?",p+" 金可以賣我嗎？"],
+    trade:["Please put the item in the trade window first, thanks!","請先把東西放進交易視窗，謝謝！"]}[v.s]}},
+  {t:'開團招募',f:[{k:'d',l:'副本',i:'MC'},{k:'n',l:'缺什麼',i:'1 tank, 2 healers'},{k:'r',l:'分裝',o:[['MS>OS +1','MS>OS +1'],['SR (1 item)','許願 1 件'],['SR (2 items)','許願 2 件'],['open roll','公開骰']]},{k:'t',l:'開打時間',i:'8pm ST'}],
+   g:function(v){return ["LFM "+(v.d||'raid')+", need "+(v.n||'all')+". Loot: "+v.r+". Starting "+(v.t||'soon')+". /w me with your class and role!","招 "+(v.d||'團')+"，缺 "+(v.n||'各位置')+"。分裝："+v.r+"。"+(v.t||'很快')+" 開打。密我職業和位置！"]}},
+  {t:'回報 GM',f:[{k:'s',l:'狀況',o:[['stuck','角色卡住'],['scam','被詐騙'],['bot','看到外掛'],['harass','被騷擾']]},{k:'w',l:'地點或對方名字',i:''}],
+   g:function(v){var w=v.w||'(name/place)';return {stuck:["Hi GM, my character is stuck at "+w+" and I can't move. Could you please help? Thank you!","GM 你好，我的角色卡在 "+w+" 動不了，可以幫忙嗎？謝謝！"],
+    scam:["Hi GM, I think I was scammed by "+w+" in a trade. Could you please look into it? Thank you.","GM 你好，我交易時好像被 "+w+" 詐騙了，可以幫忙查嗎？謝謝。"],
+    bot:["Hi GM, the player "+w+" seems to be botting. Please check. Thanks!","GM 你好，玩家 "+w+" 看起來在用外掛，請查看，謝謝！"],
+    harass:["Hi GM, the player "+w+" keeps harassing me in whispers. Please help. Thank you.","GM 你好，玩家 "+w+" 一直密語騷擾我，請幫忙處理，謝謝。"]}[v.s]}},
+  {t:'道謝、道歉',f:[{k:'s',l:'要說',o:[['ty','謝謝隊伍'],['sorry','我死了、我的錯'],['inv','謝謝你邀我'],['bye','我要下線了']]}],
+   g:function(v){return {ty:["Thanks for the group, everyone! gg","謝謝大家，打得好！"],
+    sorry:["Sorry, my bad. I'll be more careful.","抱歉是我的錯，我會小心一點。"],
+    inv:["Thanks for the invite!","謝謝你邀我！"],
+    bye:["I have to go now. Thanks, see you next time!","我要先下線了，謝謝，下次見！"]}[v.s]}}
+ ];
+ var box=document.getElementById('tpls');
+ T.forEach(function(tp){
+  var el=document.createElement('div');el.className='tpl';
+  var h='<h3>'+esc(tp.t)+'</h3><div class="fields">';
+  tp.f.forEach(function(f){
+   h+='<label>'+esc(f.l);
+   if(f.o)h+='<select data-k="'+f.k+'">'+opt(f.o).map(function(o){return '<option value="'+esc(o[0])+'">'+esc(o[1])+'</option>'}).join('')+'</select>';
+   else h+='<input data-k="'+f.k+'" value="'+esc(f.i||'')+'" placeholder="'+esc(f.i||'選填')+'">';
+   h+='</label>';
+  });
+  h+='</div><div class="out"></div><p class="mean"></p><button class="copy" type="button">複製英文</button>';
+  el.innerHTML=h;box.appendChild(el);
+  var out=el.querySelector('.out'),mean=el.querySelector('.mean'),btn=el.querySelector('.copy');
+  function upd(){
+   var v={},z={};
+   [].forEach.call(el.querySelectorAll('[data-k]'),function(x){v[x.dataset.k]=x.value.trim();z[x.dataset.k]=x.tagName=='SELECT'?x.options[x.selectedIndex].text:x.value.trim()});
+   var r=tp.g(v,z);out.textContent=r[0];mean.textContent=r[1];btn.textContent='複製英文';btn.classList.remove('ok');
+  }
+  el.addEventListener('input',upd);el.addEventListener('change',upd);upd();
+  btn.onclick=function(){
+   var t=out.textContent;
+   function ok(){btn.textContent='已複製 ✓';btn.classList.add('ok')}
+   function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}document.body.removeChild(a)}
+   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb();
+  };
+ });
+})();
+</script>
+</body>
+</html>
