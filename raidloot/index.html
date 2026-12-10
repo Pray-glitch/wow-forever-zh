@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>團本掉落中文版｜WoW Forever</title>
+<style>
+:root{--bg:#0d0b0a;--panel:#17130f;--line:#3a2e20;--gold:#e8c26b;--gold2:#b8913f;--text:#ece3d2;--dim:#a8998a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) radial-gradient(ellipse at top,#2a1d10 0,#0d0b0a 60%) fixed;color:var(--text);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.55}
+a{color:var(--gold)}
+.wrap{max-width:1100px;margin:0 auto;padding:14px 14px 60px}
+.nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin-bottom:6px}
+.nav a{text-decoration:none;color:var(--dim)}.nav a:hover{color:var(--gold)}
+h1{color:var(--gold);margin:6px 0 2px;font-size:26px}
+h2{color:var(--gold);font-size:20px;margin:26px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
+h3{color:#f0d79a;font-size:16px;margin:16px 0 6px}
+.dim{color:var(--dim);font-size:13px}
+.note{background:#17130f;border-left:3px solid var(--gold2);padding:8px 12px;border-radius:4px;color:var(--dim);font-size:13.5px;margin:10px 0}
+.row1{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.lab{color:var(--dim);font-size:13px;min-width:34px}
+.chip{border:1px solid var(--line);background:#1f1913;color:var(--dim);border-radius:999px;padding:4px 12px;font-size:14px;cursor:pointer;user-select:none;white-space:nowrap}
+.chip.on{border-color:var(--gold2);color:var(--gold);background:#2b2014}
+input[type=search]{flex:1;min-width:200px;background:#0b0907;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:7px 10px;font-size:15px}
+.cnt{color:var(--dim);font-size:13px;margin:6px 0}
+.it{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:6px 0}
+.ih{display:flex;gap:10px;align-items:center;padding:6px 10px;cursor:pointer}
+.ih img{width:30px;height:30px;border-radius:5px;border:1px solid #555;flex:none}
+.ih .nm{font-weight:700;font-size:15px}
+.ih .sub{color:var(--dim);font-size:12.5px}
+.ih .mid{flex:1;min-width:0}
+.ih .ch{color:var(--dim);font-size:12.5px;white-space:nowrap}
+.tmp{font-size:11px;color:#c9a46a;border:1px solid #6b5430;border-radius:4px;padding:0 4px;margin-left:6px;font-weight:400;vertical-align:1px}
+.q2{color:#1eff00}.q3{color:#0070dd}.q4{color:#a335ee}.q5{color:#ff8000}
+.tipbox{padding:2px 10px 10px 50px}
+.whtip{display:block;max-width:372px}
+.whtip .tt{background:#070c21;border:1px solid #a5a5a5;border-radius:5px;padding:8px 11px;font-size:14px;line-height:1.55;color:#fff}
+.whtip table{width:100%;border-collapse:collapse;margin:0;font-size:14px}
+.whtip td,.whtip th{border:0;padding:0;background:none;font-weight:400;color:inherit;vertical-align:top;text-align:left}
+.whtip th{text-align:right;white-space:nowrap;padding-left:12px}
+.whtip a{text-decoration:none}.whtip a:hover{text-decoration:underline}
+.whtip b{font-size:16px}
+.whtip .q{color:#ffd100}.whtip .q0{color:#9d9d9d}.whtip .q1{color:#fff}.whtip .q2{color:#1eff00}.whtip .q3{color:#0070dd}.whtip .q4{color:#a335ee}.whtip .q5{color:#ff8000}
+.whtip .q8{color:#ffff98}.whtip .indent{padding-left:10px}
+.whtip .gap{height:8px}
+.whtip .whtt-droppedby,.whtip .whtt-dropchance{display:none}
+.whtip .moneygold::after{content:"金 ";color:#ffd100}.whtip .moneysilver::after{content:"銀 ";color:#c7c7cf}.whtip .moneycopper::after{content:"銅";color:#eda55f}
+.c-Warrior{color:#c79c6e}.c-Paladin{color:#f58cba}.c-Hunter{color:#abd473}.c-Rogue{color:#fff569}.c-Priest{color:#fff}.c-Shaman{color:#0070de}.c-Mage{color:#69ccf0}.c-Warlock{color:#9482c9}.c-Druid{color:#ff7d0a}
+.empty{color:var(--dim);padding:20px 0}
+</style></head><body><div class="wrap">
+<div class="nav"><a href="../index.html">📖 攻略網</a><a href="../ah/index.html">💰 拍賣場</a><a href="../dc/index.html">💬 DC 重點</a><a href="../podcast/index.html">🎙️ 官方 Podcast</a></div>
+<h1>⚔️ 團本掉落中文版</h1>
+<div class="dim" id="upd"></div>
+<div class="note">海加爾峰（20 人）、古墓深淵（10 人）、奧妮克希亞的巢穴（40 人）的掉落，資料來自 Wowhead 永恆版，每 6 小時自動更新。暴雪把團本裝備藏起來，要有人撿到才知道數值和哪隻王掉，所以「還沒確認」的會慢慢補上。名字後面標<span class="tmp">暫譯</span>的是 Wowhead 還沒有台服譯名、我們先翻的，以遊戲裡為準。點一下物品看說明。</div>
+<div class="row1"><input type="search" id="q" placeholder="搜尋名稱或效果，例如：格擋、法術傷害、命中、Bulwark"></div>
+<div class="row1" id="fr"><span class="lab">團本</span></div>
+<div class="row1" id="fc"><span class="lab">職業</span></div>
+<div class="row1" id="fs"><span class="lab">部位</span></div>
+<div class="row1"><span class="chip" id="all">全部展開說明</span></div>
+<div class="cnt" id="cnt"></div>
+<div id="list"></div>
+</div>
+<script src="data.js"></script>
+<script>
+const RL = window.RL || {items: [], bosses: {}, order: []};
+const RAIDS = [['', '全部'], ['hs', '海加爾峰（20人）'], ['bd', '古墓深淵（10人）'], ['ony', '奧妮克希亞（40人）'], ['?', '還沒確認']];
+const RAIDNAME = {hs: '海加爾峰（20 人）', bd: '古墓深淵（10 人）', ony: '奧妮克希亞的巢穴（40 人）', '': '還沒確認是哪個團本'};
+const CLS = [['Warrior','戰士'],['Paladin','聖騎士'],['Hunter','獵人'],['Rogue','盜賊'],['Priest','牧師'],['Shaman','薩滿'],['Mage','法師'],['Warlock','術士'],['Druid','德魯伊']];
+const CLSZ = Object.fromEntries(CLS);
+const SLOTS = [['', '全部'], ['Head','頭'], ['Neck','頸'], ['Shoulder','肩'], ['Back','披風'], ['Chest','胸'], ['Wrist','手腕'], ['Hands','手'], ['Waist','腰'], ['Legs','腿'], ['Feet','腳'], ['Finger','戒指'], ['Trinket','飾品'], ['W','武器'], ['O','副手／盾'], ['R','遠程／聖物'], ['T','套裝兌換物']];
+const SLOTZ = {Head:'頭部',Neck:'頸部',Shoulder:'肩部',Back:'背部',Chest:'胸部',Wrist:'手腕',Hands:'手',Waist:'腰部',Legs:'腿部',Feet:'腳','Finger':'手指',Trinket:'飾品','One-Hand':'單手','Two-Hand':'雙手','Main Hand':'主手','Off Hand':'副手','Held In Off-hand':'副手物品',Ranged:'遠程',Thrown:'投擲',Relic:'聖物'};
+const TYZ = {Cloth:'布甲',Leather:'皮甲',Mail:'鎖甲',Plate:'板甲',Shield:'盾牌',Sword:'劍',Axe:'斧',Mace:'錘',Dagger:'匕首','Fist Weapon':'拳套',Polearm:'長柄武器',Staff:'法杖',Bow:'弓',Gun:'槍',Crossbow:'弩',Thrown:'投擲武器',Wand:'魔杖',Libram:'聖契',Idol:'塑像',Totem:'圖騰'};
+const ARMOR = {Warrior:'Plate',Paladin:'Plate',Hunter:'Mail',Shaman:'Mail',Rogue:'Leather',Druid:'Leather',Priest:'Cloth',Mage:'Cloth',Warlock:'Cloth'};
+const W1 = {Sword:'Warrior Paladin Hunter Rogue Mage Warlock',Axe:'Warrior Paladin Hunter Shaman',Mace:'Warrior Paladin Rogue Priest Shaman Druid',Dagger:'Warrior Hunter Rogue Priest Shaman Mage Warlock Druid','Fist Weapon':'Warrior Hunter Rogue Shaman Druid',Bow:'Warrior Hunter Rogue',Gun:'Warrior Hunter Rogue',Crossbow:'Warrior Hunter Rogue',Thrown:'Warrior Hunter Rogue',Wand:'Priest Mage Warlock',Shield:'Warrior Paladin Shaman',Libram:'Paladin',Idol:'Druid',Totem:'Shaman',Polearm:'Warrior Paladin Hunter',Staff:'Warrior Hunter Priest Shaman Mage Warlock Druid'};
+const W2 = {Sword:'Warrior Paladin Hunter',Axe:'Warrior Paladin Hunter Shaman',Mace:'Warrior Paladin Shaman Druid'};
+const st = {r: '', c: '', s: '', q: '', open: {}, all: false};
+try { const v = JSON.parse(localStorage.getItem('rl_f') || '{}'); if (v.c) st.c = v.c; } catch (e) {}
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain = h => String(h || '').replace(/<[^>]+>/g, ' ');
+function token(it) { return /^Corrupted /.test(it.en) || (!it.s && !it.ty && !it.set); }
+function usable(it, c) {
+  if (!c) return true;
+  if (it.c && it.c.length) return it.c.indexOf(c) >= 0;
+  const ty = it.ty || '', sl = it.s || '';
+  if (ARMOR[c] && ['Cloth','Leather','Mail','Plate'].indexOf(ty) >= 0) return ARMOR[c] === ty;
+  if (sl === 'Held In Off-hand') return 'Paladin Priest Shaman Mage Warlock Druid'.indexOf(c) >= 0;
+  const t = (sl === 'Two-Hand' && W2[ty]) ? W2[ty] : W1[ty];
+  if (t) return t.split(' ').indexOf(c) >= 0;
+  return true;
+}
+function slotOk(it, s) {
+  if (!s) return true;
+  const sl = it.s || '';
+  if (s === 'T') return token(it);
+  if (s === 'W') return ['One-Hand','Two-Hand','Main Hand'].indexOf(sl) >= 0;
+  if (s === 'O') return ['Off Hand','Held In Off-hand'].indexOf(sl) >= 0;
+  if (s === 'R') return ['Ranged','Thrown','Relic'].indexOf(sl) >= 0;
+  return sl === s && !token(it);
+}
+function chips(id, arr, key) {
+  const el = document.getElementById(id);
+  el.innerHTML = '<span class="lab">' + el.querySelector('.lab').textContent + '</span>' + arr.map(([k, z]) => '<span class="chip' + (st[key] === k ? ' on' : '') + (key === 'c' && k ? ' c-' + k : '') + '" data-k="' + esc(k) + '">' + esc(z) + '</span>').join('');
+  el.querySelectorAll('.chip').forEach(x => x.onclick = () => { st[key] = x.dataset.k; if (key === 'c') { try { localStorage.setItem('rl_f', JSON.stringify({c: st.c})); } catch (e) {} } draw(); });
+}
+function tipName(it) { return (it.h || '').replace(/(<b><a[^>]*>)\s*\[[^\]]*\]\s*(<\/a><\/b>)/, (m, a, b) => a + esc(it.zh || it.en) + b); }
+function row(it) {
+  const sub = [SLOTZ[it.s] || '', TYZ[it.ty] || '', it.c && it.c.length ? it.c.map(c => '<span class="c-' + c + '">' + (CLSZ[c] || c) + '</span>').join('、') : ''].filter(Boolean).join(' · ');
+  const nm = '<span class="nm q' + it.q + '">' + esc(it.zh || it.en) + '</span>' + (it.t ? '<span class="tmp">暫譯</span>' : '') + (it.zh && it.zh !== it.en ? ' <span class="dim">' + esc(it.en) + '</span>' : '');
+  const open = st.all || st.open[it.id];
+  return '<div class="it"><div class="ih" data-id="' + it.id + '"><img src="https://wow.zamimg.com/images/wow/icons/medium/' + esc(it.i) + '.jpg" alt="" loading="lazy"><div class="mid">' + nm + '<div class="sub">' + (sub || '&nbsp;') + '</div></div>' + (it.ch ? '<div class="ch">掉落率 ' + esc(it.ch) + '%</div>' : '') + '</div>'
+    + (open ? '<div class="tipbox"><div class="whtip"><div class="tt">' + (tipName(it) || '<a class="q1" href="https://www.wowhead.com/forever/tw/item=' + it.id + '" target="_blank" rel="noopener">看 Wowhead</a>') + '</div></div></div>' : '') + '</div>';
+}
+function draw() {
+  chips('fr', RAIDS, 'r'); chips('fc', [['', '全部']].concat(CLS), 'c'); chips('fs', SLOTS, 's');
+  document.getElementById('all').classList.toggle('on', st.all);
+  const q = st.q.trim().toLowerCase();
+  const its = RL.items.filter(it => {
+    if (st.r === '?' ? it.r : (st.r && it.r !== st.r)) return false;
+    if (!usable(it, st.c) || !slotOk(it, st.s)) return false;
+    if (q && ((it.zh || '') + ' ' + it.en + ' ' + plain(it.h)).toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  });
+  document.getElementById('cnt').textContent = '共 ' + its.length + ' 件（全部 ' + RL.items.length + ' 件）';
+  let h = '';
+  const raids = ['hs', 'bd', 'ony', ''];
+  raids.forEach(r => {
+    const inR = its.filter(it => (it.r || '') === r);
+    if (!inR.length) return;
+    h += '<h2>' + esc(RAIDNAME[r]) + '</h2>';
+    const bosses = RL.order.filter(b => inR.some(it => it.b === b));
+    bosses.forEach(b => { const L = inR.filter(it => it.b === b); h += '<h3>' + esc(RL.bosses[b] || b) + (RL.bosses[b] && RL.bosses[b] !== b ? ' <span class="dim">' + esc(b) + '</span>' : '') + '（' + L.length + '）</h3>' + L.map(row).join(''); });
+    const rest = inR.filter(it => !it.b);
+    if (rest.length) h += (r ? '<h3>還沒確認哪隻王掉（' + rest.length + '）</h3>' : '') + rest.map(row).join('');
+  });
+  document.getElementById('list').innerHTML = h || '<div class="empty">沒有符合的物品，換個條件試試。</div>';
+  document.querySelectorAll('.ih').forEach(x => x.onclick = () => { const id = x.dataset.id; st.open[id] = !st.open[id]; draw(); });
+}
+document.getElementById('q').oninput = e => { st.q = e.target.value; draw(); };
+document.getElementById('all').onclick = () => { st.all = !st.all; if (!st.all) st.open = {}; draw(); };
+document.getElementById('upd').textContent = '更新於 ' + (window.RL_UPDATED || '') + '（台灣時間）';
+draw();
+</script></body></html>
