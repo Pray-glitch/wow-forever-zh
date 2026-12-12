@@ -74,6 +74,7 @@ h1{color:var(--gold);margin:4px 0 0;font-size:24px}
 .tip .whtt-extra,.tip .whtt-sellprice{color:var(--dim)}
 h2.sec{color:var(--gold);font-size:19px;margin:22px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
 .tw{overflow-x:auto;margin:8px 0}.cons{min-width:640px;background:var(--panel);border:1px solid var(--line);border-radius:8px}.cons td{vertical-align:top}.cons td:first-child{white-space:nowrap}
+.quick{border:1px solid var(--gold);background:#2b2014;border-radius:10px;padding:10px 14px;margin-bottom:10px}.quick ol{margin:6px 0 6px 22px;padding:0;font-size:16px;font-weight:700}.quick .comp{font-size:13.5px}#quicktab{min-width:760px}
 .rolebar{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.rb{padding:5px 12px;border:1px solid var(--line);border-radius:16px;cursor:pointer;background:var(--panel);font-weight:700}.rb.on{background:#2b2014;border-color:var(--gold);color:var(--gold)}
 #constab{min-width:860px}#constab td{font-size:13.5px}#constab td:nth-child(5),#constab td:nth-child(6),#constab td:nth-child(7),#constab td:nth-child(4){white-space:nowrap}.ty td:first-child{color:#e8c26b}.tr{opacity:.7}
 .rules{font-size:14px;padding-left:20px}.rules li{margin:4px 0}
@@ -109,6 +110,10 @@ summary{cursor:pointer;color:var(--gold);font-weight:700}
 <table class="plan" id="plan"></table>
 <div class="dim">時間是用熱修前的擊殺時間，加每王容許滅 1～3 次、清小怪和跑屍估的<span class="guess">【推測】</span>。滅 3 次還沒過就先停下來檢討跑位。</div>
 </details>
+<h2 class="sec">⚡ 十秒版攻略＋建議坦補</h2>
+<div class="key"><b>今晚 20 人建議：2 坦＋5 補＋13 輸出</b>，另外要有 1 個能臨時坦的輸出（迷時軍團用）<span class="guess">【推測】</span>。補師裡至少 2 個能驅疾病（牧師、聖騎、薩滿）、2 個能驅魔法（牧師、聖騎）；輸出裡至少 2 個能解詛咒（法師、德魯伊）、1 個獵人。打加拉利斯、卡瑟瑞斯補不起來就請一個混合職業輸出切去補，變 6 補。</div>
+<div class="tw"><table class="plan cons" id="quicktab"></table></div>
+<div class="dim">十秒版是開打前在語音念的三句話，整理自 B 站音灬涼的 13 王影片（講得最完整的一支）和英文攻略；點王的名字可以看完整版。坦補數是我依各王機制估的，官方和影片都沒有給固定數字；灰色的是今晚不打的王。</div>
 <h2 class="sec">🧪 消耗品清單</h2>
 <div class="dim">這個本官方沒要求抗性裝，抗性靠藥水和光環就好。每人基本：合劑 1 瓶、對應藥劑、食物、武器油或磨刀石、治療藥水 5 瓶以上、健康石。中文名以遊戲內為準。</div>
 <div class="dim">價格是美服聯盟拍賣場 <b>12/12 18:32</b> 的最低價（<a href="../ah/index.html">拍賣場頁</a>有即時價）。「每小時」＝單價 ×（60 ÷ 持續分鐘）。🟢 必買＝便宜又有感；🟡 有錢再加；🔴 不划算。</div>
@@ -358,6 +363,25 @@ const CONS={
 ['r','極效法爆藥水','法術傷害 +47，只有 30 秒',0,1.77,6,'太短'],
 ['r','自然迅捷精煉藥劑','耐力 +30、加速 +2%',120,30.00,2,'比超級能量貴，效果比較小']]
 };
+
+// 十秒版（整理自 B 站音灬涼的 13 王影片＋英文攻略）與建議坦補數（20 人團）
+const Q={
+'Bandalar':[['被點名跑出去 10 碼','樹人拉到王身上一起砍','王正面不站人'],2,5,'副坦專接樹人'],
+'Ancient of Decay':[['疾病馬上驅','王讀爆炸近戰退開','王腳下出蘑菇就換下一個光柱'],2,5,'驅疾病的補師（牧、騎、薩）至少 2 個'],
+'Time-Lost Battalion':[['每組打掉 40% 就換下一組','全程散開','精靈龍開盾全力打盾'],3,5,'第三個坦可以是能坦的輸出（熊德、狂暴戰換盾）'],
+'Sylvestris Dusksong':[['散開','箭雨馬上出','詛咒 10 秒內解掉'],2,4,'最好打的一隻，可少一補多一輸出'],
+'Old Gloomlurker':[['坦先下水','小怪出來報位置、拉離王再殺','主坦被擊飛副坦馬上嘲諷'],2,5,'坦背靠樹根就不會被擊飛'],
+'Gharalis the Abyssal':[['慘叫和全團暈之前補滿','中綠霧去水裡洗','酸池、冒泡的水不要站'],2,6,'全團治療壓力最大，補師開最多'],
+'Kathris the Haunted':[['小靈魂全團轉火，不能走到王身上','詛咒要解','暗影彈兩坦交換'],2,6,'坦補要防恐懼；被點的人喝暗影防護'],
+'Anara Chillwind':[['被點印記跑到場邊再驅','黑洞不要碰','奇點讀條往外跑'],2,6,'全本最難'],
+'Elder Minderel':[['補師補熊','兩坦各拉一隻騎兵先殺','暮光炮馬上跑開'],3,6,'第三坦拉步兵和熊'],
+'Tracker Stillwind':[['王正面不站人','白色陷阱避開','王拉到老鷹旁邊，背後不要對懸崖'],2,5,''],
+'Council of Thorns':[['骷髏主打，拉到樓梯上','左右兩隻各一坦拉開','中間那隻和小樹人不打，獵人風箏'],3,6,'影片說至少三個坦，另加一個獵人風箏'],
+'Nythus the Dreambound':[['兩坦各站左右牆角，大團站中間','被捆的人 20 秒內救出來','王發綠光開爆發'],2,6,'全程自然傷害，補師要控藍'],
+'The Wild King':[['蜘蛛：解毒、救繭','烏鴉：遠程殺小精靈','龍：散開；最後 40% 一口氣打死'],2,6,'8 分鐘長戰，回魔用品加倍']
+};
+function quick(b){const q=Q[b.k];if(!q)return '';return '<div class="quick"><b>⚡ 十秒版</b><ol>'+q[0].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><div class="comp">建議 <b>'+q[1]+' 坦 '+q[2]+' 補 '+(20-q[1]-q[2])+' 輸出</b><span class="guess">【推測】</span>'+(q[3]?'　'+esc(q[3]):'')+'</div></div>'}
+function drawQuick(){$('#quicktab').innerHTML='<tr><th>王</th><th>十秒版</th><th>坦／補</th><th>備註</th></tr>'+B.map((b,i)=>{const q=Q[b.k];return '<tr'+(i>6?' class="tr"':'')+' onclick="sel('+i+');scrollTo({top:0,behavior:\'smooth\'})" style="cursor:pointer"><td><b>'+(i+1)+' '+esc(b.zh)+'</b></td><td>'+q[0].map(esc).join('；')+'</td><td style="white-space:nowrap">'+q[1]+' 坦 '+q[2]+' 補</td><td class="dim">'+esc(q[3])+'</td></tr>'}).join('')}
 let crole=Object.keys(CONS)[0];
 function drawCons(){
   $('#rolebar').innerHTML=Object.keys(CONS).map(r=>'<span class="rb '+(r===crole?'on':'')+'" onclick="crole=\''+r+'\';drawCons()">'+r+'</span>').join('');
@@ -412,7 +436,7 @@ function vids(b){
   return h;
 }
 function guide(b){
-  return '<div class="key"><b>重點：</b>'+esc(b.key)+'</div><div class="say"><b>🎙️ 語音念這段：</b>「'+esc(b.say)+'」</div><ul class="mech">'+b.mech.map(m=>'<li><b>'+esc(m[0])+'：</b>'+esc(m[1])+'</li>').join('')+'</ul><div class="pot">🧪 '+esc(b.pot)+'</div>';
+  return quick(b)+'<div class="key"><b>重點：</b>'+esc(b.key)+'</div><div class="say"><b>🎙️ 語音念這段：</b>「'+esc(b.say)+'」</div><ul class="mech">'+b.mech.map(m=>'<li><b>'+esc(m[0])+'：</b>'+esc(m[1])+'</li>').join('')+'</ul><div class="pot">🧪 '+esc(b.pot)+'</div>';
 }
 function draw(){
   const b=B[cur];
@@ -433,6 +457,6 @@ $('#plan').innerHTML='<tr><th>時段</th><th>實際時間</th><th>做什麼</th>
 ['2:20～2:45','22:50～23:15','北邊：加拉利斯','先採 4 顆珍珠叫王；打完鬼會逃去下一個場地'],
 ['2:45～3:00','23:15～23:30','北邊：試卡瑟瑞斯 2～3 把','時間到就收，下次再來']
 ].map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('');
-drawMap();drawList();sel(0);drawCons();
+drawMap();drawList();sel(0);drawCons();drawQuick();
 </script>
 </body></html>
