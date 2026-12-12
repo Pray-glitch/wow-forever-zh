@@ -161,6 +161,7 @@ const B=[
 {k:'Ancient of Decay',zh:'腐朽古樹',en:'Ancient of Decay',wing:'東・Verdant Labyrinth',wc:'var(--e)',pos:[57,26],time:'0:30～0:55',wipe:'82%',kill:'3:43',guilds:344,nerf:'王血 -20%、真菌侵染 -20%',pic:'n9LejAhpqog',
  key:'中疾病不要原地驅！先跑到場邊的「驅散點」再驅；地上蘑菇不能踩；王前面不站人。',
  mech:[['Mycosis（黴菌症）','王對幾個人上疾病，每秒約 412 自然，不驅幾秒就死。但是驅散時會在那個人腳下長出一朵毒蘑菇，所以不能在人群裡驅。中了馬上跑到團長標的「驅散點」（場邊空地），到了再驅。'],
+ ['WCL 榜一怎麼做（實際看 log）','腐朽古樹傷害榜第一那場（2 分 52 秒擊殺）：黴菌症上了 49 次、驅了 42 次，其中 27 次是同一個補師驅的；每次疾病平均只掛 1.6 秒就被驅掉。所以前段團是「一個人專門驅、而且驅很快」，不是不驅。他們能秒驅是因為人本來就散在外圈、而且 3 分鐘就打完，蘑菇來不及鋪滿【推測】。我們打得久，蘑菇會越積越多，所以近戰一定要先跑出近戰區再驅；遠程、補師開場就站外圈散開，中了可以直接驅。'],
  ['誰來驅','安排 1 個補師專門站在驅散點旁邊驅（牧師、聖騎、薩滿；德魯伊不能驅疾病），其他補師不要亂驅人群裡的人。每次被驅都會疊自然易傷，所以不要搶驅、重複驅。'],
  ['毒蘑菇','踩到就爆炸、重新中疾病。蘑菇整場都在，越打越多，所以驅散點要固定在同一邊，把蘑菇集中丟在那裡。'],
  ['Spore Explosion','蘑菇會讀 5 秒然後炸旁邊的人。看到哪朵在讀條，離它遠一點。'],
@@ -401,7 +402,7 @@ const DIA={
  svg:()=>dCone(100,30)+dC(100,30,'boss','王',8)+dC(100,16,'tank','主坦')+dC(122,34,'tank','副坦')+dT(140,30,'樹人拉來王身上','add')+dC(88,46,'melee','近')+dC(96,49,'melee','近')+dC(104,49,'melee','近')+dC(112,46,'melee','近')
  +dA(84,46,48,46,'mark')+dA(116,46,152,46,'mark')+dA(100,54,100,72,'mark')+dZ(40,46,8,'mark','被點近戰往左')+dZ(160,46,8,'mark','被點近戰往右')+dT(128,66,'同邊第二個往後','mark')
  +dSpread(88,2,'rng','')+dC(55,116,'heal','補',4)+dC(100,116,'heal','補',4)+dC(145,116,'heal','補',4)+dT(100,84,'遠程／補師：每人隔 10 碼，被點不用動','rng')},
-'Ancient of Decay':{cap:'驅散點固定在團隊的同一側外面（例如都往右）。中疾病 → 跑到驅散點 → 指定補師才驅 → 蘑菇留在那裡 → 走回來，回來不要踩蘑菇。王讀腐化時，坦帶王往另一側乾淨的地方走，全團跟上，驅散點也換到新位置的外側。',
+'Ancient of Decay':{cap:'近戰中疾病一定要先跑出來再驅；遠程、補師如果本來就散在外圈，中了可以直接驅（WCL 榜一就是指定一個補師秒驅）。驅散點固定在團隊的同一側外面（例如都往右）。中疾病 → 跑到驅散點 → 指定補師才驅 → 蘑菇留在那裡 → 走回來，回來不要踩蘑菇。王讀腐化時，坦帶王往另一側乾淨的地方走，全團跟上，驅散點也換到新位置的外側。',
  svg:()=>dCone(70,34)+dC(70,34,'boss','王',8)+dC(70,20,'tank','主坦')+dC(52,38,'tank','副坦')+dC(62,52,'melee','近')+dC(70,54,'melee','近')+dC(78,52,'melee','近')
  +dC(50,74,'rng','遠',4)+dC(64,78,'rng','遠',4)+dC(78,78,'rng','遠',4)+dC(92,74,'rng','遠',4)+dC(58,92,'heal','補',4)+dC(84,92,'heal','補',4)+dT(70,104,'大團：站一起，不在這裡驅')
  +dZ(160,60,14,'mark','驅散點（場邊）')+dC(138,76,'heal','驅',4.5)+dT(138,86,'指定補師','heal')+dA(96,70,146,62,'mark')+dT(120,58,'中疾病跑過去','mark')
@@ -430,6 +431,9 @@ const DIA={
 function diagram(b){const d=DIA[b.k];if(!d)return '';
  const mk=['mark','ok','bad'].map(c=>'<marker id="ah-'+c+'" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0 L5 2.5 L0 5 Z" fill="'+DC[c]+'"/></marker>').join('');
  return '<div class="dia"><b>📍 站位／跑位示意圖</b><svg viewBox="0 0 200 122" xmlns="http://www.w3.org/2000/svg"><defs>'+mk+'</defs><rect width="200" height="122" rx="4" fill="#15120e"/>'+d.svg()+'</svg><div class="lg"><i style="background:#e5484d"></i>王 <i style="background:#4aa3ff"></i>坦 <i style="background:#f0a040"></i>近戰 <i style="background:#b98cff"></i>遠程 <i style="background:#4cd787"></i>補師 <i style="background:#ffd76a"></i>跑位</div><div class="cap">'+esc(d.cap)+'</div><div class="dim">示意圖，位置不是實際比例；王面向哪邊以主坦拉的方向為準。</div></div>'}
+
+const WCL={'Bandalar':3337,'Old Gloomlurker':3338,'Time-Lost Battalion':3339,'Sylvestris Dusksong':3340,'Anara Chillwind':3341,'Elder Minderel':3342,'Tracker Stillwind':3343,'Ancient of Decay':3344,'Gharalis the Abyssal':3345,'Kathris the Haunted':3346,'Council of Thorns':3347,'Nythus the Dreambound':3348,'The Wild King':3349};
+function wcl(b){const id=WCL[b.k];return id?'<div class="dim" style="margin:-4px 0 10px">▶ 想看真實跑位：<a target="_blank" rel="noopener" href="https://forever.warcraftlogs.com/zone/rankings/latest?boss='+id+'">WCL 這隻王的排行榜</a> → 點任一場紀錄 → 右上「重播 Replay」，有時間軸可以拖，看得到每個人實際站哪、怎麼跑。</div>':''}
 function quick(b){const q=Q[b.k];if(!q)return '';return '<div class="quick"><b>⚡ 十秒版</b><ol>'+q[0].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><div class="comp">建議 <b>'+q[1]+' 坦 '+q[2]+' 補 '+(20-q[1]-q[2])+' 輸出</b><span class="guess">【推測】</span>'+(q[3]?'　'+esc(q[3]):'')+'</div></div>'}
 function drawQuick(){$('#quicktab').innerHTML='<tr><th>王</th><th>十秒版</th><th>坦／補</th><th>備註</th></tr>'+B.map((b,i)=>{const q=Q[b.k];return '<tr'+(i>6?' class="tr"':'')+' onclick="sel('+i+');scrollTo({top:0,behavior:\'smooth\'})" style="cursor:pointer"><td><b>'+(i+1)+' '+esc(b.zh)+'</b></td><td>'+q[0].map(esc).join('；')+'</td><td style="white-space:nowrap">'+q[1]+' 坦 '+q[2]+' 補</td><td class="dim">'+esc(q[3])+'</td></tr>'}).join('')}
 let crole=Object.keys(CONS)[0];
@@ -486,7 +490,7 @@ function vids(b){
   return h;
 }
 function guide(b){
-  return quick(b)+diagram(b)+'<div class="key"><b>重點：</b>'+esc(b.key)+'</div><div class="say"><b>🎙️ 語音念這段：</b>「'+esc(b.say)+'」</div><ul class="mech">'+b.mech.map(m=>'<li><b>'+esc(m[0])+'：</b>'+esc(m[1])+'</li>').join('')+'</ul><div class="pot">🧪 '+esc(b.pot)+'</div>';
+  return quick(b)+diagram(b)+wcl(b)+'<div class="key"><b>重點：</b>'+esc(b.key)+'</div><div class="say"><b>🎙️ 語音念這段：</b>「'+esc(b.say)+'」</div><ul class="mech">'+b.mech.map(m=>'<li><b>'+esc(m[0])+'：</b>'+esc(m[1])+'</li>').join('')+'</ul><div class="pot">🧪 '+esc(b.pot)+'</div>';
 }
 function draw(){
   const b=B[cur];
