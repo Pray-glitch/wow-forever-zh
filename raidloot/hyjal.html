@@ -28,6 +28,7 @@ h1{color:var(--gold);margin:4px 0 0;font-size:24px}
 .node.try .pic{border-style:dashed}
 .pin{position:absolute;transform:translate(-50%,-50%);font-size:clamp(10px,1.4vw,12px);color:#fff;background:#000a;border:1px solid var(--line);border-radius:4px;padding:0 5px;white-space:nowrap}
 .wingtag{position:absolute;transform:translate(-50%,-50%);font-size:clamp(10px,1.5vw,13px);font-weight:700;padding:0 6px;border-radius:10px;background:#000a;white-space:nowrap}
+.mapwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}.swipe{display:none;text-align:center}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--dim);margin-bottom:10px}
 .legend b{color:var(--text)}
 /* 冒險指南 */
@@ -75,16 +76,17 @@ h1{color:var(--gold);margin:4px 0 0;font-size:24px}
 .plan td,.plan th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}.plan th{color:var(--dim);font-weight:400}
 details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:12px}
 summary{cursor:pointer;color:var(--gold);font-weight:700}
-@media(max-width:760px){.dj{grid-template-columns:1fr}.list{display:flex;overflow-x:auto;gap:4px}.bi{flex:none;flex-direction:column;width:76px;text-align:center;gap:2px}.bi .sub{display:none}.bi .nm{font-size:11.5px}}
+@media(max-width:760px){.mapbox{min-width:720px}.swipe{display:block}.node .pic{width:46px;height:46px}.node .lbl{font-size:11.5px}.node .tm{font-size:10px}.pin,.wingtag{font-size:11px}.dj{grid-template-columns:1fr}.list{display:flex;overflow-x:auto;gap:4px}.bi{flex:none;flex-direction:column;width:76px;text-align:center;gap:2px}.bi .sub{display:none}.bi .nm{font-size:11.5px}}
 </style></head><body><div class="wrap">
 <div class="nav"><a href="index.html">⚔️ 團本掉落</a><a href="talk.html">📣 玩家討論</a><a href="../index.html">📖 攻略網</a><a href="../ah/index.html">💰 拍賣場</a><a href="../dc/index.html">💬 DC 重點</a></div>
 <h1>🗺️ 海加爾山 20 人團路線圖</h1>
-<div class="dim">12/12 開團用・三小時規劃：穩拿 6 王，剩時間試第 7 王。點地圖上的頭像或下面的清單看攻略、掉落、影片。</div>
+<div class="dim">12/12 開團用・三小時規劃：先東邊再北邊，穩拿 6 王，剩時間試第 7 王。全 13 王都在圖上，8～13 今晚不打（灰色），先放簡版攻略。點地圖上的頭像或下面的清單看攻略、掉落、影片。</div>
 
-<div class="mapbox" id="map">
+<div class="mapwrap"><div class="mapbox" id="map">
   <img class="map" src="https://www.warcrafttavern.com/wp-content/uploads/2026/12/hyjal-summit-satellite-map-wow-forever-1024x732.webp" referrerpolicy="no-referrer" alt="海加爾山團本衛星地圖" onerror="this.style.display='none'">
   <svg viewBox="0 0 100 71.5" preserveAspectRatio="none" id="routes"></svg>
-</div>
+</div></div>
+<div class="dim swipe">← 左右滑動看整張地圖 →</div>
 <div class="legend">
   <span><b style="color:#ffd76a">┅┅</b> 今晚路線</span>
   <span><b style="color:#9aa7b5">┅┅</b> 今晚跳過</span>
@@ -130,32 +132,7 @@ const B=[
  say:'被點名的跑出去 10 碼，炸完再回來。樹人副坦拉到王身上，近戰打樹人，遠程打王。王前面不要站人。被定身的，補師先驅被點名的。',
  pot:'主要傷害：自然。主坦、近戰可帶強效自然防護藥水；被點名跑位比藥水重要。',
  vids:[['FVbTh6gDH3s','Bandalar 攻略（有分段時間軸）','英文攻略'],['vuK7mLmojIU','首夜擊殺：GingiTV 團','實戰 3:50'],['Ows11jFolbU','How to Kill Bandalar','hoaxTV 4:07']]},
-{k:'Old Gloomlurker',zh:'老陰潛者',en:'Old Gloomlurker',wing:'北・Undergrove',wc:'var(--n)',pos:[37,9],time:'0:30～0:55',wipe:'69%',kill:'2:48',guilds:511,nerf:'小怪血 -25%、淒厲哀嚎 -10%',pic:'-Pp-q9v8fBA',
- key:'霧裡找小怪，拉離王再殺；兩坦輪流。',
- mech:[['進場','王在湖裡，坦先下水才出現，開打後離開水會重置。'],
- ['Beseech the Mists','3 秒施法，在隨機位置召一隻 Mist-Forgotten Horror（熱修後約 56,000 血）。牠活著就每 2 秒打全團約 328 自然，熱修前占總傷害 55%、死最多人。'],
- ['Renewing Fog','小怪靠近王每秒回 10% 血，所以一定要拉離王再殺。'],
- ['Gruesome Wail','30 碼內全團約 1,874 物理，每場約 5 次。遠程站 30 碼外。'],
- ['Mournful Blow','擊退主坦並清空仇恨，副坦站旁邊立刻嘲諷接手。B 站影片的做法：坦背靠樹根卡住，就不會被擊飛。'],
- ['霧','30 碼外看不到小怪。獵人可以用追蹤在小地圖上看，看到的人立刻在語音報位置、打標記。']],
- say:'坦先下水，大家再跟。小怪出來第一時間報位置，近戰拉遠一點打，不要在王旁邊打。主坦被擊飛，副坦馬上嘲諷。遠程站 30 碼外。',
- pot:'主要傷害：自然（小怪引導）。強效自然防護藥水可用；重點是快殺小怪。',
- vids:[['GSNi4Gu1QDg','Old Gloomlurker 攻略','英文攻略'],['-Pp-q9v8fBA','首夜擊殺：GingiTV 團','實戰 4:34'],['Y_5HjtZclKA','前三王攻略（Bandalar／Gloomlurker／Gharalis）','18:07']]},
-{k:'Gharalis the Abyssal',zh:'深淵者加拉利斯',en:'Gharalis the Abyssal',wing:'北・Undergrove',wc:'var(--n)',pos:[43.5,15],time:'0:55～1:20',wipe:'72%',kill:'2:54',guilds:314,nerf:'沸騰尖嘯首擊 -10%、流血 -20%',pic:'uR1QkPrzsNo',
- key:'慘叫前補滿血；身上有綠霧去水裡洗掉；八秒全團暈前補滿。',
- mech:[['Boiling Scream','2 秒施法，60 碼內全團約 1,125～1,375 物理，再流血 30 秒。占總傷害一半以上，補師的大技能都留給它。'],
- ['Piercing Wail','全團暈 8 秒，補師也暈。暈之前一定要把大家補滿。'],
- ['Reeking Miasma','減速 30%，持續打自己和身邊的人。中了離人群，去水裡洗掉。'],
- ['Rotting Spit','落點約 1,562 暗影，留酸池 40 秒。大家散開，馬上出酸池。'],
- ['Boiling Water','站在滾水裡每半秒約 3,093 物理，看到冒泡立刻離開。'],
- ['Vicious Bite','坦約 9,841 物理加流血 20 秒，中了換坦或開減傷。'],
- ['Unstable Possession','王傷害 +5%、受傷 +20%，是輸出開爆發的時機。'],
- ['P2：鬼魂 Kathris 出場（B 站影片確認）','龍打死後身體裡會跑出一隻鬼（就是 Kathris），這階段牠沒什麼技能，打掉 40% 血就逃走，這隻王才算過。牠會跑到下一個場地變成第 7 隻王。前半場主要是坦克壓力，後半場是全團治療壓力。'],
- ['怎麼過去','打完老陰潛者後跳崖、跳水到這隻王的場地。']],
- say:'慘叫前補滿，全團暈之前補滿。中綠霧的離開人群去水裡洗。地上酸池和冒泡的水都不要站。王變紅的時候輸出全開。Kathris 出來副坦接。',
- pot:'主要傷害：物理（尖嘯流血）。帶治療藥水、健康石、繃帶。',
- vids:[['uR1QkPrzsNo','首夜擊殺：GingiTV 團','實戰 4:19'],['Y_5HjtZclKA','前三王攻略（含 Gharalis）','18:07']]},
-{k:'Ancient of Decay',zh:'腐朽古樹',en:'Ancient of Decay',wing:'東・Verdant Labyrinth',wc:'var(--e)',pos:[57,26],time:'1:30～1:55',wipe:'82%',kill:'3:43',guilds:344,nerf:'王血 -20%、真菌侵染 -20%',pic:'n9LejAhpqog',
+{k:'Ancient of Decay',zh:'腐朽古樹',en:'Ancient of Decay',wing:'東・Verdant Labyrinth',wc:'var(--e)',pos:[57,26],time:'0:30～0:55',wipe:'82%',kill:'3:43',guilds:344,nerf:'王血 -20%、真菌侵染 -20%',pic:'n9LejAhpqog',
  key:'疾病立刻驅；地上爆炸要閃；王前面不站人。',
  mech:[['Mycosis','會傳染的自然疾病，牧師、聖騎、薩滿能驅。占總傷害 45%、死最多人。中了先離人群。'],
  ['Spore Explosion','近戰範圍 5 秒施法的爆炸，熱修前快一半的滅團是它先炸死人。看到施法，近戰馬上退。'],
@@ -166,7 +143,7 @@ const B=[
  say:'疾病看到就驅，中了的人先離人群。王讀爆炸的時候近戰全部退開，等炸完再回來。王前面不要站人，吐息後坦克交換。',
  pot:'主要傷害：自然疾病。強效自然防護藥水；有自然抗性圖騰或野性印記更好。',
  vids:[['n9LejAhpqog','首夜擊殺：Naowh 團','實戰 4:20'],['l9XJNIU9eAU','增強薩視角擊殺','3:40']]},
-{k:'Time-Lost Battalion',zh:'迷時軍團',en:'Time-Lost Battalion',wing:'東・Verdant Labyrinth',wc:'var(--e)',pos:[68,32],time:'1:55～2:25',wipe:'75%',kill:'5:43',guilds:173,nerf:'混亂攻擊、相位撕裂各 -10%',pic:'iXeeyC_istI',
+{k:'Time-Lost Battalion',zh:'迷時軍團',en:'Time-Lost Battalion',wing:'東・Verdant Labyrinth',wc:'var(--e)',pos:[68,32],time:'0:55～1:25',wipe:'75%',kill:'5:43',guilds:173,nerf:'混亂攻擊、相位撕裂各 -10%',pic:'iXeeyC_istI',
  key:'車輪戰：每組打掉 40% 就換下一組；全團一直散開；精靈龍開盾馬上轉火打盾。',
  mech:[['車輪戰（B 站影片確認）','王是輪流上場的：先是惡魔獵手 Vaelorian，之後暗夜精靈小隊（1 騎兵＋2 工兵）、石頭巨人 Basaltus、樹人小怪、精靈龍 Astraea 陸續上。任何一組被打掉 40% 血就下場、換下一組上。第一輪每組打掉 40%，第二輪再依序上場把剩下的打完。'],
  ['惡魔獵手','獻祭光環加燃燒地板（綠火），不要站他屁股後面。變身後會隨機點人丟火球，大家小範圍散開。'],
@@ -180,7 +157,7 @@ const B=[
  say:'全程散開，不要兩個人站一起。石頭巨人正前方不要站，讀雪崩的時候補滿。精靈龍開盾全力打盾，遠程離她遠一點。中惡魔火的人跑開等驅散。',
  pot:'主要傷害：奧術、混沌、物理。治療藥水為主；強效奧術防護藥水給常被打的人。這隻本來就打 5 分半以上，別急。',
  vids:[['iXeeyC_istI','首夜擊殺：Savix 團','實戰 7:05']]},
-{k:'Sylvestris Dusksong',zh:'席維絲崔絲‧暮歌',en:'Sylvestris Dusksong',wing:'東・Verdant Labyrinth',wc:'var(--e)',pos:[86,27],time:'2:25～2:45',wipe:'53%',kill:'4:54',guilds:125,nerf:'無',pic:'gD6K7Fdx82o',
+{k:'Sylvestris Dusksong',zh:'席維絲崔絲‧暮歌',en:'Sylvestris Dusksong',wing:'東・Verdant Labyrinth',wc:'var(--e)',pos:[86,27],time:'1:25～1:45',wipe:'53%',kill:'4:54',guilds:125,nerf:'無',pic:'gD6K7Fdx82o',
  key:'全本最好打。弓手騎在 Stormwraith 身上，兩個共用血條；散開、出箭雨、解詛咒。',
  mech:[['Elune\'s Grace','其中一隻減傷 99%，看到就換打另一隻。'],
  ['Ricochet','彈跳最多 20 人，每人約 1,874，占傷害 20%。所以要散開。'],
@@ -192,6 +169,32 @@ const B=[
  say:'全團散開。箭雨馬上出。法師、德魯伊專心解詛咒，10 秒內要解掉。誰身上有月神恩典就換打另一隻。坦克看到蓄力射擊開減傷。',
  pot:'主要傷害：自然閃電、暗影詛咒。治療藥水；詛咒來不及解時喝強效暗影防護藥水。',
  vids:[['gD6K7Fdx82o','首夜擊殺：Naowh 團','實戰 4:56']]},
+{k:'Old Gloomlurker',zh:'老陰潛者',en:'Old Gloomlurker',wing:'北・Undergrove',wc:'var(--n)',pos:[37,9],time:'1:55～2:20',wipe:'69%',kill:'2:48',guilds:511,nerf:'小怪血 -25%、淒厲哀嚎 -10%',pic:'-Pp-q9v8fBA',
+ key:'霧裡找小怪，拉離王再殺；兩坦輪流。',
+ mech:[['進場','王在湖裡，坦先下水才出現，開打後離開水會重置。'],
+ ['Beseech the Mists','3 秒施法，在隨機位置召一隻 Mist-Forgotten Horror（熱修後約 56,000 血）。牠活著就每 2 秒打全團約 328 自然，熱修前占總傷害 55%、死最多人。'],
+ ['Renewing Fog','小怪靠近王每秒回 10% 血，所以一定要拉離王再殺。'],
+ ['Gruesome Wail','30 碼內全團約 1,874 物理，每場約 5 次。遠程站 30 碼外。'],
+ ['Mournful Blow','擊退主坦並清空仇恨，副坦站旁邊立刻嘲諷接手。B 站影片的做法：坦背靠樹根卡住，就不會被擊飛。'],
+ ['霧','30 碼外看不到小怪。獵人可以用追蹤在小地圖上看，看到的人立刻在語音報位置、打標記。']],
+ say:'坦先下水，大家再跟。小怪出來第一時間報位置，近戰拉遠一點打，不要在王旁邊打。主坦被擊飛，副坦馬上嘲諷。遠程站 30 碼外。',
+ pot:'主要傷害：自然（小怪引導）。強效自然防護藥水可用；重點是快殺小怪。',
+ vids:[['GSNi4Gu1QDg','Old Gloomlurker 攻略','英文攻略'],['-Pp-q9v8fBA','首夜擊殺：GingiTV 團','實戰 4:34'],['Y_5HjtZclKA','前三王攻略（Bandalar／Gloomlurker／Gharalis）','18:07']]},
+{k:'Gharalis the Abyssal',zh:'深淵者加拉利斯',en:'Gharalis the Abyssal',wing:'北・Undergrove',wc:'var(--n)',pos:[43.5,15],time:'2:20～2:45',wipe:'72%',kill:'2:54',guilds:314,nerf:'沸騰尖嘯首擊 -10%、流血 -20%',pic:'uR1QkPrzsNo',
+ key:'慘叫前補滿血；身上有綠霧去水裡洗掉；八秒全團暈前補滿。',
+ mech:[['Boiling Scream','2 秒施法，60 碼內全團約 1,125～1,375 物理，再流血 30 秒。占總傷害一半以上，補師的大技能都留給它。'],
+ ['Piercing Wail','全團暈 8 秒，補師也暈。暈之前一定要把大家補滿。'],
+ ['Reeking Miasma','減速 30%，持續打自己和身邊的人。中了離人群，去水裡洗掉。'],
+ ['Rotting Spit','落點約 1,562 暗影，留酸池 40 秒。大家散開，馬上出酸池。'],
+ ['Boiling Water','站在滾水裡每半秒約 3,093 物理，看到冒泡立刻離開。'],
+ ['Vicious Bite','坦約 9,841 物理加流血 20 秒，中了換坦或開減傷。'],
+ ['Unstable Possession','王傷害 +5%、受傷 +20%，是輸出開爆發的時機。'],
+ ['P2：鬼魂 Kathris 出場（B 站影片確認）','龍打死後身體裡會跑出一隻鬼（就是 Kathris），這階段牠沒什麼技能，打掉 40% 血就逃走，這隻王才算過。牠會跑到下一個場地變成第 7 隻王。前半場主要是坦克壓力，後半場是全團治療壓力。'],
+ ['叫王（NGA）','要先採 4 顆珍珠放到 4 個位置才能把王叫出來。'],
+ ['怎麼過去','打完老陰潛者後跳崖、跳水到這隻王的場地。']],
+ say:'慘叫前補滿，全團暈之前補滿。中綠霧的離開人群去水裡洗。地上酸池和冒泡的水都不要站。王變紅的時候輸出全開。Kathris 出來副坦接。',
+ pot:'主要傷害：物理（尖嘯流血）。帶治療藥水、健康石、繃帶。',
+ vids:[['uR1QkPrzsNo','首夜擊殺：GingiTV 團','實戰 4:19'],['Y_5HjtZclKA','前三王攻略（含 Gharalis）','18:07']]},
 {k:'Kathris the Haunted',zh:'魂縈的卡瑟瑞斯',en:'Kathris the Haunted',wing:'北・Undergrove',wc:'var(--n)',pos:[53,8],time:'2:45～3:00',wipe:'87%',kill:'3:42',guilds:167,nerf:'無（熱修沒削）',pic:'wkiOBBLtROo',cls:'try',tonight:'剩時間再試 2～3 把',
  key:'小靈魂不能讓它走到王身上；打斷尖嘯；解詛咒；防恐懼。',
  mech:[['Fragmented Soul','中 Soul Rip 的人 5 秒後掉 15% 血、暈 2 秒，分出一隻小靈魂。每隻走到 Kathris 身上都給全團上 Malady（5 秒每秒約 625 暗影）。熱修前死在 Malady 的人遠遠最多。近戰和遠程都要盯小靈魂。'],
@@ -203,6 +206,7 @@ const B=[
  ['Tortured Mind','12 秒詛咒，法師、德魯伊解。'],
  ['Aura of Fear','50 碼恐懼 3 秒。坦補要有防恐懼：牧師恐懼結界、戰士狂暴之怒，有薩滿就放戰慄圖騰。'],
  ['小靈魂處理（B 站影片）','王滿能量時點半團的人，每人身上分出一隻鬼。王走到場中間時，全團到場邊小範圍集合放鬼；獵人放冰霜陷阱減速，輸出全部轉火。漏一半的鬼基本就滅團。'],
+ ['三個放怪點（NGA）','場上先標三個點。40%→30% 點 5 人出 5 隻小怪，被點的人去第一個點分散站，全團 AOE 掉；30%→20% 出 8 隻，去第二個點；20%→10% 出 10 隻，去第三個點。被點的人吃暗影防護藥水。詛咒一定要解，不解會被心控。NGA 那篇說這隻是流程王，王血沒有輸出壓力。'],
  ['節奏','小靈魂一波比一波多，有來源建議第三波前殺掉王。熱修前滅團時王常剩約 16%，最後要拚輸出。']],
  say:'小靈魂出來全部人轉火，絕對不能走到王身上。王讀尖嘯能斷就斷，讀的時候不要施法。詛咒法師、德魯伊解。暗影彈坦克交換。最後 20% 全開爆發。',
  pot:'幾乎全暗影。強效暗影防護藥水全員、聖騎開暗影抗性光環、牧師暗影防護；坦補要防恐懼。',
@@ -215,14 +219,67 @@ const B=[
  ['地形','王背後的坡可以擋視線。熱修前滅團時王常剩約 65%。']],
  say:'（今晚不打）被點印記的跑到場邊等驅散，不要碰黑洞。星落看地上提示閃開。奇點讀條就往外跑。',
  pot:'主要傷害：奧術、暗影。下次來帶強效奧術、暗影防護藥水。',
- vids:[['5Lo0zdtTr8Q','How to Kill Anara：滅 27 次後過','hoaxTV 4:03'],['rVPAKdfnIIU','首夜擊殺：GingiTV 團','實戰 4:06']]}
+ vids:[['5Lo0zdtTr8Q','How to Kill Anara：滅 27 次後過','hoaxTV 4:03'],['rVPAKdfnIIU','首夜擊殺：GingiTV 團','實戰 4:06']]},
+{k:'Elder Minderel',zh:'長者敏德瑞爾',en:'Elder Minderel',wing:'南・Southern Peaks',wc:'var(--s)',pos:[7,58],time:'今晚不打',wipe:'83%',kill:'6:08',guilds:61,nerf:'王和 Ala\'ro 血 -10%、月火術 -10%',pic:'qFDftGMv_8A',cls:'skip',tav:false,tonight:'今晚不打（要先過安娜拉）',
+ key:'補師把熊補起來才會進 P2；騎兵最優先殺；暮光炮立刻躲開。',
+ mech:[['P1 打不到王','王本體打了沒用，他在控制一隻熊。補師去補那隻熊。'],
+ ['第一波：兩個騎兵','一左一右，兩個坦各拉一隻，全團集火。騎兵會點名一個人、在他附近放一大片暮光炮，會秒人，看到立刻離開範圍。'],
+ ['第二波：兩個步兵和一隻熊','副坦拉住，不是重點。'],
+ ['兩個法師','場地左下角、右下角碎冰旁有兩個法師讀條，會阻止補師補熊。遠程轉火殺掉，補師才能繼續補。'],
+ ['P2','熊血補到一定量（影片先說 80%、又說好像 50%，不確定）後王本體下場。正面旋風和龍捲風躲開。小怪還會出，獵人放減速陷阱或坦拉住。熊會週期性把王冰住，抓那段時間輸出。'],
+ ['優先順序','騎兵 ＞ 王 ＞ 步兵。王死了小怪就消失。']],
+ say:'（今晚不打）補師補熊。兩個坦各拉一隻騎兵，全團先殺騎兵。暮光炮點到誰，附近的人馬上跑開。遠程殺角落兩個法師。王下場後躲正面旋風。',
+ pot:'以上打法整理自 B 站影片（音灬涼），只有一份來源，細節以現場為準。',
+ vids:[['qFDftGMv_8A','首夜擊殺：GingiTV 團','實戰 7:45']]},
+{k:'Tracker Stillwind',zh:'追蹤者靜風',en:'Tracker Stillwind',wing:'南・Southern Peaks',wc:'var(--s)',pos:[20,64],time:'今晚不打',wipe:'84%',kill:'3:57',guilds:40,nerf:'無',pic:'YjE8fFRr7s4',cls:'skip',tav:false,tonight:'今晚不打（南路最後一隻）',
+ key:'雪山頂的獵人王，帶一隻老鷹。坦把王拉到老鷹旁邊打，才不會被扇下懸崖。',
+ mech:[['來源說明','B 站影片把這段標成「8 號 安娜拉寒風」，但內容是獵人王，跟安娜拉的技能對不上，我判斷講的是這隻【推測】。'],
+ ['寒風','山頂有場地 AOE，補師持續刷血。'],
+ ['正面亂射','王正面扇形的震盪波式亂射，輸出不要站正面。'],
+ ['冰霜陷阱','王在腳下放白色陷阱，看到就拉開。'],
+ ['老鷹','寵物老鷹在場邊扇翅膀，把全團擊飛。坦把王拉到老鷹附近打，避免被扇下懸崖摔死。']],
+ say:'（今晚不打）王正面不要站。地上白色陷阱避開。坦把王拉到老鷹旁邊，大家背後不要對著懸崖。',
+ pot:'只有 B 站影片一份來源，而且影片名字標錯，打之前再找一份攻略確認。',
+ vids:[['YjE8fFRr7s4','首夜擊殺：GingiTV 團','實戰 5:02']]},
+{k:'Council of Thorns',zh:'棘刺議會',en:'Council of Thorns',wing:'最後三王・Rootspire',wc:'#e8c26b',pos:[79,45],time:'今晚不打',wipe:'91%',kill:'4:50',guilds:15,nerf:'無',pic:'lhdXJECPwfc',cls:'skip',tav:false,tonight:'今晚不打（九王全清才開）',
+ key:'四隻德魯伊共用血量。主打會走動的那隻；中間召樹人的那隻不打，風箏。至少三個坦。',
+ mech:[['四隻怎麼分','會來回走動的那隻標骷髏，是主目標，主坦拉到樓梯上，越遠越好。左右兩個跪著的，各一個坦分別拉到左邊、右邊，牠們的技能只是打人掉血。中間站著施法的那隻（影片標藍方塊）另外處理。'],
+ ['藍方塊不要打','牠會一直召小樹人，數量多到 A 不完，仇恨也很亂。影片說 Echo 的做法是不打牠、也不打牠的小怪，讓一個坦或獵人用減速陷阱拉著牠和小怪繞圈風箏。'],
+ ['共用血量','四隻共用血量，所以打三目標就好，不要打四目標。'],
+ ['其他技能（英文攻略）','颶風馬上出；昏睡蟲群是毒，快解；治療之潮要打斷；開樹皮術時換目標。']],
+ say:'（今晚不打）骷髏是主目標，拉到樓梯上打。左右兩隻各一個坦拉開。中間那隻和小樹人不要打，獵人風箏。',
+ pot:'最後三王是大量自然傷害：帶強效自然防護藥水、自然抗性，補師回魔用品加倍。',
+ vids:[['lhdXJECPwfc','首夜擊殺：Naowh 團','實戰 5:57']]},
+{k:'Nythus the Dreambound',zh:'縛夢者奈瑟斯',en:'Nythus the Dreambound',wing:'最後三王・Rootspire',wc:'#e8c26b',pos:[93,46],time:'今晚不打',wipe:'76%',kill:'5:07',guilds:12,nerf:'無',pic:'cSLtlLSzKek',cls:'skip',tav:false,tonight:'今晚不打',
+ key:'被捆住的 5 個人 20 秒內要救出來；王發綠光時全開爆發。',
+ mech:[['站位','主坦在最左邊牆角，副坦在最右邊牆角，大團站中間，不要站在坦的身後。'],
+ ['綠色閃電鏈','打全團，大家稍微散開。'],
+ ['正面震盪波','打坦的吐息，坦附近不要站人。'],
+ ['捆人','點 5 個人捆住（多半是近戰和補師），每人身上有 20 秒讀條。全團立刻轉火救人，20 秒內沒救出來就死。'],
+ ['綠光階段（Dreamless Waking）','王身體發綠光時受到的傷害加倍，爆發全留這時候。結束後王暈一下，接著又捆 5 個人。'],
+ ['全程傷害','每 2 秒全團自然傷害，要自然抗性，補師要控藍。']],
+ say:'（今晚不打）坦在兩邊牆角，大團站中間。有人被捆住全部轉火救人。王發綠光開爆發。',
+ pot:'強效自然防護藥水、自然抗性；補師回魔用品加倍。',
+ vids:[['cSLtlLSzKek','首夜擊殺：Naowh 團','實戰 6:58']]},
+{k:'The Wild King',zh:'狂野之王',en:'The Wild King',wing:'最後三王・Rootspire',wc:'#e8c26b',pos:[87,60],time:'今晚不打',wipe:'90%',kill:'8:16',guilds:9,nerf:'夢隕 -10%、修正有時不放技能的 bug',pic:'BxL1lmmMdKc',cls:'skip',tav:false,tonight:'今晚不打（尾王）',
+ key:'會變身的尾王，約 8 分鐘長戰。蜘蛛形態解毒、救繭；烏鴉形態遠程殺小精靈；最後 40% 要一口氣打死。',
+ mech:[['起手','閃電鏈，主要打坦。'],
+ ['蜘蛛形態','點 2～3 個人中毒，要解毒。接著把 4～5 個人包進繭裡，輸出立刻轉火救人，救慢了會被秒。'],
+ ['烏鴉形態','近戰打王，遠程轉火小精靈；沒有小精靈就全打王。'],
+ ['龍形態','隨機點人衝鋒，會暈到一大片人，小範圍散開。結束後回到前面的形態循環。'],
+ ['50% 以下','場上開始出小精靈，遠程轉火殺掉，不要被追到。'],
+ ['最後 40%','最後一次變身，要直接打死。三種技能都會出：上毒、小精靈追人、腳下出水。出水時坦帶王沿場邊繞，規律地放水。影片作者說最後階段可能不只這些。'],
+ ['Dreamfall（英文攻略）','占總傷害近七成，要自然抗性。水池會補王，要離開。']],
+ say:'（今晚不打）蜘蛛形態解毒、救繭裡的人。烏鴉形態遠程殺小精靈。龍形態散開。最後 40% 全開，坦帶王繞場邊放水。',
+ pot:'強效自然防護藥水、自然抗性；補師回魔用品加倍。',
+ vids:[['BxL1lmmMdKc','Numen 團首殺狂野之王','實戰 9:23']]}
 ];
 const ALL=[['4BrHsKipUDY','全 13 王攻略（10 分鐘）','Ctrl Alt Flex'],['9zCQEi4jHkg','前 6 王・防騎視角','SubtleFW 31:08'],['itCVJvogAM0','海加爾山初見導覽','Shindigg 53:01']];
-const BILI={'Bandalar':9,'Ancient of Decay':44,'Time-Lost Battalion':115,'Anara Chillwind':303,'Old Gloomlurker':431,'Gharalis the Abyssal':472,'Kathris the Haunted':529,'Sylvestris Dusksong':880};
-const BILINOTE={'Anara Chillwind':'影片裡這段標成「4 號 希爾維斯翠斯」，名字標錯了，內容是安娜拉','Sylvestris Dusksong':'影片裡這段標成「10 號 追蹤者勁風」，名字標錯了，內容是暮歌'};
+const BILI={'Elder Minderel':674,'Tracker Stillwind':600,'Council of Thorns':989,'Nythus the Dreambound':1201,'The Wild King':1318,'Bandalar':9,'Ancient of Decay':44,'Time-Lost Battalion':115,'Anara Chillwind':303,'Old Gloomlurker':431,'Gharalis the Abyssal':472,'Kathris the Haunted':529,'Sylvestris Dusksong':880};
+const BILINOTE={'Tracker Stillwind':'影片裡這段標成「8 號 安娜拉寒風」，我判斷內容是這隻【推測】','Anara Chillwind':'影片裡這段標成「4 號 希爾維斯翠斯」，名字標錯了，內容是安娜拉','Sylvestris Dusksong':'影片裡這段標成「10 號 追蹤者勁風」，名字標錯了，內容是暮歌'};
 const NGA='https://ngabbs.com/read.php?tid=48077110';
-const PINS=[[4,29,'入口（西側）'],[93,48,'最後三王']];
-const WINGS=[[44,4,'北・Undergrove','var(--n)'],[72,22,'東・Verdant Labyrinth','var(--e)'],[13,57,'南・Southern Peaks','var(--s)']];
+const PINS=[[4,29,'入口（西側）']];
+const WINGS=[[44,4,'北・Undergrove','var(--n)'],[72,22,'東・Verdant Labyrinth','var(--e)'],[12,69,'南・Southern Peaks','var(--s)'],[90,36,'最後三王・Rootspire','#e8c26b']];
 let cur=0,tab='guide',playing=null;
 const $=s=>document.querySelector(s);
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
@@ -230,9 +287,9 @@ function drawMap(){
   const m=$('#map');
   // 路線：入口→1→2→3→（回 1）→4→5→6→7；1→8 跳過
   const P=i=>B[i].pos.join(' ');
-  const main='M4 29 L'+P(0)+' L'+P(1)+' L'+P(2)+' L'+P(0)+' L'+P(3)+' L'+P(4)+' L'+P(5);
-  const tryk='M'+P(2)+' L'+P(6);
-  const skip='M'+P(0)+' L'+P(7);
+  const main='M4 29 L'+P(0)+' L'+P(1)+' L'+P(2)+' L'+P(3)+' L'+P(0)+' L'+P(4)+' L'+P(5);
+  const tryk='M'+P(5)+' L'+P(6);
+  const skip='M'+P(0)+' L'+P(7)+' L'+P(8)+' L'+P(9)+' M'+P(0)+' L'+P(10)+' L'+P(11)+' L'+P(12);
   $('#routes').innerHTML='<path class="route" d="'+main+'"/><path class="route" style="opacity:.7" d="'+tryk+'"/><path class="route skip" d="'+skip+'"/>';
   const y=v=>v/71.5*100;
   PINS.forEach(p=>{const d=document.createElement('div');d.className='pin';d.style.left=p[0]+'%';d.style.top=y(p[1])+'%';d.textContent=p[2];m.appendChild(d)});
@@ -263,7 +320,7 @@ function vids(b){
   h+='<div class="dim" style="margin-top:12px">整個團本的影片</div><div class="vid">'+ALL.map(card).join('')+'</div>';
   if(BILI[b.k]!=null){const t=BILI[b.k];h+='<div class="ext">📺 <b>中文影片（B 站・音灬涼，全 13 王）</b>：<a href="https://www.bilibili.com/video/BV1CpCjzCEg9?t='+t+'" target="_blank" rel="noopener">從 '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0')+' 開始看這隻王</a>'+(BILINOTE[b.k]?'（'+BILINOTE[b.k]+'）':'')+'</div>'}
   h+='<div class="ext">📝 NGA 中文攻略：<a href="'+NGA+'" target="_blank" rel="noopener">無限海加爾山 1～5 號 BOSS 詳細攻略</a>（簡體，NGA 要先點「可點此連結」才看得到）</div>';
-  h+='<div class="ext">📖 英文圖文攻略：<a href="https://www.warcrafttavern.com/forever/guides/'+b.en.split(',')[0].toLowerCase().replace(/[^a-z]+/g,'-').replace(/-$/,'')+'/" target="_blank" rel="noopener">Warcraft Tavern・'+esc(b.en.split(',')[0])+'</a></div>';
+  if(b.tav!==false)h+='<div class="ext">📖 英文圖文攻略：<a href="https://www.warcrafttavern.com/forever/guides/'+b.en.split(',')[0].toLowerCase().replace(/[^a-z]+/g,'-').replace(/-$/,'')+'/" target="_blank" rel="noopener">Warcraft Tavern・'+esc(b.en.split(',')[0])+'</a></div>';
   return h;
 }
 function guide(b){
@@ -279,14 +336,14 @@ function draw(){
 }
 $('#plan').innerHTML='<tr><th>時段</th><th>實際時間</th><th>做什麼</th><th>備註</th></tr>'+[
 ['0:00～0:10','20:30～20:40','集合、分坦補、上合劑和食物、進本','遲到的人直接在本裡補 buff'],
-['0:10～0:30','20:40～21:00','清到 Bandalar 並擊殺','滅 3 次還沒過，先停下來檢討跑位'],
-['0:30～0:55','21:00～21:25','北邊：老陰潛者','坦一定要先下水再開'],
-['0:55～1:20','21:25～21:50','北邊：加拉利斯','打完先不打 Kathris'],
-['1:20～1:30','21:50～22:00','休息 5 分鐘、補消耗品、走去東邊',''],
-['1:30～1:55','22:00～22:25','東邊：腐朽古樹',''],
-['1:55～2:25','22:25～22:55','東邊：迷時軍團','這隻本來就打 5 分半以上，別急'],
-['2:25～2:45','22:55～23:15','東邊：暮歌','全本滅團率最低的一隻'],
-['2:45～3:00','23:15～23:30','回北邊試 Kathris 2～3 把','時間到就收，下次再來']
+['0:10～0:30','20:40～21:00','清到班達拉並擊殺','滅 3 次還沒過，先停下來檢討跑位'],
+['0:30～0:55','21:00～21:25','東邊：腐朽古樹','團長先標 5 個換位點'],
+['0:55～1:25','21:25～21:55','東邊：迷時軍團','車輪戰，本來就打 5 分半以上，別急'],
+['1:25～1:45','21:55～22:15','東邊：暮歌','全本滅團率最低的一隻'],
+['1:45～1:55','22:15～22:25','休息 5 分鐘、補消耗品、走去北邊',''],
+['1:55～2:20','22:25～22:50','北邊：老陰潛者','坦一定要先下水再開'],
+['2:20～2:45','22:50～23:15','北邊：加拉利斯','先採 4 顆珍珠叫王；打完鬼會逃去下一個場地'],
+['2:45～3:00','23:15～23:30','北邊：試卡瑟瑞斯 2～3 把','時間到就收，下次再來']
 ].map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('');
 drawMap();drawList();sel(0);
 </script>
