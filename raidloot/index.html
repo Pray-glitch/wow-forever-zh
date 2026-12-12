@@ -50,7 +50,8 @@ input[type=search]{flex:1;min-width:200px;background:#0b0907;border:1px solid va
 <div class="nav"><a href="../index.html">📖 攻略網</a><a href="../ah/index.html">💰 拍賣場</a><a href="../dc/index.html">💬 DC 重點</a><a href="../podcast/index.html">🎙️ 官方 Podcast</a><a href="../tools/index.html">🧰 翻譯工具</a></div>
 <h1>⚔️ 團本掉落中文版</h1>
 <div class="dim" id="upd"></div>
-<div class="note">海加爾峰（20 人）、地深獸穴（10 人）、奧妮克希亞的巢穴（40 人）的掉落，資料來自 Wowhead 永恆版，每 6 小時自動更新。暴雪把團本裝備藏起來，要有人撿到才知道數值和哪隻王掉，所以「還沒確認」的會慢慢補上。名字後面標<span class="tmp">暫譯</span>的是 Wowhead 還沒有台服譯名、我們先翻的，以遊戲裡為準。點一下物品看說明。</div>
+<div class="note">海加爾山（20 人）、地深獸穴（10 人）、奧妮克希亞的巢穴（40 人）的掉落，資料來自 Wowhead 永恆版，每 6 小時自動更新。暴雪把團本裝備藏起來，要有人撿到才知道數值和哪隻王掉，所以「還沒確認」的會慢慢補上。名字後面標<span class="tmp">暫譯</span>的是 Wowhead 還沒有台服譯名、我們先翻的，以遊戲裡為準。點一下物品看說明。</div>
+<a class="talkbtn" href="hyjal.html">🗺️ 海加爾山 20 人團路線圖（點王頭像看攻略、掉落、影片）→</a>
 <a class="talkbtn" href="talk.html">📣 新團本玩家討論整理（NGA／美服論壇／Reddit）＋ 12/11 削弱內容 →</a>
 <div class="row1"><input type="search" id="q" placeholder="搜尋名稱或效果，例如：格擋、法術傷害、命中、Bulwark"></div>
 <div class="row1" id="fr"><span class="lab">團本</span></div>
@@ -63,8 +64,8 @@ input[type=search]{flex:1;min-width:200px;background:#0b0907;border:1px solid va
 <script src="data.js"></script>
 <script>
 const RL = window.RL || {items: [], bosses: {}, order: []};
-const RAIDS = [['', '全部'], ['hs', '海加爾峰（20人）'], ['bd', '地深獸穴（10人）'], ['ony', '奧妮克希亞（40人）'], ['?', '還沒確認']];
-const RAIDNAME = {hs: '海加爾峰（20 人）', bd: '地深獸穴（10 人）', ony: '奧妮克希亞的巢穴（40 人）', '': '還沒確認是哪個團本'};
+const RAIDS = [['', '全部'], ['hs', '海加爾山（20人）'], ['bd', '地深獸穴（10人）'], ['ony', '奧妮克希亞（40人）'], ['?', '還沒確認']];
+const RAIDNAME = {hs: '海加爾山（20 人）', bd: '地深獸穴（10 人）', ony: '奧妮克希亞的巢穴（40 人）', '': '還沒確認是哪個團本'};
 const CLS = [['Warrior','戰士'],['Paladin','聖騎士'],['Hunter','獵人'],['Rogue','盜賊'],['Priest','牧師'],['Shaman','薩滿'],['Mage','法師'],['Warlock','術士'],['Druid','德魯伊']];
 const CLSZ = Object.fromEntries(CLS);
 const SLOTS = [['', '全部'], ['Head','頭'], ['Neck','頸'], ['Shoulder','肩'], ['Back','披風'], ['Chest','胸'], ['Wrist','手腕'], ['Hands','手'], ['Waist','腰'], ['Legs','腿'], ['Feet','腳'], ['Finger','戒指'], ['Trinket','飾品'], ['W','武器'], ['O','副手／盾'], ['R','遠程／聖物'], ['T','套裝兌換物']];
