@@ -72,6 +72,11 @@ h1{color:var(--gold);margin:4px 0 0;font-size:24px}
 .tip{display:none;background:#0b0907;border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:2px 0 8px;font-size:13px}
 .tip table{width:100%;border-collapse:collapse}.tip th{text-align:right;font-weight:400}.tip a{text-decoration:none}
 .tip .whtt-extra,.tip .whtt-sellprice{color:var(--dim)}
+h2.sec{color:var(--gold);font-size:19px;margin:22px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.tw{overflow-x:auto;margin:8px 0}.cons{min-width:640px;background:var(--panel);border:1px solid var(--line);border-radius:8px}.cons td{vertical-align:top}.cons td:first-child{white-space:nowrap}
+.rolebar{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.rb{padding:5px 12px;border:1px solid var(--line);border-radius:16px;cursor:pointer;background:var(--panel);font-weight:700}.rb.on{background:#2b2014;border-color:var(--gold);color:var(--gold)}
+#constab{min-width:860px}#constab td{font-size:13.5px}#constab td:nth-child(5),#constab td:nth-child(6),#constab td:nth-child(7),#constab td:nth-child(4){white-space:nowrap}.ty td:first-child{color:#e8c26b}.tr{opacity:.7}
+.rules{font-size:14px;padding-left:20px}.rules li{margin:4px 0}
 .plan{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
 .plan td,.plan th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}.plan th{color:var(--dim);font-weight:400}
 details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:12px}
@@ -91,6 +96,7 @@ summary{cursor:pointer;color:var(--gold);font-weight:700}
   <span><b style="color:#ffd76a">┅┅</b> 今晚路線</span>
   <span><b style="color:#9aa7b5">┅┅</b> 今晚跳過</span>
   <span>虛線框＝剩時間再試</span>
+  <span>最後三王不是走路過去：三條路 9 隻全清後，回班達拉那裡，他腳下的圓圈會打開，從那裡進 Rootspire</span>
   <span>頭像位置是照方位大概放的<span class="guess">【推測】</span>，實際以遊戲內為準。地圖來源：Warcraft Tavern</span>
 </div>
 
@@ -103,17 +109,31 @@ summary{cursor:pointer;color:var(--gold);font-weight:700}
 <table class="plan" id="plan"></table>
 <div class="dim">時間是用熱修前的擊殺時間，加每王容許滅 1～3 次、清小怪和跑屍估的<span class="guess">【推測】</span>。滅 3 次還沒過就先停下來檢討跑位。</div>
 </details>
-<details><summary>消耗品與開打前檢查</summary>
-<ul>
-<li><b>每人基本</b>：合劑 1 瓶、對應藥劑、食物、武器油或磨刀石、治療藥水 5 瓶以上、健康石。</li>
-<li><b>坦</b>：泰坦精煉藥劑，強效防禦藥劑、貓鼬或巨人藥劑，耐力食物。</li>
-<li><b>補</b>：精煉智慧，強效牧師藥劑、法力回復藥劑，卓越法力之油，惡魔或黑暗符文。</li>
-<li><b>近戰</b>：貓鼬、巨人藥劑，力量或敏捷食物，元素磨刀石。</li>
-<li><b>法系</b>：超級能量精煉藥劑，強效秘法藥劑，卓越巫師之油。</li>
-<li>所有藥水共用 2 分鐘冷卻，抗性藥水和治療藥水同一場只能挑一個時機喝。世界 buff 進本會掉，不用拿。</li>
-<li><b>開打前檢查</b>：解詛咒（法師、德魯伊）、驅疾病（牧師、聖騎、薩滿）、驅魔法（牧師、聖騎）、打斷、防恐懼、第三個能坦的人。</li>
+<h2 class="sec">🧪 消耗品清單</h2>
+<div class="dim">這個本官方沒要求抗性裝，抗性靠藥水和光環就好。每人基本：合劑 1 瓶、對應藥劑、食物、武器油或磨刀石、治療藥水 5 瓶以上、健康石。中文名以遊戲內為準。</div>
+<div class="dim">價格是美服聯盟拍賣場 <b>12/12 18:32</b> 的最低價（<a href="../ah/index.html">拍賣場頁</a>有即時價）。「每小時」＝單價 ×（60 ÷ 持續分鐘）。🟢 必買＝便宜又有感；🟡 有錢再加；🔴 不划算。</div>
+<div class="rolebar" id="rolebar"></div>
+<div class="tw"><table class="plan cons" id="constab"></table></div>
+<div class="key" id="conssum"></div>
+<div class="dim">算法假設：藥劑之間可以全部疊加（永恆沒有戰鬥／守護藥劑的限制）、食物 buff 15 分鐘、三小時不滅團<span class="guess">【推測】</span>。藥劑死了會掉（合劑不會），滅團越多實際花越多。</div>
+<h2 class="sec">各王建議多帶的藥水</h2>
+<div class="tw"><table class="plan cons">
+<tr><th>今晚的王</th><th>主要傷害</th><th>建議多帶</th></tr>
+<tr><td>1 班達拉</td><td>自然</td><td>強效自然防護藥水（主坦、近戰）；被點名跑位比藥水重要</td></tr>
+<tr><td>2 腐朽古樹</td><td>自然疾病</td><td>強效自然防護藥水；有自然抗性圖騰或野性印記更好</td></tr>
+<tr><td>3 迷時軍團</td><td>奧術、混沌、物理</td><td>治療藥水為主；強效奧術防護藥水給常被打的人</td></tr>
+<tr><td>4 暮歌</td><td>自然閃電、暗影詛咒</td><td>治療藥水；詛咒來不及解時喝強效暗影防護藥水</td></tr>
+<tr><td>5 老陰潛者</td><td>自然（小怪引導）</td><td>強效自然防護藥水可用；重點是快殺小怪</td></tr>
+<tr><td>6 加拉利斯</td><td>物理（尖嘯流血）</td><td>治療藥水、健康石、繃帶</td></tr>
+<tr><td>7 卡瑟瑞斯</td><td>幾乎全暗影</td><td>強效暗影防護藥水全員；聖騎開暗影抗性光環、牧師暗影防護；坦補要防恐懼</td></tr>
+</table></div>
+<div class="dim">哪隻王帶什麼是照傷害類型判斷的<span class="guess">【推測】</span>，官方沒寫。</div>
+<ul class="rules">
+<li><b>藥劑</b>持續 30 分鐘或 1 小時（看種類），死了會掉。<b>合劑</b>一次只能一瓶，持續 2 小時，死了不會掉。新的 Natural 合劑四種都是 +30 耐力，在海加爾山和地深獸穴裡另外多 2%（爆擊、命中、不被閃躲招架、加速其中一種），要鍊金 300 加 Death Lotus 才做得出來。</li>
+<li><b>所有藥水共用 2 分鐘冷卻</b>，抗性藥水和治療藥水同一場只能挑一個時機喝；惡魔符文、黑暗符文是另外的冷卻。</li>
+<li><b>世界 buff</b> 進團本會掉，不用去拿。</li>
+<li><b>開打前檢查</b>：解詛咒（法師、德魯伊：暮歌、卡瑟瑞斯必需）、驅疾病（牧師、聖騎、薩滿：腐朽古樹必需）、驅魔法（牧師、聖騎：班達拉、迷時軍團必需）、打斷（卡瑟瑞斯的尖嘯）、防恐懼（卡瑟瑞斯）、第三個能坦的人（迷時軍團可能要）。</li>
 </ul>
-</details>
 <div class="dim" style="margin-top:16px">攻略內容整理自 Pray 的「海加爾山 20 人團攻略（12/12 開團用）」文件，資料來源：talentsforever（WCL 數據，12/10 熱修前）、Warcraft Tavern、Icy Veins、endgametools、MMONerds 等。滅團率＝每 100 次拉王滅幾次。現場跟這頁不一樣就以現場為準。</div>
 </div>
 
@@ -278,9 +298,77 @@ const ALL=[['4BrHsKipUDY','全 13 王攻略（10 分鐘）','Ctrl Alt Flex'],['9
 const BILI={'Elder Minderel':674,'Tracker Stillwind':600,'Council of Thorns':989,'Nythus the Dreambound':1201,'The Wild King':1318,'Bandalar':9,'Ancient of Decay':44,'Time-Lost Battalion':115,'Anara Chillwind':303,'Old Gloomlurker':431,'Gharalis the Abyssal':472,'Kathris the Haunted':529,'Sylvestris Dusksong':880};
 const BILINOTE={'Tracker Stillwind':'影片裡這段標成「8 號 安娜拉寒風」，我判斷內容是這隻【推測】','Anara Chillwind':'影片裡這段標成「4 號 希爾維斯翠斯」，名字標錯了，內容是安娜拉','Sylvestris Dusksong':'影片裡這段標成「10 號 追蹤者勁風」，名字標錯了，內容是暮歌'};
 const NGA='https://ngabbs.com/read.php?tid=48077110';
-const PINS=[[4,29,'入口（西側）']];
+const PINS=[[4,29,'入口（西側）'],[24,37.5,'⭕ 九王全清後，班達拉腳下的圓圈會開，從這裡下去打最後三王'],[86,52,'從班達拉腳下的圓圈進來（地圖上走不過來）']];
 const WINGS=[[44,4,'北・Undergrove','var(--n)'],[72,22,'東・Verdant Labyrinth','var(--e)'],[12,69,'南・Southern Peaks','var(--s)'],[90,36,'最後三王・Rootspire','#e8c26b']];
 let cur=0,tab='guide',playing=null;
+// 消耗品：[等級 g必買/y有錢再加/r不划算, 名稱, 效果, 持續分鐘(0=一次性), 單價金, 三小時用量, 備註]
+const CONS={
+'🛡️ 坦':[
+['g','強效防禦藥劑','護甲 +450',60,0.22,3,''],
+['g','方陣藥劑','生命上限 +400、護甲 +500',30,1.11,6,'比強效堅韌（只 +400 血，0.80 金）划算'],
+['g','強效敏捷藥劑','敏捷 +25',60,0.35,3,''],
+['g','貓鼬藥劑','敏捷 +25、致命 +2%',30,0.71,6,'仇恨和閃躲都有幫助'],
+['g','美味烏龜燉肉','耐力 +20（食物）',15,0.14,12,''],
+['g','緻密磨刀石／平衡石','武器傷害 +8',30,0.10,6,''],
+['g','極效治療藥水','回 1050～1750 血',0,0.37,6,'跟其他藥水共用 2 分鐘冷卻'],
+['g','強效石盾藥水','護甲 +2000，2 分鐘',0,0.23,4,'便宜的保命技，吃大招前喝'],
+['y','泰坦精煉藥水','生命上限 +1200（合劑，死了不掉）',120,26.65,2,'全團最值得吃合劑的位置，但一瓶抵上面全部'],
+['y','強效堅韌藥劑','生命上限 +400',30,0.80,6,'能跟方陣疊的話再加【推測】'],
+['y','阿薩斯的禮物','暗影抗 +10，被打有機率讓王多受 8 點物理傷害',30,1.03,6,'卡瑟瑞斯可用'],
+['r','自然精準精煉藥劑','耐力 +30、被閃招 -2%',120,24.20,2,'跟泰坦差不多貴，坦克血量差一大截'],
+['r','蠻力藥劑','力量 +18、耐力 +18',60,2.15,3,'太貴']],
+'💚 補':[
+['g','賢者的茶','治療 +44（飲料 buff），順便回 2821 魔',15,0.21,12,'CP 值最高的一項，每場開打前喝'],
+['g','次級法力之油','每 5 秒回 10 魔、治療 +20（武器油，5 次充能）',150,0.32,2,'一瓶可以上 5 次，等於整晚'],
+['g','強效聰穎藥劑','智力 +25',60,0.39,3,''],
+['g','先知藥劑','智力 +18、精神 +18',60,0.69,3,''],
+['g','強效教士藥劑','治療 +40',30,1.10,6,'教士藥劑（+30，0.93 金）只便宜一點，不用省'],
+['g','強效法師之血藥劑','每 5 秒回 20 魔',30,1.45,6,''],
+['g','超強法力藥水','回 900～1500 魔',0,0.72,6,'每金回的魔比極效多 5 成；短的戰鬥用這個'],
+['y','極效法力藥水','回 1350～2250 魔',0,1.64,6,'長戰（迷時軍團、卡瑟瑞斯）才用'],
+['y','黑暗符文','扣 600～1000 血換 900～1500 魔',0,1.60,6,'跟藥水不同冷卻，缺魔的王才吃'],
+['y','邪惡再生藥劑','每 5 秒回 9 血、10 魔',30,1.40,6,'回魔只有法師之血的一半'],
+['r','智慧精煉藥水','法力上限 +2000（合劑）',120,27.00,2,'只多一次藍條，不如把錢拿去買法力藥水'],
+['r','自然迅捷精煉藥劑','耐力 +30、加速 +2%',120,30.00,2,'最貴的合劑'],
+['r','貓頭鷹藥劑／賢者藥劑','智力或精神 +25、致命 +2%',30,2.52,6,'對補師太貴']],
+'⚔️ 物理輸出':[
+['g','水煮陽鱗鮭魚','攻擊強度 +40（食物）',15,0.04,12,'大魚片效果一樣但要 0.09 金；烤魷魚是致命 +1%（0.03 金）'],
+['g','貓鼬藥劑','敏捷 +25、致命 +2%',30,0.71,6,'物理系最划算的藥劑'],
+['g','強效敏捷藥劑','敏捷 +25',60,0.35,3,'盜賊、獵人、貓德'],
+['g','強效力量藥劑','力量 +25',60,0.98,3,'戰士、懲戒騎'],
+['g','冬泉火水','近戰攻擊強度 +35',20,0.83,9,'蒸餾火水效果完全一樣卻要 1.86 金，不要買錯'],
+['g','緻密磨刀石／平衡石','武器傷害 +8',30,0.10,6,'雙持要兩顆'],
+['g','極效治療藥水','回 1050～1750 血',0,0.37,5,''],
+['y','灰熊藥劑','力量 +25、致命 +2%',30,1.85,6,'戰士、懲戒騎想再拚輸出'],
+['y','元素磨刀石','武器致命 +2%',30,2.70,6,'一小時 5.4 金，比緻密磨刀石貴 27 倍'],
+['y','自然侵略精煉藥劑','耐力 +30、致命 +2%（合劑）',120,27.46,2,'想衝排名再吃'],
+['r','凶暴藥劑','力量 +18、敏捷 +18',30,2.16,6,'貓鼬加強效力量更便宜、數值更高'],
+['r','極效狂亂藥水','攻擊強度 +80，只有 30 秒',0,1.55,6,'太短'],
+['r','蒸餾火水','近戰攻擊強度 +35',20,1.86,9,'跟冬泉火水同效果，貴一倍多']],
+'🔥 法系輸出':[
+['g','烤鮭魚／燉龍蝦','法術傷害 +28（食物）',15,0.06,12,'夜鱗魚湯只有 +22'],
+['g','巫師之油','法術傷害 +24（武器油，5 次充能）',150,0.88,2,'一瓶上 5 次，等於整晚'],
+['g','強效聰穎藥劑','智力 +25',60,0.39,3,''],
+['g','強效秘法藥劑','法術傷害 +35',60,1.76,3,'秘法藥劑（+20，30 分鐘 0.65 金）換算比較貴'],
+['g','超強法力藥水','回 900～1500 魔',0,0.72,6,'每金回的魔比極效多 5 成'],
+['y','暗影／自然／神聖之力藥劑','該系法術傷害 +40',30,1.31,6,'暗影 1.31、自然 1.20、神聖 0.62 金；術士、暗牧、元素薩用'],
+['y','超級能量精煉藥水','法術傷害 +150（合劑，死了不掉）',120,26.40,2,'一次加最多，但等於上面全部的三倍價'],
+['y','極效法力藥水／黑暗符文','回魔',0,1.64,6,'長戰才用'],
+['r','貓頭鷹藥劑','智力 +25、致命 +2%',30,2.52,6,'太貴'],
+['r','極效法爆藥水','法術傷害 +47，只有 30 秒',0,1.77,6,'太短'],
+['r','自然迅捷精煉藥劑','耐力 +30、加速 +2%',120,30.00,2,'比超級能量貴，效果比較小']]
+};
+let crole=Object.keys(CONS)[0];
+function drawCons(){
+  $('#rolebar').innerHTML=Object.keys(CONS).map(r=>'<span class="rb '+(r===crole?'on':'')+'" onclick="crole=\''+r+'\';drawCons()">'+r+'</span>').join('');
+  const L=CONS[crole],lab={g:'🟢 必買',y:'🟡 有錢再加',r:'🔴 不划算'},f=n=>n.toFixed(2);
+  $('#constab').innerHTML='<tr><th></th><th>物品</th><th>效果</th><th>持續</th><th>單價</th><th>每小時</th><th>三小時</th><th>備註</th></tr>'+L.map(c=>{
+    const hr=c[3]?c[4]*60/c[3]:null,tot=c[4]*c[5];
+    return '<tr class="t'+c[0]+'"><td>'+lab[c[0]]+'</td><td><b>'+esc(c[1])+'</b></td><td>'+esc(c[2])+'</td><td>'+(c[3]?(c[3]>=60?(c[3]/60)+' 小時':c[3]+' 分'):'一次')+'</td><td>'+f(c[4])+' 金</td><td>'+(hr!=null?f(hr)+' 金':'—')+'</td><td>'+c[5]+' 個 '+f(tot)+' 金</td><td class="dim">'+esc(c[6])+'</td></tr>'}).join('');
+  const sum=k=>L.filter(c=>c[0]===k).reduce((s,c)=>s+c[4]*c[5],0);
+  $('#conssum').innerHTML='<b>'+crole+' 三小時預算：</b>只買 🟢 必買約 <b>'+Math.round(sum('g'))+' 金</b>；🟡 全加再多約 '+Math.round(sum('y'))+' 金。'+(crole.indexOf('補')>=0?'補師的錢大半花在回魔藥水，魔夠用就少喝。':crole.indexOf('坦')>=0?'泰坦一瓶 26.65 金，兩瓶就比其他全部加起來貴 3 倍，錢不夠先不吃。':'合劑是最大一筆，不吃合劑也能拿到大部分的加成。');
+}
+
 const $=s=>document.querySelector(s);
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function drawMap(){
@@ -289,7 +377,7 @@ function drawMap(){
   const P=i=>B[i].pos.join(' ');
   const main='M4 29 L'+P(0)+' L'+P(1)+' L'+P(2)+' L'+P(3)+' L'+P(0)+' L'+P(4)+' L'+P(5);
   const tryk='M'+P(5)+' L'+P(6);
-  const skip='M'+P(0)+' L'+P(7)+' L'+P(8)+' L'+P(9)+' M'+P(0)+' L'+P(10)+' L'+P(11)+' L'+P(12);
+  const skip='M'+P(0)+' L'+P(7)+' L'+P(8)+' L'+P(9)+' M'+P(10)+' L'+P(11)+' L'+P(12);
   $('#routes').innerHTML='<path class="route" d="'+main+'"/><path class="route" style="opacity:.7" d="'+tryk+'"/><path class="route skip" d="'+skip+'"/>';
   const y=v=>v/71.5*100;
   PINS.forEach(p=>{const d=document.createElement('div');d.className='pin';d.style.left=p[0]+'%';d.style.top=y(p[1])+'%';d.textContent=p[2];m.appendChild(d)});
@@ -345,6 +433,6 @@ $('#plan').innerHTML='<tr><th>時段</th><th>實際時間</th><th>做什麼</th>
 ['2:20～2:45','22:50～23:15','北邊：加拉利斯','先採 4 顆珍珠叫王；打完鬼會逃去下一個場地'],
 ['2:45～3:00','23:15～23:30','北邊：試卡瑟瑞斯 2～3 把','時間到就收，下次再來']
 ].map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('');
-drawMap();drawList();sel(0);
+drawMap();drawList();sel(0);drawCons();
 </script>
 </body></html>
