@@ -76,6 +76,7 @@ h2.sec{color:var(--gold);font-size:19px;margin:22px 0 6px;border-bottom:1px soli
 .tw{overflow-x:auto;margin:8px 0}.cons{min-width:640px;background:var(--panel);border:1px solid var(--line);border-radius:8px}.cons td{vertical-align:top}.cons td:first-child{white-space:nowrap}
 .quick{border:1px solid var(--gold);background:#2b2014;border-radius:10px;padding:10px 14px;margin-bottom:10px}.quick ol{margin:6px 0 6px 22px;padding:0;font-size:16px;font-weight:700}.quick .comp{font-size:13.5px}#quicktab{min-width:760px}
 .dia{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:10px;background:var(--panel)}.dia svg{display:block;width:100%;max-width:640px;margin:8px auto}.dia .cap{font-size:14.5px;line-height:1.7}.dia .lg{font-size:12.5px;text-align:center;margin-bottom:6px}.dia .lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 3px 0 8px;vertical-align:-1px}
+.ver{border:1px solid #2f6b46;background:#12241a;border-radius:10px;padding:8px 14px;margin-bottom:10px;font-size:14px;line-height:1.7}.ver.no{border-color:#7a5a1e;background:#2a2010}
 .rolebar{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.rb{padding:5px 12px;border:1px solid var(--line);border-radius:16px;cursor:pointer;background:var(--panel);font-weight:700}.rb.on{background:#2b2014;border-color:var(--gold);color:var(--gold)}
 #constab{min-width:860px}#constab td{font-size:13.5px}#constab td:nth-child(5),#constab td:nth-child(6),#constab td:nth-child(7),#constab td:nth-child(4){white-space:nowrap}.ty td:first-child{color:#e8c26b}.tr{opacity:.7}
 .rules{font-size:14px;padding-left:20px}.rules li{margin:4px 0}
@@ -112,7 +113,7 @@ summary{cursor:pointer;color:var(--gold);font-weight:700}
 <div class="dim">時間是用熱修前的擊殺時間，加每王容許滅 1～3 次、清小怪和跑屍估的<span class="guess">【推測】</span>。滅 3 次還沒過就先停下來檢討跑位。</div>
 </details>
 <h2 class="sec">⚡ 十秒版攻略＋建議坦補</h2>
-<div class="key"><b>今晚 20 人建議：2 坦＋5 補＋13 輸出</b>，另外要有 1 個能臨時坦的輸出（迷時軍團用）<span class="guess">【推測】</span>。補師裡至少 2 個能驅疾病（牧師、聖騎、薩滿）、2 個能驅魔法（牧師、聖騎）；輸出裡至少 2 個能解詛咒（法師、德魯伊）、1 個獵人。打加拉利斯、卡瑟瑞斯補不起來就請一個混合職業輸出切去補，變 6 補。</div>
+<div class="key"><b>今晚 20 人建議：2 坦＋5 補＋13 輸出</b>，最好有 1 個能臨時坦的輸出當備用<span class="guess">【推測】</span>。補師裡至少 2 個能驅疾病（牧師、聖騎、薩滿）、2 個能驅魔法（牧師、聖騎）；輸出裡至少 2 個能解詛咒（法師、德魯伊）、1 個獵人。打加拉利斯、卡瑟瑞斯補不起來就請一個混合職業輸出切去補，變 6 補。坦補數已用 WCL 各王傷害榜第一名那場對過：他們是 2 坦 4～5 補（老陰潛者、卡瑟瑞斯只用 1 坦），我們裝備和輸出沒那麼好，所以抓 2 坦 5 補。</div>
 <div class="tw"><table class="plan cons" id="quicktab"></table></div>
 <div class="dim">十秒版是開打前在語音念的三句話，整理自 B 站音灬涼的 13 王影片（講得最完整的一支）和英文攻略；點王的名字可以看完整版。坦補數是我依各王機制估的，官方和影片都沒有給固定數字；灰色的是今晚不打的王。</div>
 <h2 class="sec">🧪 消耗品清單</h2>
@@ -212,9 +213,9 @@ const B=[
  pot:'主要傷害：自然（小怪引導）。強效自然防護藥水可用；重點是快殺小怪。',
  vids:[['GSNi4Gu1QDg','Old Gloomlurker 攻略','英文攻略'],['-Pp-q9v8fBA','首夜擊殺：GingiTV 團','實戰 4:34'],['Y_5HjtZclKA','前三王攻略（Bandalar／Gloomlurker／Gharalis）','18:07']]},
 {k:'Gharalis the Abyssal',zh:'深淵者加拉利斯',en:'Gharalis the Abyssal',wing:'北・Undergrove',wc:'var(--n)',pos:[43.5,15],time:'2:20～2:45',wipe:'72%',kill:'2:54',guilds:314,nerf:'沸騰尖嘯首擊 -10%、流血 -20%',pic:'uR1QkPrzsNo',
- key:'慘叫前補滿血；身上有綠霧去水裡洗掉；八秒全團暈前補滿。',
+ key:'慘叫前補滿血；身上有綠霧離開人群去水裡洗掉；酸池、滾水不站。',
  mech:[['Boiling Scream','2 秒施法，60 碼內全團約 1,125～1,375 物理，再流血 30 秒。占總傷害一半以上，補師的大技能都留給它。'],
- ['Piercing Wail','全團暈 8 秒，補師也暈。暈之前一定要把大家補滿。'],
+ ['Piercing Wail','攻略寫「全團暈 8 秒」，但 WCL 榜一那場這個減益整場只中 15 人次、每次只掛約 0.5 秒，看起來不是全團長時間暈【推測：實際效果以現場為準】。保險起見，王讀條前還是把血補滿。'],
  ['Reeking Miasma','減速 30%，持續打自己和身邊的人。中了離人群，去水裡洗掉。'],
  ['Rotting Spit','落點約 1,562 暗影，留酸池 40 秒。大家散開，馬上出酸池。'],
  ['Boiling Water','站在滾水裡每半秒約 3,093 物理，看到冒泡立刻離開。'],
@@ -223,7 +224,7 @@ const B=[
  ['P2：鬼魂 Kathris 出場（B 站影片確認）','龍打死後身體裡會跑出一隻鬼（就是 Kathris），這階段牠沒什麼技能，打掉 40% 血就逃走，這隻王才算過。牠會跑到下一個場地變成第 7 隻王。前半場主要是坦克壓力，後半場是全團治療壓力。'],
  ['叫王（NGA）','要先採 4 顆珍珠放到 4 個位置才能把王叫出來。'],
  ['怎麼過去','打完老陰潛者後跳崖、跳水到這隻王的場地。']],
- say:'慘叫前補滿，全團暈之前補滿。中綠霧的離開人群去水裡洗。地上酸池和冒泡的水都不要站。王變紅的時候輸出全開。Kathris 出來副坦接。',
+ say:'慘叫前全團補滿。中綠霧的離開人群去水裡洗。地上酸池和冒泡的水都不要站。王變紅的時候輸出全開。Kathris 出來副坦接。',
  pot:'主要傷害：物理（尖嘯流血）。帶治療藥水、健康石、繃帶。',
  vids:[['uR1QkPrzsNo','首夜擊殺：GingiTV 團','實戰 4:19'],['Y_5HjtZclKA','前三王攻略（含 Gharalis）','18:07']]},
 {k:'Kathris the Haunted',zh:'魂縈的卡瑟瑞斯',en:'Kathris the Haunted',wing:'北・Undergrove',wc:'var(--n)',pos:[53,8],time:'2:45～3:00',wipe:'87%',kill:'3:42',guilds:167,nerf:'無（熱修沒削）',pic:'wkiOBBLtROo',cls:'try',tonight:'剩時間再試 2～3 把',
@@ -376,11 +377,11 @@ const CONS={
 const Q={
 'Bandalar':[['被點名跑出去 10 碼','樹人拉到王身上一起砍','王正面不站人'],2,5,'副坦專接樹人'],
 'Ancient of Decay':[['中疾病跑到驅散點再驅，不能在人群裡驅','地上蘑菇不踩','王讀腐化全團跟坦換位'],2,5,'指定 1 個補師（牧、騎、薩）專門在驅散點驅疾病'],
-'Time-Lost Battalion':[['每組打掉 40% 就換下一組','全程散開','精靈龍開盾全力打盾'],3,5,'第三個坦可以是能坦的輸出（熊德、狂暴戰換盾）'],
-'Sylvestris Dusksong':[['散開','箭雨馬上出','詛咒 10 秒內解掉'],2,4,'最好打的一隻，可少一補多一輸出'],
-'Old Gloomlurker':[['坦先下水','小怪出來報位置、拉離王再殺','主坦被擊飛副坦馬上嘲諷'],2,5,'坦背靠樹根就不會被擊飛'],
-'Gharalis the Abyssal':[['慘叫和全團暈之前補滿','中綠霧去水裡洗','酸池、冒泡的水不要站'],2,6,'全團治療壓力最大，補師開最多'],
-'Kathris the Haunted':[['小靈魂全團轉火，不能走到王身上','詛咒要解','暗影彈兩坦交換'],2,6,'坦補要防恐懼；被點的人喝暗影防護'],
+'Time-Lost Battalion':[['每組打掉 40% 就換下一組','全程散開，背後不要是懸崖','中惡魔火跑開等驅；精靈龍開盾全力打盾'],2,5,'榜一 2 坦 4 補就過；怕拉不住再請一個輸出幫坦'],
+'Sylvestris Dusksong':[['散開','箭雨馬上出','詛咒 10 秒內解掉'],2,5,'榜一 2 坦 5 補；詛咒很多，法師、德魯伊全部都要幫解'],
+'Old Gloomlurker':[['坦先下水','小怪出來報位置、拉離王再殺','主坦背靠樹根，被擊飛副坦馬上嘲諷'],2,5,'榜一只用 1 坦 5 補；我們保險用 2 坦'],
+'Gharalis the Abyssal':[['慘叫前全團補滿','中綠霧離開人群去水裡洗','酸池、冒泡的水不要站'],2,5,'榜一 2 坦 5 補；補不起來再請一個輸出切補'],
+'Kathris the Haunted':[['小靈魂全團轉火，不能走到王身上','詛咒要解','王讀尖嘯要打斷'],2,5,'榜一 1 坦 3 補 16 輸出速殺，我們打不了那麼快，用 2 坦 5 補；坦補要防恐懼'],
 'Anara Chillwind':[['被點印記跑到場邊再驅','黑洞不要碰','奇點讀條往外跑'],2,6,'全本最難'],
 'Elder Minderel':[['補師補熊','兩坦各拉一隻騎兵先殺','暮光炮馬上跑開'],3,6,'第三坦拉步兵和熊'],
 'Tracker Stillwind':[['王正面不站人','白色陷阱避開','王拉到老鷹旁邊，背後不要對懸崖'],2,5,''],
@@ -434,6 +435,8 @@ function diagram(b){const d=DIA[b.k];if(!d)return '';
 
 const WCL={'Bandalar':3337,'Old Gloomlurker':3338,'Time-Lost Battalion':3339,'Sylvestris Dusksong':3340,'Anara Chillwind':3341,'Elder Minderel':3342,'Tracker Stillwind':3343,'Ancient of Decay':3344,'Gharalis the Abyssal':3345,'Kathris the Haunted':3346,'Council of Thorns':3347,'Nythus the Dreambound':3348,'The Wild King':3349};
 function wcl(b){const id=WCL[b.k];return id?'<div class="dim" style="margin:-4px 0 10px">▶ 想看真實跑位：<a target="_blank" rel="noopener" href="https://forever.warcraftlogs.com/zone/rankings/latest?boss='+id+'">WCL 這隻王的排行榜</a> → 點任一場紀錄 → 右上「重播 Replay」，有時間軸可以拖，看得到每個人實際站哪、怎麼跑。</div>':''}
+const VER={"Bandalar": "榜一那場（2 分 57 秒，2 坦 4 補 14 輸出，沒死人）：最大傷害來源是荊棘光環（比王的普攻還多），所以近戰要有人專門補；天堂之怒整場只打出很少傷害，代表被點的人都有跑開；糾纏根鬚中了 15 次、只驅 4 次，每次平均 1.6 秒就沒了，不用太緊張驅根。沒有需要打斷的技能。", "Ancient of Decay": "榜一那場（2 分 52 秒）：疾病 49 次、驅 42 次，27 次是同一個補師驅的，平均只掛 1.6 秒。", "Time-Lost Battalion": "榜一那場（4 分 11 秒，2 坦 4 補 14 輸出）：最大技能傷害是相位撕裂；惡魔火（Fel Kindling）中 11 次、驅 11 次，全部都有驅；死了 3 個人，其中 2 個是被巨石投擲打死或打下去，所以背後不要是懸崖。沒有打斷。", "Sylvestris Dusksong": "榜一那場（3 分 47 秒，2 坦 5 補 13 輸出，沒死人）：毀滅詛咒中了 56 次、解了 54 次，分給 10 幾個人一起解，不是只靠一兩個人；最大傷害是彈射，其次是射擊、風暴跳躍和閃電光環（近戰站王旁邊會一直被電，補師要顧近戰）。", "Old Gloomlurker": "榜一那場（3 分 2 秒，1 坦 5 補 14 輸出，沒死人）：最大傷害是小怪的引導（Writhing Agony）和淒厲哀嚎，兩個差不多大，所以小怪一定要快殺。哀嚎連榜一都吃很多，站 30 碼外能少吃就少吃，但不要為了躲它不打小怪。他們只用 1 個坦，代表擊飛清仇恨可以靠站位處理。沒有驅散、沒有打斷。", "Gharalis the Abyssal": "榜一那場（2 分 53 秒，2 坦 5 補 13 輸出）：沸騰尖嘯占傷害最多，綠霧（Reeking Miasma）第二；整場沒有任何驅散，綠霧不能驅、只能去水裡洗；死了 4 個人，死因是酸池、滾水和坦被咬，跟攻略寫的一樣。", "Kathris the Haunted": "榜一那場（2 分 53 秒，1 坦 3 補 16 輸出速殺，沒死人）：打斷 7 次，全部是斷王的讀條；折磨心靈詛咒中 14 次、解 14 次，全解；最大傷害是 Haunt 和 Malady（小靈魂走到王身上），連榜一也吃了 77 人次 Malady，所以小靈魂漏幾隻不會馬上滅，但越少越好。暗影彈整場只中 2 次，所以他們 1 坦就夠；我們打得久，還是 2 坦交換。"};
+function ver(b){const v=VER[b.k];return '<div class="ver '+(v?'':'no')+'"><b>'+(v?'✅ 已用 WCL 榜一 log 核對':'⚠️ 這隻還沒用 WCL log 核對')+'</b>'+(v?'<br>'+esc(v):'，內容來自攻略和影片，可能有錯。')+'</div>'}
 function quick(b){const q=Q[b.k];if(!q)return '';return '<div class="quick"><b>⚡ 十秒版</b><ol>'+q[0].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><div class="comp">建議 <b>'+q[1]+' 坦 '+q[2]+' 補 '+(20-q[1]-q[2])+' 輸出</b><span class="guess">【推測】</span>'+(q[3]?'　'+esc(q[3]):'')+'</div></div>'}
 function drawQuick(){$('#quicktab').innerHTML='<tr><th>王</th><th>十秒版</th><th>坦／補</th><th>備註</th></tr>'+B.map((b,i)=>{const q=Q[b.k];return '<tr'+(i>6?' class="tr"':'')+' onclick="sel('+i+');scrollTo({top:0,behavior:\'smooth\'})" style="cursor:pointer"><td><b>'+(i+1)+' '+esc(b.zh)+'</b></td><td>'+q[0].map(esc).join('；')+'</td><td style="white-space:nowrap">'+q[1]+' 坦 '+q[2]+' 補</td><td class="dim">'+esc(q[3])+'</td></tr>'}).join('')}
 let crole=Object.keys(CONS)[0];
@@ -490,7 +493,7 @@ function vids(b){
   return h;
 }
 function guide(b){
-  return quick(b)+diagram(b)+wcl(b)+'<div class="key"><b>重點：</b>'+esc(b.key)+'</div><div class="say"><b>🎙️ 語音念這段：</b>「'+esc(b.say)+'」</div><ul class="mech">'+b.mech.map(m=>'<li><b>'+esc(m[0])+'：</b>'+esc(m[1])+'</li>').join('')+'</ul><div class="pot">🧪 '+esc(b.pot)+'</div>';
+  return quick(b)+ver(b)+diagram(b)+wcl(b)+'<div class="key"><b>重點：</b>'+esc(b.key)+'</div><div class="say"><b>🎙️ 語音念這段：</b>「'+esc(b.say)+'」</div><ul class="mech">'+b.mech.map(m=>'<li><b>'+esc(m[0])+'：</b>'+esc(m[1])+'</li>').join('')+'</ul><div class="pot">🧪 '+esc(b.pot)+'</div>';
 }
 function draw(){
   const b=B[cur];
