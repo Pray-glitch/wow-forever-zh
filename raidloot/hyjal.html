@@ -136,7 +136,7 @@ const B=[
  ['Beseech the Mists','3 秒施法，在隨機位置召一隻 Mist-Forgotten Horror（熱修後約 56,000 血）。牠活著就每 2 秒打全團約 328 自然，熱修前占總傷害 55%、死最多人。'],
  ['Renewing Fog','小怪靠近王每秒回 10% 血，所以一定要拉離王再殺。'],
  ['Gruesome Wail','30 碼內全團約 1,874 物理，每場約 5 次。遠程站 30 碼外。'],
- ['Mournful Blow','擊退主坦並清空仇恨，副坦站旁邊立刻嘲諷接手。'],
+ ['Mournful Blow','擊退主坦並清空仇恨，副坦站旁邊立刻嘲諷接手。B 站影片的做法：坦背靠樹根卡住，就不會被擊飛。'],
  ['霧','30 碼外看不到小怪。獵人可以用追蹤在小地圖上看，看到的人立刻在語音報位置、打標記。']],
  say:'坦先下水，大家再跟。小怪出來第一時間報位置，近戰拉遠一點打，不要在王旁邊打。主坦被擊飛，副坦馬上嘲諷。遠程站 30 碼外。',
  pot:'主要傷害：自然（小怪引導）。強效自然防護藥水可用；重點是快殺小怪。',
@@ -150,7 +150,8 @@ const B=[
  ['Boiling Water','站在滾水裡每半秒約 3,093 物理，看到冒泡立刻離開。'],
  ['Vicious Bite','坦約 9,841 物理加流血 20 秒，中了換坦或開減傷。'],
  ['Unstable Possession','王傷害 +5%、受傷 +20%，是輸出開爆發的時機。'],
- ['Kathris 可能中途出場','有影片看到 Kathris 中途出現，由副坦接走【推測：只有一份來源，打的時候注意看】。前半場主要是坦克壓力，後半場是全團治療壓力。']],
+ ['P2：鬼魂 Kathris 出場（B 站影片確認）','龍打死後身體裡會跑出一隻鬼（就是 Kathris），這階段牠沒什麼技能，打掉 40% 血就逃走，這隻王才算過。牠會跑到下一個場地變成第 7 隻王。前半場主要是坦克壓力，後半場是全團治療壓力。'],
+ ['怎麼過去','打完老陰潛者後跳崖、跳水到這隻王的場地。']],
  say:'慘叫前補滿，全團暈之前補滿。中綠霧的離開人群去水裡洗。地上酸池和冒泡的水都不要站。王變紅的時候輸出全開。Kathris 出來副坦接。',
  pot:'主要傷害：物理（尖嘯流血）。帶治療藥水、健康石、繃帶。',
  vids:[['uR1QkPrzsNo','首夜擊殺：GingiTV 團','實戰 4:19'],['Y_5HjtZclKA','前三王攻略（含 Gharalis）','18:07']]},
@@ -160,13 +161,15 @@ const B=[
  ['Spore Explosion','近戰範圍 5 秒施法的爆炸，熱修前快一半的滅團是它先炸死人。看到施法，近戰馬上退。'],
  ['Spore-Scarred','中過的人 5 分鐘內受自然傷害 +20%，補師優先驅這些人的疾病。'],
  ['Rotting Breath','15 碼前方扇形，減治療 25% 持續 30 秒。王背對團隊，部分團每次吐息後換坦。'],
- ['Putrid Strike','20 碼內的人吃傷害，近戰不要擠。']],
+ ['Putrid Strike','20 碼內的人吃傷害，近戰不要擠。'],
+ ['換位打法（B 站影片）','團長先在場上標 5 個光柱、排成五邊形。坦把王拉在一個光柱旁打；王腳下一出蘑菇，坦就帶王去下一個光柱，全團跟著換到乾淨的地方，五個點輪流。地上褐色小蘑菇不要踩，踩了會疊毒。']],
  say:'疾病看到就驅，中了的人先離人群。王讀爆炸的時候近戰全部退開，等炸完再回來。王前面不要站人，吐息後坦克交換。',
  pot:'主要傷害：自然疾病。強效自然防護藥水；有自然抗性圖騰或野性印記更好。',
  vids:[['n9LejAhpqog','首夜擊殺：Naowh 團','實戰 4:20'],['l9XJNIU9eAU','增強薩視角擊殺','3:40']]},
 {k:'Time-Lost Battalion',zh:'迷時軍團',en:'Time-Lost Battalion',wing:'東・Verdant Labyrinth',wc:'var(--e)',pos:[68,32],time:'1:55～2:25',wipe:'75%',kill:'5:43',guilds:173,nerf:'混亂攻擊、相位撕裂各 -10%',pic:'iXeeyC_istI',
- key:'三個指揮官，三個坦各接一隻；全團一直散開。',
- mech:[['三隻王','Basaltus the Colossus（石頭巨人）、Vaelorian the Sightless（惡魔）、Astraea（精靈龍）。來源說法不同：一份說三隻同時打，一份說輪流上場、低血再回來。以現場為準，坦克都要準備好接【推測】。'],
+ key:'車輪戰：每組打掉 40% 就換下一組；全團一直散開；精靈龍開盾馬上轉火打盾。',
+ mech:[['車輪戰（B 站影片確認）','王是輪流上場的：先是惡魔獵手 Vaelorian，之後暗夜精靈小隊（1 騎兵＋2 工兵）、石頭巨人 Basaltus、樹人小怪、精靈龍 Astraea 陸續上。任何一組被打掉 40% 血就下場、換下一組上。第一輪每組打掉 40%，第二輪再依序上場把剩下的打完。'],
+ ['惡魔獵手','獻祭光環加燃燒地板（綠火），不要站他屁股後面。變身後會隨機點人丟火球，大家小範圍散開。'],
  ['Phasic Rend','奧術，全場最大傷害來源。'],
  ['Chaotic Attack','隨機點一人，打他 10 碼內所有人約 1,562。所以要一直散開。'],
  ['Boulder Toss','擊退，熱修前常常是第一個死的原因。遠程開打就散開，背後不要靠懸崖或怪。'],
@@ -199,6 +202,7 @@ const B=[
  ['Shrouding Bolt','單體約 5,000～5,900 暗影，25 秒內下一發加倍，坦克每發後交換。'],
  ['Tortured Mind','12 秒詛咒，法師、德魯伊解。'],
  ['Aura of Fear','50 碼恐懼 3 秒。坦補要有防恐懼：牧師恐懼結界、戰士狂暴之怒，有薩滿就放戰慄圖騰。'],
+ ['小靈魂處理（B 站影片）','王滿能量時點半團的人，每人身上分出一隻鬼。王走到場中間時，全團到場邊小範圍集合放鬼；獵人放冰霜陷阱減速，輸出全部轉火。漏一半的鬼基本就滅團。'],
  ['節奏','小靈魂一波比一波多，有來源建議第三波前殺掉王。熱修前滅團時王常剩約 16%，最後要拚輸出。']],
  say:'小靈魂出來全部人轉火，絕對不能走到王身上。王讀尖嘯能斷就斷，讀的時候不要施法。詛咒法師、德魯伊解。暗影彈坦克交換。最後 20% 全開爆發。',
  pot:'幾乎全暗影。強效暗影防護藥水全員、聖騎開暗影抗性光環、牧師暗影防護；坦補要防恐懼。',
@@ -214,6 +218,8 @@ const B=[
  vids:[['5Lo0zdtTr8Q','How to Kill Anara：滅 27 次後過','hoaxTV 4:03'],['rVPAKdfnIIU','首夜擊殺：GingiTV 團','實戰 4:06']]}
 ];
 const ALL=[['4BrHsKipUDY','全 13 王攻略（10 分鐘）','Ctrl Alt Flex'],['9zCQEi4jHkg','前 6 王・防騎視角','SubtleFW 31:08'],['itCVJvogAM0','海加爾山初見導覽','Shindigg 53:01']];
+const BILI={'Bandalar':9,'Ancient of Decay':44,'Time-Lost Battalion':115,'Anara Chillwind':303,'Old Gloomlurker':431,'Gharalis the Abyssal':472,'Kathris the Haunted':529,'Sylvestris Dusksong':880};
+const BILINOTE={'Anara Chillwind':'影片裡這段標成「4 號 希爾維斯翠斯」，名字標錯了，內容是安娜拉','Sylvestris Dusksong':'影片裡這段標成「10 號 追蹤者勁風」，名字標錯了，內容是暮歌'};
 const NGA='https://ngabbs.com/read.php?tid=48077110';
 const PINS=[[4,29,'入口（西側）'],[93,48,'最後三王']];
 const WINGS=[[44,4,'北・Undergrove','var(--n)'],[72,22,'東・Verdant Labyrinth','var(--e)'],[13,57,'南・Southern Peaks','var(--s)']];
@@ -255,6 +261,7 @@ function vids(b){
   const card=v=>'<div class="v" onclick="play(\''+v[0]+'\')"><div class="th" style="background-image:url('+YT(v[0])+')"></div><div class="t">'+esc(v[1])+'<div class="w">'+esc(v[2])+'・<a href="https://www.youtube.com/watch?v='+v[0]+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">在 YouTube 開</a></div></div></div>';
   h+='<div class="dim">這隻王的影片（英文）。點縮圖直接在這裡播。</div><div class="vid">'+b.vids.map(card).join('')+'</div>';
   h+='<div class="dim" style="margin-top:12px">整個團本的影片</div><div class="vid">'+ALL.map(card).join('')+'</div>';
+  if(BILI[b.k]!=null){const t=BILI[b.k];h+='<div class="ext">📺 <b>中文影片（B 站・音灬涼，全 13 王）</b>：<a href="https://www.bilibili.com/video/BV1CpCjzCEg9?t='+t+'" target="_blank" rel="noopener">從 '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0')+' 開始看這隻王</a>'+(BILINOTE[b.k]?'（'+BILINOTE[b.k]+'）':'')+'</div>'}
   h+='<div class="ext">📝 NGA 中文攻略：<a href="'+NGA+'" target="_blank" rel="noopener">無限海加爾山 1～5 號 BOSS 詳細攻略</a>（簡體，NGA 要先點「可點此連結」才看得到）</div>';
   h+='<div class="ext">📖 英文圖文攻略：<a href="https://www.warcrafttavern.com/forever/guides/'+b.en.split(',')[0].toLowerCase().replace(/[^a-z]+/g,'-').replace(/-$/,'')+'/" target="_blank" rel="noopener">Warcraft Tavern・'+esc(b.en.split(',')[0])+'</a></div>';
   return h;
