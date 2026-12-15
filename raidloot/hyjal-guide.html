@@ -1,0 +1,2571 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>海加爾山 13 王攻略｜WoW Forever</title>
+<meta name="claude:search" content="魔獸世界永恆版 20 人團本海加爾山的首領攻略，照固定範本寫：核心因果、站位圖、各位置重點卡、全技能應對表、團長時間軸與可複製的團隊警告、各職業對號入座表。目前完成邦達拉爾、腐朽古樹、時光流逝軍團、席兒維絲翠、安娜拉、長者明德雷爾、追蹤者靜風、老陰潛者、加拉利斯、卡瑟瑞斯、荊棘議會、縛夢者奈瑟斯、狂野之王，13 王全部完成。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+--bg:#0d0b0a;--panel:#17130f;--ink:#ece3d2;--mute:#a8998a;
+--deep:#e8c26b;--moon:#241c13;--warn:#e06b5a;--line:#3a2e20;--tag:#1f1913;
+--plat:#2a2219;--plat2:#4a3c2a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) radial-gradient(ellipse at top,#2a1d10 0,#0d0b0a 60%) fixed;color:var(--ink);font:16px/1.6 "Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+a{color:var(--deep)}
+code{overflow-wrap:anywhere}
+.top{background:var(--panel);border-bottom:1px solid var(--line);color:var(--ink);padding:12px 16px 16px}
+.nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin-bottom:8px}
+.nav a{text-decoration:none;color:var(--mute)}.nav a:hover{color:var(--deep)}
+.top .in,.wrap{max-width:1100px;margin:0 auto}
+.top h1{font-size:clamp(24px,4.6vw,34px);line-height:1.15;margin:0 0 8px;font-weight:900;color:var(--deep)}
+.top p{margin:4px 0;color:var(--mute)}
+.bnav{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 12px}
+.bnav a,.bnav span{flex:none;padding:6px 10px;border-radius:999px;font-size:14px;text-decoration:none;border:1px solid var(--line);color:var(--mute)}
+.bnav a{color:var(--deep);border-color:var(--deep);font-weight:500}.bnav a.on{background:var(--deep);color:#1a1208;border-color:var(--deep)}
+.wrap{padding:0 16px 60px}
+article>header{padding:26px 0 8px}
+article>header h2{font-size:clamp(24px,4.4vw,36px);line-height:1.15;margin:0 0 6px;font-weight:900;color:var(--deep)}
+.sub{color:var(--mute);margin:0 0 14px}
+.k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.k div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px}
+.k b{display:block;font-size:24px;line-height:1.1;color:var(--warn)}
+.k span{font-size:13px;color:var(--mute)}
+.jump{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 0}
+.jump a{font-size:13px;padding:4px 9px;border-radius:6px;background:var(--tag);text-decoration:none}
+section{margin-top:26px}
+section h3{font-size:21px;margin:0 0 10px;border-bottom:2px solid var(--deep);padding-bottom:4px}
+.t{display:inline-block;font-size:12px;padding:0 6px;border-radius:4px;background:transparent;border:1px solid #6b5430;color:#c9a46a;vertical-align:1px}
+.s{display:inline-block;font-size:12px;padding:0 6px;border-radius:4px;background:var(--tag);color:var(--mute);vertical-align:1px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.box h4{margin:0 0 6px;font-size:17px}
+.box ul,.box ol{margin:6px 0;padding-left:1.3em}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.chain span{background:var(--moon);border-radius:8px;padding:6px 10px;font-weight:500}
+.chain i{font-style:normal;color:var(--mute)}
+.mapw{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;align-items:start}
+svg{width:100%;height:auto;display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+svg text{font-family:"Noto Sans TC",sans-serif}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:12px 14px}
+.card h4{margin:0 0 6px;color:var(--c);font-size:18px}
+.card ul{margin:0;padding-left:1.2em}
+.card li{margin:3px 0}
+.wipe{background:#3a1714;border:1px solid var(--warn);border-radius:12px;padding:12px 14px;margin:10px 0}
+.wipe b{color:var(--warn)}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--tag);font-size:14px}
+td:first-child{font-weight:700;white-space:nowrap}
+.tl{display:grid;gap:4px}
+.tl div{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;padding:7px 10px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.tl div b{font-variant-numeric:tabular-nums}
+.tl .hot{border-color:var(--warn);background:#2a1614}
+.rw{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.rw li{display:flex;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.rw code{flex:1;font-size:14px}
+.rw small{color:var(--mute);flex:none}
+.rw button{flex:none;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--deep);background:var(--deep);color:#1a1208;font:inherit;font-size:14px;cursor:pointer}
+.rw button:focus-visible{outline:3px solid var(--warn)}
+.note{background:var(--moon);border-radius:12px;padding:14px 16px;margin:10px 0}
+.foot{color:var(--mute);font-size:14px;margin-top:30px}
+@media(max-width:760px){.mapw,.cards{grid-template-columns:minmax(0,1fr)}.k{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:6.5em;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6em;color:var(--mute);font-weight:500;white-space:normal}.stack td:empty{display:none}td:first-child{white-space:normal}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="top"><div class="in">
+<div class="nav"><a href="hyjal.html">🗺️ 海加爾山路線圖</a><a href="index.html">⚔️ 團本掉落</a><a href="talk.html">📣 玩家討論</a><a href="../index.html">📖 攻略網</a><a href="../ah/index.html">💰 拍賣場</a><a href="../dc/index.html">💬 DC 重點</a></div>
+<h1>⚔️ 海加爾山 13 王攻略</h1>
+<p>20 人團本。每隻王同樣六段：一條因果鏈、站位圖、開打前各位置重點、全技能表、團長時間軸和 /rw、各職業對號入座。</p>
+<p>13 王全部完成。資料查到 2026/12/15（含 12/14 熱修）。6～13 王的中文名是我翻的，台服正式名稱拿到再換。</p>
+</div></div>
+
+<nav class="bnav" aria-label="首領">
+<a href="#b1">1 邦達拉爾</a><a href="#b2">2 腐朽古樹</a><a href="#b3">3 時光流逝軍團</a><a href="#b4">4 席兒維絲翠</a><a href="#b5">5 安娜拉</a>
+<a href="#b6">6 明德雷爾</a><a href="#b7">7 追蹤者靜風</a><a href="#b8">8 老陰潛者</a><a href="#b9">9 加拉利斯</a><a href="#b10">10 卡瑟瑞斯</a><a href="#b11">11 荊棘議會</a><a href="#b12">12 奈瑟斯</a><a href="#b13">13 狂野之王</a>
+</nav>
+
+<div class="wrap">
+<article id="b1">
+<header>
+<h2>一王『峰頂守護者』邦達拉爾：根鬚馬上驅，被點名的往外跑出 10 碼</h2>
+<p class="sub">英文名 Bandalar, Summit Guardian。人形生物，沒有小怪。2 坦、4～5 補（Method）。全部技能照固定時間放，跟王的血量無關。</p>
+<div class="k">
+<div><b>60 秒</b><span>一輪：樹人 → 根鬚 → 天堂怒火</span></div>
+<div><b>6 秒</b><span>天堂怒火點名到爆炸</span></div>
+<div><b>10 碼</b><span>爆炸範圍，被點的人離人 10 碼</span></div>
+<div><b>3:22 前</b><span>打死就不用吃第 4 波樹人</span></div>
+</div>
+<div class="jump"><a href="#b1-p0">0 熱修</a><a href="#b1-why">① 因果</a><a href="#b1-map">② 站位</a><a href="#b1-card">③ 各位置重點</a><a href="#b1-skills">④ 技能表</a><a href="#b1-rl">⑤ 團長</a><a href="#b1-cls">⑥ 職業</a><a href="#b1-log">我們的 log</a><a href="#b1-src">來源</a></div>
+</header>
+
+<section id="b1-p0">
+<h3>0 版本限制與熱修</h3>
+<div class="box">
+<ul>
+<li><b>12/10 熱修</b>：海加爾山所有敵人近戰傷害 −25%；邦達拉爾血量 −20%；荊棘光環傷害 −15%；樹人血量 −20%。<span class="s">藍帖</span></li>
+<li><b>12/11 熱修</b>：海加爾山這次只改安娜拉，這隻王沒動。<span class="s">藍帖</span></li>
+<li><b>12/12</b>：沒找到這隻王的新改動。NGA 那篇「12 月 12 日削弱後」攻略也照上面的數字寫。<span class="s">藍帖</span> <span class="s">NGA</span></li>
+<li>王是人形生物，人形特攻的武器和天賦有用。<span class="s">NGA</span></li>
+<li>削弱後王約 150 萬血、每隻樹人約 2.5 萬血（我們 12/12 的 log 算出來）。<span class="s">WCL</span></li>
+</ul>
+<p>標籤說明：<span class="s">WCL</span> <span class="s">Method</span> <span class="s">NGA</span> <span class="s">影片</span> <span class="s">藍帖</span> 是有出處的；<span class="t">推測</span> 是我自己推出來、還沒被證實的。</p>
+</div>
+</section>
+
+<section id="b1-why">
+<h3>① 一條因果鏈</h3>
+<div class="chain"><span>0:49 根鬚定住 5 人</span><i>→ 2 秒後</i><span>0:51 天堂怒火點 3 人</span><i>→ 6 秒後</i><span>0:57 在原地爆炸 10 碼</span></div>
+<p>被點名的人如果還被根住，就只能在人堆裡爆。所以這隻王真正要練的是「根鬚 2 秒內驅掉，先驅被點名的人」，跑位只是第二步。每 60 秒重複一次，兩份 log（我們和榜一 HIVE）時間都一樣。<span class="s">WCL</span></p>
+<div class="box">
+<h4>為什麼不這樣打</h4>
+<ul>
+<li><b>為什麼遠程不照 Method 每人散開 10 碼？</b>散開時被點的人往外跑，很容易經過別人身邊。分成左右兩堆，萬一有人失誤，只炸到一堆。<span class="s">NGA</span></li>
+<li><b>為什麼樹人不拉到王正前方？</b>王正前方是主坦和瘋狂斬擊的方向，近戰在王背後打不到。樹人放王腳下側邊，近戰順劈和全團範圍技能能同時打到王和樹人。<span class="s">影片</span> <span class="s">Mobalytics</span></li>
+<li><b>為什麼補師站近戰堆，不站遠程？</b>樹人一出來會先衝補師。補師站王背後，樹人自己就走到王旁邊，副坦接得到。<span class="s">影片</span> <span class="s">Method</span></li>
+<li><b>為什麼要拚 3:22 前打死？</b>第 4 波樹人 3:22 出、第 4 次天堂怒火 3:59 爆。榜一 2:03 打死，只看過 2 波；我們 4:08，吃滿 4 波，而且最後一波最亂（被炸 15 人）。<span class="s">WCL</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b1-map">
+<h3>② 站位圖</h3>
+<div class="mapw">
+<svg viewBox="0 0 360 340" role="img" aria-label="邦達拉爾站位圖：主坦在北邊平台邊，王臉朝北；近戰和補師在王背後；副坦和樹人在王東側；遠程在南邊分左右兩堆；天堂怒火往東西兩側外跑到標記">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e06b5a"/></marker></defs>
+<circle cx="180" cy="175" r="135" fill="var(--plat)" stroke="var(--plat2)" stroke-width="3"/>
+<text x="180" y="20" text-anchor="middle" font-size="12" fill="var(--mute)">北（平台邊）</text>
+<polygon points="180,118 128,40 232,40" fill="#b3261e" opacity=".18"/>
+<text x="180" y="52" text-anchor="middle" font-size="11" fill="#e06b5a">瘋狂斬擊（正面）</text>
+<rect x="150" y="62" width="60" height="22" rx="11" fill="#8a5a2b"/><text x="180" y="78" text-anchor="middle" font-size="12" fill="#fff">主坦</text>
+<circle cx="180" cy="118" r="16" fill="#1d4d36"/><text x="180" y="123" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">王</text>
+<rect x="210" y="106" width="88" height="24" rx="12" fill="#8a5a2b"/><text x="254" y="123" text-anchor="middle" font-size="12" fill="#fff">副坦＋樹人</text>
+<rect x="124" y="148" width="112" height="24" rx="12" fill="#b3261e"/><text x="180" y="165" text-anchor="middle" font-size="12" fill="#fff">近戰（王背後）</text>
+<rect x="134" y="176" width="92" height="24" rx="12" fill="#1e8e3e"/><text x="180" y="193" text-anchor="middle" font-size="12" fill="#fff">補師</text>
+<rect x="96" y="238" width="66" height="24" rx="12" fill="#6b3fa0"/><text x="129" y="255" text-anchor="middle" font-size="12" fill="#fff">遠程左</text>
+<rect x="198" y="238" width="66" height="24" rx="12" fill="#6b3fa0"/><text x="231" y="255" text-anchor="middle" font-size="12" fill="#fff">遠程右</text>
+<line x1="164" y1="250" x2="196" y2="250" stroke="var(--mute)" stroke-dasharray="3 3"/><text x="180" y="276" text-anchor="middle" font-size="11" fill="var(--mute)">兩堆相隔 10 碼以上</text>
+<line x1="96" y1="250" x2="40" y2="224" stroke="#e06b5a" stroke-width="2.5" marker-end="url(#ar)"/>
+<line x1="264" y1="250" x2="320" y2="224" stroke="#e06b5a" stroke-width="2.5" marker-end="url(#ar)"/>
+<line x1="180" y1="262" x2="180" y2="300" stroke="#e06b5a" stroke-width="2.5" marker-end="url(#ar)" opacity=".55"/>
+<circle cx="30" cy="218" r="13" fill="#f3d9a4" stroke="#5a3a00"/><text x="30" y="223" text-anchor="middle" font-size="13" fill="#5a3a00" font-weight="700">1</text>
+<circle cx="330" cy="218" r="13" fill="#f3d9a4" stroke="#5a3a00"/><text x="330" y="223" text-anchor="middle" font-size="13" fill="#5a3a00" font-weight="700">2</text>
+<circle cx="180" cy="314" r="13" fill="#f3d9a4" stroke="#5a3a00"/><text x="180" y="319" text-anchor="middle" font-size="13" fill="#5a3a00" font-weight="700">3</text>
+<text x="40" y="200" text-anchor="middle" font-size="11" fill="#e06b5a">被點往外跑</text>
+<text x="320" y="200" text-anchor="middle" font-size="11" fill="#e06b5a">被點往外跑</text>
+<text x="130" y="226" text-anchor="middle" font-size="10" fill="var(--mute)">離王約 20～25 碼</text>
+</svg>
+<div>
+<div class="box">
+<h4>怎麼看這張圖</h4>
+<ul>
+<li>上面是北。主坦站平台北邊，把王的臉轉向外面，斬擊只打主坦。</li>
+<li>近戰和補師疊在王背後（南邊）。副坦把樹人拉到王腳下東側，不要放王正前方。</li>
+<li>遠程在更南邊分左右兩堆。被天堂怒火點到的人，往自己那一側外面跑，到黃色標記，離任何人 10 碼。</li>
+<li>標記 1、2 在東西兩側平台外，3 在正後方，給站中間的人用。</li>
+</ul>
+<p>主體照 Jampanos 影片 1:30 的站位圖（主坦朝外、近戰補師在後、樹人在王腳下、被點往兩側跑），遠程分兩堆照 NGA。<span class="s">影片</span> <span class="s">NGA</span> 標記的位置和「20～25 碼」是我排的 <span class="t">推測</span>。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="b1-card">
+<h3>③ 開打前各位置重點（10 秒看完）</h3>
+<div class="cards">
+<div class="card" style="--c:#8a5a2b"><h4>坦克</h4><ul>
+<li><b>主坦</b>：站北邊平台邊，王的臉朝外。瘋狂斬擊約每 20 秒一下，實吃 4.7～5 千；血低於 6 千再吃一下會死，開減傷。<span class="s">WCL</span> <span class="s">Method</span></li>
+<li><b>副坦</b>：0:20、1:21、2:21、3:22 各出 7 隻樹人，從四面八方走向補師。接住後拉到王腳下東側。<span class="s">WCL</span> <span class="s">影片</span></li>
+</ul></div>
+<div class="card" style="--c:#b3261e"><h4>近戰</h4><ul>
+<li>疊在王背後，不要站王正前方。</li>
+<li>打王會吃荊棘光環反傷（我們全場第二大傷害來源）。站在自然抗性圖騰或獵人野性守護範圍內。<span class="s">WCL</span> <span class="s">影片</span></li>
+<li>樹人到王腳下就順劈、範圍技能一起打。</li>
+</ul></div>
+<div class="card" style="--c:#6b3fa0"><h4>遠程</h4><ul>
+<li>王南邊約 20～25 碼，分左右兩堆，兩堆相隔 10 碼以上。<span class="s">NGA</span> <span class="t">推測</span></li>
+<li>被點天堂怒火：往自己那一側外面跑到標記 1 或 2，6 秒內到。不要跟另一個被點的人跑到同一處。<span class="s">影片</span></li>
+<li>樹人到王腳下時，範圍技能打王腳下。</li>
+</ul></div>
+<div class="card" style="--c:#1e8e3e"><h4>補師</h4><ul>
+<li>站近戰堆裡（王背後）。樹人出來會先衝你，站著讓它走到王旁邊給副坦接。<span class="s">Method</span> <span class="s">影片</span></li>
+<li><b>牧師、聖騎士</b>：根鬚一出來 2 秒內驅，先驅被點天堂怒火的人。開打前指定 2～3 人負責。<span class="s">影片</span> <span class="s">WCL</span></li>
+<li>天堂怒火爆完，被炸的人一人少約 3,300 血，馬上補。</li>
+</ul></div>
+</div>
+<div class="wipe"><b>一句話滅團因果</b>：根鬚沒驅 → 被點名的人跑不出去 → 在人堆裡爆，一人 3,300、兩顆疊 6,600 → 補師這時又被樹人打 → 連鎖死人。<span class="t">推測</span>（根據我們 3:59 那波：2 個根鬚沒驅，炸到 15 人）</div>
+<div class="box">
+<h4>兩招重疊時的 Plan B</h4>
+<ul>
+<li><b>被點名的人同時被根住</b>：先驅他。驅不到的話，他旁邊的人往外退 10 碼，讓他在原地爆。<span class="t">推測</span></li>
+<li><b>主坦被點名</b>：主坦不動（一動王就轉），近戰和補師往南退 10 碼，爆完再回來。<span class="t">推測</span></li>
+<li><b>副坦被點名</b>：帶著樹人往東走 15 碼爆，再拉回王腳下。<span class="t">推測</span></li>
+<li><b>補師被樹人追著打</b>：聖騎士給他保護祝福（樹人就換人打），法師冰霜新星定住樹人。<span class="s">Method</span></li>
+<li><b>3:22 第 4 波樹人出來時王已經快死</b>（約 2 成血以下）：樹人不管，全團打王。NGA 的團第 3 波就直接衝王了。<span class="s">NGA</span> 「2 成」這條線是 <span class="t">推測</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b1-skills">
+<h3>④ 全技能應對表</h3>
+<p>全部是固定時間，沒有血量觸發的技能。下面時間是 12/12 我們的 log，和榜一 HIVE 的一樣。<span class="s">WCL</span></p>
+<table class="stack">
+<thead><tr><th>技能</th><th>什麼時候</th><th>打多少</th><th>怎麼處理</th></tr></thead>
+<tbody>
+<tr><td>瘋狂斬擊</td><td>0:14 開始，約每 20 秒一次</td><td>正面錐形，只打到坦，實吃 4.7～5 千</td><td>王臉朝外；主坦血低於 6 千開減傷</td></tr>
+<tr><td>自然之力（叫樹人）</td><td>0:20、1:21、2:21、3:22，每波 7 隻，約 9 秒內陸續出</td><td>樹人一下約 500，會先衝補師</td><td>副坦拉到王腳下東側，全團範圍技能</td></tr>
+<tr><td>糾纏根鬚</td><td>0:49、1:49、2:50、3:50</td><td>定住 5 人 9 秒，魔法效果</td><td>牧師、聖騎士 2 秒內驅，先驅被點天堂怒火的人</td></tr>
+<tr><td>天堂怒火</td><td>根鬚後約 2 秒點名（0:51、1:52、2:52、3:53），約 6 秒後爆（0:57、1:58、2:58、3:59）</td><td>點 3 人，爆炸 10 碼內每人約 3,300（沒抗性時），兩顆疊約 6,600</td><td>被點的往自己那側外跑到標記，離人 10 碼；別跑到另一個被點的人身上</td></tr>
+<tr><td>荊棘光環</td><td>全程</td><td>打王的近戰每下被反約 130，全場累積很多</td><td>自然抗性圖騰或獵人野性守護；牧師多用癒合禱言 <span class="s">Method</span></td></tr>
+<tr><td>王的普通攻擊</td><td>全程</td><td>坦平均每下約 1.7 千</td><td>主坦正常坦</td></tr>
+</tbody>
+</table>
+<div class="box">
+<h4>影片秒數</h4>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=de8iFcsMWbM&t=83s">Jampanos 海加爾山完整攻略 1:23 邦達拉爾</a>（1:30 是站位圖）<span class="s">影片</span></li>
+<li><a href="https://www.youtube.com/watch?v=toDkH_WfUes&t=0s">Vexillum 世界首殺 0:00～3:23</a>（削弱前、恢復德魯伊視角，1:17 可看到樹人疊在王身上）<span class="s">影片</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b1-rl">
+<h3>⑤ 團長時間軸＋雙語 /rw</h3>
+<div class="tl">
+<div><b>開打前</b><span>放 3 個世界標記：1 西側平台外、2 東側平台外、3 正後方。指定 2～3 個牧師或聖騎士驅根鬚。<span class="t">推測</span></span></div>
+<div><b>0:00</b><span>主坦朝北拉，全團站好。</span></div>
+<div><b>0:14</b><span>第一下瘋狂斬擊，之後約每 20 秒一次。</span></div>
+<div class="hot"><b>0:20</b><span>樹人第 1 波（7 隻）→ 喊樹人。</span></div>
+<div class="hot"><b>0:49</b><span>根鬚 → 喊根鬚。</span></div>
+<div class="hot"><b>0:51</b><span>天堂怒火點名 → 喊天堂怒火，0:57 爆。</span></div>
+<div><b>1:21</b><span>樹人第 2 波。1:49 根鬚、1:52 點名、1:58 爆。</span></div>
+<div><b>2:21</b><span>樹人第 3 波。2:50 根鬚、2:52 點名、2:58 爆。榜一這時已經打死了。</span></div>
+<div class="hot"><b>3:22</b><span>樹人第 4 波。王約 2 成血以下 → 喊全打王。3:50 根鬚、3:53 點名、3:59 爆。</span></div>
+</div>
+<ul class="rw">
+<li><code>/rw 坦背對團隊 近戰補師疊王背後 遠程分左右兩堆 | TANK FACE AWAY. MELEE+HEALERS STACK BEHIND. RANGED 2 GROUPS</code><small>128 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 樹人!副坦拉到王腳下側邊 全團AOE | TREANTS - OT BRING THEM UNDER BOSS, AOE</code><small>90 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 根鬚!2秒內驅 被點名的先驅 | ROOTS - DISPEL NOW, MARKED PLAYERS FIRST</code><small>83 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 天堂怒火!被點的跑去標記 離人10碼 | WRATH - RUN TO A MARKER, 10Y FROM EVERYONE</code><small>95 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 王快死!樹人不管 全打王 | BOSS LOW - IGNORE TREANTS, ALL ON BOSS</code><small>77 bytes</small><button type="button">複製</button></li>
+</ul>
+<p class="sub">每行都在 255 bytes 以內，可以直接貼進遊戲。</p>
+</section>
+
+<section id="b1-cls">
+<h3>⑥ 各職業對號入座</h3>
+<table class="stack">
+<thead><tr><th>職業</th><th>這隻王你要做的事</th></tr></thead>
+<tbody>
+<tr><td>聖騎士</td><td>防護：主坦。神聖、懲戒：用清潔術驅根鬚；補師被樹人追時給保護祝福。<span class="s">Method</span></td></tr>
+<tr><td>牧師</td><td>驅散魔法驅根鬚（主力）；癒合禱言對付荊棘光環。<span class="s">Method</span></td></tr>
+<tr><td>戰士</td><td>防護：副坦接樹人。狂暴、武器：王背後，樹人到王腳下時用順劈技能。<span class="t">推測</span></td></tr>
+<tr><td>盜賊</td><td>王背後；樹人在王腳下時刀扇。<span class="t">推測</span></td></tr>
+<tr><td>獵人</td><td>開野性守護減自然傷害（影片說可代替自然抗性圖騰）；站遠程堆。<span class="s">影片</span> <span class="s">NGA</span></td></tr>
+<tr><td>法師</td><td>遠程堆；樹人到王腳下打範圍；補師被追時冰霜新星。<span class="s">Method</span></td></tr>
+<tr><td>術士</td><td>遠程堆；樹人出來時對樹人上腐蝕之種。<span class="t">推測</span></td></tr>
+<tr><td>德魯伊</td><td>恢復：站近戰堆，持續治療蓋荊棘光環的傷害。其他：照近戰或遠程位置。不能驅魔法，根鬚交給牧師聖騎。<span class="t">推測</span></td></tr>
+<tr><td>薩滿</td><td>自然抗性圖騰放在近戰堆；增強站王背後；恢復站近戰堆。<span class="s">影片</span></td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="b1-log">
+<h3>我們團實戰筆記（12/12 擊殺）</h3>
+<div class="note">
+<ul>
+<li>4:08 擊殺，0 死。榜一 HIVE 2:03。我們全團 DPS 約 8.9 千，對方約 1.5 萬。<span class="s">WCL</span></li>
+<li>樹人 4 波共 28 隻全打掉了（共 71 萬傷害）。HIVE 只打 2 波 14 隻。<span class="s">WCL</span></li>
+<li>根鬚 20 個驅掉 16 個，其中 15 個是同一位牧師驅的；漏掉的在 0:51、1:50、3:59（2 個）。<span class="s">WCL</span></li>
+<li>天堂怒火每波炸到 12、10、4、15 人。最後一波漏驅 2 個根鬚，5 個人吃到兩顆。HIVE 兩波是 6、12 人。<span class="s">WCL</span></li>
+<li>主坦 4 波裡有 3 波被炸到，表示有被點名的人往北跑或停在王附近。下次被點名一律往東西兩側跑。<span class="t">推測</span></li>
+<li>荊棘光環我們被減免 18%、HIVE 只有 6%，所以我們有放抗性是對的；但總傷害差不多，可能是我們打得久。<span class="t">推測</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b1-src">
+<h3>來源</h3>
+<div class="box"><ul>
+<li>Method：Bandalar 攻略（method.gg/wow-forever/raids）</li>
+<li>Mobalytics：Bandalar boss guide（12/13 更新）</li>
+<li>NGA：「海加尔山1-10号攻略，12月12日削弱后」（bbs.nga.cn/read.php?tid=48088798）</li>
+<li>藍帖：12/10、12/11 熱修公告（us.forums.blizzard.com 熱修討論串）</li>
+<li>WCL：我們 12/12 的 log（BHzCP3ZtT4Gw2mVM）、速度榜第一 HIVE 2:03</li>
+<li>影片：Jampanos 完整攻略、Vexillum 世界首殺</li>
+</ul></div>
+</section>
+</article>
+
+<article id="b2">
+<header>
+<h2>二王腐朽古樹：真菌病跑到西邊牆邊才驅，種蘑菇時全團連王一起往東走</h2>
+<p class="sub">英文名 Ancient of Decay。元素生物。2 坦、4～5 補（Method、NGA）。蘑菇、真菌病、吐息都照固定時間放，沒有血量觸發的技能。</p>
+<div class="k">
+<div><b>約 52 秒</b><span>一輪大蘑菇（孢子爆破），第一次 0:30</span></div>
+<div><b>2 層</b><span>腐爛吐息疊 2 層就換坦</span></div>
+<div><b>+20%</b><span>每被驅一次真菌病，永久多吃 20% 自然傷害</span></div>
+<div><b>2:18</b><span>速度榜第一；我們 12/12 最好打到 10%</span></div>
+</div>
+<div class="jump"><a href="#b2-p0">0 熱修</a><a href="#b2-why">① 因果</a><a href="#b2-map">② 站位</a><a href="#b2-card">③ 各位置重點</a><a href="#b2-skills">④ 技能表</a><a href="#b2-rl">⑤ 團長</a><a href="#b2-cls">⑥ 職業</a><a href="#b2-log">我們的 log</a><a href="#b2-src">來源</a></div>
+</header>
+
+<section id="b2-p0">
+<h3>0 版本限制與熱修</h3>
+<div class="box"><ul>
+<li><b>12/10 熱修</b>：海加爾山所有敵人近戰傷害 −25%；腐朽古樹血量 −20%；真菌病傷害 −20%。<span class="s">藍帖</span></li>
+<li><b>12/11、12/14 熱修</b>：這隻王沒動（12/11 只改安娜拉，12/14 只改小怪）。<span class="s">藍帖</span></li>
+<li>王是元素生物。自然抗性（圖騰、獵人野性守護、抗性飾品）有用，因為真菌病和孢子之痕都是自然傷害。<span class="s">NGA</span></li>
+<li>中文技能名取自我們 12/12 的台服 log：腐臭打擊、真菌病、腐爛吐息、孢子爆破、孢子之痕、腐化。<span class="s">WCL</span></li>
+</ul></div>
+</section>
+
+<section id="b2-why">
+<h3>① 一條因果鏈</h3>
+<div class="chain"><span>真菌病點 2～3 人</span><i>→ 被驅掉</i><span>腳下留一灘紅色蘑菇，被驅的人多一層孢子之痕</span><i>→ 有人踩到</i><span>再中真菌病，又要再驅一次</span></div>
+<p>這隻王不是打不動，是場地被自己的蘑菇吃光、補師被越疊越多的孢子之痕拖到沒藍。我們 12/12 有 9 次滅團，補師大約 3 分半沒藍。所以要練兩件事：真菌病一定要帶到西邊牆邊才驅，讓蘑菇只長在牆邊；種大蘑菇時全團連王一起往東走，不要讓團隊踩回舊位置。<span class="s">WCL</span> <span class="s">影片</span> <span class="s">NGA</span></p>
+<div class="box">
+<h4>為什麼不這樣打</h4>
+<ul>
+<li><b>為什麼不在人堆裡隨手驅？</b>驅掉的地方會留下蘑菇，踩到就再中真菌病。在人堆裡驅，下一輪大家就沒地方站。指定一個人驅，等被點的人跑到牆邊再驅。<span class="s">影片</span> <span class="s">Method</span></li>
+<li><b>為什麼不讓兩個坦並排站王正前方？</b>腐爛吐息是正面錐形，兩個坦都在前面就一起吃減療。副坦站王前方側邊、錐形外面，等主坦 2 層再嘲諷。（你 12/15 抓到的錯）<span class="s">WCL</span></li>
+<li><b>為什麼種蘑菇時不各自散開躲？</b>大蘑菇長在每個人腳下，約 5 秒後爆。各自亂跑，蘑菇會散滿全場。全團一起走幾步，舊蘑菇整排留在身後。不要開加速，跑太快反而追不上團隊，蘑菇長在你一個人的路線上。<span class="s">NGA</span> <span class="s">影片</span></li>
+<li><b>為什麼不能拖時間？</b>孢子之痕整場不會消。打越久，每個人身上層數越多，真菌病的傷害越痛。榜一 2:18 結束，只種了 3 輪蘑菇。<span class="s">WCL</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b2-map">
+<h3>② 站位圖</h3>
+<div class="mapw">
+<svg viewBox="0 0 360 340" role="img" aria-label="腐朽古樹站位圖：王在北邊牆邊臉朝外，主坦在王北邊，副坦在王東北側錐形外；近戰、補師、遠程排成一列在王南邊；被點真菌病的人往西邊牆邊跑；種蘑菇時全團連王沿牆往東走到位置 1、2、3">
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e06b5a"/></marker></defs>
+<circle cx="180" cy="175" r="135" fill="var(--plat)" stroke="var(--plat2)" stroke-width="3"/>
+<text x="180" y="20" text-anchor="middle" font-size="12" fill="var(--mute)">北（牆邊）</text>
+<polygon points="180,100 140,40 220,40" fill="#b3261e" opacity=".18"/>
+<text x="180" y="36" text-anchor="middle" font-size="11" fill="#e06b5a">腐爛吐息（正面）</text>
+<rect x="152" y="50" width="56" height="22" rx="11" fill="#8a5a2b"/><text x="180" y="66" text-anchor="middle" font-size="12" fill="#fff">主坦</text>
+<rect x="222" y="62" width="56" height="22" rx="11" fill="#8a5a2b"/><text x="250" y="78" text-anchor="middle" font-size="12" fill="#fff">副坦</text>
+<circle cx="180" cy="100" r="16" fill="#1d4d36"/><text x="180" y="105" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">王</text>
+<rect x="140" y="128" width="80" height="22" rx="11" fill="#b3261e"/><text x="180" y="144" text-anchor="middle" font-size="12" fill="#fff">近戰</text>
+<rect x="140" y="156" width="80" height="22" rx="11" fill="#1e8e3e"/><text x="180" y="172" text-anchor="middle" font-size="12" fill="#fff">補師</text>
+<rect x="140" y="184" width="80" height="22" rx="11" fill="#6b3fa0"/><text x="180" y="200" text-anchor="middle" font-size="12" fill="#fff">遠程</text>
+<line x1="138" y1="167" x2="62" y2="167" stroke="#e06b5a" stroke-width="2.5" marker-end="url(#ar2)"/>
+<text x="96" y="158" text-anchor="middle" font-size="11" fill="#e06b5a">真菌病往西跑</text>
+<circle cx="56" cy="167" r="12" fill="#c0392b" opacity=".35"/><text x="56" y="194" text-anchor="middle" font-size="10" fill="var(--mute)">到牆邊才驅</text>
+<path d="M232 130 Q 285 150 292 205" fill="none" stroke="#e06b5a" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#ar2)"/>
+<circle cx="262" cy="128" r="12" fill="#f3d9a4" stroke="#5a3a00"/><text x="262" y="133" text-anchor="middle" font-size="12" fill="#5a3a00" font-weight="700">1</text>
+<circle cx="298" cy="178" r="12" fill="#f3d9a4" stroke="#5a3a00"/><text x="298" y="183" text-anchor="middle" font-size="12" fill="#5a3a00" font-weight="700">2</text>
+<circle cx="282" cy="236" r="12" fill="#f3d9a4" stroke="#5a3a00"/><text x="282" y="241" text-anchor="middle" font-size="12" fill="#5a3a00" font-weight="700">3</text>
+<text x="250" y="276" text-anchor="middle" font-size="11" fill="#e06b5a">種蘑菇：全團連王順時針走</text>
+</svg>
+<div><div class="box">
+<h4>怎麼看這張圖</h4>
+<ul>
+<li>上面是北。王靠北邊牆，臉朝外，吐息只吐到主坦。副坦站王東北側、錐形外面。</li>
+<li>近戰、補師、遠程在王南邊排成一直列，全部在王背後。</li>
+<li>被點真菌病：往西邊牆邊跑，到了才讓指定的人驅。蘑菇只留在西邊牆邊。</li>
+<li>每次種大蘑菇：全團連坦帶王，沿牆往東（順時針）走到下一個標記，1 → 2 → 3。</li>
+</ul>
+<p>主體照 Jampanos 影片 2:25 的站位圖（王在北、全團在王背後一列、真菌病往左跑、種蘑菇整團順時針轉）。<span class="s">影片</span> 副坦位置照你 12/15 的修正。標記 1、2、3 的實際位置要照場地放，圖上是示意 <span class="t">推測</span></p>
+</div></div>
+</div>
+</section>
+
+<section id="b2-card">
+<h3>③ 開打前各位置重點（10 秒看完）</h3>
+<div class="cards">
+<div class="card" style="--c:#8a5a2b"><h4>坦克</h4><ul>
+<li><b>主坦</b>：王臉朝北牆外。腐爛吐息約每 18 秒一次，減療 25%、30 秒。疊 2 層就讓副坦嘲諷。<span class="s">WCL</span> <span class="s">Method</span></li>
+<li><b>副坦</b>：站王前方側邊、錐形外面，不要跟主坦並排。<span class="s">WCL</span></li>
+<li>種蘑菇結束後 0～5 秒內王會吐一次：先在原地吃，再沿牆把王往東帶，跟團隊同速。蘑菇也會長在坦腳下 <span class="t">推測</span></li>
+<li>坦也會中真菌病，跟其他人一樣走到牆邊再驅。</li>
+</ul></div>
+<div class="card" style="--c:#b3261e"><h4>近戰</h4><ul>
+<li>王背後，跟補師、遠程排一列。絕對不要繞到王正前方。</li>
+<li>中真菌病：往西牆邊跑，蘑菇圖示出現就走，不要邊打邊拖。<span class="s">影片</span></li>
+<li>種蘑菇：聽團長喊，全團一起往東走幾步，不要開加速。<span class="s">NGA</span></li>
+</ul></div>
+<div class="card" style="--c:#6b3fa0"><h4>遠程</h4><ul>
+<li>站近戰後面同一直列，不要散開（散開蘑菇會長滿全場）。<span class="s">影片</span></li>
+<li>中真菌病：往西牆邊跑，到了等驅。路上別踩紅色蘑菇。</li>
+<li>種蘑菇：跟團一起往東走，舊位置一律不回去。</li>
+</ul></div>
+<div class="card" style="--c:#1e8e3e"><h4>補師</h4><ul>
+<li><b>驅真菌病</b>：開打前指定 1 位主驅、1 位備援，只驅已經到西牆邊的人。榜一驅了 23 次、漏 1 次。<span class="s">WCL</span> <span class="s">影片</span></li>
+<li>坦的真菌病榜一團大約帶 4～6.5 秒才驅（等坦走出去）。<span class="s">WCL</span></li>
+<li>省藍：這隻打越久越痛，前 2 分鐘不要過量治療。<span class="t">推測</span></li>
+</ul></div>
+</div>
+<div class="wipe"><b>一句話滅團因果</b>：在人堆裡驅真菌病 → 全團腳下都是紅蘑菇 → 一直有人重中真菌病、一直被驅 → 孢子之痕越疊越高 → 補師 3 分半沒藍 → 滅。<span class="s">WCL</span>（我們 12/12 的情況）</div>
+<div class="box">
+<h4>兩招重疊時的 Plan B</h4>
+<ul>
+<li><b>種蘑菇時剛好中真菌病</b>：先跟團隊往東走，到新位置後再往西牆邊跑出去驅，不要往回跑經過舊蘑菇。<span class="t">推測</span></li>
+<li><b>主坦中真菌病又疊 2 層吐息</b>：副坦先嘲諷，主坦再走到牆邊讓人驅。<span class="t">推測</span></li>
+<li><b>西牆邊已經長滿蘑菇</b>：改往東南邊牆跑（團隊走過的反方向會比較空），團長喊新方向。<span class="t">推測</span></li>
+<li><b>補師沒藍、王還有 2 成以上</b>：開英雄藥水、魔法藥水，DPS 全開爆發。榜一總共只種 3 輪蘑菇。<span class="t">推測</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b2-skills">
+<h3>④ 全技能應對表</h3>
+<p>全部是固定時間。下面時間取自速度榜第一 Therapy 2:18 那場。<span class="s">WCL</span></p>
+<table class="stack">
+<thead><tr><th>技能</th><th>什麼時候</th><th>打多少</th><th>怎麼處理</th></tr></thead>
+<tbody>
+<tr><td>腐臭打擊</td><td>0:07 開始，約每 15 秒</td><td>只打坦，約 3 千 <span class="s">Method</span></td><td>主坦正常吃，配合吐息層數換坦</td></tr>
+<tr><td>腐爛吐息</td><td>0:15、0:35、0:53、1:12、1:29、1:46…約每 18 秒；種蘑菇結束後 0～5 秒內一定吐一次</td><td>正面錐形，治療效果 −25%，30 秒，可疊</td><td>王臉朝外；疊 2 層換坦；副坦站錐形外</td></tr>
+<tr><td>真菌病</td><td>0:09 開始，約每 10～12 秒，一次點 2～3 人</td><td>疾病，持續自然傷害（12/10 −20%）</td><td>被點的跑到西牆邊；指定的人驅</td></tr>
+<tr><td>孢子之痕</td><td>每被驅一次真菌病就疊一層</td><td>受到的自然傷害 +20%，整場不消</td><td>減少重複中真菌病的次數，就是減少層數</td></tr>
+<tr><td>地上的紅蘑菇</td><td>驅真菌病的地點留一灘</td><td>踩到再中真菌病</td><td>不要踩；只讓它長在牆邊</td></tr>
+<tr><td>腐化／孢子爆破（大蘑菇）</td><td>0:30、1:22、2:13…約每 52 秒，引導約 7 秒</td><td>每個人腳下長一顆，約 5 秒後爆</td><td>團長喊，全團連王往東走幾步；不開加速</td></tr>
+</tbody>
+</table>
+<div class="box">
+<h4>影片秒數</h4>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=de8iFcsMWbM&t=143s">Jampanos 海加爾山完整攻略 2:23 腐朽古樹</a>（2:25 是站位圖）<span class="s">影片</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b2-rl">
+<h3>⑤ 團長時間軸＋雙語 /rw</h3>
+<div class="tl">
+<div><b>開打前</b><span>指定 1 位主驅、1 位備援驅真菌病。沿北牆往東放標記 1、2、3。<span class="t">推測</span></span></div>
+<div><b>0:00</b><span>主坦把王拉到北牆、臉朝外；全團在王背後排一列。</span></div>
+<div><b>0:09</b><span>第一次真菌病 → 喊往西牆跑。之後約每 10～12 秒一次。</span></div>
+<div class="hot"><b>0:30</b><span>第 1 次大蘑菇 → 喊全團往東走到標記 1。約 0:35 吐息，主坦原地吃。</span></div>
+<div><b>約 0:35</b><span>主坦吐息 2 層 → 喊換坦。</span></div>
+<div class="hot"><b>1:22</b><span>第 2 次大蘑菇 → 走到標記 2。</span></div>
+<div class="hot"><b>2:13</b><span>第 3 次大蘑菇 → 走到標記 3。榜一這時已經快打完了。</span></div>
+<div><b>3:05 以後</b><span>還沒打死就再種一輪，往空地走；補師開藥。<span class="t">推測</span></span></div>
+</div>
+<ul class="rw">
+<li><code>/rw 王臉朝牆 全團站王背後排一列 | BOSS FACES WALL. EVERYONE STACK BEHIND IN ONE LINE</code><small>97 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 真菌病!跑到西邊牆才驅 | MYCOSIS - RUN TO WEST WALL, DISPEL THERE</code><small>78 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 大蘑菇!全團連王往東走 不開加速 | MUSHROOMS - WHOLE RAID MOVE EAST TOGETHER, NO SPRINT</code><small>103 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 吐息2層 副坦嘲諷 | 2 BREATH STACKS - OT TAUNT</code><small>56 bytes</small><button type="button">複製</button></li>
+</ul>
+<p class="sub">每行都在 255 bytes 以內。</p>
+</section>
+
+<section id="b2-cls">
+<h3>⑥ 各職業對號入座</h3>
+<table class="stack">
+<thead><tr><th>職業</th><th>這隻王你要做的事</th></tr></thead>
+<tbody>
+<tr><td>聖騎士</td><td>防護：主坦或副坦，吐息 2 層換。神聖、懲戒：清潔術能驅疾病，可當主驅或備援驅。<span class="t">推測</span></td></tr>
+<tr><td>牧師</td><td>驅除疾病可驅真菌病，適合當主驅。<span class="t">推測</span></td></tr>
+<tr><td>薩滿</td><td>自然抗性圖騰放在團隊那一列。<b>不要放祛病圖騰</b>：它會在人堆裡自動驅掉真菌病，蘑菇就長在團隊腳下。祛疾術可當備援驅。<span class="s">NGA</span> 祛病圖騰那句 <span class="t">推測</span></td></tr>
+<tr><td>獵人</td><td>開野性守護減自然傷害；站遠程列。<span class="s">NGA</span></td></tr>
+<tr><td>德魯伊</td><td>德魯伊不能驅疾病，真菌病交給牧師、聖騎、薩滿；恢復德站補師位置，專心補。</td></tr>
+<tr><td>戰士、盜賊</td><td>王背後打；中真菌病馬上往西牆跑。</td></tr>
+<tr><td>法師、術士</td><td>遠程列；不需要走位以外的工作，專心打。</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="b2-log">
+<h3>我們團實戰筆記（12/12 開荒）</h3>
+<div class="note"><ul>
+<li>9 次滅團，最好一次 6:01 打到 10%（log BHzCP3ZtT4Gw2mVM）。<span class="s">WCL</span></li>
+<li>補師大約 3 分半沒藍，主因是全場一直在重中真菌病、補自然傷害。<span class="s">WCL</span> 主因那句 <span class="t">推測</span></li>
+<li>榜一 2:18：2 坦、4 補、7 近戰、7 遠程。<span class="s">WCL</span></li>
+<li>第 8 次（打到 10%）真菌病被驅 87 次：南海 58 次，另外約 3 成是別人驅的（有人驅別人、有人驅自己，也有牧師的驅除疾病自動驅掉）。沒有祛病圖騰驅散的紀錄。<span class="s">WCL</span></li>
+<li>下次：只讓南海驅；其他人中了就往西牆走，等他驅；牧師不要上驅除疾病。<span class="t">推測</span></li>
+</ul></div>
+</section>
+
+<section id="b2-src">
+<h3>來源</h3>
+<div class="box"><ul>
+<li>WCL：速度榜第一 Therapy 2:18（dah2qpY8ZQ3vMKWn）、我們 12/12 的 log</li>
+<li>Method：Ancient of Decay 攻略</li>
+<li>NGA：海加爾山 1-10 號攻略（tid=48088798，12/15 更新）</li>
+<li>影片：Jampanos 完整攻略 2:23</li>
+<li>藍帖：12/10、12/11、12/14 熱修</li>
+</ul></div>
+</section>
+</article>
+
+<article id="b3">
+<header>
+<h2>三王時光流逝軍團：三隻王輪流上場，換王那一段最危險，副坦要先接住巨人</h2>
+<p class="sub">英文名 Time-Lost Battalion。三隻王照順序上：惡魔獵手 Vaelorian → 山嶺巨人 Basaltus → 精靈龍 Astraea，再重複一輪。2～3 坦、4～5 補（Method、NGA）。換王是看血量，其他技能是固定時間。</p>
+<div class="k">
+<div><b>50%</b><span>現在這隻打到 50%，下一隻進場</span></div>
+<div><b>35～40%</b><span>現在這隻打到這裡就離場（來源說法不同）</span></div>
+<div><b>2 層</b><span>精靈龍的相位撕裂疊 2 層前換坦</span></div>
+<div><b>3:54</b><span>速度榜第一 Defile</span></div>
+</div>
+<div class="jump"><a href="#b3-p0">0 熱修</a><a href="#b3-why">① 因果</a><a href="#b3-map">② 站位</a><a href="#b3-card">③ 各位置重點</a><a href="#b3-skills">④ 技能表</a><a href="#b3-rl">⑤ 團長</a><a href="#b3-cls">⑥ 職業</a><a href="#b3-src">來源</a></div>
+</header>
+
+<section id="b3-p0">
+<h3>0 版本限制與熱修</h3>
+<div class="box"><ul>
+<li><b>12/10 熱修</b>：所有敵人近戰傷害 −25%；惡魔獵手變身後的混亂攻擊 −10%；精靈龍的相位撕裂 −10%。<span class="s">藍帖</span></li>
+<li><b>12/11、12/14 熱修</b>：這隻沒動。<span class="s">藍帖</span></li>
+<li>三隻王分別是人形、巨人、龍類（NGA）。<span class="s">NGA</span></li>
+<li>台服技能中文名我還沒拿到（榜一 log 是英文）。下面的中文是我自己翻的，進遊戲以實際名稱為準。<span class="t">推測</span></li>
+</ul></div>
+</section>
+
+<section id="b3-why">
+<h3>① 一條因果鏈</h3>
+<div class="chain"><span>惡魔獵手打到 50%</span><i>→</i><span>巨人進場，跑很快、會秒補師</span><i>→</i><span>惡魔獵手打到 35～40% 離場</span><i>→</i><span>巨人打到 50% 換龍進場</span><i>→ 繞完一圈</i><span>前一隻死了，下一隻才回來</span></div>
+<p>每次換王都有一小段時間兩隻王同時在場，這就是滅團點。最難的是精靈龍和巨人重疊（巨人丟石頭秒人、龍的護盾每秒打全團）。所以團長要控制 DPS：打到換王線附近先確認副坦就位，再推過去。<span class="s">NGA</span> <span class="s">影片</span> <span class="s">Method</span></p>
+<div class="box">
+<h4>為什麼不這樣打</h4>
+<ul>
+<li><b>為什麼不讓主坦一個人接全部？</b>巨人進場時惡魔獵手還在打，巨人一下就衝去打補師。副坦要提前站在巨人出生點（西北角）等。<span class="s">影片</span></li>
+<li><b>為什麼不站在巨人正前方？</b>巨人丟石頭是一條直線，打到就死，屍體也會被打飛。看到巨人轉向你，往兩側橫著跑。<span class="s">影片</span> <span class="s">NGA</span></li>
+<li><b>為什麼惡魔獵手的坦要一直走？</b>混沌烙印讓王腳下留火，坦一步一步帶著王走，近戰站王兩側，不要站在王身後火的路線上。<span class="s">NGA</span> <span class="s">Method</span></li>
+<li><b>為什麼要在龍 55% 左右停一下？</b>龍打到 50% 會叫下一隻。NGA 建議 55% 左右先停手把護盾破掉，再推過 50%，避免護盾和新王疊在一起。<span class="s">NGA</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b3-map">
+<h3>② 站位圖</h3>
+<div class="mapw">
+<svg viewBox="0 0 360 340" role="img" aria-label="時光流逝軍團站位圖：入口在南；惡魔獵手在中央出生，拉到中央偏南，主坦在王南邊；近戰在王西、北、東三邊；遠程和補師分散在西北、東北、西、東；副坦在西北角等巨人；精靈龍從東北角出來；小怪從西南、南、東南、東出來">
+<defs><marker id="ar3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e06b5a"/></marker></defs>
+<rect x="20" y="20" width="320" height="300" rx="16" fill="var(--plat)" stroke="var(--plat2)" stroke-width="3"/>
+<text x="180" y="336" text-anchor="middle" font-size="12" fill="var(--mute)">南（入口）</text>
+<circle cx="70" cy="62" r="18" fill="none" stroke="#8a5a2b" stroke-width="2" stroke-dasharray="4 3"/><text x="70" y="66" text-anchor="middle" font-size="11" fill="var(--ink)">巨人</text>
+<circle cx="290" cy="62" r="18" fill="none" stroke="#6b3fa0" stroke-width="2" stroke-dasharray="4 3"/><text x="290" y="66" text-anchor="middle" font-size="11" fill="var(--ink)">龍</text>
+<circle cx="180" cy="120" r="14" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="4 3"/><text x="180" y="100" text-anchor="middle" font-size="10" fill="var(--mute)">惡魔獵手出生</text>
+<rect x="88" y="86" width="56" height="22" rx="11" fill="#8a5a2b"/><text x="116" y="102" text-anchor="middle" font-size="12" fill="#fff">副坦</text>
+<circle cx="180" cy="178" r="16" fill="#1d4d36"/><text x="180" y="183" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">王</text>
+<rect x="152" y="208" width="56" height="22" rx="11" fill="#8a5a2b"/><text x="180" y="224" text-anchor="middle" font-size="12" fill="#fff">主坦</text>
+<rect x="118" y="168" width="40" height="20" rx="10" fill="#b3261e"/><text x="138" y="182" text-anchor="middle" font-size="11" fill="#fff">近戰</text>
+<rect x="160" y="140" width="40" height="20" rx="10" fill="#b3261e"/><text x="180" y="154" text-anchor="middle" font-size="11" fill="#fff">近戰</text>
+<rect x="202" y="168" width="40" height="20" rx="10" fill="#b3261e"/><text x="222" y="182" text-anchor="middle" font-size="11" fill="#fff">近戰</text>
+<rect x="44" y="160" width="44" height="20" rx="10" fill="#1e8e3e"/><text x="66" y="174" text-anchor="middle" font-size="11" fill="#fff">補師</text>
+<rect x="272" y="160" width="44" height="20" rx="10" fill="#1e8e3e"/><text x="294" y="174" text-anchor="middle" font-size="11" fill="#fff">補師</text>
+<rect x="40" y="200" width="44" height="20" rx="10" fill="#6b3fa0"/><text x="62" y="214" text-anchor="middle" font-size="11" fill="#fff">遠程</text>
+<rect x="276" y="200" width="44" height="20" rx="10" fill="#6b3fa0"/><text x="298" y="214" text-anchor="middle" font-size="11" fill="#fff">遠程</text>
+<rect x="100" y="122" width="44" height="20" rx="10" fill="#6b3fa0"/><text x="122" y="136" text-anchor="middle" font-size="11" fill="#fff">遠程</text>
+<rect x="216" y="122" width="44" height="20" rx="10" fill="#6b3fa0"/><text x="238" y="136" text-anchor="middle" font-size="11" fill="#fff">遠程</text>
+<g fill="#f3d9a4" stroke="#5a3a00"><circle cx="70" cy="290" r="9"/><circle cx="180" cy="300" r="9"/><circle cx="290" cy="290" r="9"/><circle cx="326" cy="250" r="9"/></g>
+<text x="180" y="278" text-anchor="middle" font-size="10" fill="var(--mute)">黃點：小怪出來的地方</text>
+<line x1="116" y1="108" x2="160" y2="166" stroke="#e06b5a" stroke-width="2" marker-end="url(#ar3)" opacity=".7"/>
+</svg>
+<div><div class="box">
+<h4>怎麼看這張圖</h4>
+<ul>
+<li>下面是入口（南）。惡魔獵手在中央出生，主坦把它往南拉一點，主坦站王南邊。</li>
+<li>近戰站王的西、北、東三邊；遠程和補師在外圈分散開，互相隔開。</li>
+<li>副坦站西北，巨人一進場就接（巨人從西北角出來）。精靈龍從東北角出來。</li>
+<li>小怪每次 3 隻，從西南、南、東南、東出來，馬上打掉。</li>
+</ul>
+<p>照 Jampanos 影片 4:13 的站位圖（王的順序、出生點、主坦在南、副坦在西北、小怪出生點）。<span class="s">影片</span> 遠程「互相隔開」的距離影片沒寫，照惡魔獵手混亂攻擊 10 碼範圍，建議 10 碼 <span class="t">推測</span></p>
+</div></div>
+</div>
+</section>
+
+<section id="b3-card">
+<h3>③ 開打前各位置重點（10 秒看完）</h3>
+<div class="cards">
+<div class="card" style="--c:#8a5a2b"><h4>坦克</h4><ul>
+<li><b>主坦（惡魔獵手、龍）</b>：被混沌烙印時一直走，王腳下留火。變身結束會清仇恨，馬上嘲諷。<span class="s">Method</span></li>
+<li><b>副坦（巨人）</b>：最強的坦接巨人。惡魔獵手 50% 前就站到西北角等，巨人一出來就接，不讓它碰補師。<span class="s">影片</span> <span class="s">Method</span></li>
+<li>龍的相位撕裂（奧術、可疊）疊 2 層前換坦。<span class="s">影片</span></li>
+<li>巨人走了以後，副坦去接小怪。<span class="s">Method</span></li>
+</ul></div>
+<div class="card" style="--c:#b3261e"><h4>近戰</h4><ul>
+<li>站王兩側，不要站惡魔獵手背後的火路上。<span class="s">NGA</span></li>
+<li>變身 10 秒（混亂攻擊 10 碼內打人）：跟其他人拉開。<span class="s">Method</span></li>
+<li>巨人轉向你：橫著往兩側跑，不要往後跑。<span class="s">影片</span></li>
+<li>小怪 3 隻一出來先轉火打掉。</li>
+</ul></div>
+<div class="card" style="--c:#6b3fa0"><h4>遠程</h4><ul>
+<li>外圈分散，互相隔 10 碼。<span class="t">推測</span></li>
+<li>被奧術綻放點到：先跑出人群，再讓人驅。<span class="s">影片</span> <span class="s">Method</span></li>
+<li>龍上護盾（稜光庇護）：全團先打盾。避開奧術球的方向。<span class="s">Method</span> <span class="s">NGA</span></li>
+<li>法師：山嶺詛咒（定身 10 秒）在巨人丟石頭前解掉。<span class="s">Method</span></li>
+</ul></div>
+<div class="card" style="--c:#1e8e3e"><h4>補師</h4><ul>
+<li><b>邪火引燃</b>（魔法，點 4 人）：一出來就驅，晚了會燒自己和旁邊的人。<span class="s">影片</span> <span class="s">NGA</span></li>
+<li>巨人進場那幾秒注意站位，它會衝補師。<span class="s">影片</span></li>
+<li>龍的護盾在場時每秒打全團約 2.3～2.4 千，開群補。<span class="s">Method</span></li>
+<li>小鹿的毒矛是毒，薩滿、德魯伊驅。<span class="s">NGA</span></li>
+</ul></div>
+</div>
+<div class="wipe"><b>一句話滅團因果</b>：換王時副坦沒接住巨人 → 巨人衝去打補師、還在丟石頭 → 補師死 → 同時龍的護盾在打全團 → 補不上。<span class="t">推測</span>（根據影片和 NGA 對巨人、龍重疊的說明）</div>
+<div class="box">
+<h4>兩招重疊時的 Plan B</h4>
+<ul>
+<li><b>龍和巨人同時在場</b>：這段開爆發、開英雄藥水，盡快把其中一隻推離場。<span class="s">NGA</span></li>
+<li><b>巨人丟石頭時被定身（山嶺詛咒）</b>：被定身的人先讓法師解；解不掉，他旁邊的人往兩側離開石頭的直線。<span class="t">推測</span></li>
+<li><b>奧術綻放點到補師或坦</b>：坦不動、其他人往外退；補師往外跑出 10 碼再驅。<span class="t">推測</span></li>
+<li><b>副坦死了</b>：主坦接巨人（巨人最優先），龍或惡魔獵手讓一位戰士或德魯伊先頂一下。<span class="t">推測</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b3-skills">
+<h3>④ 全技能應對表</h3>
+<p>換王看血量；其他時間取自速度榜第一 Defile 3:54 那場。<span class="s">WCL</span></p>
+<table class="stack">
+<thead><tr><th>技能</th><th>什麼時候</th><th>打多少</th><th>怎麼處理</th></tr></thead>
+<tbody>
+<tr><td>換王（血量觸發）</td><td>現在的王 50% → 下一隻進場；35～40% → 現在的王離場；繞完一圈後，前一隻死了下一隻才回來</td><td>—</td><td>副坦提前就位；龍 55% 先停手破盾 <span class="s">影片</span> <span class="s">NGA</span> <span class="s">Method</span></td></tr>
+<tr><td>【惡魔獵手】混沌烙印</td><td>0:09、2:33、2:49</td><td>火焰傷害 8 秒，腳下留火</td><td>坦一直走，近戰站兩側</td></tr>
+<tr><td>【惡魔獵手】邪火引燃</td><td>2:37（第二輪）</td><td>魔法，點 4 人，燒自己和旁邊的人</td><td>馬上驅</td></tr>
+<tr><td>【惡魔獵手】變身＋混亂攻擊</td><td>0:46，持續 10 秒</td><td>混亂攻擊約 1,400（−10% 後），10 碼內；隨機火球濺射</td><td>全團散開；結束後坦嘲諷；火抗光環有用</td></tr>
+<tr><td>【巨人】丟石頭</td><td>0:49～1:37 很密，第二輪 3:08～3:17</td><td>一條直線，打到就死</td><td>巨人轉向你就往兩側橫跑</td></tr>
+<tr><td>【巨人】雪崩之波</td><td>1:07、1:37</td><td>約 625＋把人擊飛</td><td>補師補擊飛後的掉血</td></tr>
+<tr><td>【巨人】山嶺詛咒</td><td>0:40、1:00、1:21、1:32、3:08</td><td>定身 10 秒，詛咒</td><td>法師、平衡德馬上解，在丟石頭前</td></tr>
+<tr><td>【龍】相位撕裂</td><td>1:35 開始，約每 6～25 秒</td><td>坦身上的奧術傷害，可疊（−10% 後）</td><td>2 層前換坦</td></tr>
+<tr><td>【龍】奧術綻放</td><td>1:43、1:54、2:30、3:31</td><td>魔法，會炸旁邊的人</td><td>先跑出人群再驅</td></tr>
+<tr><td>【龍】稜光庇護（護盾）</td><td>2:00</td><td>每秒打全團約 2.3～2.4 千，還會放奧術球</td><td>全團打盾；避開奧術球</td></tr>
+<tr><td>小怪（弓箭手、女獵手、德魯伊、小鹿）</td><td>每波 3 隻，0:21 起陸續出</td><td>女獵手順劈；小鹿毒矛（毒、緩速）</td><td>一出來就打掉；毒矛驅毒</td></tr>
+</tbody>
+</table>
+<div class="box">
+<h4>影片秒數</h4>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=de8iFcsMWbM&t=249s">Jampanos 海加爾山完整攻略 4:09 時光流逝軍團</a>（4:13 是站位圖）<span class="s">影片</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b3-rl">
+<h3>⑤ 團長時間軸＋雙語 /rw</h3>
+<p class="sub">秒數是榜一那場的大約值，換王看你們自己的 DPS。</p>
+<div class="tl">
+<div><b>開打前</b><span>分坦：主坦惡魔獵手、副坦巨人（最強的坦）。指定驅魔法 2 人、解詛咒的法師 2 人。<span class="t">推測</span></span></div>
+<div><b>0:00</b><span>惡魔獵手往南拉，主坦站南邊。</span></div>
+<div class="hot"><b>約 0:40</b><span>惡魔獵手 50% → 喊巨人進場，副坦接。</span></div>
+<div><b>約 0:46</b><span>惡魔獵手變身 10 秒 → 喊散開。</span></div>
+<div class="hot"><b>約 1:35</b><span>巨人 50% → 喊龍進場；2:00 左右上護盾 → 喊打盾。</span></div>
+<div><b>約 2:30</b><span>第二輪：惡魔獵手回來（邪火引燃要馬上驅）。</span></div>
+<div><b>約 3:08</b><span>巨人第二輪，再來一次丟石頭。</span></div>
+<div class="hot"><b>約 3:26</b><span>龍第二輪 → 開爆發收尾。</span></div>
+</div>
+<ul class="rw">
+<li><code>/rw 巨人進場!副坦接 看到巨人轉向你就橫跑 | GIANT INCOMING - OT PICK UP, SIDESTEP BOULDERS</code><small>106 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 變身!散開10碼 | METAMORPHOSIS - SPREAD 10Y</code><small>51 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 龍上盾!全打盾 | SHIELD UP - ALL DPS ON THE SHIELD</code><small>59 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 停手!先別推過換王線 | HOLD DPS - DO NOT PUSH TO NEXT BOSS YET</code><small>74 bytes</small><button type="button">複製</button></li>
+</ul>
+<p class="sub">每行都在 255 bytes 以內。</p>
+</section>
+
+<section id="b3-cls">
+<h3>⑥ 各職業對號入座</h3>
+<table class="stack">
+<thead><tr><th>職業</th><th>這隻王你要做的事</th></tr></thead>
+<tbody>
+<tr><td>聖騎士</td><td>防護：建議接巨人或惡魔獵手。其他：火焰抗性光環（變身火球）；清潔術驅邪火引燃、奧術綻放。<span class="s">NGA</span> 分坦那句 <span class="t">推測</span></td></tr>
+<tr><td>牧師</td><td>驅魔法主力（邪火引燃、奧術綻放）。<span class="s">影片</span></td></tr>
+<tr><td>法師</td><td>解詛咒主力（山嶺詛咒）。<span class="s">Method</span></td></tr>
+<tr><td>德魯伊</td><td>解詛咒、驅毒（小鹿毒矛）；熊可當第三坦接小怪。<span class="s">Method</span> 熊那句 <span class="t">推測</span></td></tr>
+<tr><td>薩滿</td><td>驅毒；增強站王兩側。<span class="t">推測</span></td></tr>
+<tr><td>戰士</td><td>防護：主坦或副坦。狂暴、武器：小怪優先，順劈技能打 3 隻。<span class="t">推測</span></td></tr>
+<tr><td>盜賊、獵人、術士</td><td>小怪出來先轉火；巨人轉向你就橫跑。</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="b3-src">
+<h3>來源</h3>
+<div class="box"><ul>
+<li>WCL：速度榜第一 Defile 3:54（b384XfMBcy6tv2KL）</li>
+<li>Method：Time-Lost Battalion 攻略</li>
+<li>NGA：海加爾山 1-10 號攻略（tid=48088798）</li>
+<li>影片：Jampanos 完整攻略 4:09</li>
+<li>藍帖：12/10 熱修</li>
+</ul></div>
+<p class="sub">我們還沒有這隻的 log，打過之後再補實戰筆記。</p>
+</section>
+</article>
+
+<article id="b4">
+<header>
+<h2>四王席兒維絲翠‧暮歌：遠程永遠散開 11 碼，毀滅詛咒馬上解，充能射擊結束前嘲諷</h2>
+<p class="sub">英文名 Sylvestris Dusksong，騎寵叫 Stormwraith。人形＋野獸。2 坦、4～5 補（Method、NGA）。換階段看血量（兩隻共用血條），其他技能是固定時間。</p>
+<div class="k">
+<div><b>80%</b><span>騎寵落地，女獵手無敵（第二階段）</span></div>
+<div><b>60%</b><span>女獵手騎上去，兩隻一起打（第三階段）</span></div>
+<div><b>11 碼</b><span>彈射箭會跳人，遠程和補師互相拉開</span></div>
+<div><b>3:33</b><span>速度榜第一 Smooth</span></div>
+</div>
+<div class="jump"><a href="#b4-p0">0 熱修</a><a href="#b4-why">① 因果</a><a href="#b4-map">② 站位</a><a href="#b4-card">③ 各位置重點</a><a href="#b4-skills">④ 技能表</a><a href="#b4-rl">⑤ 團長</a><a href="#b4-cls">⑥ 職業</a><a href="#b4-src">來源</a></div>
+</header>
+
+<section id="b4-p0">
+<h3>0 版本限制與熱修</h3>
+<div class="box"><ul>
+<li><b>12/10 熱修</b>：所有敵人近戰傷害 −25%。這隻王沒有單獨改。<span class="s">藍帖</span></li>
+<li><b>12/11、12/14 熱修</b>：這隻沒動。<span class="s">藍帖</span></li>
+<li>換階段的血量：Method、NGA 寫 80% 和 60%；Jampanos 影片寫 75% 和 50%。榜一 log 的時間比較接近 80%／60%，這頁照 80%／60% 寫。<span class="s">Method</span> <span class="s">NGA</span> <span class="s">影片</span> 影片可能是舊版本 <span class="t">推測</span></li>
+<li>NGA 說這隻可以重置，第三階段有仇恨的 bug（下面 Plan B 有處理方法）。<span class="s">NGA</span></li>
+<li>台服技能中文名我還沒拿到，下面的中文是我翻的。<span class="t">推測</span></li>
+</ul></div>
+</section>
+
+<section id="b4-why">
+<h3>① 一條因果鏈</h3>
+<div class="chain"><span>充能射擊 4 秒施法</span><i>→ 打中</i><span>主坦被擊退、仇恨清空</span><i>→ 沒人嘲諷</i><span>王轉去打遠程或補師</span></div>
+<div class="chain"><span>毀滅詛咒點 8 人</span><i>→ 10 秒內沒解</i><span>一人 8～10 千，直接死</span></div>
+<p>這隻的滅團幾乎都來自兩件事：充能射擊後沒接好仇恨，和毀滅詛咒沒解。站位反而簡單：王靠牆、遠程散開。<span class="s">Method</span> <span class="s">NGA</span> <span class="s">影片</span></p>
+<div class="box">
+<h4>為什麼不這樣打</h4>
+<ul>
+<li><b>為什麼不等主坦被打飛再嘲諷？</b>擊退會清仇恨，打飛後到嘲諷之間王已經轉身。副坦在 4 秒施法快結束時就嘲諷。<span class="s">Method</span> <span class="s">NGA</span></li>
+<li><b>為什麼遠程不疊一起？</b>彈射箭最多跳 20 人，每跳一次約 2 千，疊在一起全團都吃。互相隔 11 碼以上就跳不過去。<span class="s">Method</span></li>
+<li><b>為什麼王要靠牆？</b>坦站在王和牆中間，被擊退也飛不遠，比較快回到位置。<span class="s">影片</span> 原因是我推的 <span class="t">推測</span></li>
+<li><b>為什麼第三階段近戰不能貼太緊？</b>第三階段騎寵有閃電光環，近戰 10 碼內一直吃自然傷害，自然抗性有用。<span class="s">Method</span> <span class="s">NGA</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b4-map">
+<h3>② 站位圖</h3>
+<div class="mapw">
+<svg viewBox="0 0 360 340" role="img" aria-label="席兒維絲翠站位圖：北邊是岩壁，王和騎寵靠岩壁，兩個坦站在王和岩壁中間；近戰在王南邊；遠程和補師在南邊扇形散開，互相隔 11 碼以上；箭雨要走出去">
+<rect x="20" y="20" width="320" height="300" rx="16" fill="var(--plat)" stroke="var(--plat2)" stroke-width="3"/>
+<path d="M100 20 Q180 70 260 20 Z" fill="var(--plat2)"/>
+<text x="180" y="38" text-anchor="middle" font-size="12" fill="var(--ink)">北（岩壁）</text>
+<rect x="128" y="62" width="48" height="22" rx="11" fill="#8a5a2b"/><text x="152" y="78" text-anchor="middle" font-size="12" fill="#fff">主坦</text>
+<rect x="184" y="62" width="48" height="22" rx="11" fill="#8a5a2b"/><text x="208" y="78" text-anchor="middle" font-size="12" fill="#fff">副坦</text>
+<circle cx="152" cy="108" r="15" fill="#1d4d36"/><text x="152" y="113" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">王</text>
+<circle cx="208" cy="108" r="15" fill="#1d4d36" opacity=".6"/><text x="208" y="113" text-anchor="middle" font-size="11" fill="#fff">騎寵</text>
+<rect x="148" y="132" width="64" height="22" rx="11" fill="#b3261e"/><text x="180" y="148" text-anchor="middle" font-size="12" fill="#fff">近戰</text>
+<g font-size="11" text-anchor="middle">
+<rect x="48" y="150" width="40" height="20" rx="10" fill="#6b3fa0"/><text x="68" y="164" fill="#fff">遠程</text>
+<rect x="74" y="200" width="40" height="20" rx="10" fill="#6b3fa0"/><text x="94" y="214" fill="#fff">遠程</text>
+<rect x="56" y="254" width="40" height="20" rx="10" fill="#6b3fa0"/><text x="76" y="268" fill="#fff">遠程</text>
+<rect x="160" y="276" width="40" height="20" rx="10" fill="#6b3fa0"/><text x="180" y="290" fill="#fff">遠程</text>
+<rect x="246" y="200" width="40" height="20" rx="10" fill="#6b3fa0"/><text x="266" y="214" fill="#fff">遠程</text>
+<rect x="272" y="150" width="40" height="20" rx="10" fill="#6b3fa0"/><text x="292" y="164" fill="#fff">遠程</text>
+<rect x="264" y="254" width="40" height="20" rx="10" fill="#6b3fa0"/><text x="284" y="268" fill="#fff">遠程</text>
+<rect x="128" y="196" width="40" height="20" rx="10" fill="#1e8e3e"/><text x="148" y="210" fill="#fff">補師</text>
+<rect x="192" y="196" width="40" height="20" rx="10" fill="#1e8e3e"/><text x="212" y="210" fill="#fff">補師</text>
+<rect x="108" y="240" width="40" height="20" rx="10" fill="#1e8e3e"/><text x="128" y="254" fill="#fff">補師</text>
+<rect x="212" y="240" width="40" height="20" rx="10" fill="#1e8e3e"/><text x="232" y="254" fill="#fff">補師</text>
+</g>
+<text x="180" y="186" text-anchor="middle" font-size="11" fill="var(--mute)">每個人互相隔 11 碼以上</text>
+</svg>
+<div><div class="box">
+<h4>怎麼看這張圖</h4>
+<ul>
+<li>上面是北，有一塊岩壁。王（和之後落地的騎寵）靠岩壁，兩個坦站在王和岩壁中間。</li>
+<li>近戰在王南邊。Method 建議近戰分成左右兩小堆、站最大距離。</li>
+<li>遠程和補師在南邊扇形散開，每個人互相隔 11 碼以上，整場都不要疊。</li>
+<li>箭雨落在哪裡，那裡的人往外走出去，走完再回原來的距離。</li>
+</ul>
+<p>照 Jampanos 影片 6:37 的站位圖（王和騎寵靠北邊岩壁、坦在北、近戰在王南、遠程補師扇形散開）。<span class="s">影片</span> 11 碼來自 Method 對彈射箭的說明。<span class="s">Method</span></p>
+</div></div>
+</div>
+</section>
+
+<section id="b4-card">
+<h3>③ 開打前各位置重點（10 秒看完）</h3>
+<div class="cards">
+<div class="card" style="--c:#8a5a2b"><h4>坦克</h4><ul>
+<li><b>充能射擊</b>：4 秒施法，打主坦約 8 千、擊退、清仇恨，約每 17 秒一次。副坦在施法快結束時嘲諷。<span class="s">WCL</span> <span class="s">Method</span></li>
+<li><b>第二階段（80%）</b>：騎寵落地，女獵手無敵。NGA 建議範圍仇恨強的坦（防騎或熊）接騎寵。<span class="s">NGA</span></li>
+<li>騎寵的撕裂（流血）約每 11 秒疊一層。Method 說 2～3 層換坦；NGA 說不用換。看補師壓力決定。<span class="s">Method</span> <span class="s">NGA</span></li>
+<li>騎寵跳走（風暴躍擊）後把它拉回原位。<span class="s">影片</span></li>
+</ul></div>
+<div class="card" style="--c:#b3261e"><h4>近戰</h4><ul>
+<li>站王南邊，分左右兩小堆。<span class="s">Method</span></li>
+<li>第三階段（60%）閃電光環：10 碼內持續吃傷害，自然抗性有用。<span class="s">Method</span></li>
+<li>騎寵跳到哪，10 碼內約 2.3 千＋緩速 30%。不要追著它跑。<span class="s">Method</span></li>
+</ul></div>
+<div class="card" style="--c:#6b3fa0"><h4>遠程</h4><ul>
+<li>整場互相隔 11 碼以上（彈射箭會跳人）。<span class="s">Method</span> <span class="s">影片</span></li>
+<li>箭雨：腳下出現就走出去，持續約 20 秒。<span class="s">Method</span></li>
+<li><b>法師</b>：毀滅詛咒點 8 人，馬上解。<span class="s">影片</span> <span class="s">Method</span></li>
+</ul></div>
+<div class="card" style="--c:#1e8e3e"><h4>補師</h4><ul>
+<li><b>毀滅詛咒</b>：約每 26 秒點 8 人，10 秒後炸 8～10 千。恢復德跟法師一起解。<span class="s">WCL</span> <span class="s">Method</span></li>
+<li>補師也要互相隔 11 碼，不要疊成一堆。</li>
+<li>主坦被擊退後掉血最兇，充能射擊施法時先預補主坦。<span class="t">推測</span></li>
+</ul></div>
+</div>
+<div class="wipe"><b>一句話滅團因果</b>：毀滅詛咒點 8 人、只有 1～2 個人在解 → 10 秒到了解不完 → 一次死好幾個 → 剩下的人吃更多彈射箭。<span class="t">推測</span>（根據 Method 的傷害數字）</div>
+<div class="box">
+<h4>兩招重疊時的 Plan B</h4>
+<ul>
+<li><b>第三階段仇恨 bug</b>（擊退和騎寵跳躍同時發生，女獵手跑去打遠程）：兩個坦都選女獵手，在充能射擊施法快結束時一起嘲諷；DPS 在約 50% 前不要順劈。<span class="s">NGA</span></li>
+<li><b>毀滅詛咒剛好跟箭雨一起</b>：先走出箭雨，再解詛咒；10 秒夠用，不要站在箭雨裡等解。<span class="t">推測</span></li>
+<li><b>解詛咒的人不夠</b>：補師優先補被詛咒的人，讓他撐過 8～10 千（滿血的布甲撐不住，要先套盾）。<span class="t">推測</span></li>
+<li><b>不小心拉到奇怪位置、整團亂掉</b>：NGA 說可以重置，直接全團跑。<span class="s">NGA</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b4-skills">
+<h3>④ 全技能應對表</h3>
+<p>換階段看血量；其他時間取自速度榜第一 Smooth 3:33 那場（第二階段約 0:43 開始、第三階段約 1:32 開始）。<span class="s">WCL</span></p>
+<table class="stack">
+<thead><tr><th>技能</th><th>什麼時候</th><th>打多少</th><th>怎麼處理</th></tr></thead>
+<tbody>
+<tr><td>換階段（血量觸發）</td><td>80% 騎寵落地、女獵手無敵（伊露恩之賜，減傷 99%）；60% 兩隻一起</td><td>兩隻共用血條</td><td>第二階段全打騎寵</td></tr>
+<tr><td>充能射擊</td><td>0:17、0:34，第三階段 1:49 起約每 17 秒</td><td>4 秒施法，主坦約 8 千、擊退、清仇恨</td><td>副坦施法快結束時嘲諷</td></tr>
+<tr><td>彈射箭</td><td>0:13、0:22、0:36，1:45 起很多次</td><td>最多跳 20 人，每跳約 2 千</td><td>遠程、補師互相隔 11 碼</td></tr>
+<tr><td>箭雨</td><td>榜一那場只在 3:05 出現一次</td><td>地上範圍，持續約 20 秒</td><td>走出去</td></tr>
+<tr><td>毀滅詛咒</td><td>0:57、1:23、1:50、2:16、2:42、3:05、3:30，約每 26 秒</td><td>詛咒，點 8 人，10 秒後 8～10 千</td><td>法師、恢復德馬上解</td></tr>
+<tr><td>【騎寵】風暴躍擊</td><td>0:54 起，常常連兩下</td><td>落點 10 碼約 2.3 千＋緩速 30%</td><td>別跟著跑；坦把騎寵拉回原位</td></tr>
+<tr><td>【騎寵】撕裂</td><td>0:55 起，約每 11 秒</td><td>坦身上的流血，可疊</td><td>2～3 層換坦（或補得住就不換）</td></tr>
+<tr><td>【騎寵】閃電光環</td><td>第三階段（約 1:32）起</td><td>10 碼內持續自然傷害</td><td>近戰站最大距離；自然抗性</td></tr>
+</tbody>
+</table>
+<div class="box">
+<h4>影片秒數</h4>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=de8iFcsMWbM&t=395s">Jampanos 海加爾山完整攻略 6:35 席兒維絲翠</a>（6:37 是站位圖）<span class="s">影片</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b4-rl">
+<h3>⑤ 團長時間軸＋雙語 /rw</h3>
+<div class="tl">
+<div><b>開打前</b><span>王拉到北邊岩壁。指定 2 個法師、1 個恢復德解詛咒；指定哪個坦接騎寵。<span class="t">推測</span></span></div>
+<div><b>0:17</b><span>第一次充能射擊 → 副坦嘲諷。</span></div>
+<div class="hot"><b>約 0:43</b><span>80% 騎寵落地 → 喊全打騎寵。</span></div>
+<div class="hot"><b>約 0:57</b><span>第一次毀滅詛咒 → 喊解詛咒，之後約每 26 秒。</span></div>
+<div class="hot"><b>約 1:32</b><span>60% 第三階段 → 喊近戰注意閃電光環、兩個坦都看女獵手。</span></div>
+<div><b>1:49 以後</b><span>充能射擊約每 17 秒、彈射箭很密，遠程保持散開。</span></div>
+</div>
+<ul class="rw">
+<li><code>/rw 遠程補師整場隔11碼 不要疊 | RANGED+HEALERS 11Y APART ALL FIGHT</code><small>77 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 毀滅詛咒!法師德魯伊馬上解 | CURSE - MAGES/DRUIDS DECURSE NOW</code><small>76 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 騎寵落地!全打騎寵 | STORMWRAITH DOWN - ALL DPS ON IT</code><small>64 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 第三階段!近戰小心閃電光環 | P3 - MELEE CAREFUL, LIGHTNING AURA</code><small>78 bytes</small><button type="button">複製</button></li>
+</ul>
+<p class="sub">每行都在 255 bytes 以內。</p>
+</section>
+
+<section id="b4-cls">
+<h3>⑥ 各職業對號入座</h3>
+<table class="stack">
+<thead><tr><th>職業</th><th>這隻王你要做的事</th></tr></thead>
+<tbody>
+<tr><td>聖騎士</td><td>防護：NGA 建議接騎寵；第三階段和另一個坦一起在充能射擊結束前嘲諷。<span class="s">NGA</span></td></tr>
+<tr><td>法師</td><td>解詛咒主力（毀滅詛咒）。<span class="s">Method</span> <span class="s">影片</span></td></tr>
+<tr><td>德魯伊</td><td>恢復、平衡：解詛咒；熊可當坦接騎寵。<span class="s">Method</span> <span class="s">NGA</span></td></tr>
+<tr><td>薩滿</td><td>自然抗性圖騰放近戰堆（第三階段閃電光環）。<span class="t">推測</span></td></tr>
+<tr><td>獵人</td><td>野性守護減自然傷害；遠程位置保持 11 碼。<span class="t">推測</span></td></tr>
+<tr><td>牧師</td><td>預補主坦（充能射擊）；不能解詛咒，專心補。</td></tr>
+<tr><td>戰士、盜賊</td><td>王南邊左右兩堆；50% 前不要順劈（NGA 的仇恨 bug）。<span class="s">NGA</span></td></tr>
+<tr><td>術士</td><td>遠程散開；第二階段全打騎寵。</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="b4-src">
+<h3>來源</h3>
+<div class="box"><ul>
+<li>WCL：速度榜第一 Smooth 3:33（pZwx61Nh2CP3mjHQ）；第二名 Therapy 3:34 只用 1 坦</li>
+<li>Method：Sylvestris Dusksong 攻略</li>
+<li>NGA：海加爾山 1-10 號攻略（tid=48088798）</li>
+<li>影片：Jampanos 完整攻略 6:35</li>
+<li>藍帖：12/10、12/11、12/14 熱修</li>
+</ul></div>
+<p class="sub">我們還沒有這隻的 log，打過之後再補實戰筆記。</p>
+</section>
+</article>
+
+<article id="b5">
+<header>
+<h2>五王安娜拉‧冰風：全團疊一起，星落一放完就整團走幾步，月之印記走出去才驅</h2>
+<p class="sub">英文名 Anara Chillwind。人形生物。1～2 坦、4～5 補（NGA、Method）。先月光階段，經過月神瀑流轉成暗影階段。轉階段的條件來源說法不同（下面寫清楚），其他技能是固定時間。</p>
+<div class="k">
+<div><b>5 人</b><span>月之印記（12/11 從 6 人改成 5 人）</span></div>
+<div><b>20 碼</b><span>月火被驅掉會炸 20 碼，坦要先跑出去</span></div>
+<div><b>3 碼</b><span>星落、星爆水池的範圍，走幾步就出來</span></div>
+<div><b>1:44</b><span>速度榜第一，沒等到奇點就打死</span></div>
+</div>
+<div class="jump"><a href="#b5-p0">0 熱修</a><a href="#b5-why">① 因果</a><a href="#b5-map">② 站位</a><a href="#b5-card">③ 各位置重點</a><a href="#b5-skills">④ 技能表</a><a href="#b5-rl">⑤ 團長</a><a href="#b5-cls">⑥ 職業</a><a href="#b5-src">來源</a></div>
+</header>
+
+<section id="b5-p0">
+<h3>0 版本限制與熱修</h3>
+<div class="box"><ul>
+<li><b>12/10 熱修</b>：近戰傷害 −25%；安娜拉血量 −20%；月神瀑流 −20%；星落落地延後 0.5 秒，改成在施法結束時抓你站的位置；奇點持續傷害 −20%。<span class="s">藍帖</span></li>
+<li><b>12/11 熱修（只改這隻）</b>：奇點 −35% 且可抵抗；星落 −35% 且可抵抗；第一次星落延後 2 秒；月之印記冷卻 +7 秒、點 5 人（原本 6 人）、傷害 −4%；月火冷卻 −2 秒；月光宣洩 −35%。<span class="s">藍帖</span></li>
+<li>因為 12/11 才改，12/11 以前的影片和攻略寫「6 人」「沒有抵抗」都過時了。</li>
+<li>轉暗影階段：NGA 說每 2 分鐘換；Method 說約 50% 血。榜一 1:05 就轉了，比較像看血量。<span class="s">NGA</span> <span class="s">Method</span> <span class="s">WCL</span> 判斷 <span class="t">推測</span></li>
+<li>台服技能中文名我還沒拿到，下面的中文是我翻的。<span class="t">推測</span></li>
+</ul></div>
+</section>
+
+<section id="b5-why">
+<h3>① 一條因果鏈</h3>
+<div class="chain"><span>星落施法 3 秒</span><i>→ 施法結束</i><span>在每個人當下的位置落下</span><i>→ 全團一起走幾步</i><span>落點整排留在原地</span></div>
+<div class="chain"><span>月之印記點 5 人</span><i>→ 在人群裡驅</i><span>腳下留 3 碼星爆水池，團隊沒地方站</span></div>
+<p>這隻是走位王：全團疊在一起、一起移動，地上的東西才會整齊地留在身後。被點名的人先走出去再驅，驅散的地點決定場地還能不能用。<span class="s">影片</span> <span class="s">NGA</span> <span class="s">Method</span></p>
+<div class="box">
+<h4>為什麼不這樣打</h4>
+<ul>
+<li><b>為什麼不像別隻王一樣散開？</b>星落落在每個人腳下，散開的話落點滿場都是。疊在一起走，落點只有一小塊。<span class="s">影片</span> <span class="s">NGA</span></li>
+<li><b>為什麼月火不能馬上驅？</b>驅掉會對 20 碼內的人打約 2～3 千。坦要先跑出團隊 20 碼，才讓指定的人驅。<span class="s">NGA</span> <span class="s">Method</span></li>
+<li><b>為什麼月神瀑流要躲到橋下？</b>王回到中央打三波範圍＋擊退，躲在橋下擋視線就打不到。（Jampanos 影片是說靠近王，NGA 和 Method 都說橋下，這頁照多數。）<span class="s">NGA</span> <span class="s">Method</span> <span class="s">影片</span></li>
+<li><b>為什麼要拚在奇點前打死？</b>奇點是王在中央把人往內吸、持續傷害，橋下也沒用，剛好又接新的印記最危險。榜一 1:44 就打死，完全沒看到。<span class="s">WCL</span> <span class="s">NGA</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b5-map">
+<h3>② 站位圖</h3>
+<div class="mapw">
+<svg viewBox="0 0 360 340" role="img" aria-label="安娜拉站位圖：中間是內圈，北邊、西邊、東邊各有一座橋；王在內圈西北邊緣臉朝內，坦在內圈裡；全團疊在內圈外西北、北橋旁；月之印記往北橋方向（順時針）走出去再驅；星落時全團沿西側往南走到 1、2、3；月火時坦往東南穿過內圈跑出去">
+<defs><marker id="ar5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e06b5a"/></marker></defs>
+<rect x="10" y="10" width="340" height="320" rx="16" fill="var(--plat)" stroke="var(--plat2)" stroke-width="2"/>
+<rect x="150" y="10" width="44" height="56" fill="var(--plat2)"/><text x="172" y="44" text-anchor="middle" font-size="11" fill="var(--ink)">北橋</text>
+<rect x="10" y="150" width="50" height="40" fill="var(--plat2)"/><text x="35" y="174" text-anchor="middle" font-size="11" fill="var(--ink)">西橋</text>
+<rect x="300" y="150" width="50" height="40" fill="var(--plat2)"/><text x="325" y="174" text-anchor="middle" font-size="11" fill="var(--ink)">東橋</text>
+<circle cx="190" cy="180" r="78" fill="none" stroke="var(--deep)" stroke-width="8" opacity=".55"/>
+<text x="210" y="236" text-anchor="middle" font-size="11" fill="var(--mute)">內圈</text>
+<circle cx="140" cy="122" r="15" fill="#1d4d36"/><text x="140" y="127" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">王</text>
+<rect x="152" y="140" width="40" height="20" rx="10" fill="#8a5a2b"/><text x="172" y="154" text-anchor="middle" font-size="11" fill="#fff">坦</text>
+<rect x="86" y="72" width="40" height="20" rx="10" fill="#b3261e"/><text x="106" y="86" text-anchor="middle" font-size="11" fill="#fff">近戰</text>
+<rect x="72" y="94" width="40" height="20" rx="10" fill="#1e8e3e"/><text x="92" y="108" text-anchor="middle" font-size="11" fill="#fff">補師</text>
+<rect x="58" y="116" width="40" height="20" rx="10" fill="#6b3fa0"/><text x="78" y="130" text-anchor="middle" font-size="11" fill="#fff">遠程</text>
+<line x1="126" y1="78" x2="148" y2="60" stroke="#e06b5a" stroke-width="2.5" marker-end="url(#ar5)"/>
+<text x="118" y="56" text-anchor="end" font-size="10" fill="#e06b5a">印記往北橋走</text>
+<path d="M66 140 Q 56 200 80 262" fill="none" stroke="#e06b5a" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#ar5)"/>
+<g fill="#f3d9a4" stroke="#5a3a00"><circle cx="64" cy="168" r="10"/><circle cx="64" cy="216" r="10"/><circle cx="88" cy="268" r="10"/></g>
+<g font-size="11" text-anchor="middle" fill="#5a3a00" font-weight="700"><text x="64" y="172">1</text><text x="64" y="220">2</text><text x="88" y="272">3</text></g>
+<text x="118" y="300" text-anchor="middle" font-size="10" fill="#e06b5a">星落：全團沿西側往南走</text>
+<line x1="192" y1="160" x2="252" y2="222" stroke="#c77700" stroke-width="2.5" marker-end="url(#ar5)"/>
+<text x="268" y="246" text-anchor="middle" font-size="10" fill="#c77700">月火：坦往東南跑</text>
+</svg>
+<div><div class="box">
+<h4>怎麼看這張圖</h4>
+<ul>
+<li>中間是內圈，北、西、東各有一座橋。王放在內圈西北邊緣、臉朝內；坦站內圈裡面。</li>
+<li>全團疊在內圈外西北邊，靠近北橋，排在王背後。</li>
+<li>月之印記：被點的人往北橋方向（順時針）走出團隊，再讓人驅。</li>
+<li>星落：施法一結束，全團一起沿西側往南走到 1 → 2 → 3。</li>
+<li>月火、暗影之火：坦往東南穿過內圈跑出去，讓指定的人驅。</li>
+</ul>
+<p>照 Jampanos 影片 8:27 的站位圖。<span class="s">影片</span> 印記和星落走的方向是影片寫的；Method 寫星落後順時針走，跟影片相反，這頁照影片圖。<span class="s">Method</span></p>
+</div></div>
+</div>
+</section>
+
+<section id="b5-card">
+<h3>③ 開打前各位置重點（10 秒看完）</h3>
+<div class="cards">
+<div class="card" style="--c:#8a5a2b"><h4>坦克</h4><ul>
+<li><b>月火</b>（約每 30 秒）：點到就往東南跑出 20 碼再讓人驅。兩坦打法：副坦在月火打中時嘲諷。NGA 說單坦也可以。<span class="s">影片</span> <span class="s">NGA</span> <span class="s">Method</span></li>
+<li>暗影階段的暗影之火同樣處理。<span class="s">影片</span></li>
+<li>月神瀑流：王自己會回中央，坦跟著團隊躲到橋下。<span class="s">NGA</span></li>
+</ul></div>
+<div class="card" style="--c:#b3261e"><h4>近戰</h4><ul>
+<li>疊在王背後的團隊裡。</li>
+<li>星落施法結束 → 跟團隊一起往南走幾步。<span class="s">影片</span></li>
+<li>月之印記點到你：往北橋方向走出團隊，再讓人驅，驅完回來。<span class="s">影片</span> <span class="s">Method</span></li>
+</ul></div>
+<div class="card" style="--c:#6b3fa0"><h4>遠程</h4><ul>
+<li>跟大家疊一起，不要自己站遠（星落會散滿全場）。<span class="s">NGA</span></li>
+<li>暗影印記（黑洞，3 碼吸人）：被點的人一個一個走出去再驅，不要同時驅。<span class="s">NGA</span></li>
+<li>奇點：不要站中間，全力打王。<span class="s">影片</span></li>
+</ul></div>
+<div class="card" style="--c:#1e8e3e"><h4>補師</h4><ul>
+<li>開打前指定 2 個驅散：1 個驅坦的月火（等坦跑出 20 碼），1～2 個驅月之印記（等人走出團隊）。<span class="s">NGA</span></li>
+<li>星落 12/11 後 −35%、可抵抗，比熱修前的影片好補很多。<span class="s">藍帖</span></li>
+<li>奇點加新印記一起來時開大補和減傷。<span class="s">影片</span></li>
+</ul></div>
+</div>
+<div class="wipe"><b>一句話滅團因果</b>：月之印記在團隊裡驅 → 團隊腳下都是星爆水池 → 星落時沒地方走 → 一直吃傷害 → 補不上。<span class="t">推測</span>（根據影片和 NGA 的說明）</div>
+<div class="box">
+<h4>兩招重疊時的 Plan B</h4>
+<ul>
+<li><b>星落和月之印記同時</b>：先跟團隊走完星落，再往北橋走出去驅。<span class="t">推測</span></li>
+<li><b>坦的月火在團隊旁邊被驅了</b>：被炸的人補起來就好，下次指定的驅散要等坦跑到東南再驅。<span class="t">推測</span></li>
+<li><b>奇點和新印記疊在一起</b>：所有人開減傷，補師開大補；印記先不驅，等奇點結束。<span class="s">影片</span> 先不驅那句 <span class="t">推測</span></li>
+<li><b>快到奇點、王還有 2 成以上</b>：開英雄藥水、全團爆發，盡量在奇點前打死。<span class="t">推測</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b5-skills">
+<h3>④ 全技能應對表</h3>
+<p>時間取自速度榜第一 SQUIRREL MAFIA 1:44 那場（12/11 熱修前後要注意）。<span class="s">WCL</span></p>
+<table class="stack">
+<thead><tr><th>技能</th><th>什麼時候</th><th>打多少</th><th>怎麼處理</th></tr></thead>
+<tbody>
+<tr><td>【月光】月火</td><td>0:10、0:41，約每 30 秒</td><td>坦身上的魔法；被驅時 20 碼內約 2～3 千</td><td>坦跑出 20 碼再驅；兩坦時副坦嘲諷</td></tr>
+<tr><td>【月光】月之印記</td><td>0:13、0:35、0:59，約每 22～24 秒</td><td>點 5 人持續傷害，魔法；驅掉留 3 碼星爆水池</td><td>往北橋走出團隊再驅</td></tr>
+<tr><td>【月光】星落</td><td>0:20、0:38、0:57，約每 18 秒</td><td>施法結束時落在每個人腳下，3 碼；12/11 後 −35%、可抵抗</td><td>施法一結束全團一起走幾步</td></tr>
+<tr><td>【轉階段】月神瀑流</td><td>榜一 1:05（看血量約 50%，或 2 分鐘）</td><td>王回中央，三波範圍＋擊退；12/10 −20%</td><td>躲到橋下擋視線</td></tr>
+<tr><td>【轉階段】星界壁壘</td><td>1:02，瀑流前</td><td>榜一 log 有，攻略都沒寫</td><td>不明，打了再看 <span class="t">推測</span></td></tr>
+<tr><td>【暗影】暗影印記</td><td>1:22</td><td>點 3～6 人（來源不同），驅掉變黑洞，3 碼吸人、會疊</td><td>一個一個走出去驅</td></tr>
+<tr><td>【暗影】暗影之火</td><td>1:32</td><td>跟月火一樣</td><td>跟月火一樣</td></tr>
+<tr><td>【暗影】奇點</td><td>約 2:30（Method）；榜一沒看到</td><td>王在中央把人往內吸，引導約 15 秒；12/11 後 −35%、可抵抗</td><td>不要站中間，全力打王；橋下沒用</td></tr>
+</tbody>
+</table>
+<div class="box">
+<h4>影片秒數</h4>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=de8iFcsMWbM&t=505s">Jampanos 海加爾山完整攻略 8:25 安娜拉</a>（8:27 是站位圖；影片是 12/11 熱修前錄的）<span class="s">影片</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b5-rl">
+<h3>⑤ 團長時間軸＋雙語 /rw</h3>
+<div class="tl">
+<div><b>開打前</b><span>指定驅月火 1 人、驅印記 2 人。全團疊在內圈外西北、北橋旁。<span class="t">推測</span></span></div>
+<div><b>0:10</b><span>第一次月火 → 坦往東南跑。</span></div>
+<div><b>0:13</b><span>第一次月之印記 → 被點的往北橋走。</span></div>
+<div class="hot"><b>0:20</b><span>第一次星落 → 施法結束喊「走」，全團往南走到 1。之後約每 18 秒到 2、3。</span></div>
+<div class="hot"><b>約 1:05</b><span>月神瀑流 → 喊躲橋下。</span></div>
+<div><b>約 1:22</b><span>暗影印記 → 一個一個驅。</span></div>
+<div class="hot"><b>約 2:30</b><span>奇點（如果還沒打死）→ 全員減傷、全力打王。</span></div>
+</div>
+<ul class="rw">
+<li><code>/rw 全團疊一起 星落施法結束一起走幾步 | STACK UP. AFTER STARFALL CAST, MOVE A FEW STEPS TOGETHER</code><small>112 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 月之印記!往北橋走出去才驅 | LUNAR MARK - WALK TO NORTH BRIDGE, THEN DISPEL</code><small>90 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 瀑流!躲橋下 | CASCADE - HIDE UNDER THE BRIDGE</code><small>54 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 奇點!別站中間 全員減傷全力打王 | SINGULARITY - NOT IN MIDDLE, DEFENSIVES, ALL DPS ON BOSS</code><small>107 bytes</small><button type="button">複製</button></li>
+</ul>
+<p class="sub">每行都在 255 bytes 以內。</p>
+</section>
+
+<section id="b5-cls">
+<h3>⑥ 各職業對號入座</h3>
+<table class="stack">
+<thead><tr><th>職業</th><th>這隻王你要做的事</th></tr></thead>
+<tbody>
+<tr><td>牧師</td><td>驅月火、月之印記、暗影印記的主力（都是魔法）。<span class="s">NGA</span></td></tr>
+<tr><td>聖騎士</td><td>清潔術幫忙驅印記；防護：月火點到就往東南跑。<span class="t">推測</span></td></tr>
+<tr><td>德魯伊、薩滿</td><td>不能驅魔法，專心補；跟團隊一起走。<span class="t">推測</span></td></tr>
+<tr><td>近戰、遠程 DPS</td><td>疊一起、星落後一起走、被點印記往北橋走；奇點前爆發。</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="b5-src">
+<h3>來源</h3>
+<div class="box"><ul>
+<li>WCL：速度榜第一 SQUIRREL MAFIA 1:44（QkWCLGw9qdZJmgV1）</li>
+<li>Method：Anara Chillwind 攻略</li>
+<li>NGA：海加爾山 1-10 號攻略（tid=48088798）</li>
+<li>影片：Jampanos 完整攻略 8:25（12/11 熱修前）</li>
+<li>藍帖：12/10、12/11 熱修</li>
+</ul></div>
+<p class="sub">我們還沒有這隻的 log，打過之後再補實戰筆記。</p>
+</section>
+</article>
+
+<article id="b6">
+<header>
+<h2>六王長者明德雷爾：先殺兩隻女獵手再把阿拉羅補滿，熊德一出來就有人風箏</h2>
+<p class="sub">英文名 Elder Minderel。兩階段：第一階段補滿阿拉羅（Ala'ro）、同時打兩隻女獵手和小怪；第二階段打王本體，小怪還會一直出。2～3 坦、4 補（Method），榜一用 2 坦 5 補。第二階段什麼時候開始由你們決定（補滿阿拉羅那一刻）。</p>
+<div class="k">
+<div><b>50%</b><span>女獵手 50% 放月之狂怒，近戰離開</span></div>
+<div><b>30 碼</b><span>兩隻女獵手要分開，靠近會互相加強 15%</span></div>
+<div><b>約 45 秒</b><span>阿拉羅冰凍王 10 秒，這時爆發</span></div>
+<div><b>4:07</b><span>速度榜第一 Pulse</span></div>
+</div>
+<div class="jump"><a href="#b6-p0">0 熱修</a><a href="#b6-why">① 因果</a><a href="#b6-map">② 站位</a><a href="#b6-card">③ 各位置重點</a><a href="#b6-skills">④ 技能表</a><a href="#b6-rl">⑤ 團長</a><a href="#b6-cls">⑥ 職業</a><a href="#b6-src">來源</a></div>
+</header>
+
+<section id="b6-p0">
+<h3>0 版本限制與熱修</h3>
+<div class="box"><ul>
+<li><b>12/10 熱修</b>：近戰傷害 −25%；阿拉羅血量 −10%（比較好補滿）；明德雷爾血量 −10%；月火直接和持續傷害 −10%。<span class="s">藍帖</span></li>
+<li><b>12/11、12/14</b>：這隻沒動。<span class="s">藍帖</span></li>
+<li>月火點幾個人：Method 說 7 人，NGA 說 5 人，進場看實際。<span class="s">Method</span> <span class="s">NGA</span></li>
+<li>台服中文技能名我還沒拿到，下面的中文是我翻的。<span class="t">推測</span></li>
+</ul></div>
+</section>
+
+<section id="b6-why">
+<h3>① 一條因果鏈</h3>
+<div class="chain"><span>熊德（爪之德魯伊）出現</span><i>→ 沒人接</i><span>狂暴</span><i>→ 追到誰</i><span>誰就一下死</span></div>
+<div class="chain"><span>阿拉羅補到 100%</span><i>→ 馬上</i><span>王醒來，第二階段開始</span><i>→ 女獵手還活著</i><span>王、女獵手、小怪三邊一起打你</span></div>
+<p>這隻是小怪管理王。熊德是唯一會秒人的東西，所以永遠第一優先；阿拉羅的血是你們控制的開關，女獵手沒死就先別補滿。<span class="s">Method</span> <span class="s">影片</span></p>
+<div class="box">
+<h4>為什麼不這樣打</h4>
+<ul>
+<li><b>為什麼不一開始就猛補阿拉羅？</b>補滿就進第二階段。影片建議等兩隻女獵手都死了再補滿。<span class="s">影片</span></li>
+<li><b>為什麼兩隻女獵手要分開打？</b>兩隻靠近時傷害都 +15%；而且 50% 會放月之狂怒（2,600＋每秒 2,000、15 秒），兩隻一起放就是全團吃。一隻打到 50% 就換另一隻。<span class="s">Method</span> <span class="s">影片</span></li>
+<li><b>為什麼熊德不能直接坦？</b>它會衝向仇恨最高的人，狂暴後追到就秒。要有指定的人帶著它跑（風箏），加上緩速和暈，等仇恨夠了大家再打。<span class="s">Method</span> <span class="s">影片</span></li>
+<li><b>為什麼龍捲風要先移動王？</b>龍捲風飛出去後會飛回王身上，回程也會打人。放完就把王拉開。<span class="s">影片</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b6-map">
+<h3>② 站位圖</h3>
+<div class="mapw">
+<svg viewBox="0 0 360 340" role="img" aria-label="長者明德雷爾站位圖：阿拉羅在北邊正中，王在阿拉羅南邊；左邊女獵手 Aelandra 和右邊女獵手 Sylandris 分開 30 碼，各自的坦站在她們北邊；近戰先打左邊；哨兵從西北、東北出來；熊德從東北出來，指定的風箏手在中間偏東；鳥德在西南、東南兩個小島出來，遠程站中間偏南朝兩個島">
+<defs><marker id="ar6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e06b5a"/></marker></defs>
+<rect x="20" y="20" width="320" height="300" rx="16" fill="var(--plat)" stroke="var(--plat2)" stroke-width="3"/>
+<ellipse cx="80" cy="270" rx="52" ry="38" fill="var(--moon)" stroke="var(--plat2)"/><ellipse cx="280" cy="270" rx="52" ry="38" fill="var(--moon)" stroke="var(--plat2)"/>
+<text x="80" y="266" text-anchor="middle" font-size="11" fill="var(--ink)">西南小島</text><text x="80" y="282" text-anchor="middle" font-size="10" fill="#e06b5a">鳥德出生</text>
+<text x="280" y="266" text-anchor="middle" font-size="11" fill="var(--ink)">東南小島</text><text x="280" y="282" text-anchor="middle" font-size="10" fill="#e06b5a">鳥德出生</text>
+<circle cx="180" cy="52" r="24" fill="#1e8e3e" opacity=".35"/><text x="180" y="56" text-anchor="middle" font-size="11" fill="var(--ink)">阿拉羅</text>
+<circle cx="180" cy="98" r="15" fill="#1d4d36"/><text x="180" y="103" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">王</text>
+<rect x="74" y="92" width="44" height="20" rx="10" fill="#8a5a2b"/><text x="96" y="106" text-anchor="middle" font-size="11" fill="#fff">坦 1</text>
+<rect x="242" y="92" width="44" height="20" rx="10" fill="#8a5a2b"/><text x="264" y="106" text-anchor="middle" font-size="11" fill="#fff">坦 2</text>
+<circle cx="96" cy="128" r="13" fill="#6b1f1f"/><text x="96" y="132" text-anchor="middle" font-size="10" fill="#fff">左獵</text>
+<circle cx="264" cy="128" r="13" fill="#6b1f1f"/><text x="264" y="132" text-anchor="middle" font-size="10" fill="#fff">右獵</text>
+<rect x="104" y="148" width="40" height="20" rx="10" fill="#b3261e"/><text x="124" y="162" text-anchor="middle" font-size="11" fill="#fff">近戰</text>
+<line x1="148" y1="158" x2="232" y2="146" stroke="var(--mute)" stroke-width="2" marker-end="url(#ar6)"/><text x="190" y="140" text-anchor="middle" font-size="10" fill="var(--mute)">50% 換右邊</text>
+<g fill="none" stroke="var(--mute)" stroke-dasharray="3 3"><circle cx="44" cy="44" r="10"/><circle cx="316" cy="44" r="10"/></g>
+<text x="58" y="70" font-size="10" fill="var(--mute)">哨兵</text><text x="280" y="70" font-size="10" fill="var(--mute)">哨兵</text>
+<circle cx="316" cy="150" r="11" fill="#c77700"/><text x="316" y="173" text-anchor="middle" font-size="10" fill="#c77700">熊德</text>
+<rect x="232" y="186" width="56" height="20" rx="10" fill="#c77700"/><text x="260" y="200" text-anchor="middle" font-size="11" fill="#fff">風箏手</text>
+<line x1="308" y1="158" x2="282" y2="184" stroke="#c77700" stroke-width="2" marker-end="url(#ar6)"/>
+<rect x="138" y="190" width="44" height="20" rx="10" fill="#1e8e3e"/><text x="160" y="204" text-anchor="middle" font-size="11" fill="#fff">補師</text>
+<rect x="116" y="226" width="44" height="20" rx="10" fill="#6b3fa0"/><text x="138" y="240" text-anchor="middle" font-size="11" fill="#fff">遠程</text>
+<rect x="196" y="226" width="44" height="20" rx="10" fill="#6b3fa0"/><text x="218" y="240" text-anchor="middle" font-size="11" fill="#fff">遠程</text>
+</svg>
+<div><div class="box">
+<h4>怎麼看這張圖</h4>
+<ul>
+<li>北邊正中是阿拉羅（綠圈），王在他南邊，第一階段無敵不動。</li>
+<li>左右各一隻女獵手，相隔 30 碼，各一個坦站她們北邊。近戰先打左邊，50% 換右邊。</li>
+<li>哨兵從西北、東北角出來，坦接。熊德從東北出來，指定的風箏手在中間偏東接。</li>
+<li>鳥德從西南、東南兩個小島出來，遠程站中間偏南，一出來就轉火。</li>
+</ul>
+<p>照 Jampanos 影片 10:37 的站位圖。<span class="s">影片</span> 先打左邊照影片和榜一 log（左邊 Aelandra 0:29 先放狂怒）；Method 文字寫先打 Sylandris，跟這兩個來源不同。<span class="s">WCL</span> <span class="s">Method</span></p>
+</div></div>
+</div>
+</section>
+
+<section id="b6-card">
+<h3>③ 開打前各位置重點（10 秒看完）</h3>
+<div class="cards">
+<div class="card" style="--c:#8a5a2b"><h4>坦克</h4><ul>
+<li><b>第一階段</b>：坦 1 左獵、坦 2 右獵，各自留在自己那側，相隔 30 碼。月之光束落在腳下就把女獵手拉開。<span class="s">Method</span></li>
+<li>女獵手放月之狂怒時坦也走開，15 秒放完馬上拉回來。<span class="s">Method</span></li>
+<li><b>第二階段</b>：一坦坦王、一坦接小怪。仙女之火上到你身上就換坦，榜一約每 32～38 秒一次。<span class="s">WCL</span> <span class="s">Method</span></li>
+<li>Method 建議 2～3 坦；有第三坦就專接小怪。<span class="s">Method</span> 分工 <span class="t">推測</span></li>
+</ul></div>
+<div class="card" style="--c:#b3261e"><h4>近戰</h4><ul>
+<li>女獵手 50% 一放月之狂怒，馬上離開她，去打另一隻。<span class="s">影片</span></li>
+<li>熊德出來：不要先打它（會搶到仇恨被秒），等風箏手拉穩，再上緩速、暈。<span class="s">Method</span> <span class="s">影片</span></li>
+<li>龍捲風：不要站王臉朝的方向。<span class="s">影片</span></li>
+</ul></div>
+<div class="card" style="--c:#6b3fa0"><h4>遠程</h4><ul>
+<li>站中間偏南，盯西南、東南兩個小島：鳥德一出來就轉火（第一階段它在吸阿拉羅的血）。<span class="s">影片</span> <span class="s">Method</span></li>
+<li>獵人：震盪射擊、冰凍陷阱給熊德。<span class="t">推測</span></li>
+<li>擊殺順序：熊德 → 鳥德 → 哨兵 → 女獵手／王。<span class="s">Method</span></li>
+</ul></div>
+<div class="card" style="--c:#1e8e3e"><h4>補師</h4><ul>
+<li><b>第一階段</b>：德魯伊、牧師在阿拉羅身上掛持續治療；聖騎補坦。<span class="t">推測</span></li>
+<li>兩隻女獵手都死了再把阿拉羅補滿。<span class="s">影片</span></li>
+<li><b>第二階段</b>：稜光苦難一次上毒、疾病、詛咒三種，全團一起驅（DPS 和坦也要幫忙）；月火不能驅，用持續治療蓋。<span class="s">Method</span></li>
+</ul></div>
+</div>
+<div class="wipe"><b>一句話滅團因果</b>：熊德出來沒人風箏 → 有人打它搶到仇恨 → 被一下秒掉 → 熊德接著追下一個人 → 補師連環死。<span class="t">推測</span>（根據 Method 對熊德狂暴的說明）</div>
+<div class="box">
+<h4>兩招重疊時的 Plan B</h4>
+<ul>
+<li><b>熊德追到補師</b>：聖騎給那個補師保護祝福（熊德就換人追），法師冰霜新星、盜賊腎擊接著控。<span class="t">推測</span></li>
+<li><b>龍捲風和稜光苦難同時</b>：先躲龍捲風（被捲到會暈 6 秒、治療效果 −75%，再加上那三種 debuff 很容易死），躲完再驅。<span class="s">Method</span></li>
+<li><b>小怪越堆越多</b>：王 20% 左右時，羊、恐懼把小怪控住，全團打王。<span class="s">Method</span></li>
+<li><b>阿拉羅冰凍（10 秒）</b>：這 10 秒王和小怪都不動，火焰傷害 +25%，全團爆發打王。<span class="s">Method</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b6-skills">
+<h3>④ 全技能應對表</h3>
+<p>時間取自速度榜第一 Pulse 4:07 那場（第二階段約 1:44 開始）。<span class="s">WCL</span></p>
+<table class="stack">
+<thead><tr><th>技能</th><th>什麼時候</th><th>打多少</th><th>怎麼處理</th></tr></thead>
+<tbody>
+<tr><td>【女獵手】月之狂怒（血量觸發）</td><td>女獵手 50%；榜一左獵 0:29、右獵 0:47</td><td>附近的人 2,600＋每秒 2,000，15 秒</td><td>近戰、坦離開；打另一隻</td></tr>
+<tr><td>【女獵手】月之光束</td><td>常常放</td><td>地上奧術範圍</td><td>走出去；坦把女獵手拉開</td></tr>
+<tr><td>【女獵手】月之力量</td><td>兩隻靠近時</td><td>傷害 +15%</td><td>分開 30 碼</td></tr>
+<tr><td>【小怪】鳥德（Druid of the Talon）</td><td>0:36、1:07、1:36，約每 30 秒，從兩個小島出</td><td>第一階段用「削弱」吸阿拉羅的血，第二階段改打人</td><td>遠程一出來就轉火</td></tr>
+<tr><td>【小怪】熊德（Druid of the Claw）</td><td>從東北出；榜一 2:14、3:15 狂暴</td><td>狂暴後追到誰就一下秒掉</td><td>指定風箏手；緩速、暈；最優先打</td></tr>
+<tr><td>【小怪】哨兵</td><td>持續從西北、東北出</td><td>普攻 500～600</td><td>坦接；最後打</td></tr>
+<tr><td>【第二階段】阿拉羅冰凍</td><td>1:44、2:26、3:11、3:56，約每 45 秒</td><td>王和小怪冰凍 10 秒，受到火焰傷害 +25%</td><td>全團爆發</td></tr>
+<tr><td>【王】月火</td><td>1:54 起約每 22 秒</td><td>點 5～7 人，1.8～2.1 千＋每 3 秒 1,171，12 秒；不能驅</td><td>用持續治療蓋過去</td></tr>
+<tr><td>【王】龍捲風</td><td>1:57 起約每 23 秒，施法 4 秒</td><td>往王面對的方向飛出去再飛回來，打到暈 6 秒、治療效果 −75%</td><td>離開王面對的方向；放完把王拉開</td></tr>
+<tr><td>【王】仙女之火</td><td>1:58、2:36、3:08、3:40</td><td>降坦的防禦</td><td>換坦</td></tr>
+<tr><td>【王】稜光苦難</td><td>榜一 4:07 打死，只在 3:40 出現一次；打得慢會更多次</td><td>毒 4 人、疾病 4～5 人、詛咒 4 人（10 秒後 3.4～3.8 千，造成傷害 −25%）</td><td>全團一起驅；薩滿放清毒、祛病圖騰</td></tr>
+</tbody>
+</table>
+<div class="box">
+<h4>影片秒數</h4>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=de8iFcsMWbM&t=635s">Jampanos 海加爾山完整攻略 10:35 長者明德雷爾</a>（10:37 是站位圖）<span class="s">影片</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b6-rl">
+<h3>⑤ 團長時間軸＋雙語 /rw</h3>
+<div class="tl">
+<div><b>開打前</b><span>分坦：坦 1 左獵、坦 2 右獵、（坦 3 鳥德）。指定熊德風箏手和 2 個控場。補師分配：誰掛阿拉羅、誰補坦。<span class="t">推測</span></span></div>
+<div><b>0:00</b><span>全團打左邊女獵手。</span></div>
+<div class="hot"><b>約 0:29</b><span>左獵 50% 月之狂怒 → 喊近戰離開、全打右獵。</span></div>
+<div><b>約 0:36</b><span>鳥德出來 → 喊遠程轉火島上。</span></div>
+<div class="hot"><b>約 0:47</b><span>右獵 50% 月之狂怒 → 喊離開，回打左獵收掉。</span></div>
+<div class="hot"><b>女獵手全死</b><span>喊補師補滿阿拉羅 → 第二階段（榜一 1:44）。</span></div>
+<div><b>第二階段</b><span>約每 45 秒冰凍 → 喊爆發；仙女之火換坦；龍捲風喊躲方向。</span></div>
+</div>
+<ul class="rw">
+<li><code>/rw 熊德出來!風箏手接 其他人先別打 | CLAW DRUID - KITER TAKE IT, OTHERS WAIT FOR THREAT</code><small>101 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 月之狂怒!近戰離開 換打另一隻 | LUNAR RAGE - MELEE OUT, SWAP TO OTHER HUNTRESS</code><small>94 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 補滿阿拉羅 準備第二階段 | HEAL ALA'RO TO FULL - PHASE 2 INCOMING</code><small>79 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 冰凍!全團爆發打王 | FROZEN - ALL COOLDOWNS ON BOSS</code><small>62 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 驅散!毒疾病詛咒全部驅 | DISPEL - POISON, DISEASE, CURSE ON EVERYONE</code><small>81 bytes</small><button type="button">複製</button></li>
+</ul>
+<p class="sub">每行都在 255 bytes 以內。</p>
+</section>
+
+<section id="b6-cls">
+<h3>⑥ 各職業對號入座</h3>
+<table class="stack">
+<thead><tr><th>職業</th><th>這隻王你要做的事</th></tr></thead>
+<tbody>
+<tr><td>聖騎士</td><td>防護：坦女獵手或王。神聖：第一階段補坦；第二階段清潔術驅毒和疾病；熊德追補師時給保護祝福。<span class="t">推測</span></td></tr>
+<tr><td>牧師</td><td>阿拉羅身上掛恢復；第二階段驅疾病；心靈尖嘯控小怪。<span class="t">推測</span></td></tr>
+<tr><td>德魯伊</td><td>阿拉羅身上掛持續治療；第二階段解詛咒、驅毒；熊可當第三坦。<span class="t">推測</span></td></tr>
+<tr><td>薩滿</td><td>第二階段稜光苦難時放清毒圖騰、祛病圖騰（這隻王可以放）。<span class="s">Method</span></td></tr>
+<tr><td>法師</td><td>解詛咒；冰霜新星、變羊控小怪。<span class="t">推測</span></td></tr>
+<tr><td>獵人</td><td>震盪射擊、冰凍陷阱給熊德；可當風箏手。<span class="t">推測</span></td></tr>
+<tr><td>戰士、盜賊</td><td>近戰打女獵手；熊德拉穩後腎擊、斷筋。<span class="t">推測</span></td></tr>
+<tr><td>術士</td><td>鳥德出來先打；恐懼控小怪。<span class="t">推測</span></td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="b6-src">
+<h3>來源</h3>
+<div class="box"><ul>
+<li>WCL：速度榜第一 Pulse 4:07（v4ZnqgA1LwjkzrQR）</li>
+<li>Method：Elder Minderel 攻略（12/15 讀取）</li>
+<li>NGA：海加爾山 1-10 號攻略（tid=48088798）</li>
+<li>影片：Jampanos 完整攻略 10:35</li>
+<li>藍帖：12/10 熱修</li>
+</ul></div>
+<p class="sub">我們還沒有這隻的 log，打過之後再補實戰筆記。</p>
+</section>
+</article>
+
+<article id="b7">
+<header>
+<h2>七王追蹤者靜風：全團貼著王疊好，火階段閃多重射擊，冰階段整團一起躲陷阱、頂著風走</h2>
+<p class="sub">英文名 Tracker Stillwind。火焰階段和冰霜階段每 45 秒輪流，從火焰開始。2 坦、5～6 補，難度 4/5（Method）。階段是固定時間，不看血量。</p>
+<div class="k">
+<div><b>45 秒</b><span>火、冰階段輪流換</span></div>
+<div><b>3 秒</b><span>冰凍陷阱落地 3 秒後啟動，踩到會暈</span></div>
+<div><b>4 人</b><span>鋸齒倒鉤每次點 4 人，約每 30 秒</span></div>
+<div><b>3:16</b><span>速度榜第一 Confrontation</span></div>
+</div>
+<div class="jump"><a href="#b7-p0">0 熱修</a><a href="#b7-why">① 因果</a><a href="#b7-map">② 站位</a><a href="#b7-card">③ 各位置重點</a><a href="#b7-skills">④ 技能表</a><a href="#b7-rl">⑤ 團長</a><a href="#b7-cls">⑥ 職業</a><a href="#b7-src">來源</a></div>
+</header>
+
+<section id="b7-p0">
+<h3>0 版本限制與熱修</h3>
+<div class="box"><ul>
+<li><b>12/10 熱修</b>：全副本近戰傷害 −25%；這隻王自己沒有改。<span class="s">藍帖</span></li>
+<li><b>12/11、12/14</b>：這隻沒動。<span class="s">藍帖</span></li>
+<li>狂暴時間：NGA 寫 4:35。榜一 log 在 2:47 有一次叫 Enrage 的施法，但王沒有因此秒團，我猜那不是狂暴計時。<span class="s">NGA</span> <span class="s">WCL</span> 判斷 <span class="t">推測</span></li>
+<li>絲瓜飾品（Luffa）能解鋸齒倒鉤。<span class="s">Method</span></li>
+<li>台服技能中文名我還沒拿到，下面的中文是我翻的。<span class="t">推測</span></li>
+</ul></div>
+</section>
+
+<section id="b7-why">
+<h3>① 一條因果鏈</h3>
+<div class="chain"><span>冰凍箭射出 2 個陷阱</span><i>→ 3 秒後</i><span>陷阱啟動</span><i>→ 接著</i><span>呼嘯之風把人往陷阱推</span><i>→ 被推進去</i><span>暈住、吃傷害</span></div>
+<div class="chain"><span>火焰階段多重射擊</span><i>→ 錐形對準一個人 4 秒</i><span>站在錐形裡的每秒約 1,500</span><i>→ 加上倒鉤</i><span>補不過來</span></div>
+<p>這隻是「整團一起動」的王。大家疊在一起，補師補得到、陷阱也好躲；誰脫隊就容易被風吹進陷阱。<span class="s">影片</span> <span class="s">Method</span></p>
+<div class="box">
+<h4>為什麼不這樣打</h4>
+<ul>
+<li><b>為什麼不散開站？</b>鋸齒倒鉤（4 人）、刺骨寒冷（全團）都要補，散開補師顧不到；陷阱出來時整團一起走最快。<span class="s">影片</span></li>
+<li><b>為什麼不站在王正面？</b>燃燒之刃會打到坦前面的近戰（3.1～3.45 千火焰）。<span class="s">Method</span></li>
+<li><b>為什麼起風時不站著不動？</b>先 5 秒慢慢推、再 2 秒用力推，不動就被推進陷阱或推到場邊。往風吹來的方向（貓頭鷹那邊）走。<span class="s">Method</span> <span class="s">NGA</span></li>
+<li><b>為什麼要副坦去踩一個陷阱？</b>Method 說副坦先觸發一個陷阱，全團可以站在用過的陷阱上，比較不怕被推。<span class="s">Method</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b7-map">
+<h3>② 站位圖</h3>
+<div class="mapw">
+<svg viewBox="0 0 360 340" role="img" aria-label="追蹤者靜風站位圖：王在中間；坦在西北，王的正面錐形朝西北；近戰在王東邊，補師在東南，遠程在南邊，都靠近；風從西北角的貓頭鷹吹過來；冰凍陷阱出現在東邊團隊腳下時全團往西移；東北有副坦踩過的陷阱可以站">
+<defs><marker id="ar7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e06b5a"/></marker></defs>
+<rect x="20" y="20" width="320" height="300" rx="16" fill="var(--plat)" stroke="var(--plat2)" stroke-width="3"/>
+<circle cx="48" cy="48" r="14" fill="var(--moon)" stroke="var(--plat2)"/><text x="48" y="80" text-anchor="middle" font-size="10" fill="var(--ink)">貓頭鷹（風從這吹）</text>
+<path d="M180 170 L92 96 L120 78 Z" fill="#b3261e" opacity=".15"/>
+<circle cx="180" cy="170" r="16" fill="#1d4d36"/><text x="180" y="175" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">王</text>
+<rect x="114" y="112" width="44" height="20" rx="10" fill="#8a5a2b"/><text x="136" y="126" text-anchor="middle" font-size="11" fill="#fff">坦</text>
+<rect x="214" y="160" width="40" height="20" rx="10" fill="#b3261e"/><text x="234" y="174" text-anchor="middle" font-size="11" fill="#fff">近戰</text>
+<rect x="206" y="204" width="44" height="20" rx="10" fill="#1e8e3e"/><text x="228" y="218" text-anchor="middle" font-size="11" fill="#fff">補師</text>
+<rect x="158" y="214" width="44" height="20" rx="10" fill="#6b3fa0"/><text x="180" y="228" text-anchor="middle" font-size="11" fill="#fff">遠程</text>
+<g fill="none" stroke="#2f6f9f" stroke-width="2" stroke-dasharray="4 3"><circle cx="276" cy="178" r="12"/><circle cx="262" cy="214" r="12"/></g>
+<text x="300" y="242" text-anchor="middle" font-size="10" fill="#2f6f9f">冰凍陷阱</text>
+<line x1="196" y1="248" x2="110" y2="248" stroke="#e06b5a" stroke-width="2.5" marker-end="url(#ar7)"/><text x="154" y="266" text-anchor="middle" font-size="11" fill="#e06b5a">陷阱出來：全團一起往西</text>
+<circle cx="268" cy="92" r="12" fill="#2f6f9f" opacity=".35"/><text x="268" y="74" text-anchor="middle" font-size="10" fill="#2f6f9f">副坦踩過的陷阱</text>
+<line x1="70" y1="62" x2="104" y2="94" stroke="var(--mute)" stroke-width="2" stroke-dasharray="3 3"/>
+<text x="60" y="300" font-size="10" fill="var(--mute)">起風：往貓頭鷹方向走</text>
+</svg>
+<div><div class="box">
+<h4>怎麼看這張圖</h4>
+<ul>
+<li>王在中間，坦在西北，紅色淡區是王的正面，不要站。</li>
+<li>近戰在王東邊，補師東南，遠程南邊，三組都靠近王疊著。</li>
+<li>冰凍陷阱落在團隊腳下（藍色虛線圈）：3 秒內全團一起往西走。</li>
+<li>起風時往西北的貓頭鷹走；東北那個副坦踩過的陷阱可以站。</li>
+</ul>
+<p>照 Jampanos 影片 12:57 的站位圖。<span class="s">影片</span> 副坦踩陷阱的做法來自 Method。<span class="s">Method</span></p>
+</div></div>
+</div>
+</section>
+
+<section id="b7-card">
+<h3>③ 開打前各位置重點（10 秒看完）</h3>
+<div class="cards">
+<div class="card" style="--c:#8a5a2b"><h4>坦克</h4><ul>
+<li>王臉朝西北，不要轉向團隊（燃燒之刃會打到前面的人）。<span class="s">影片</span></li>
+<li><b>冰霜階段</b>：穿甲（護甲 −75%，15 秒）上到主坦就換坦。榜一出現在 1:01、1:27、2:32、2:53。<span class="s">Method</span> <span class="s">WCL</span></li>
+<li>副坦：冰凍箭落地後去踩一個陷阱，讓全團起風時有地方站。<span class="s">Method</span></li>
+</ul></div>
+<div class="card" style="--c:#b3261e"><h4>近戰</h4><ul>
+<li>站王東邊（側面），不要站王正面。<span class="s">Method</span> <span class="s">影片</span></li>
+<li>多重射擊對到你：往旁邊橫走一步出錐形。<span class="s">影片</span></li>
+<li>陷阱出來跟著全團往西走，不要自己亂跑。<span class="s">影片</span></li>
+</ul></div>
+<div class="card" style="--c:#6b3fa0"><h4>遠程</h4><ul>
+<li>站王南邊，靠近一點，跟補師疊。<span class="s">影片</span></li>
+<li>多重射擊錐形對準你時往旁邊走，別讓錐形掃到其他人。<span class="s">影片</span></li>
+<li>起風往西北貓頭鷹走，邊走邊打。<span class="s">NGA</span></li>
+</ul></div>
+<div class="card" style="--c:#1e8e3e"><h4>補師</h4><ul>
+<li>全場刺骨寒冷（每 3 秒 133、緩速 10%）一直在，鋸齒倒鉤點 4 人（2.2～2.5 千＋每 3 秒約 1.1 千，15 秒），約每 30 秒。<span class="s">Method</span></li>
+<li>倒鉤出來先補那 4 個人；有絲瓜飾品的人自己解。<span class="s">Method</span></li>
+<li>影片建議可以把一個 DPS 換成補師，補量不夠時考慮。<span class="s">影片</span></li>
+</ul></div>
+</div>
+<div class="wipe"><b>一句話滅團因果</b>：冰凍陷阱出來有人沒走 → 起風被推進陷阱暈住 → 同時身上有倒鉤 → 補師在另一邊補不到 → 死人，接著缺補量連鎖滅。<span class="t">推測</span>（根據 Method、影片對陷阱和風的說明）</div>
+<div class="box">
+<h4>兩招重疊時的 Plan B</h4>
+<ul>
+<li><b>陷阱和起風一起來</b>（榜一 0:55 陷阱、0:58 起風；2:26 陷阱、2:30 起風）：先走出陷阱範圍，再往貓頭鷹走；或直接站到副坦踩過的那個陷阱上。<span class="s">WCL</span> <span class="s">Method</span> 順序 <span class="t">推測</span></li>
+<li><b>倒鉤和多重射擊同時</b>（榜一 0:11 倒鉤、0:12 多重；1:41 倒鉤、1:42 多重）：被錐形對到的人先走出錐形，補師先補倒鉤 4 人。<span class="s">WCL</span> 處理 <span class="t">推測</span></li>
+<li><b>穿甲換坦時剛好起風</b>：副坦先嘲諷再走，不要讓王轉向團隊。<span class="t">推測</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b7-skills">
+<h3>④ 全技能應對表</h3>
+<p>時間取自速度榜第一 Confrontation 約 3:16 那場。全部是固定時間，沒有看血量觸發的技能。<span class="s">WCL</span></p>
+<table class="stack">
+<thead><tr><th>技能</th><th>什麼時候</th><th>打多少</th><th>怎麼處理</th></tr></thead>
+<tbody>
+<tr><td>【全程】刺骨寒冷</td><td>整場一直在</td><td>全團每 3 秒 133，移動速度 −10%</td><td>補師持續補</td></tr>
+<tr><td>【火】階段開始</td><td>0:00、1:30、3:03</td><td>—</td><td>—</td></tr>
+<tr><td>【火】燃燒之刃</td><td>坦身上一直打</td><td>3.1～3.45 千火焰，也打到王前面的近戰</td><td>王臉朝外；近戰站側面</td></tr>
+<tr><td>【火】多重射擊</td><td>0:12、0:32、1:42、2:03、3:14（Method 說約每 10 秒）</td><td>對隨機一人的錐形，4 秒，每秒約 1,500</td><td>被對到的往旁邊走出錐形</td></tr>
+<tr><td>【火】鋸齒倒鉤</td><td>0:11、0:42、1:13、1:41、2:12、2:44，約每 30 秒</td><td>4 人，2.2～2.5 千＋每 3 秒 1.07～1.12 千，15 秒</td><td>補師先補；絲瓜飾品能解</td></tr>
+<tr><td>【冰】階段開始</td><td>0:45、2:17</td><td>—</td><td>—</td></tr>
+<tr><td>【冰】寒冰之刃</td><td>坦身上一直打</td><td>冰霜傷害</td><td>同燃燒之刃，臉朝外</td></tr>
+<tr><td>【冰】冰凍箭</td><td>0:55、1:12、1:28、2:26、2:43、3:01</td><td>隨機兩人腳下各放一個陷阱，3 秒後啟動，踩到會暈</td><td>全團一起往西走；副坦踩一個</td></tr>
+<tr><td>【冰】呼嘯之風</td><td>0:58、1:26、2:30、3:00</td><td>先 5 秒慢推，再 2 秒強推</td><td>往貓頭鷹走，或站在踩過的陷阱上</td></tr>
+<tr><td>【冰】穿甲</td><td>1:01、1:27、2:32、2:53</td><td>坦護甲 −75%，15 秒</td><td>換坦；Method 說可以閃</td></tr>
+</tbody>
+</table>
+<div class="box">
+<h4>影片秒數</h4>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=de8iFcsMWbM&t=774s">Jampanos 海加爾山完整攻略 12:54 追蹤者靜風</a>（12:57 是站位圖）<span class="s">影片</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b7-rl">
+<h3>⑤ 團長時間軸＋雙語 /rw</h3>
+<div class="tl">
+<div><b>開打前</b><span>全團說好：疊在王東邊和南邊；陷阱出來一起往西；起風往貓頭鷹。指定副坦踩陷阱。<span class="t">推測</span></span></div>
+<div><b>0:00</b><span>火焰階段，注意多重射擊。</span></div>
+<div><b>約 0:11</b><span>第一次倒鉤 → 補師先補 4 人。</span></div>
+<div class="hot"><b>約 0:45</b><span>轉冰霜 → 喊準備陷阱。</span></div>
+<div class="hot"><b>約 0:55</b><span>冰凍箭 → 喊「往西走」。</span></div>
+<div class="hot"><b>約 0:58</b><span>呼嘯之風 → 喊「往貓頭鷹走」。</span></div>
+<div><b>約 1:01</b><span>穿甲 → 換坦。</span></div>
+<div><b>約 1:30</b><span>回火焰，之後照同樣節奏重複（2:17 冰、3:03 火）。</span></div>
+</div>
+<ul class="rw">
+<li><code>/rw 全團疊在王東南 不要站王正面 | STACK EAST/SOUTH OF BOSS, NEVER IN FRONT</code><small>87 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 陷阱!全團一起往西走 | TRAPS - WHOLE RAID MOVE WEST TOGETHER</code><small>72 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 起風!往貓頭鷹走 | WIND - WALK TOWARD THE OWL</code><small>55 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 多重射擊對到你就橫走出去 | MULTI-SHOT ON YOU - SIDESTEP OUT OF THE CONE</code><small>87 bytes</small><button type="button">複製</button></li>
+</ul>
+<p class="sub">每行都在 255 bytes 以內。</p>
+</section>
+
+<section id="b7-cls">
+<h3>⑥ 各職業對號入座</h3>
+<table class="stack">
+<thead><tr><th>職業</th><th>這隻王你要做的事</th></tr></thead>
+<tbody>
+<tr><td>聖騎士</td><td>防護：主坦或副坦，穿甲換坦。神聖：補坦；倒鉤時用聖光閃現補被點的人。<span class="t">推測</span></td></tr>
+<tr><td>牧師</td><td>倒鉤 4 人先上真言術：盾；全團疊好用治療禱言。<span class="t">推測</span></td></tr>
+<tr><td>德魯伊</td><td>回春掛倒鉤的人；起風時邊走邊補。<span class="t">推測</span></td></tr>
+<tr><td>薩滿</td><td>連鎖治療（全團疊著效果最好）。<span class="t">推測</span></td></tr>
+<tr><td>獵人、法師、術士</td><td>站南邊打；多重射擊對到就橫走。<span class="s">影片</span></td></tr>
+<tr><td>戰士、盜賊</td><td>站王東邊（側面）打；跟著全團移動。<span class="s">影片</span></td></tr>
+<tr><td>有絲瓜飾品的人</td><td>中了鋸齒倒鉤自己用飾品解。<span class="s">Method</span></td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="b7-src">
+<h3>來源</h3>
+<div class="box"><ul>
+<li>WCL：速度榜第一 Confrontation 約 3:16（6VpKFdCYnyfXAP4c）</li>
+<li>Method：Tracker Stillwind 攻略（12/15 讀取）</li>
+<li>NGA：海加爾山 1-10 號攻略（tid=48088798）</li>
+<li>影片：Jampanos 完整攻略 12:54</li>
+<li>藍帖：12/10、12/11、12/14 熱修</li>
+</ul></div>
+<p class="sub">我們還沒有這隻的 log，打過之後再補實戰筆記。</p>
+</section>
+</article>
+
+<article id="b8">
+<header>
+<h2>八王老陰潛者：霧裡找恐魔，找到就把它拉離王 30 碼再打；重擊清仇恨就嘲諷</h2>
+<p class="sub">英文名 Old Gloomlurker。池塘邊的霧裡打，看得到的距離只有約 23 碼。2 坦、4 補、約 3 分鐘（Method）。技能都是固定時間，沒有看血量觸發的。</p>
+<div class="k">
+<div><b>30 碼</b><span>恐魔要離王 30 碼以上，不然王每秒幫它補 10%</span></div>
+<div><b>約 45 秒</b><span>迷霧祈求叫出恐魔，第一次約 0:30</span></div>
+<div><b>15～20 秒</b><span>恐怖哀嚎一次，30 碼內約 1.7 千</span></div>
+<div><b>1:50</b><span>速度榜第一 ONSLAUGHT（單坦）</span></div>
+</div>
+<div class="jump"><a href="#b8-p0">0 熱修</a><a href="#b8-why">① 因果</a><a href="#b8-map">② 站位</a><a href="#b8-card">③ 各位置重點</a><a href="#b8-skills">④ 技能表</a><a href="#b8-rl">⑤ 團長</a><a href="#b8-cls">⑥ 職業</a><a href="#b8-src">來源</a></div>
+</header>
+
+<section id="b8-p0">
+<h3>0 版本限制與熱修</h3>
+<div class="box"><ul>
+<li><b>12/10 熱修</b>：近戰傷害 −25%；恐魔血量 −25%；恐怖哀嚎 −10%。<span class="s">藍帖</span></li>
+<li><b>12/11、12/14</b>：這隻沒動。<span class="s">藍帖</span></li>
+<li>坦幾個：Method 寫 2 坦；速度榜第一只用 1 坦。我們照 2 坦打比較穩。<span class="s">Method</span> <span class="s">WCL</span> 建議 <span class="t">推測</span></li>
+<li>王站哪：影片放在池塘南邊；Method 說坦在中間。下面照影片。<span class="s">影片</span> <span class="s">Method</span></li>
+<li>台服技能中文名我還沒拿到，下面的中文是我翻的。<span class="t">推測</span></li>
+</ul></div>
+</section>
+
+<section id="b8-why">
+<h3>① 一條因果鏈</h3>
+<div class="chain"><span>迷霧祈求</span><i>→ 50 碼內</i><span>霧裡冒出恐魔</span><i>→ 離王太近</i><span>王每秒幫它補 10%</span><i>→ 打不死</i><span>全團一直吃痛苦扭動</span></div>
+<div class="chain"><span>悲慟重擊</span><i>→ 打飛坦</i><span>仇恨清掉</span><i>→ 沒人嘲諷</i><span>王轉頭打補師或 DPS</span></div>
+<p>這隻的重點是「找」和「拉開」：霧裡看不遠，恐魔出現在哪裡要有人喊，找到後拉到離王 30 碼以上再打。<span class="s">Method</span> <span class="s">影片</span></p>
+<div class="box">
+<h4>為什麼不這樣打</h4>
+<ul>
+<li><b>為什麼不在王旁邊直接打恐魔？</b>王附近的「再生之霧」每秒補恐魔 10%，在旁邊打等於白打。<span class="s">Method</span></li>
+<li><b>為什麼不全團擠一起？</b>霧裡只看得到約 23 碼，恐魔可能在任何方向冒出來；繞一圈分開站才找得到。Method 建議場邊放標記。<span class="s">Method</span> <span class="s">影片</span></li>
+<li><b>為什麼副坦也要一直有仇恨？</b>悲慟重擊會把坦打飛、清仇恨；兩個坦一直是仇恨第一、第二，第二個坦可以馬上接。<span class="s">影片</span> <span class="s">Method</span></li>
+<li><b>為什麼開打前要先找霧中潛伏者？</b>影片說還有一隻隱形的霧中潛伏者在附近巡邏，副坦先找到它拉到王旁邊，不然打到一半它會跑進來。<span class="s">影片</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b8-map">
+<h3>② 站位圖</h3>
+<div class="mapw">
+<svg viewBox="0 0 360 340" role="img" aria-label="老陰潛者站位圖：中間是池塘，王在池塘南邊；兩個坦在王西邊，霧中潛伏者在王北邊被副坦拉著；近戰在王東邊；遠程和補師在東北、東邊；外圈分散一圈的人負責找恐魔，找到就往外拉離王 30 碼">
+<defs><marker id="ar8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e06b5a"/></marker></defs>
+<rect x="20" y="20" width="320" height="300" rx="16" fill="var(--plat)" stroke="var(--plat2)" stroke-width="3"/>
+<ellipse cx="180" cy="130" rx="92" ry="62" fill="#9cc3d8" opacity=".55" stroke="var(--plat2)"/><text x="180" y="126" text-anchor="middle" font-size="12" fill="var(--ink)">池塘</text><text x="180" y="142" text-anchor="middle" font-size="10" fill="var(--mute)">（NGA：小怪從水裡出）</text>
+<circle cx="180" cy="214" r="16" fill="#1d4d36"/><text x="180" y="219" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">王</text>
+<rect x="104" y="206" width="48" height="20" rx="10" fill="#8a5a2b"/><text x="128" y="220" text-anchor="middle" font-size="11" fill="#fff">坦×2</text>
+<circle cx="180" cy="180" r="10" fill="#555"/><text x="208" y="184" font-size="10" fill="var(--ink)">霧中潛伏者</text>
+<rect x="210" y="226" width="40" height="20" rx="10" fill="#b3261e"/><text x="230" y="240" text-anchor="middle" font-size="11" fill="#fff">近戰</text>
+<rect x="276" y="168" width="44" height="20" rx="10" fill="#6b3fa0"/><text x="298" y="182" text-anchor="middle" font-size="11" fill="#fff">遠程</text>
+<rect x="276" y="214" width="44" height="20" rx="10" fill="#1e8e3e"/><text x="298" y="228" text-anchor="middle" font-size="11" fill="#fff">補師</text>
+<circle cx="180" cy="214" r="80" fill="none" stroke="#e06b5a" stroke-dasharray="5 4"/><text x="180" y="312" text-anchor="middle" font-size="10" fill="#e06b5a">王周圍 30 碼：恐魔不能在圈內打</text>
+<circle cx="62" cy="80" r="11" fill="#6b1f1f"/><text x="62" y="62" text-anchor="middle" font-size="10" fill="#6b1f1f">恐魔（例）</text>
+<line x1="70" y1="90" x2="48" y2="122" stroke="#e06b5a" stroke-width="2" marker-end="url(#ar8)"/>
+<text x="40" y="140" font-size="10" fill="#e06b5a">往外拉</text>
+</svg>
+<div><div class="box">
+<h4>怎麼看這張圖</h4>
+<ul>
+<li>中間藍色是池塘，王在池塘南邊。</li>
+<li>兩個坦在王西邊；黑點是副坦拉過來的霧中潛伏者。</li>
+<li>近戰在王東邊，遠程、補師在東北和東邊。</li>
+<li>紅色虛線是王周圍 30 碼。恐魔在圈外出現就在圈外打；在圈內就往外拉。</li>
+</ul>
+<p>照 Jampanos 影片 14:53 的站位圖。<span class="s">影片</span> 30 碼圈是照 Method 的數字畫的示意，不是實際比例。<span class="t">推測</span></p>
+</div></div>
+</div>
+</section>
+
+<section id="b8-card">
+<h3>③ 開打前各位置重點（10 秒看完）</h3>
+<div class="cards">
+<div class="card" style="--c:#8a5a2b"><h4>坦克</h4><ul>
+<li>開打前副坦先找到隱形的霧中潛伏者，拉到王旁邊一起坦。<span class="s">影片</span></li>
+<li>兩坦都要一直打王，保持仇恨第一、第二。悲慟重擊（榜一 0:35、1:10、1:45）打飛主坦後，另一坦馬上嘲諷。<span class="s">影片</span> <span class="s">WCL</span></li>
+<li>恐魔出來時，王別往恐魔那邊走，保持 30 碼以上。<span class="s">Method</span></li>
+</ul></div>
+<div class="card" style="--c:#b3261e"><h4>近戰</h4><ul>
+<li>恐怖哀嚎打 30 碼內的人（約 1.7 千，12/10 後 −10%），近戰一定吃，補師要準備。<span class="s">Method</span></li>
+<li>恐魔出來：指定的近戰去打，離王 30 碼外才打。<span class="t">推測</span></li>
+</ul></div>
+<div class="card" style="--c:#6b3fa0"><h4>遠程</h4><ul>
+<li>平常站東北、東邊。<span class="s">影片</span></li>
+<li>迷霧祈求（約 0:30 起、每 45 秒）後往外散一圈找恐魔，誰看到就喊方向。<span class="s">Method</span> <span class="s">影片</span></li>
+<li>恐魔血量 12/10 起 −25%，全遠程轉火打掉。<span class="s">藍帖</span></li>
+</ul></div>
+<div class="card" style="--c:#1e8e3e"><h4>補師</h4><ul>
+<li>Method 建議 2 個補師跟著 DPS 去找恐魔，2 個留下補坦。<span class="s">Method</span></li>
+<li>恐魔活著時全團吃痛苦扭動，打得越久越痛。<span class="s">Method</span></li>
+<li>哀嚎約每 15～20 秒，近戰和坦每次都吃。<span class="s">Method</span> <span class="s">WCL</span></li>
+</ul></div>
+</div>
+<div class="wipe"><b>一句話滅團因果</b>：恐魔沒人找到或在王旁邊打 → 王一直幫它補血 → 痛苦扭動越疊越久 → 下一隻恐魔又出來 → 補師補不動。<span class="t">推測</span>（根據 Method 對再生之霧和痛苦扭動的說明）</div>
+<div class="box">
+<h4>兩招重疊時的 Plan B</h4>
+<ul>
+<li><b>迷霧祈求和悲慟重擊連著來</b>（榜一 0:33 祈求、0:35 重擊；1:10 重擊、1:17 祈求）：坦專心嘲諷穩住王，找恐魔交給 DPS 和那 2 個補師。<span class="s">WCL</span> 分工 <span class="t">推測</span></li>
+<li><b>恐魔出現在王 30 碼內</b>：坦把王往反方向拉，DPS 把恐魔往外拉，兩邊一起拉開。<span class="t">推測</span></li>
+<li><b>霧中潛伏者開打後才冒出來</b>：副坦先接，不要讓它打補師。<span class="s">影片</span> 處理 <span class="t">推測</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b8-skills">
+<h3>④ 全技能應對表</h3>
+<p>時間取自速度榜第一 ONSLAUGHT 1:50 那場（單坦）。<span class="s">WCL</span></p>
+<table class="stack">
+<thead><tr><th>技能</th><th>什麼時候</th><th>打多少</th><th>怎麼處理</th></tr></thead>
+<tbody>
+<tr><td>【王】恐怖哀嚎</td><td>0:19、0:37、0:55、1:17、1:36，約每 18～22 秒</td><td>30 碼內每人約 1.7 千物理（12/10 −10%）</td><td>補師準備；遠程站外圈<span class="t">推測</span></td></tr>
+<tr><td>【王】迷霧祈求</td><td>0:33、1:17；Method 說第一次 0:30，之後約每 45 秒</td><td>叫出恐魔，50 碼內</td><td>散開找、喊方向</td></tr>
+<tr><td>【王】悲慟重擊</td><td>0:35、1:10、1:45，約每 35 秒</td><td>把坦打飛、清仇恨</td><td>另一坦嘲諷</td></tr>
+<tr><td>【王】再生之霧</td><td>恐魔在王附近時</td><td>每秒補恐魔 10%</td><td>恐魔拉離王 30 碼</td></tr>
+<tr><td>【恐魔】痛苦扭動</td><td>恐魔活著時</td><td>全團傷害</td><td>快點打死恐魔</td></tr>
+<tr><td>【小怪】霧中潛伏者</td><td>開打前在附近隱形巡邏</td><td>—</td><td>副坦先拉到王旁邊</td></tr>
+</tbody>
+</table>
+<div class="box">
+<h4>影片秒數</h4>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=de8iFcsMWbM&t=891s">Jampanos 海加爾山完整攻略 14:51 老陰潛者</a>（14:53 是站位圖）<span class="s">影片</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b8-rl">
+<h3>⑤ 團長時間軸＋雙語 /rw</h3>
+<div class="tl">
+<div><b>開打前</b><span>副坦找霧中潛伏者；指定 2 補跟 DPS 找恐魔；場邊放標記。<span class="s">Method</span> <span class="s">影片</span></span></div>
+<div><b>約 0:19</b><span>第一次哀嚎，之後約每 20 秒。</span></div>
+<div class="hot"><b>約 0:30</b><span>迷霧祈求 → 喊「散開找恐魔」。</span></div>
+<div class="hot"><b>約 0:35</b><span>悲慟重擊 → 喊副坦嘲諷。</span></div>
+<div><b>恐魔倒</b><span>全團回位打王。約每 45 秒重複。</span></div>
+</div>
+<ul class="rw">
+<li><code>/rw 恐魔出來!散開找 找到喊方向 拉離王30碼再打 | HORROR UP - SPREAD, CALL ITS DIRECTION, PULL IT 30 YDS FROM BOSS</code><small>130 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 重擊!副坦嘲諷 | MOURNFUL BLOW - OFF TANK TAUNT</code><small>56 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 王不要靠近恐魔 | KEEP BOSS AWAY FROM THE HORROR</code><small>58 bytes</small><button type="button">複製</button></li>
+</ul>
+<p class="sub">每行都在 255 bytes 以內。</p>
+</section>
+
+<section id="b8-cls">
+<h3>⑥ 各職業對號入座</h3>
+<table class="stack">
+<thead><tr><th>職業</th><th>這隻王你要做的事</th></tr></thead>
+<tbody>
+<tr><td>聖騎士</td><td>防護：主坦或副坦，重擊打飛主坦後另一坦馬上接。神聖：補坦。<span class="t">推測</span></td></tr>
+<tr><td>牧師、德魯伊、薩滿</td><td>指定 2 個跟 DPS 去找恐魔，邊走邊補痛苦扭動。<span class="s">Method</span></td></tr>
+<tr><td>獵人</td><td>散到外圈找恐魔；找到用標記喊位置，再帶出 30 碼。<span class="t">推測</span></td></tr>
+<tr><td>法師、術士</td><td>外圈找恐魔、轉火打掉。<span class="s">影片</span></td></tr>
+<tr><td>戰士、盜賊</td><td>近戰打王，吃哀嚎；恐魔交給指定的人。<span class="t">推測</span></td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="b8-src">
+<h3>來源</h3>
+<div class="box"><ul>
+<li>WCL：速度榜第一 ONSLAUGHT 1:50（yMD6YbcdhGafHjx2）</li>
+<li>Method：Old Gloomlurker 攻略（12/15 讀取）</li>
+<li>NGA：海加爾山 1-10 號攻略（tid=48088798）</li>
+<li>影片：Jampanos 完整攻略 14:51</li>
+<li>藍帖：12/10 熱修</li>
+</ul></div>
+<p class="sub">我們還沒有這隻的 log，打過之後再補實戰筆記。</p>
+</section>
+</article>
+
+<article id="b9">
+<header>
+<h2>九王加拉利斯：先下水撿珍珠，王拉在水邊打，被瘴氣點到就跳下水</h2>
+<p class="sub">英文名 Gharalis the Abyssal。開打前要先從水裡撿艾露恩珍珠。王在水中的圓台邊打。2 坦（撕咬要換坦）。打死後卡瑟瑞斯會出來，要在 30 秒內打到 40%（見下面）。技能都是固定時間。</p>
+<div class="k">
+<div><b>約 20 秒</b><span>惡毒撕咬一次，約 1 萬＋每秒 1,250，換坦</span></div>
+<div><b>3 人</b><span>惡臭瘴氣點 3 人，下水就解掉</span></div>
+<div><b>30 秒</b><span>卡瑟瑞斯出來後要在 30 秒內打到 40%</span></div>
+<div><b>1:32</b><span>速度榜第一 NHF（含卡瑟瑞斯那段）</span></div>
+</div>
+<div class="jump"><a href="#b9-p0">0 熱修</a><a href="#b9-why">① 因果</a><a href="#b9-map">② 站位</a><a href="#b9-card">③ 各位置重點</a><a href="#b9-skills">④ 技能表</a><a href="#b9-rl">⑤ 團長</a><a href="#b9-cls">⑥ 職業</a><a href="#b9-src">來源</a></div>
+</header>
+
+<section id="b9-p0">
+<h3>0 版本限制與熱修</h3>
+<div class="box"><ul>
+<li><b>12/10 熱修</b>：近戰傷害 −25%；沸騰尖嘯起手傷害 −10%、持續傷害 −20%。<span class="s">藍帖</span></li>
+<li><b>12/14 熱修</b>：守珍珠那些 Underdusk Frenzy 怪群的近戰攻擊力調低（以前會秒人）。<span class="s">藍帖</span></li>
+<li>珍珠幾顆：Method 寫 4 顆，影片說 3 顆，進場看實際。<span class="s">Method</span> <span class="s">影片</span></li>
+<li>卡瑟瑞斯：Method 寫她沒有技能；但榜一 log 1:22 她放過一次「刺耳哀嚎」。<span class="s">Method</span> <span class="s">WCL</span></li>
+<li>台服技能中文名我還沒拿到，下面的中文是我翻的。<span class="t">推測</span></li>
+</ul></div>
+</section>
+
+<section id="b9-why">
+<h3>① 一條因果鏈</h3>
+<div class="chain"><span>腐爛唾液</span><i>→ 落地</i><span>留下水池，每秒 843～1,031</span><i>→ 王不動</i><span>台子上的池子越來越多</span><i>→ 沒地方站</i><span>近戰和坦一直吃</span></div>
+<div class="chain"><span>王倒下</span><i>→ 卡瑟瑞斯出來</i><span>30 秒內沒打到 40%</span><i>→ 王回來 100% 血</i><span>還多了「不穩定附身」</span></div>
+<p>這隻是「場地管理＋最後衝刺」。池子堆多了就讓坦沿著水邊往北移；最後卡瑟瑞斯那 30 秒全團一定要留爆發。<span class="s">Method</span> <span class="s">影片</span></p>
+<div class="box">
+<h4>為什麼不這樣打</h4>
+<ul>
+<li><b>為什麼不把王拉到台子中間？</b>惡臭瘴氣要下水才解掉，王在水邊，被點到的人一步就能跳下去。Method 也說王要在水邊。<span class="s">Method</span> <span class="s">影片</span></li>
+<li><b>為什麼一個坦不夠？</b>惡毒撕咬約 1 萬＋每秒 1,250、20 秒，約每 20 秒一次，同一個坦吃兩次撐不住。<span class="s">Method</span></li>
+<li><b>為什麼王最後別用完爆發？</b>卡瑟瑞斯要在 30 秒內打到 40%，沒打到王會滿血回來，傷害 +5%、受到傷害 +20%。<span class="s">Method</span></li>
+<li><b>為什麼被瘴氣點到不能站在人群裡？</b>瘴氣會打身邊的人，還緩速 30%。<span class="s">Method</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b9-map">
+<h3>② 站位圖</h3>
+<div class="mapw">
+<svg viewBox="0 0 360 340" role="img" aria-label="加拉利斯站位圖：水中一個圓形平台，王在平台東邊邊緣，坦在東北；近戰在王西南和南邊；遠程和補師在平台中間；被瘴氣點到的近戰往東南跳進水裡；池子堆多了坦把王沿著邊緣往北走">
+<defs><marker id="ar9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e06b5a"/></marker></defs>
+<rect x="10" y="10" width="340" height="320" rx="16" fill="#9cc3d8" opacity=".5"/>
+<text x="330" y="30" text-anchor="end" font-size="11" fill="var(--ink)">水</text>
+<circle cx="170" cy="170" r="122" fill="var(--plat)" stroke="var(--plat2)" stroke-width="3"/>
+<circle cx="286" cy="176" r="16" fill="#1d4d36"/><text x="286" y="181" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">王</text>
+<rect x="270" y="122" width="44" height="20" rx="10" fill="#8a5a2b"/><text x="292" y="136" text-anchor="middle" font-size="11" fill="#fff">坦</text>
+<rect x="232" y="206" width="40" height="20" rx="10" fill="#b3261e"/><text x="252" y="220" text-anchor="middle" font-size="11" fill="#fff">近戰</text>
+<rect x="132" y="150" width="44" height="20" rx="10" fill="#6b3fa0"/><text x="154" y="164" text-anchor="middle" font-size="11" fill="#fff">遠程</text>
+<rect x="132" y="184" width="44" height="20" rx="10" fill="#1e8e3e"/><text x="154" y="198" text-anchor="middle" font-size="11" fill="#fff">補師</text>
+<line x1="268" y1="228" x2="304" y2="264" stroke="#e06b5a" stroke-width="2.5" marker-end="url(#ar9)"/><text x="296" y="292" text-anchor="middle" font-size="10" fill="#e06b5a">中瘴氣：往東南跳水</text>
+<path d="M300 116 Q296 80 268 58" fill="none" stroke="#8a5a2b" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#ar9)"/><text x="232" y="48" text-anchor="middle" font-size="10" fill="#8a5a2b">池子多了：沿邊往北移</text>
+<g fill="#5a6b2b" opacity=".45"><circle cx="262" cy="160" r="9"/><circle cx="250" cy="190" r="8"/></g>
+<text x="214" y="146" font-size="10" fill="var(--mute)">唾液池子</text>
+</svg>
+<div><div class="box">
+<h4>怎麼看這張圖</h4>
+<ul>
+<li>藍色是水，中間圓的是平台。王在平台東邊的邊緣，坦在東北。</li>
+<li>近戰在王的西南、南邊；遠程、補師在平台中間。</li>
+<li>綠點是腐爛唾液的池子，不要站。</li>
+<li>被瘴氣點到：近戰往東南一步跳下水。池子堆多了，坦沿著邊緣把王往北帶。</li>
+</ul>
+<p>照 Jampanos 影片 16:13 的站位圖。<span class="s">影片</span></p>
+</div></div>
+</div>
+</section>
+
+<section id="b9-card">
+<h3>③ 開打前各位置重點（10 秒看完）</h3>
+<div class="cards">
+<div class="card" style="--c:#8a5a2b"><h4>坦克</h4><ul>
+<li>王拉在平台東邊水邊，臉朝外。<span class="s">影片</span> <span class="s">Method</span></li>
+<li>惡毒撕咬（榜一 0:20、0:41，約每 20 秒）吃到就換坦。<span class="s">WCL</span> <span class="s">Method</span></li>
+<li>腳下池子多了，沿著平台邊往北移幾步。<span class="s">影片</span></li>
+</ul></div>
+<div class="card" style="--c:#b3261e"><h4>近戰</h4><ul>
+<li>站王的西南、南邊。<span class="s">影片</span></li>
+<li>中惡臭瘴氣：離開人群，往東南跳下水，解掉再上來。<span class="s">影片</span> <span class="s">Method</span></li>
+<li>不要站在唾液池子裡。<span class="s">Method</span></li>
+</ul></div>
+<div class="card" style="--c:#6b3fa0"><h4>遠程</h4><ul>
+<li>站平台中間。中瘴氣也是走到最近的水邊下水。<span class="s">Method</span></li>
+<li>王快死時留爆發：卡瑟瑞斯出來後 30 秒內要打到 40%。<span class="s">Method</span></li>
+</ul></div>
+<div class="card" style="--c:#1e8e3e"><h4>補師</h4><ul>
+<li>沸騰尖嘯：全團 1,012～1,237＋每 2 秒 225～275，30 秒（12/10 已調低）。<span class="s">Method</span></li>
+<li>撕咬後的坦要猛補（持續 20 秒）。<span class="s">Method</span></li>
+<li>開打前撿珍珠時，下水的人要水下呼吸。<span class="s">Method</span></li>
+</ul></div>
+</div>
+<div class="wipe"><b>一句話滅團因果</b>：卡瑟瑞斯 30 秒內沒打到 40% → 加拉利斯滿血回來、還多了附身 → 等於重打一次 → 補師藍不夠。<span class="t">推測</span>（根據 Method 對卡瑟瑞斯的說明）</div>
+<div class="box">
+<h4>兩招重疊時的 Plan B</h4>
+<ul>
+<li><b>尖嘯和瘴氣同時</b>（榜一 0:13 尖嘯、0:15 瘴氣）：中瘴氣的人先下水，補師趁尖嘯持續傷害補全團。<span class="s">WCL</span> 處理 <span class="t">推測</span></li>
+<li><b>撕咬時剛好要移王</b>：先換坦，換好再移。<span class="t">推測</span></li>
+<li><b>卡瑟瑞斯階段快到 30 秒還沒到 40%</b>：所有冷卻、飾品、藥水全開。<span class="t">推測</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b9-skills">
+<h3>④ 全技能應對表</h3>
+<p>時間取自速度榜第一 NHF 1:32 那場；榜一 0:49 之後沒有加拉利斯的技能，我判斷他 0:50 前後倒下、接著是卡瑟瑞斯那段。<span class="s">WCL</span> 判斷 <span class="t">推測</span></p>
+<table class="stack">
+<thead><tr><th>技能</th><th>什麼時候</th><th>打多少</th><th>怎麼處理</th></tr></thead>
+<tbody>
+<tr><td>【開打前】撿艾露恩珍珠</td><td>開打前</td><td>水裡有 Underdusk Frenzy 怪群</td><td>水下呼吸；繞開怪群</td></tr>
+<tr><td>【王】腐爛唾液</td><td>榜一 0:11 起一直放；影片說第一次約 9 秒，之後每 15～20 秒</td><td>3 團，1,562 暗影＋池子每秒 843～1,031</td><td>不站池子；池子多了移王</td></tr>
+<tr><td>【王】沸騰尖嘯</td><td>0:13、0:47</td><td>全團 1,012～1,237＋每 2 秒 225～275，30 秒（12/10 調低）</td><td>補師補全團</td></tr>
+<tr><td>【王】惡臭瘴氣</td><td>0:15、0:34，約每 15～20 秒</td><td>3 人，打自己和身邊的人，緩速 30%</td><td>下水解掉</td></tr>
+<tr><td>【王】惡毒撕咬</td><td>0:20、0:41，約每 20 秒</td><td>約 1 萬＋每秒 1,250，20 秒</td><td>換坦</td></tr>
+<tr><td>【卡瑟瑞斯】30 秒限時</td><td>加拉利斯倒下後</td><td>沒到 40%：加拉利斯滿血回來，傷害 +5%、受到傷害 +20%</td><td>全團爆發</td></tr>
+<tr><td>【卡瑟瑞斯】刺耳哀嚎</td><td>榜一 1:22 一次</td><td>—</td><td>Method 沒寫；我們打的時候注意看<span class="t">推測</span></td></tr>
+</tbody>
+</table>
+<div class="box">
+<h4>影片秒數</h4>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=de8iFcsMWbM&t=970s">Jampanos 海加爾山完整攻略 16:10 加拉利斯</a>（16:13 是站位圖）<span class="s">影片</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b9-rl">
+<h3>⑤ 團長時間軸＋雙語 /rw</h3>
+<div class="tl">
+<div><b>開打前</b><span>指定人下水撿珍珠（水下呼吸、避開怪群）。坦說好撕咬換坦。<span class="s">Method</span></span></div>
+<div><b>約 0:10</b><span>第一次唾液 → 不站池子。</span></div>
+<div><b>約 0:13</b><span>沸騰尖嘯 → 補師補全團。</span></div>
+<div class="hot"><b>約 0:15</b><span>惡臭瘴氣 → 喊「中的下水」。</span></div>
+<div class="hot"><b>約 0:20</b><span>惡毒撕咬 → 換坦，之後約每 20 秒。</span></div>
+<div class="hot"><b>王倒下</b><span>卡瑟瑞斯出來 → 喊全開爆發，30 秒內打到 40%。</span></div>
+</div>
+<ul class="rw">
+<li><code>/rw 中瘴氣的離開人群 跳下水解掉 | MIASMA ON YOU - LEAVE THE GROUP, JUMP IN THE WATER</code><small>97 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 撕咬!換坦 | VICIOUS BITE - TANK SWAP</code><small>44 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 池子太多 王往北移 | TOO MANY POOLS - MOVING BOSS NORTH</code><small>66 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 卡瑟瑞斯出來!全開爆發 30秒內打到40% | KATHRIS UP - ALL COOLDOWNS, 40% WITHIN 30 SEC</code><small>101 bytes</small><button type="button">複製</button></li>
+</ul>
+<p class="sub">每行都在 255 bytes 以內。</p>
+</section>
+
+<section id="b9-cls">
+<h3>⑥ 各職業對號入座</h3>
+<table class="stack">
+<thead><tr><th>職業</th><th>這隻王你要做的事</th></tr></thead>
+<tbody>
+<tr><td>聖騎士</td><td>防護：主坦或副坦，撕咬換坦。神聖：撕咬後猛補坦。<span class="t">推測</span></td></tr>
+<tr><td>牧師、德魯伊</td><td>尖嘯 30 秒內補全團；撕咬的坦掛持續治療。<span class="t">推測</span></td></tr>
+<tr><td>薩滿</td><td>尖嘯時連鎖治療；撿珍珠的人可以上水下呼吸。<span class="t">推測</span></td></tr>
+<tr><td>術士</td><td>撿珍珠的人可以上魔息術（水下呼吸）。<span class="t">推測</span></td></tr>
+<tr><td>獵人、法師</td><td>站平台中間打；最後卡瑟瑞斯全開。<span class="s">Method</span></td></tr>
+<tr><td>戰士、盜賊</td><td>站王西南、南邊；中瘴氣往東南跳水。<span class="s">影片</span></td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="b9-src">
+<h3>來源</h3>
+<div class="box"><ul>
+<li>WCL：速度榜第一 NHF 1:32（3rmLbAfRBzvaXyNT）</li>
+<li>Method：Gharalis the Abyssal 攻略（12/15 讀取）</li>
+<li>NGA：海加爾山 1-10 號攻略（tid=48088798），另外提到食人魚和滾燙的水</li>
+<li>影片：Jampanos 完整攻略 16:10</li>
+<li>藍帖：12/10、12/14 熱修</li>
+</ul></div>
+<p class="sub">我們還沒有這隻的 log，打過之後再補實戰筆記。</p>
+</section>
+</article>
+
+<article id="b10">
+<header>
+<h2>十王卡瑟瑞斯：尖嘯一定斷、詛咒一定驅；30%、20%、10% 中靈魂撕裂的人照順序跑到西南、西、西北</h2>
+<p class="sub">英文名 Kathris the Haunted。加拉利斯那場打到 40% 後她飛走，變成這一隻。2 坦、4 補、14 DPS，3～4 分鐘，難度 4/5，是 DPS 檢定（Method）。30%、20%、10% 看血量轉場，其他技能是固定時間。</p>
+<div class="k">
+<div><b>5／8／10</b><span>三次轉場中靈魂撕裂的人數，也是幻影數</span></div>
+<div><b>12 秒</b><span>詛咒沒在 12 秒內驅掉就被心控</span></div>
+<div><b>15～20 碼</b><span>每次轉場前坦把王往該區拉 15～20 碼</span></div>
+<div><b>2:27</b><span>速度榜第一 Statement</span></div>
+</div>
+<div class="jump"><a href="#b10-p0">0 熱修</a><a href="#b10-why">① 因果</a><a href="#b10-map">② 站位</a><a href="#b10-card">③ 各位置重點</a><a href="#b10-skills">④ 技能表</a><a href="#b10-rl">⑤ 團長</a><a href="#b10-cls">⑥ 職業</a><a href="#b10-src">來源</a></div>
+</header>
+
+<section id="b10-p0">
+<h3>0 版本限制與熱修</h3>
+<div class="box"><ul>
+<li><b>12/10 熱修</b>：全副本近戰傷害 −25%；這隻王自己沒有改。<span class="s">藍帖</span></li>
+<li><b>12/11、12/14</b>：這隻沒動。<span class="s">藍帖</span></li>
+<li>轉場是看血量（30%、20%、10%），所以可以先停手、等坦把王拉好位再推。<span class="s">Method</span> <span class="s">影片</span></li>
+<li>log 裡有一招「暗影噴發」（Shadow Vent），每次轉場後放很多次，Method 和影片都沒寫，我還不知道它做什麼。<span class="s">WCL</span></li>
+<li>台服技能中文名我還沒拿到，下面的中文是我翻的。<span class="t">推測</span></li>
+</ul></div>
+</section>
+
+<section id="b10-why">
+<h3>① 一條因果鏈</h3>
+<div class="chain"><span>尖嘯沒斷</span><i>→</i><span>全團暗影傷害＋沉默 6 秒</span><i>→ 剛好有詛咒</i><span>沒人能驅</span><i>→ 12 秒到</i><span>7 個人被心控</span></div>
+<div class="chain"><span>幻影走到王身上</span><i>→</i><span>全團大傷害＋疊減益</span><i>→ 每隻幻影</i><span>王的暗影傷害永久 +2%</span></div>
+<p>影片和 Method 都說：尖嘯或詛咒任何一個沒處理好，幾乎一定滅。轉場時幻影越少碰到王越好，所以中靈魂撕裂的人要跑遠、靠在一起、讓大家 AoE 和聖騎暈。<span class="s">影片</span> <span class="s">Method</span></p>
+<div class="box">
+<h4>為什麼不這樣打</h4>
+<ul>
+<li><b>為什麼中撕裂的人不能完全疊在一起？</b>撕裂到期前會打自己和旁邊的人（破碎靈魂），太近會一起死。要「靠近但不貼」，近到幻影出來能一起被 AoE。<span class="s">影片</span> <span class="s">Method</span></li>
+<li><b>為什麼不在王身邊站著等轉場？</b>王會傳到房間正中央放靈魂束縛，旁邊有恐懼光環，近戰要站最遠距離。<span class="s">影片</span> <span class="s">Method</span></li>
+<li><b>為什麼第三次（10%）可以不打幻影？</b>10 隻太多。影片的做法：把 10 隻放到離中央最遠、擠在一起、全部控住，全團直接把王打死。<span class="s">影片</span> <span class="s">Method</span></li>
+<li><b>為什麼不讓幻影直接衝過來再打？</b>幻影可以暈、不能緩速。等它們走近、聚在一起時，聖騎一個神聖憤怒全暈。<span class="s">影片</span> <span class="s">Method</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b10-map">
+<h3>② 站位圖</h3>
+<div class="mapw">
+<svg viewBox="0 0 360 340" role="img" aria-label="卡瑟瑞斯站位圖：圓形房間，王在正中，坦在王東邊；第一次轉場中靈魂撕裂的 5 人跑到西南區，第二次 8 人跑到西區，第三次 10 人跑到西北區，都跑到靠牆、彼此靠近；幻影會往中間的王走">
+<defs><marker id="ar10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5a3a00"/></marker></defs>
+<rect x="20" y="20" width="320" height="300" rx="16" fill="var(--plat)" stroke="var(--plat2)" stroke-width="3"/>
+<circle cx="190" cy="170" r="62" fill="none" stroke="var(--plat2)" stroke-width="2"/>
+<path d="M190 170 L58 270 L110 300 Z" fill="#1e8e3e" opacity=".22"/>
+<path d="M190 170 L34 132 L34 214 Z" fill="#2f6f9f" opacity=".22"/>
+<path d="M190 170 L60 34 L132 30 Z" fill="#b3261e" opacity=".22"/>
+<g fill="#f3d9a4" stroke="#5a3a00"><circle cx="82" cy="270" r="13"/><circle cx="48" cy="172" r="13"/><circle cx="88" cy="46" r="13"/></g>
+<g font-size="12" text-anchor="middle" fill="#5a3a00" font-weight="700"><text x="82" y="275">1</text><text x="48" y="177">2</text><text x="88" y="51">3</text></g>
+<text x="118" y="292" font-size="10" fill="var(--ink)">30%：5 人</text>
+<text x="62" y="200" font-size="10" fill="var(--ink)">20%：8 人</text>
+<text x="108" y="70" font-size="10" fill="var(--ink)">10%：10 人</text>
+<line x1="94" y1="262" x2="168" y2="188" stroke="#5a3a00" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#ar10)"/>
+<line x1="62" y1="172" x2="166" y2="170" stroke="#5a3a00" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#ar10)"/>
+<line x1="98" y1="56" x2="170" y2="152" stroke="#5a3a00" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#ar10)"/>
+<circle cx="190" cy="170" r="16" fill="#1d4d36"/><text x="190" y="175" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">王</text>
+<rect x="216" y="160" width="40" height="20" rx="10" fill="#8a5a2b"/><text x="236" y="174" text-anchor="middle" font-size="11" fill="#fff">坦</text>
+<rect x="246" y="212" width="44" height="20" rx="10" fill="#b3261e"/><text x="268" y="226" text-anchor="middle" font-size="11" fill="#fff">近戰</text>
+<rect x="256" y="96" width="44" height="20" rx="10" fill="#6b3fa0"/><text x="278" y="110" text-anchor="middle" font-size="11" fill="#fff">遠程</text>
+<rect x="276" y="148" width="44" height="20" rx="10" fill="#1e8e3e"/><text x="298" y="162" text-anchor="middle" font-size="11" fill="#fff">補師</text>
+<text x="190" y="314" text-anchor="middle" font-size="10" fill="var(--mute)">虛線：幻影走向王的路線</text>
+</svg>
+<div><div class="box">
+<h4>怎麼看這張圖</h4>
+<ul>
+<li>王在正中，坦在王東邊。</li>
+<li>標記 1（西南）：30% 時中靈魂撕裂的 5 人去這裡。</li>
+<li>標記 2（西）：20% 時 8 人去這裡。</li>
+<li>標記 3（西北）：10% 時 10 人去這裡，越遠越好、擠在一起方便控。</li>
+<li>每次轉場前，坦先把王往那一區拉 15～20 碼，被點的人才有空間往外跑。</li>
+</ul>
+<p>王、坦和三個區的位置照 Jampanos 影片 17:56 的站位圖。<span class="s">影片</span> 近戰、遠程、補師站東邊是我排的。<span class="t">推測</span></p>
+</div></div>
+</div>
+</section>
+
+<section id="b10-card">
+<h3>③ 開打前各位置重點（10 秒看完）</h3>
+<div class="cards">
+<div class="card" style="--c:#8a5a2b"><h4>坦克</h4><ul>
+<li>每次遮蔽箭之後換坦（下一發對同一人傷害 +100%，25 秒）。<span class="s">Method</span> <span class="s">影片</span></li>
+<li>30%、20%、10% 前，把王往該區（西南→西→西北）拉 15～20 碼。<span class="s">影片</span></li>
+<li>副坦轉場時幫忙打幻影。<span class="s">Method</span></li>
+</ul></div>
+<div class="card" style="--c:#b3261e"><h4>近戰</h4><ul>
+<li>至少 2 人負責斷尖嘯（施法 2 秒）。<span class="s">影片</span></li>
+<li>靈魂束縛時站最遠距離，不然被恐懼光環嚇跑。<span class="s">影片</span> <span class="s">Method</span></li>
+<li>中靈魂撕裂：跑到當次的區（1 西南、2 西、3 西北），靠近其他被點的人但不要貼。<span class="s">影片</span></li>
+</ul></div>
+<div class="card" style="--c:#6b3fa0"><h4>遠程</h4><ul>
+<li>法師負責驅詛咒（受折磨的心智，7 人，12 秒內）。<span class="s">Method</span></li>
+<li>幻影一出來就轉火打，能暈就暈（不能緩速）。<span class="s">Method</span></li>
+<li>中撕裂一樣照區跑。<span class="s">影片</span></li>
+</ul></div>
+<div class="card" style="--c:#1e8e3e"><h4>補師</h4><ul>
+<li>德魯伊也驅詛咒，7 人要很多人一起驅。<span class="s">影片</span></li>
+<li>作祟（短施法後全團暗影持續傷害）補過去就好。<span class="s">Method</span></li>
+<li>轉場越多次，王的暗影傷害越高（每隻幻影 +2%），後半段要更早補。<span class="s">Method</span></li>
+</ul></div>
+</div>
+<div class="wipe"><b>一句話滅團因果</b>：尖嘯沒斷 → 全團沉默 6 秒 → 詛咒驅不掉 → 7 個人被心控 → 滅團。<span class="s">影片</span>（影片原話：這兩招任何一個失誤「很可能就滅」）</div>
+<div class="box">
+<h4>兩招重疊時的 Plan B</h4>
+<ul>
+<li><b>尖嘯和詛咒前後幾秒</b>（榜一 0:15 尖嘯、0:17 詛咒）：斷尖嘯的人只管斷；驅詛咒交給法師和德魯伊。<span class="s">WCL</span> 分工 <span class="t">推測</span></li>
+<li><b>最後一次轉場前打不動</b>：影片做法：王打到約 10.5% 停手，等作祟施法／引導時再推到 10% 以下，第三次轉場會被作祟延後，多賺幾秒輸出。<span class="s">影片</span></li>
+<li><b>第三次 10 隻幻影</b>：不打，全部放遠、擠一起、暈和控，全團打王。<span class="s">影片</span> <span class="s">Method</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b10-skills">
+<h3>④ 全技能應對表</h3>
+<p>時間取自速度榜第二 unc status 2:35 那場（12/11，美服）；第一名 Statement 2:27 的時間點相近。<span class="s">WCL</span></p>
+<table class="stack">
+<thead><tr><th>技能</th><th>什麼時候</th><th>打多少</th><th>怎麼處理</th></tr></thead>
+<tbody>
+<tr><td>【王】遮蔽箭</td><td>0:06 起；第一名 0:06、0:29、1:08</td><td>坦大量暗影，下一發 +100%，25 秒</td><td>每發都換坦</td></tr>
+<tr><td>【王】尖嘯</td><td>0:07、0:15、0:27、1:08、1:56（榜一全部斷掉）</td><td>施法 2 秒；全團暗影＋沉默 6 秒</td><td>一定要斷，至少 2 人</td></tr>
+<tr><td>【王】受折磨的心智</td><td>0:17；第一名 0:18、1:52</td><td>詛咒 7 人，12 秒後被心控</td><td>馬上驅</td></tr>
+<tr><td>【王】作祟</td><td>0:22、1:15、2:05</td><td>短施法後全團暗影持續傷害</td><td>補過去</td></tr>
+<tr><td>【轉場，血量觸發】靈魂束縛</td><td>30%、20%、10%；榜一 0:37、1:26、2:17，施法 3 秒</td><td>王傳到中央；附近恐懼光環</td><td>近戰站遠；坦先拉位</td></tr>
+<tr><td>【轉場】靈魂撕裂＋破碎靈魂</td><td>束縛後；5 秒到期（榜一約 6 秒後出幻影）</td><td>5／8／10 人；打自己和旁邊的人</td><td>跑到該區，靠近但不貼</td></tr>
+<tr><td>【轉場】幻影</td><td>撕裂到期時，從被點的人腳下出來</td><td>走到王身上：全團大傷害＋疊減益</td><td>能暈不能緩速；聖騎神聖憤怒；AoE</td></tr>
+<tr><td>【被動】靈魂活力</td><td>每出一隻幻影</td><td>王暗影傷害 +2%（第一次後 +10%，第二次後 +26%）</td><td>後半段補師提早補</td></tr>
+<tr><td>【不明】暗影噴發</td><td>每次轉場後多次</td><td>Method、影片沒寫</td><td>打的時候看 log</td></tr>
+</tbody>
+</table>
+<div class="box">
+<h4>影片秒數</h4>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=de8iFcsMWbM&t=1067s">Jampanos 海加爾山完整攻略 17:47 卡瑟瑞斯</a>（17:56 是站位圖）<span class="s">影片</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b10-rl">
+<h3>⑤ 團長時間軸＋雙語 /rw</h3>
+<div class="tl">
+<div><b>開打前</b><span>排 2～3 個斷尖嘯、法師和德魯伊驅詛咒；說好三個區：1 西南、2 西、3 西北。<span class="s">影片</span></span></div>
+<div><b>0:06 起</b><span>遮蔽箭換坦；尖嘯一出就斷。</span></div>
+<div class="hot"><b>王 32% 左右</b><span>坦把王往西南拉 15～20 碼，再推到 30%。<span class="t">推測</span>（32% 是我抓的提早量）</span></div>
+<div class="hot"><b>30%（榜一 0:37）</b><span>喊「撕裂的去 1」；6 秒後幻影出來，聖騎暈、AoE。</span></div>
+<div class="hot"><b>20%（榜一 1:26）</b><span>喊「撕裂的去 2」。</span></div>
+<div class="hot"><b>10%（榜一 2:17）</b><span>喊「撕裂的去 3，幻影不打，全團打王」。</span></div>
+</div>
+<ul class="rw">
+<li><code>/rw 尖嘯一定要斷!詛咒馬上驅 | INTERRUPT EVERY SHRIEK, DECURSE TORTURED MIND NOW</code><small>90 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 30% 中撕裂的去1號(西南) 靠近不要貼 | 30% SOUL RIP - GO TO MARK 1 (SW), CLOSE BUT NOT STACKED</code><small>109 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 20% 中撕裂的去2號(西) | 20% SOUL RIP - GO TO MARK 2 (W)</code><small>66 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 10% 中撕裂的去3號(西北) 幻影不打 全團打王 | 10% SOUL RIP - MARK 3 (NW), IGNORE GHOSTS, BURN BOSS</code><small>116 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 聖騎:幻影聚在一起時神聖憤怒 | PALADINS: HOLY WRATH WHEN GHOSTS GROUP UP</code><small>88 bytes</small><button type="button">複製</button></li>
+</ul>
+<p class="sub">每行都在 255 bytes 以內。</p>
+</section>
+
+<section id="b10-cls">
+<h3>⑥ 各職業對號入座</h3>
+<table class="stack">
+<thead><tr><th>職業</th><th>這隻王你要做的事</th></tr></thead>
+<tbody>
+<tr><td>聖騎士</td><td>幻影聚在一起時神聖憤怒（AoE 暈）。防護：遮蔽箭換坦、轉場前拉位。<span class="s">影片</span> <span class="s">Method</span></td></tr>
+<tr><td>法師</td><td>驅詛咒；幻影用冰霜新星控住。<span class="s">Method</span> 冰霜新星 <span class="t">推測</span></td></tr>
+<tr><td>德魯伊</td><td>驅詛咒。<span class="t">推測</span></td></tr>
+<tr><td>戰士、盜賊</td><td>斷尖嘯；束縛時站遠；幻影能暈就暈。<span class="s">影片</span> <span class="s">Method</span></td></tr>
+<tr><td>牧師、薩滿</td><td>補作祟；薩滿也能用地震術斷尖嘯。<span class="t">推測</span></td></tr>
+<tr><td>獵人、術士</td><td>幻影出來馬上轉火；第三次只打王。<span class="s">影片</span></td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="b10-src">
+<h3>來源</h3>
+<div class="box"><ul>
+<li>WCL：速度榜第一 Statement 2:27（w4gbhLdBaTcCPMWq）、第二 unc status 2:35（jCnXpDbV3LMGqhx6）</li>
+<li>Method：Kathris the Haunted 攻略（12/12 更新，12/15 讀取）</li>
+<li>NGA：海加爾山 1-10 號攻略（tid=48088798）</li>
+<li>影片：Jampanos 完整攻略 17:47</li>
+<li>藍帖：12/10 熱修</li>
+</ul></div>
+<p class="sub">我們還沒有這隻的 log，打過之後再補實戰筆記。</p>
+</section>
+</article>
+<article id="b11">
+<header>
+<h2>十一王荊棘議會：四隻德魯伊分開坦，寧靜每次都斷、樹人用 AoE 清、拜林拉到柱子後面</h2>
+<p class="sub">英文名 Council of Thorns。四隻王共用血量（影片）：星歌女士、長者森達里爾、拜林‧灰葉、梅芙‧語風。每隻身上都有 20 碼光環，所以要分開坦。影片說這是海加爾山機制最難懂的一場。全部技能是固定時間。</p>
+<div class="k">
+<div><b>4 隻</b><span>共用血量，各自一個坦</span></div>
+<div><b>20 碼</b><span>每隻的光環範圍，王之間要分開</span></div>
+<div><b>約 21 秒</b><span>梅芙的寧靜一次，每次都要斷</span></div>
+<div><b>4:01</b><span>速度榜第一 Therapy</span></div>
+</div>
+<div class="jump"><a href="#b11-p0">0 熱修</a><a href="#b11-why">① 因果</a><a href="#b11-map">② 站位</a><a href="#b11-card">③ 各位置重點</a><a href="#b11-skills">④ 技能表</a><a href="#b11-rl">⑤ 團長</a><a href="#b11-cls">⑥ 職業</a><a href="#b11-src">來源</a></div>
+</header>
+
+<section id="b11-p0">
+<h3>0 版本限制與熱修</h3>
+<div class="box"><ul>
+<li><b>12/10 熱修</b>：全副本近戰傷害 −25%；這場自己沒有改。<span class="s">藍帖</span></li>
+<li><b>12/11、12/14</b>：這場沒動。<span class="s">藍帖</span></li>
+<li>Method 還沒有這場的攻略（12/15 查），NGA 那篇只寫到 10 號。這頁靠影片和 WCL。</li>
+<li>拜林拉到柱子後面，是因為他的「強化咆哮」要看得到隊友才會加；影片說這可能是 bug，之後可能被修掉。<span class="s">影片</span></li>
+<li>要一本「寧神射擊」技能書，影片說追蹤者靜風會掉。<span class="s">影片</span></li>
+<li><b>坦的人數對不上</b>：影片站位圖每隻王旁邊各一個坦（4 坦）；速度榜第一 Therapy 只帶 2 坦 5 補，WCL 看不出他們怎麼分。我們先照影片 4 坦。<span class="s">影片</span> <span class="s">WCL</span></li>
+<li>台服技能中文名、王的中文名我還沒拿到，下面的中文是我翻的。<span class="t">推測</span></li>
+</ul></div>
+</section>
+
+<section id="b11-why">
+<h3>① 一條因果鏈</h3>
+<div class="chain"><span>寧靜沒斷</span><i>→</i><span>議會一起回血</span><i>→ 共用血量</i><span>整場白打</span></div>
+<div class="chain"><span>森達里爾的自然之力</span><i>→ 每次 6 隻樹人</i><span>沒清掉</span><i>→ 越堆越多</i><span>把人淹掉</span></div>
+<div class="chain"><span>拜林的強化咆哮</span><i>→ 看得到隊友就加</i><span>議會傷害每次 +10% 疊加</span><i>→</i><span>後面坦補不動</span></div>
+<p>四隻王各有一件必須處理的事：梅芙斷寧靜、森達里爾清樹人、拜林拉柱子後＋獵人寧神射擊、星歌驅月火和蟲群。<span class="s">影片</span></p>
+<div class="box">
+<h4>為什麼不這樣打</h4>
+<ul>
+<li><b>為什麼不把四隻拉在一起 AoE？</b>每隻都有 20 碼光環，靠在一起會互相加強或讓玩家吃減益。<span class="s">影片</span></li>
+<li><b>為什麼森達里爾是主要輸出目標？</b>他的自然之力很常放，一次叫 6 隻血不少的樹人，拖越久越多。<span class="s">影片</span></li>
+<li><b>為什麼大技能不一開就交？</b>影片建議等樹人堆了幾隻再開大技能和飾品，一次清乾淨。<span class="s">影片</span></li>
+<li><b>拜林熊形態結束要不要追打？</b>熊形態結束他會暈 10 秒、受到傷害 +25%。<span class="s">影片</span> 他在柱子後面，近戰跑過去會丟掉森達里爾的樹人，所以我建議不追。<span class="t">推測</span></li>
+<li><b>競速隊的打法</b>：把另外三隻拉上坡，森達里爾留在下面讓聖騎帶著樹人風箏。影片說這要特定配置、很不穩，不建議一般團。<span class="s">影片</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b11-map">
+<h3>② 站位圖</h3>
+<div class="mapw">
+<svg viewBox="0 0 360 340" role="img" aria-label="荊棘議會站位圖：星歌女士在西北，坦在她西邊；梅芙在西南，坦在她東北；森達里爾在東北，坦在他西邊，近戰在他南邊打樹人；拜林在東南柱子後面，坦在他西邊；補師和遠程散在房間中間；寧神射擊的獵人在中間偏南，看得到拜林；颶風點到森達里爾時全團往北轉">
+<defs><marker id="ar11" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f6f9f"/></marker></defs>
+<rect x="20" y="20" width="320" height="300" rx="16" fill="var(--plat)" stroke="var(--plat2)" stroke-width="3"/>
+<g fill="none" stroke-dasharray="4 3" stroke-width="1.5"><circle cx="86" cy="76" r="48" stroke="#2f6f9f"/><circle cx="78" cy="214" r="48" stroke="#a0428a"/><circle cx="270" cy="110" r="48" stroke="#1e8e3e"/><circle cx="276" cy="252" r="48" stroke="#c77700"/></g>
+<rect x="296" y="214" width="14" height="40" rx="3" fill="#8b8478"/><text x="318" y="210" text-anchor="end" font-size="9" fill="var(--mute)">柱子</text>
+<circle cx="86" cy="76" r="13" fill="#1d4d36"/><text x="86" y="104" text-anchor="middle" font-size="10" fill="var(--ink)">星歌</text>
+<circle cx="78" cy="214" r="13" fill="#1d4d36"/><text x="78" y="244" text-anchor="middle" font-size="10" fill="var(--ink)">梅芙</text>
+<circle cx="270" cy="110" r="13" fill="#1d4d36"/><text x="270" y="138" text-anchor="middle" font-size="10" fill="var(--ink)">森達里爾</text>
+<circle cx="292" cy="270" r="13" fill="#1d4d36"/><text x="292" y="298" text-anchor="middle" font-size="10" fill="var(--ink)">拜林</text>
+<g fill="#8a5a2b"><rect x="38" y="68" width="28" height="16" rx="8"/><rect x="98" y="184" width="28" height="16" rx="8"/><rect x="222" y="102" width="28" height="16" rx="8"/><rect x="246" y="262" width="28" height="16" rx="8"/></g>
+<g font-size="10" fill="#fff" text-anchor="middle"><text x="52" y="80">坦</text><text x="112" y="196">坦</text><text x="236" y="114">坦</text><text x="260" y="274">坦</text></g>
+<rect x="250" y="148" width="40" height="18" rx="9" fill="#b3261e"/><text x="270" y="161" text-anchor="middle" font-size="10" fill="#fff">近戰</text>
+<g fill="#1e8e3e"><rect x="140" y="112" width="34" height="16" rx="8"/><rect x="178" y="150" width="34" height="16" rx="8"/><rect x="140" y="186" width="34" height="16" rx="8"/></g>
+<g font-size="10" fill="#fff" text-anchor="middle"><text x="157" y="124">補</text><text x="195" y="162">補</text><text x="157" y="198">補</text></g>
+<g fill="#6b3fa0"><rect x="186" y="104" width="34" height="16" rx="8"/><rect x="190" y="196" width="34" height="16" rx="8"/></g>
+<g font-size="10" fill="#fff" text-anchor="middle"><text x="203" y="116">遠</text><text x="207" y="208">遠</text></g>
+<rect x="150" y="250" width="52" height="18" rx="9" fill="#6b3fa0"/><text x="176" y="263" text-anchor="middle" font-size="10" fill="#fff">獵人</text>
+<line x1="204" y1="259" x2="244" y2="266" stroke="#6b3fa0" stroke-width="1.6"/><text x="176" y="284" text-anchor="middle" font-size="9" fill="#6b3fa0">寧神射擊</text>
+<line x1="226" y1="78" x2="244" y2="40" stroke="#2f6f9f" stroke-width="2.2" marker-end="url(#ar11)"/><text x="246" y="34" font-size="9" fill="#2f6f9f">颶風在森達里爾身上：往北轉</text>
+</svg>
+<div><div class="box">
+<h4>怎麼看這張圖</h4>
+<ul>
+<li>四個虛線圈是四隻王各自的 20 碼光環，互相不要重疊。</li>
+<li>星歌（西北）、梅芙（西南）、森達里爾（東北）、拜林（東南，躲在柱子後面）。每隻旁邊一個坦。</li>
+<li>近戰在森達里爾南邊，專打樹人和森達里爾。</li>
+<li>補師、遠程鬆散地站中間，能補到負責的坦、能上多隻的 DoT。</li>
+<li>寧神射擊的獵人站中間偏南，要看得到拜林。</li>
+</ul>
+<p>照 Jampanos 影片 24:06 的站位圖。<span class="s">影片</span> 光環圈大小是示意。<span class="t">推測</span></p>
+</div></div>
+</div>
+</section>
+
+<section id="b11-card">
+<h3>③ 開打前各位置重點（10 秒看完）</h3>
+<div class="cards">
+<div class="card" style="--c:#8a5a2b"><h4>坦克</h4><ul>
+<li><b>梅芙</b>：防戰坦，邊坦邊斷寧靜。<span class="s">影片</span></li>
+<li><b>森達里爾</b>：最好是防騎（奉獻沒有目標上限，樹人一出來就抓得住）。<span class="s">影片</span></li>
+<li><b>拜林</b>：拉到柱子後面，但補師要看得到你；熊形態時開減傷。<span class="s">影片</span></li>
+<li><b>星歌</b>：一般近戰坦，或術士帶耐力裝在光環外坦；月火上身馬上叫驅，走出它留下的秘法虛弱池。<span class="s">影片</span></li>
+<li>颶風點到你也要走，拜林的坦也一樣，位置亂一下沒關係。<span class="s">影片</span></li>
+</ul></div>
+<div class="card" style="--c:#b3261e"><h4>近戰</h4><ul>
+<li>站森達里爾南邊，主打森達里爾和樹人。<span class="s">影片</span></li>
+<li>森達里爾上樹皮術時，近戰只打樹人。<span class="s">影片</span></li>
+<li>樹人剛出來（坦頭上綠色漩渦）先別 AoE，等坦抓穩。<span class="s">影片</span></li>
+</ul></div>
+<div class="card" style="--c:#6b3fa0"><h4>遠程</h4><ul>
+<li>站中間，DoT 掛多隻王。<span class="s">影片</span></li>
+<li>森達里爾樹皮術時，遠程暫時換打別隻。<span class="s">影片</span></li>
+<li>獵人：一人專門用寧神射擊驅拜林的猛虎之怒，要看得到他。<span class="s">影片</span></li>
+<li>法師、薩滿：幫梅芙的坦補斷寧靜。<span class="s">影片</span></li>
+</ul></div>
+<div class="card" style="--c:#1e8e3e"><h4>補師</h4><ul>
+<li>站中間，先顧自己負責的那個坦。<span class="s">影片</span></li>
+<li>星歌坦的月火：馬上驅。<span class="s">影片</span></li>
+<li>大量蟲群（約 10 人，毒）：馬上解毒。<span class="s">影片</span></li>
+<li>颶風落腳下就走（30 秒，傷害很高）。<span class="s">影片</span></li>
+</ul></div>
+</div>
+<div class="wipe"><b>一句話滅團因果</b>：寧靜漏斷或樹人沒清 → 議會回血、樹人堆滿 → 坦和補師被淹 → 拖到強化咆哮疊太高 → 滅團。<span class="t">推測</span>（根據影片對這幾招的說明）</div>
+<div class="box">
+<h4>兩招重疊時的 Plan B</h4>
+<ul>
+<li><b>颶風點到森達里爾本人</b>：全團照圖往北轉一格，繼續打。<span class="s">影片</span></li>
+<li><b>寧靜時梅芙的坦斷技能還在冷卻</b>：法師法術反制或薩滿地震術補斷，事先排好順序。<span class="s">影片</span> 順序 <span class="t">推測</span></li>
+<li><b>拜林強化咆哮後 4 秒</b>（榜一 1:01 咆哮、1:05 暈）：他暈 10 秒、受到傷害 +25%。<span class="s">WCL</span> <span class="s">影片</span> 在柱子後面打不到就不用勉強。<span class="t">推測</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b11-skills">
+<h3>④ 全技能應對表</h3>
+<p>時間取自速度榜第一 Therapy 4:01 那場。<span class="s">WCL</span></p>
+<table class="stack">
+<thead><tr><th>技能</th><th>什麼時候</th><th>打多少</th><th>怎麼處理</th></tr></thead>
+<tbody>
+<tr><td>【梅芙】寧靜</td><td>0:20、0:42、1:03、1:23…約每 21 秒</td><td>施法 1.5 秒，議會回血</td><td>每次都斷</td></tr>
+<tr><td>【梅芙】陽炎術、回春術</td><td>陽炎約每 6.5 秒、回春約每 16 秒</td><td>輕微物理＋火焰傷害</td><td>不用特別處理 <span class="t">推測</span></td></tr>
+<tr><td>【森達里爾】自然之力</td><td>0:15、0:44、1:18、1:49、2:18…約每 30 秒</td><td>叫 6 隻樹人</td><td>坦抓穩後 AoE</td></tr>
+<tr><td>【森達里爾】颶風</td><td>0:33、1:07、1:41、2:15、2:49、3:23、3:57，約每 34 秒</td><td>隨機一人腳下，30 秒，傷害高</td><td>馬上走，坦也走</td></tr>
+<tr><td>【森達里爾】樹皮術</td><td>約每 21 秒</td><td>減傷</td><td>遠程換打別隻、近戰打樹人</td></tr>
+<tr><td>【拜林】獵豹形態</td><td>0:05、1:16、2:26、3:37</td><td>撕扯、割裂、兇猛撕咬疊流血；猛虎之怒</td><td>獵人寧神射擊驅猛虎之怒</td></tr>
+<tr><td>【拜林】巨熊形態</td><td>0:35、1:46、2:56</td><td>重擊連打坦</td><td>坦開減傷</td></tr>
+<tr><td>【拜林】強化咆哮</td><td>1:01、2:12、3:22</td><td>議會傷害 +10%，可疊加；要看得到隊友</td><td>拉到柱子後面</td></tr>
+<tr><td>【拜林】暈眩</td><td>1:05、2:16、3:26</td><td>自己暈 10 秒、受到傷害 +25%</td><td>遠程順手打；近戰不追 <span class="t">推測</span></td></tr>
+<tr><td>【星歌】月火</td><td>0:07、0:24、0:42…約每 17 秒</td><td>坦身上；留下秘法虛弱池</td><td>馬上驅；坦走出池子</td></tr>
+<tr><td>【星歌】大量蟲群</td><td>0:46、1:33、2:19、3:05、3:51，約每 46 秒</td><td>約 10 人，毒</td><td>馬上解毒</td></tr>
+<tr><td>【星歌】秘法之怒、星湧術</td><td>秘法之怒約每 2.5 秒</td><td>目標和傷害沒查到</td><td>補坦 <span class="t">推測</span></td></tr>
+</tbody>
+</table>
+<div class="box">
+<h4>影片秒數</h4>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=de8iFcsMWbM&t=1222s">Jampanos 海加爾山完整攻略 20:22 荊棘議會</a>（24:06 是站位圖）<span class="s">影片</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b11-rl">
+<h3>⑤ 團長時間軸＋雙語 /rw</h3>
+<div class="tl">
+<div><b>開打前</b><span>分 4 個坦（梅芙防戰、森達里爾防騎）；排斷寧靜順序；指定寧神射擊獵人；每個補師分配一個坦。<span class="s">影片</span></span></div>
+<div><b>0:00～0:30</b><span>拜林拉到柱子後（第一次咆哮在 1:01，時間很夠）。</span></div>
+<div><b>約 0:15</b><span>第一次樹人 → 坦抓穩再 AoE。</span></div>
+<div class="hot"><b>約 0:20</b><span>第一次寧靜 → 一定斷，之後約每 21 秒。</span></div>
+<div class="hot"><b>約 0:33</b><span>第一次颶風 → 喊走。</span></div>
+<div><b>約 0:46</b><span>大量蟲群 → 解毒。</span></div>
+<div><b>之後</b><span>同樣節奏重複到結束（榜一 4:01）。</span></div>
+</div>
+<ul class="rw">
+<li><code>/rw 寧靜每次都要斷!補斷的人準備 | INTERRUPT EVERY TRANQUILITY - BACKUP KICKERS READY</code><small>97 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 樹人出來 坦抓穩再AoE | TREANTS UP - WAIT FOR TANK THREAT, THEN AOE</code><small>78 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 颶風!腳下的人馬上走 坦也走 | HURRICANE - MOVE OUT NOW, TANKS TOO</code><small>80 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 蟲群!解毒 | INSECT SWARM - CURE POISON NOW</code><small>50 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 颶風在森達里爾身上 全團往北轉 | HURRICANE ON SENDARIEL - RAID ROTATE NORTH</code><small>92 bytes</small><button type="button">複製</button></li>
+</ul>
+<p class="sub">每行都在 255 bytes 以內。</p>
+</section>
+
+<section id="b11-cls">
+<h3>⑥ 各職業對號入座</h3>
+<table class="stack">
+<thead><tr><th>職業</th><th>這隻王你要做的事</th></tr></thead>
+<tbody>
+<tr><td>聖騎士</td><td>防護：坦森達里爾，用奉獻抓樹人。神聖：補負責的坦；清潔術解蟲群的毒。<span class="s">影片</span></td></tr>
+<tr><td>戰士</td><td>防護：坦梅芙、斷寧靜。武器／狂暴：打森達里爾和樹人，也可以專門斷寧靜。<span class="s">影片</span></td></tr>
+<tr><td>獵人</td><td>一人帶寧神射擊，專驅拜林的猛虎之怒。<span class="s">影片</span></td></tr>
+<tr><td>法師</td><td>補斷寧靜；樹人用 AoE 清。<span class="s">影片</span></td></tr>
+<tr><td>薩滿</td><td>補斷寧靜；清毒圖騰處理蟲群。<span class="s">影片</span> 圖騰 <span class="t">推測</span></td></tr>
+<tr><td>術士</td><td>可以帶耐力裝在光環外坦星歌；或 DoT 掛多隻王。<span class="s">影片</span></td></tr>
+<tr><td>牧師</td><td>驅星歌坦身上的月火。<span class="s">影片</span></td></tr>
+<tr><td>德魯伊</td><td>解蟲群的毒；補負責的坦。<span class="t">推測</span></td></tr>
+<tr><td>盜賊</td><td>可以專門負責斷寧靜。<span class="s">影片</span></td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="b11-src">
+<h3>來源</h3>
+<div class="box"><ul>
+<li>WCL：速度榜第一 Therapy 4:01（dah2qpY8ZQ3vMKWn）</li>
+<li>影片：Jampanos 完整攻略 20:22</li>
+<li>藍帖：12/10 熱修</li>
+<li>Method、NGA：12/15 查時還沒有這場</li>
+</ul></div>
+<p class="sub">我們還沒有這隻的 log，打過之後再補實戰筆記。</p>
+</section>
+</article>
+<article id="b12">
+<header>
+<h2>十二王縛夢者奈瑟斯：荊棘一出來就打掉、吐息 2 層換坦、昏迷那 10 秒全團開爆發</h2>
+<p class="sub">英文名 Nythus the Dreambound。王會一直回藍，藍滿時把全團擊退、給全團回藍和加速；接著他自己昏迷 10 秒、受到傷害 +100%。影片說這個循環現在有 bug，一場只會出現一次。<span class="s">影片</span></p>
+<div class="k">
+<div><b>2 層</b><span>腐朽吐息疊到 2 層就換坦</span></div>
+<div><b>約 50 秒</b><span>壓碎荊棘一次，先打掉</span></div>
+<div><b>10 秒</b><span>王昏迷、受到傷害 +100%（榜一在 1:27）</span></div>
+<div><b>3:48</b><span>速度榜第一 unc squad</span></div>
+</div>
+<div class="jump"><a href="#b12-p0">0 熱修</a><a href="#b12-why">① 因果</a><a href="#b12-map">② 站位</a><a href="#b12-card">③ 各位置重點</a><a href="#b12-skills">④ 技能表</a><a href="#b12-rl">⑤ 團長</a><a href="#b12-cls">⑥ 職業</a><a href="#b12-src">來源</a></div>
+</header>
+
+<section id="b12-p0">
+<h3>0 版本限制與熱修</h3>
+<div class="box"><ul>
+<li><b>12/10 熱修</b>：全副本近戰傷害 −25%；這場自己沒有改。<span class="s">藍帖</span></li>
+<li><b>12/11、12/14</b>：這場沒動。<span class="s">藍帖</span></li>
+<li><b>已知 bug</b>：回藍循環一場只出現一次（藍滿 → 擊退 → 王昏迷），之後就不再回藍。影片說之後可能修掉，到時要重看。<span class="s">影片</span> 榜一那場也只有一次。<span class="s">WCL</span></li>
+<li>Method 還沒有這場的攻略（12/15 查），NGA 那篇只寫到 10 號。這頁靠影片和 WCL。</li>
+<li>台服技能中文名、王的中文名我還沒拿到，下面的中文是我翻的。<span class="t">推測</span></li>
+</ul></div>
+</section>
+
+<section id="b12-why">
+<h3>① 一條因果鏈</h3>
+<div class="chain"><span>壓碎荊棘出現</span><i>→ 讀條讀完</i><span>被纏住的人吃重傷</span><i>→</i><span>補師被拖垮</span></div>
+<div class="chain"><span>腐朽吐息</span><i>→ 疊層</i><span>坦吃不住</span><i>→ 2 層換坦</i><span>坦輪流清層</span></div>
+<div class="chain"><span>王藍滿</span><i>→ 擊退＋全團回藍加速 30 秒</i><span>接著王昏迷 10 秒、受到傷害 +100%</span><i>→</i><span>這 10 秒全部爆發</span></div>
+<p>主要工作是快速打掉壓碎荊棘。被纏住的人可以打自己身上那一根；讀條快讀完還沒打掉就控場。<span class="s">影片</span></p>
+<div class="box">
+<h4>為什麼不這樣打</h4>
+<ul>
+<li><b>為什麼遠程不全部散開？</b>現在回藍循環有 bug 只出一次，影片的打法是全團站近戰，只留 3～4 個遠程散開吃翡翠閃電。<span class="s">影片</span></li>
+<li><b>為什麼閃電打到近戰群就要散？</b>翡翠閃電會跳，跳到擠在一起的近戰會一路傳下去。<span class="s">影片</span></li>
+<li><b>為什麼大技能留到昏迷？</b>那 10 秒王受到的傷害 +100%，而且前面剛給全團回藍加速。<span class="s">影片</span></li>
+<li><b>坦被荊棘纏住怎麼辦？</b>坦也會被纏，這時遠程幫忙打，但遠程自己還是要保持散開。<span class="s">影片</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b12-map">
+<h3>② 站位圖</h3>
+<div class="mapw">
+<svg viewBox="0 0 360 340" role="img" aria-label="奈瑟斯站位圖：王在房間北邊中間；坦在王西南邊，吐息往西南噴；近戰和一個補師在王東南邊；3 到 4 個遠程在東邊和東南邊散開；吐息方向不站人">
+<defs><marker id="ar12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f6f9f"/></marker></defs>
+<rect x="20" y="20" width="320" height="300" rx="16" fill="var(--plat)" stroke="var(--plat2)" stroke-width="3"/>
+<path d="M168 72 L70 150 L120 190 Z" fill="#2e7d32" opacity=".18"/><text x="70" y="206" font-size="9" fill="#2e7d32">腐朽吐息方向（西南）</text>
+<circle cx="180" cy="62" r="16" fill="#1d4d36"/><text x="180" y="40" text-anchor="middle" font-size="10" fill="var(--ink)">奈瑟斯（北邊）</text>
+<rect x="128" y="94" width="30" height="16" rx="8" fill="#8a5a2b"/><text x="143" y="106" text-anchor="middle" font-size="10" fill="#fff">坦</text>
+<rect x="196" y="90" width="44" height="18" rx="9" fill="#b3261e"/><text x="218" y="103" text-anchor="middle" font-size="10" fill="#fff">近戰</text>
+<rect x="206" y="114" width="34" height="16" rx="8" fill="#1e8e3e"/><text x="223" y="126" text-anchor="middle" font-size="10" fill="#fff">補</text>
+<g fill="#6b3fa0"><rect x="272" y="120" width="30" height="16" rx="8"/><rect x="248" y="172" width="30" height="16" rx="8"/><rect x="290" y="208" width="30" height="16" rx="8"/><rect x="232" y="240" width="30" height="16" rx="8"/></g>
+<g font-size="10" fill="#fff" text-anchor="middle"><text x="287" y="132">遠</text><text x="263" y="184">遠</text><text x="305" y="220">遠</text><text x="247" y="252">遠</text></g>
+<text x="300" y="276" text-anchor="end" font-size="9" fill="var(--mute)">遠程互相 10 碼以上 <tspan fill="#c2185b">推測</tspan></text>
+<line x1="218" y1="110" x2="190" y2="160" stroke="#2f6f9f" stroke-width="2" marker-end="url(#ar12)"/><text x="120" y="174" font-size="9" fill="#2f6f9f">閃電跳到近戰：近戰往南散開</text>
+</svg>
+<div><div class="box">
+<h4>怎麼看這張圖</h4>
+<ul>
+<li>王在房間北邊中間。坦站王西南，讓吐息往西南噴，其他人不站那個方向。</li>
+<li>近戰和補師擠在王東南邊。</li>
+<li>3～4 個遠程在東邊、東南邊散開，專門吃翡翠閃電。</li>
+<li>閃電開始打到近戰群時，近戰也往南散開。</li>
+</ul>
+<p>照 Jampanos 影片 25:46 的站位圖。<span class="s">影片</span> 遠程間距「10 碼」是我補的數字。<span class="t">推測</span></p>
+</div></div>
+</div>
+</section>
+
+<section id="b12-card">
+<h3>③ 開打前各位置重點（10 秒看完）</h3>
+<div class="cards">
+<div class="card" style="--c:#8a5a2b"><h4>坦克</h4><ul>
+<li>王轉向西南，吐息不要對到人。<span class="s">影片</span></li>
+<li>腐朽吐息 2 層就換坦。<span class="s">影片</span></li>
+<li>被荊棘纏住時打自己身上那根，喊遠程幫忙。<span class="s">影片</span></li>
+</ul></div>
+<div class="card" style="--c:#b3261e"><h4>近戰</h4><ul>
+<li>站王東南邊，跟補師擠一起。<span class="s">影片</span></li>
+<li>荊棘出來先轉火打荊棘；被纏住就打自己那根。<span class="s">影片</span></li>
+<li>閃電跳到近戰群時往南散開。<span class="s">影片</span> 方向 <span class="t">推測</span></li>
+<li>昏迷 10 秒開爆發。<span class="s">影片</span></li>
+</ul></div>
+<div class="card" style="--c:#6b3fa0"><h4>遠程</h4><ul>
+<li>3～4 人在東、東南散開，吃翡翠閃電；其他遠程跟近戰站一起。<span class="s">影片</span></li>
+<li>荊棘出來先打荊棘，坦被纏住時優先打坦那根。<span class="s">影片</span></li>
+<li>荊棘讀條快完還沒死就控場。<span class="s">影片</span></li>
+</ul></div>
+<div class="card" style="--c:#1e8e3e"><h4>補師</h4><ul>
+<li>一個站近戰群，其他可以站在近戰群外圍。<span class="s">影片</span> 其他補師位置 <span class="t">推測</span></li>
+<li>藍滿擊退後有 30 秒回藍 +1000%、加速 +15%，這時放心補。<span class="s">影片</span></li>
+<li>荊棘出現時注意被纏住的人。<span class="t">推測</span></li>
+</ul></div>
+</div>
+<div class="wipe"><b>一句話滅團因果</b>：荊棘沒打掉 → 被纏住的人吃傷害、補師被拖 → 吐息沒換坦或閃電一路跳 → 坦或一群人倒 → 滅團。<span class="t">推測</span>（根據影片對這幾招的說明）</div>
+<div class="box">
+<h4>兩招重疊時的 Plan B</h4>
+<ul>
+<li><b>荊棘和閃電同時</b>：被點閃電的人先拉開距離，再打荊棘。<span class="t">推測</span></li>
+<li><b>坦被荊棘纏住又要換坦</b>：另一個坦直接嘲諷，遠程打掉纏住坦的那根。<span class="t">推測</span></li>
+<li><b>擊退後</b>：先回到原本位置再打，坦把王轉回西南。<span class="t">推測</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b12-skills">
+<h3>④ 全技能應對表</h3>
+<p>時間取自速度榜第一 unc squad 3:48 那場。<span class="s">WCL</span></p>
+<table class="stack">
+<thead><tr><th>技能</th><th>什麼時候</th><th>打多少</th><th>怎麼處理</th></tr></thead>
+<tbody>
+<tr><td>翡翠閃電</td><td>0:11、0:26、0:42、1:03、1:17、1:42、2:02…約 15～20 秒</td><td>每次 2 個目標，會跳</td><td>3～4 個遠程散開吃；打到近戰群就散</td></tr>
+<tr><td>腐朽吐息</td><td>0:16、0:33、0:50、1:09、1:24…約 17～19 秒</td><td>往坦的方向噴，坦身上疊層</td><td>2 層換坦；吐息方向不站人</td></tr>
+<tr><td>壓碎荊棘</td><td>0:33、1:23、2:14、3:05，約 50 秒</td><td>小怪纏住玩家，讀「壓碎擁抱」</td><td>快點打掉；被纏的人打自己那根；讀條快完就控場</td></tr>
+<tr><td>不穩定之夢（藍滿）</td><td>0:57，只一次（bug）</td><td>擊退全團；之後 30 秒回藍 +1000%、加速 +15%</td><td>回到位置</td></tr>
+<tr><td>無夢甦醒</td><td>1:27，只一次（bug）</td><td>王昏迷 10 秒，受到傷害 +100%</td><td>全團開爆發</td></tr>
+<tr><td>根縛痛苦</td><td>0:00</td><td>效果沒查到</td><td>—</td></tr>
+</tbody>
+</table>
+<div class="box">
+<h4>影片秒數</h4>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=de8iFcsMWbM&t=1543s">Jampanos 海加爾山完整攻略 25:43 奈瑟斯</a>（25:46 是站位圖）<span class="s">影片</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b12-rl">
+<h3>⑤ 團長時間軸＋雙語 /rw</h3>
+<div class="tl">
+<div><b>開打前</b><span>指定 3～4 個遠程散開吃閃電；其他人擠在王東南；排換坦。<span class="s">影片</span></span></div>
+<div><b>約 0:11</b><span>第一次翡翠閃電。</span></div>
+<div><b>約 0:16</b><span>第一次吐息，之後 2 層換坦。</span></div>
+<div class="hot"><b>約 0:33</b><span>第一次壓碎荊棘 → 轉火。之後約每 50 秒。</span></div>
+<div><b>約 0:57</b><span>藍滿擊退 → 回位置。</span></div>
+<div class="hot"><b>約 1:27</b><span>王昏迷 10 秒 → 全部爆發。</span></div>
+<div><b>之後</b><span>閃電、吐息、荊棘照節奏打到結束（榜一 3:48）。</span></div>
+</div>
+<ul class="rw">
+<li><code>/rw 荊棘出來!先打荊棘 被纏的打自己那根 | BRAMBLES UP - KILL THEM NOW, ROOTED PLAYERS HIT YOUR OWN</code><small>113 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 吐息2層換坦 | BREATH 2 STACKS - TANK SWAP</code><small>50 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 王昏迷10秒 全部爆發! | BOSS STUNNED 10 SEC - ALL COOLDOWNS NOW</code><small>74 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 閃電跳到近戰了 近戰往南散開 | LIGHTNING ON MELEE - MELEE SPREAD SOUTH</code><small>86 bytes</small><button type="button">複製</button></li>
+</ul>
+<p class="sub">每行都在 255 bytes 以內。</p>
+</section>
+
+<section id="b12-cls">
+<h3>⑥ 各職業對號入座</h3>
+<table class="stack">
+<thead><tr><th>職業</th><th>這隻王你要做的事</th></tr></thead>
+<tbody>
+<tr><td>聖騎士</td><td>防護：吐息 2 層和另一個坦換。神聖：站近戰群補。<span class="s">影片</span></td></tr>
+<tr><td>戰士</td><td>打荊棘，被纏住打自己那根；昏迷時爆發。<span class="s">影片</span></td></tr>
+<tr><td>法師、術士、獵人</td><td>被指定散開的人吃閃電；荊棘讀條快完就控場。<span class="s">影片</span> 用什麼控場 <span class="t">推測</span></td></tr>
+<tr><td>盜賊</td><td>荊棘讀條快完可以斷或控。<span class="t">推測</span></td></tr>
+<tr><td>補師（各職業）</td><td>擊退後的 30 秒回藍加速期間放心補。<span class="s">影片</span></td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="b12-src">
+<h3>來源</h3>
+<div class="box"><ul>
+<li>WCL：速度榜第一 unc squad 3:48（QRCYBXWP7cNthwG6，12/14）</li>
+<li>影片：Jampanos 完整攻略 25:43</li>
+<li>藍帖：12/10 熱修</li>
+<li>Method、NGA：12/15 查時還沒有這場</li>
+</ul></div>
+<p class="sub">我們還沒有這隻的 log，打過之後再補實戰筆記。</p>
+</section>
+</article>
+<article id="b13">
+<header>
+<h2>十三王狂野之王：三種動物形態各有一件事；65% 後被精魂盯上就跑遠；45% 讀條完站中間、躲池子</h2>
+<p class="sub">英文名 Wild King（瓦德魯斯‧黑棘 Valdrus Blackthorne）。影片說這是海加爾山最難的一隻。動物形態一次 30 秒、隨機、不會連續兩次同一種；血量到 85%、65%、45% 各加一個新機制。<span class="s">影片</span></p>
+<div class="k">
+<div><b>30 秒</b><span>每種動物形態的長度</span></div>
+<div><b>85／65／45%</b><span>天落、萬靈召喚、狂野形態</span></div>
+<div><b>10 碼</b><span>野性精魂離被盯的人這麼近就爆炸</span></div>
+<div><b>5:55</b><span>速度榜第一 Fake Fresh</span></div>
+</div>
+<div class="jump"><a href="#b13-p0">0 熱修</a><a href="#b13-why">① 因果</a><a href="#b13-map">② 站位</a><a href="#b13-card">③ 各位置重點</a><a href="#b13-skills">④ 技能表</a><a href="#b13-rl">⑤ 團長</a><a href="#b13-cls">⑥ 職業</a><a href="#b13-src">來源</a></div>
+</header>
+
+<section id="b13-p0">
+<h3>0 版本限制與熱修</h3>
+<div class="box"><ul>
+<li><b>12/10 熱修</b>：夢境墜落傷害 −10%；修正有時候不放夢境墜落、萬靈召喚的問題（所以現在每場都會放）。全副本近戰傷害 −25%。<span class="s">藍帖</span></li>
+<li><b>12/11、12/14</b>：這場沒動。<span class="s">藍帖</span></li>
+<li>影片那隊最後階段用 3 坦，那是物理傷害還沒削之前的打法。<span class="s">影片</span></li>
+<li>Method 還沒有這場的攻略（12/15 查），NGA 那篇只寫到 10 號。這頁靠影片和 WCL。</li>
+<li>影片沒有這場的站位圖，下面的圖是我照影片說明畫的。<span class="t">推測</span></li>
+<li>台服技能中文名、王的中文名我還沒拿到，下面的中文是我翻的。<span class="t">推測</span></li>
+</ul></div>
+</section>
+
+<section id="b13-why">
+<h3>① 一條因果鏈</h3>
+<div class="chain"><span>雷霆蜥蜴的連鎖閃電</span><i>→ 只該打到坦</i><span>有人站太近</span><i>→ 一路跳</i><span>滅團</span></div>
+<div class="chain"><span>65% 萬靈召喚</span><i>→ 每 8 秒一隻野性精魂盯人</i><span>被盯的人 10 碼內</span><i>→ 爆炸</i><span>旁邊的人全死</span></div>
+<div class="chain"><span>45% 讀條 15 秒</span><i>→</i><span>所有動物技能一起來＋同化池</span><i>→ 踩到池子</i><span>王回血</span></div>
+<p>還有一條貫穿全場：自然傷害非常高，自然抗性要堆。<span class="s">影片</span></p>
+<div class="box">
+<h4>為什麼不這樣打</h4>
+<ul>
+<li><b>為什麼不在原地打？</b>王要拉到房間中間，因為精魂從房間邊緣出來，人也不能靠邊站。<span class="s">影片</span></li>
+<li><b>為什麼精魂不硬打就好？</b>影片說不要貪，被盯的人一直跑遠到精魂死掉；把精魂拖過王身邊讓近戰順劈，遠程馬上上 DoT。<span class="s">影片</span></li>
+<li><b>為什麼蜥蜴形態不能一起站？</b>它會衝鋒一個人（暈＋傷害），附近的人要散開；而且連鎖閃電只能打到坦，所以坦和近戰要在兩側最遠距離，衝鋒後也不要聚回來。<span class="s">影片</span></li>
+<li><b>為什麼爆裂物不在第一次蜘蛛就丟完？</b>影片建議電擊器之類的留給 65% 後的蜘蛛形態。<span class="s">影片</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b13-map">
+<h3>② 站位圖</h3>
+<div class="mapw">
+<svg viewBox="0 0 360 340" role="img" aria-label="狂野之王站位圖（推測）：王在房間正中間；坦在王北邊；蜥蜴形態時近戰在王東西兩側最遠距離；補師和遠程在王南邊散開，不靠牆；房間邊緣是精魂出生的地方，不站人；被精魂盯上的人往遠處跑，把精魂拖過王身邊">
+<defs><marker id="ar13" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f6f9f"/></marker></defs>
+<rect x="20" y="20" width="320" height="300" rx="16" fill="var(--plat)" stroke="var(--plat2)" stroke-width="3"/>
+<rect x="40" y="40" width="280" height="260" rx="12" fill="none" stroke="#c2185b" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="180" y="34" text-anchor="middle" font-size="9" fill="#c2185b">虛線外是房間邊緣：精魂從這裡出來，不站人</text>
+<circle cx="180" cy="160" r="18" fill="#1d4d36"/><text x="180" y="164" text-anchor="middle" font-size="10" fill="#fff">王</text>
+<rect x="164" y="108" width="32" height="16" rx="8" fill="#8a5a2b"/><text x="180" y="120" text-anchor="middle" font-size="10" fill="#fff">坦</text>
+<rect x="104" y="152" width="40" height="18" rx="9" fill="#b3261e"/><text x="124" y="165" text-anchor="middle" font-size="10" fill="#fff">近戰</text>
+<rect x="216" y="152" width="40" height="18" rx="9" fill="#b3261e"/><text x="236" y="165" text-anchor="middle" font-size="10" fill="#fff">近戰</text>
+<g fill="#1e8e3e"><rect x="120" y="226" width="30" height="16" rx="8"/><rect x="176" y="240" width="30" height="16" rx="8"/><rect x="232" y="226" width="30" height="16" rx="8"/></g>
+<g font-size="10" fill="#fff" text-anchor="middle"><text x="135" y="238">補</text><text x="191" y="252">補</text><text x="247" y="238">補</text></g>
+<g fill="#6b3fa0"><rect x="92" y="262" width="30" height="16" rx="8"/><rect x="148" y="272" width="30" height="16" rx="8"/><rect x="204" y="272" width="30" height="16" rx="8"/><rect x="260" y="262" width="30" height="16" rx="8"/></g>
+<g font-size="10" fill="#fff" text-anchor="middle"><text x="107" y="274">遠</text><text x="163" y="284">遠</text><text x="219" y="284">遠</text><text x="275" y="274">遠</text></g>
+<circle cx="300" cy="70" r="7" fill="#2f6f9f"/><text x="296" y="58" text-anchor="end" font-size="9" fill="#2f6f9f">精魂</text>
+<path d="M292 76 C250 110 210 140 196 152" fill="none" stroke="#2f6f9f" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#ar13)"/>
+<path d="M164 168 C130 190 90 200 70 214" fill="none" stroke="#2f6f9f" stroke-width="2" marker-end="url(#ar13)"/>
+<text x="48" y="228" font-size="9" fill="#2f6f9f">被盯的人把精魂拖過王再跑遠</text>
+</svg>
+<div><div class="box">
+<h4>怎麼看這張圖</h4>
+<ul>
+<li>王拉到房間正中間，坦一直把王留在中間。<span class="s">影片</span></li>
+<li>蜥蜴形態：近戰在王兩側最遠距離，補師和遠程在王後面（圖上南邊）散開。<span class="s">影片</span> 東西南北方向 <span class="t">推測</span></li>
+<li>蜘蛛、渡鴉形態：全團靠近王疊在一起。<span class="s">影片</span></li>
+<li>虛線外不站人，精魂從房間邊緣出來。<span class="s">影片</span></li>
+<li>被精魂盯上的人（藍色光束、身上有減益）把它拖過王身邊給近戰順劈，然後跑遠。<span class="s">影片</span></li>
+</ul>
+<p>影片沒有這場的站位圖，整張圖是我照影片說明畫的。<span class="t">推測</span></p>
+</div></div>
+</div>
+</section>
+
+<section id="b13-card">
+<h3>③ 開打前各位置重點（10 秒看完）</h3>
+<div class="cards">
+<div class="card" style="--c:#8a5a2b"><h4>坦克</h4><ul>
+<li>王拉到中間，一直留在中間。<span class="s">影片</span></li>
+<li>渡鴉形態的恐怖撕裂（重物理、受到治療 −50%）上身就換坦。<span class="s">影片</span></li>
+<li>蜥蜴形態：另一個坦在側邊最遠距離，連鎖閃電只能打到坦。<span class="s">影片</span></li>
+<li>坦的隊伍放薩滿，最多 2 個，下根除圖騰。<span class="s">影片</span></li>
+</ul></div>
+<div class="card" style="--c:#b3261e"><h4>近戰</h4><ul>
+<li>蜥蜴：站王兩側最遠距離；被衝鋒的人附近要離開；衝鋒後不要聚回去。<span class="s">影片</span></li>
+<li>蜘蛛、渡鴉：疊在王身上。<span class="s">影片</span></li>
+<li>65% 後：順劈被拖過來的精魂；自己被盯就跑遠，不要貪。<span class="s">影片</span></li>
+<li>45% 後：同化池一出現就走，不要踩別人的位置。<span class="s">影片</span></li>
+</ul></div>
+<div class="card" style="--c:#6b3fa0"><h4>遠程</h4><ul>
+<li>蜥蜴：在王後面散開。<span class="s">影片</span></li>
+<li>蜘蛛：形態結束時 5 個人被繭住，AoE 打繭。<span class="s">影片</span></li>
+<li>65% 後：精魂一出來馬上上 DoT。<span class="s">影片</span></li>
+<li>不靠房間邊緣站。<span class="s">影片</span></li>
+</ul></div>
+<div class="card" style="--c:#1e8e3e"><h4>補師</h4><ul>
+<li>蜘蛛：馬上解毒（惡毒）。<span class="s">影片</span></li>
+<li>渡鴉：可怕尖嘯恐懼 5 人，驅魔法可以解；震地圖騰約形態開始 15 秒下。<span class="s">影片</span></li>
+<li>換坦後注意新坦，恐怖撕裂讓治療少一半。<span class="s">影片</span></li>
+<li>85% 後天落一直掉血，整場要補全團。<span class="s">影片</span></li>
+</ul></div>
+</div>
+<div class="wipe"><b>一句話滅團因果</b>：蜥蜴的連鎖閃電跳到人群，或精魂在人群旁邊爆炸 → 一次倒一片 → 滅團。<span class="s">影片</span></div>
+<div class="box">
+<h4>兩招重疊時的 Plan B</h4>
+<ul>
+<li><b>蜥蜴形態時被精魂盯上</b>：一樣往遠處跑，但別跑進近戰側邊；寧可多繞一圈。<span class="t">推測</span></li>
+<li><b>45% 後被盯又剛好要躲池子</b>：先躲池子，再拉開精魂；不要踩到別人身上（除非坦組有 2 根根除圖騰）。<span class="s">影片</span> 順序 <span class="t">推測</span></li>
+<li><b>45% 讀條那 15 秒</b>：大技能可以準備好，最後階段所有技能一起來。<span class="t">推測</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b13-skills">
+<h3>④ 全技能應對表</h3>
+<p>時間取自速度榜第一 Fake Fresh 5:55、第二 SQUAWK 5:59。兩場的形態時間點一樣，但動物順序不同（隨機）。<span class="s">WCL</span></p>
+<h4>血量觸發</h4>
+<table class="stack">
+<thead><tr><th>技能</th><th>什麼時候</th><th>打多少</th><th>怎麼處理</th></tr></thead>
+<tbody>
+<tr><td>天落</td><td>85%</td><td>之後整場持續傷害</td><td>補全團</td></tr>
+<tr><td>萬靈召喚</td><td>約 65%（榜一 2:19）</td><td>每 8 秒從房間邊緣出一隻野性精魂，盯一個人；10 碼內爆炸，旁邊的人全死</td><td>被盯的人跑遠、拖過王；遠程馬上 DoT；不靠邊</td></tr>
+<tr><td>狂野形態</td><td>45%（榜一 3:54 開始讀 15 秒）</td><td>之後三種動物技能一起來</td><td>坦把王留在中間</td></tr>
+<tr><td>同化</td><td>狂野形態後</td><td>3 個大池子，傷害高，踩到會幫王回血</td><td>一出現就走</td></tr>
+</tbody>
+</table>
+<h4>形態（每種 30 秒、隨機）</h4>
+<table class="stack">
+<thead><tr><th>技能</th><th>什麼時候</th><th>打多少</th><th>怎麼處理</th></tr></thead>
+<tbody>
+<tr><td>【人形】宇宙之怒</td><td>開場 0:00～0:22、約 1:34、約 2:55</td><td>沒查到</td><td>正常打</td></tr>
+<tr><td>【蜘蛛】惡毒</td><td>約 9～20 秒一次</td><td>毒</td><td>疊在王身上，馬上解毒</td></tr>
+<tr><td>【蜘蛛】繭</td><td>形態結束</td><td>5 個人被繭住</td><td>AoE 打繭（可以丟爆裂物）</td></tr>
+<tr><td>【渡鴉】恐怖撕裂</td><td>約 17～20 秒一次</td><td>重物理，受到治療 −50%</td><td>換坦</td></tr>
+<tr><td>【渡鴉】可怕尖嘯</td><td>形態開始約 15 秒</td><td>恐懼 5 人</td><td>震地圖騰；驅魔法可解</td></tr>
+<tr><td>【渡鴉】夢境墜落</td><td>放很多次</td><td>12/10 削 10%</td><td>補全團</td></tr>
+<tr><td>【蜥蜴】野蠻猛擊（衝鋒）</td><td>約 11 秒一次</td><td>衝一個人，暈＋傷害</td><td>附近的人散開，之後不要聚回去</td></tr>
+<tr><td>【蜥蜴】連鎖閃電</td><td>約 8～10 秒一次</td><td>只能打到坦，跳到人群會滅團</td><td>坦和近戰兩側最遠距離；坦組根除圖騰</td></tr>
+<tr><td>【狂野形態】三種技能</td><td>45% 後：撕裂約 19 秒、閃電約 13 秒、惡毒約 21 秒；開始時尖嘯</td><td>同上</td><td>同上，加躲同化池</td></tr>
+</tbody>
+</table>
+<div class="box">
+<h4>影片和 log 對不上的地方</h4>
+<ul>
+<li>影片說三種動物形態輪流；log 上動物形態之間會穿插人形放宇宙之怒（開場、約 1:34、約 2:55）。<span class="s">WCL</span> <span class="s">影片</span></li>
+<li>技能間隔是兩場 log 看出來的，形態隨機，實際會不一樣。<span class="s">WCL</span></li>
+</ul>
+</div>
+<div class="box">
+<h4>影片秒數</h4>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=de8iFcsMWbM&t=1682s">Jampanos 海加爾山完整攻略 28:02 狂野之王</a>（這段沒有站位圖）<span class="s">影片</span></li>
+</ul>
+</div>
+</section>
+
+<section id="b13-rl">
+<h3>⑤ 團長時間軸＋雙語 /rw</h3>
+<div class="tl">
+<div><b>開打前</b><span>自然抗性（圖騰或野性守護、飾品、抗魔藥水）；坦組放 1～2 個薩滿下根除圖騰；指定解毒和震地圖騰。<span class="s">影片</span></span></div>
+<div><b>開場</b><span>王拉到中間。動物形態約 0:23 開始，每 30 秒換。<span class="s">WCL</span></span></div>
+<div><b>85%</b><span>天落開始，補師整場補全團。</span></div>
+<div class="hot"><b>65%（約 2:19）</b><span>萬靈召喚 → 每 8 秒精魂，被盯就跑遠。</span></div>
+<div class="hot"><b>45%（約 3:54）</b><span>讀條 15 秒 → 最後階段，躲同化池。</span></div>
+<div><b>之後</b><span>打到結束（榜一 5:55）。</span></div>
+</div>
+<ul class="rw">
+<li><code>/rw 蜥蜴!近戰兩側最遠 遠程補師後面散開 被衝的附近散開 | LIZARD - MELEE MAX RANGE SIDES, RANGED/HEALERS SPREAD BEHIND</code><small>139 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 蜘蛛!疊在王身上 解毒 繭用AoE打 | SPIDER - STACK ON BOSS, CURE POISON, AOE COCOONS</code><small>97 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 渡鴉!疊在王身上 震地圖騰 撕裂換坦 | RAVEN - STACK, TREMOR TOTEM, SWAP ON LACERATION</code><small>102 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 精魂來了!被盯的拖過王再跑遠 不要貪 | SPIRITS - FIXATED: DRAG THROUGH BOSS THEN RUN FAR, DONT GREED</code><small>118 bytes</small><button type="button">複製</button></li>
+<li><code>/rw 最後階段!躲池子 王留中間 不要踩別人 | FINAL PHASE - MOVE OUT OF POOLS, BOSS CENTER, DONT STACK</code><small>114 bytes</small><button type="button">複製</button></li>
+</ul>
+<p class="sub">每行都在 255 bytes 以內。</p>
+</section>
+
+<section id="b13-cls">
+<h3>⑥ 各職業對號入座</h3>
+<table class="stack">
+<thead><tr><th>職業</th><th>這隻王你要做的事</th></tr></thead>
+<tbody>
+<tr><td>薩滿</td><td>最重要：坦組根除圖騰（最多 2 個薩滿）、清毒圖騰、震地圖騰、自然抗性圖騰。<span class="s">影片</span></td></tr>
+<tr><td>獵人</td><td>野性守護（自然抗性）；精魂馬上上 DoT。<span class="s">影片</span></td></tr>
+<tr><td>聖騎士</td><td>防護：撕裂換坦，王留中間。神聖：注意新坦（受到治療 −50%）；清潔術解毒。<span class="s">影片</span> 清潔術 <span class="t">推測</span></td></tr>
+<tr><td>牧師</td><td>驅魔法解渡鴉的恐懼。<span class="s">影片</span></td></tr>
+<tr><td>德魯伊</td><td>解毒。<span class="t">推測</span></td></tr>
+<tr><td>術士、法師</td><td>精魂馬上 DoT；繭用 AoE。<span class="s">影片</span></td></tr>
+<tr><td>戰士、盜賊</td><td>順劈拖過來的精魂；蜥蜴時站側邊最遠距離。<span class="s">影片</span></td></tr>
+<tr><td>全團</td><td>自然抗性飾品、抗魔藥水（永恆服可以跟其他藥水疊）。<span class="s">影片</span></td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="b13-src">
+<h3>來源</h3>
+<div class="box"><ul>
+<li>WCL：速度榜第一 Fake Fresh 5:55（vrW3bwcFGM4q2KnH，12/11）；第二 SQUAWK 5:59（6JRwrLHnTGKfPZkt）</li>
+<li>影片：Jampanos 完整攻略 28:02</li>
+<li>藍帖：12/10 熱修</li>
+<li>Method、NGA：12/15 查時還沒有這場</li>
+</ul></div>
+<p class="sub">我們還沒有這隻的 log，打過之後再補實戰筆記。</p>
+</section>
+</article>
+<p class="foot">13 王全部完成。路線、時間表、消耗品和掉落在 <a href="hyjal.html">海加爾山路線圖</a>。</p>
+</div>
+
+<script>
+{
+for(const b of document.querySelectorAll('.rw button')){
+  b.addEventListener('click',async()=>{
+    const t=b.parentElement.querySelector('code').textContent;
+    try{await navigator.clipboard.writeText(t);b.textContent='已複製'}catch(e){b.textContent='請長按選取'}
+    setTimeout(()=>{b.textContent='複製'},1600);
+  });
+}
+}
+</script>
+</body>
+</html>
