@@ -45,7 +45,7 @@ main table{border-collapse:collapse;margin:0;font-size:14px}
 main th{background:var(--panel);text-align:left}
 main td,main th{border:1px solid var(--line);padding:6px 10px}
 .tips{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0;align-items:flex-start}
-.chg{display:block;padding-left:1em;color:#cfd3dc}.chg b{font-weight:400;color:#9aa3b2}
+.chg{display:block;padding-left:1em;color:#aab1be}.chg b{font-weight:400;color:#9aa3b2}.chg i{font-style:normal;color:#6b7383}.chg em{font-style:normal;color:#fff;font-weight:600}.chg.up em{color:#4ade80}.chg.dn em{color:#f87171}
 .whtip{display:flex;gap:8px;align-items:flex-start;width:100%;max-width:372px}
 .whtip .tic{width:40px;height:40px;border-radius:6px;border:1px solid #6b6b6b;flex:none}
 .whtip .tt{flex:1;min-width:0;background:#070c21;border:1px solid #a5a5a5;border-radius:5px;padding:8px 11px;font-size:14px;line-height:1.55;color:#fff}
@@ -164,7 +164,7 @@ details.sec.sub>.body{padding:0 12px 6px}
 <label>你的名字（選填）</label><input id="rpName" maxlength="40">
 <div class="rp-row"><span class="msg" id="rpMsg"></span><button id="rpCancel">取消</button><button class="go" id="rpSend">送出</button></div>
 </div></div>
-<script src="data.js?v=126853ca"></script>
+<script src="data.js?v=f75d1b78"></script>
 <script>
 (function(){
   const G = window.GUIDES || [];
@@ -391,11 +391,32 @@ details.sec.sub>.body{padding:0 12px 6px}
   const aTag = (href, text, cls) => '<a' + (cls ? ' class="' + cls + '"' : '') + ' href="' + href + '"' + (href.startsWith('#') ? '' : ' target="_blank" rel="noopener"') + '>' + text + '</a>';
   // 12/15：物品改動清單（「物品等級：65 → 68 售價：… → …」擠成一段）→ 一個效果一行
   function chgLines(h){
-    if ((h.match(/→/g) || []).length < 2) return h;
-    let n = 0;
-    const out = h.replace(/(^|\s|<\/a>)([^\s<>：:（）()\[\]]{1,14})：(?=[^<：]*→)/g, (m, pre, lab) => { n++; return pre.replace(/\s$/, '') + '<span class="chg"><b>' + lab + '</b>：'; });
-    if (n < 2) return h;
-    return out.replace(/(<b>售價<\/b>：[^<]*)/g, m => m.replace(/\b(\d+) (\d{1,2}) (\d{1,2})\b/g, '$1金 $2銀 $3銅')).replace(/<span class="chg">/g, (m, i) => '</span>' + m).replace('</span><span class="chg">', '<span class="chg">') + '</span>';
+    const AR = /[→➞➜➔⟶]/g;
+    const na = (h.match(AR) || []).length;
+    if (!na) return h;
+    let head, parts;
+    if (h.includes(' ¦ ') || (na === 1 && /<\/a>\s+[^<：]{1,16}：[^<：]*[→➞]/.test(h))) {
+      // 機器人照原文重排過的（newsfmt.go）：連結 + 「標籤：舊 ➞ 新」用「 ¦ 」分開
+      const k = h.indexOf('</a>'); if (k < 0) return h;
+      head = h.slice(0, k + 4); parts = h.slice(k + 4).split(' ¦ ').map(x => x.trim()).filter(Boolean);
+    } else {
+      if (na < 2) return h;
+      // 舊資料：每個「標籤：舊 → 新」剛好一個箭頭才算物品改動；「單體：A → B → C」這種循環順序不動
+      parts = h.split(/(?:^|\s+|(?<=<\/a>))(?=[^\s<>：:（）()\[\]→➞➜➔⟶]{1,16}：[^<：]*?[→➞➜➔⟶])/);
+      head = parts.shift();
+      if ((head.match(AR) || []).length || parts.length !== na) return h;
+    }
+    let out = head.replace(/\s+$/, '');
+    for (const p of parts) {
+      if ((p.match(AR) || []).length !== 1) return h;
+      const k = p.indexOf('：'); if (k < 0) return h;
+      const lab = p.slice(0, k), val = p.slice(k + 1).trim();
+      const [o, n] = val.split(/\s*[→➞➜➔⟶]\s*/);
+      let cls = '';
+      if (!/售價|速度/.test(lab)) { const a = parseFloat(o), b = parseFloat(n); if (!isNaN(a) && !isNaN(b) && a !== b) cls = b > a ? ' up' : ' dn'; }
+      out += '<span class="chg' + cls + '"><b>' + lab + '</b>：' + o + ' <i>→</i> <em>' + n + '</em></span>';
+    }
+    return out;
   }
   function inline(s){
     s = esc(s);
