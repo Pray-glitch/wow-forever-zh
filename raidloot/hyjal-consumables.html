@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>海加爾山消耗品清單｜WoW Forever</title>
+<style>
+:root{--bg:#0d0b0a;--panel:#17130f;--panel2:#1f1913;--line:#3a2e20;--gold:#e8c26b;--gold2:#b8913f;--text:#ece3d2;--dim:#a8998a;--n:#7fb2ff;--e:#7cc576;--s:#cfe6ff;--red:#e06b5a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) radial-gradient(ellipse at top,#2a1d10 0,#0d0b0a 60%) fixed;color:var(--text);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.6}
+a{color:var(--gold)}
+.wrap{max-width:1180px;margin:0 auto;padding:12px 12px 60px}
+.nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin-bottom:4px}
+.nav a{text-decoration:none;color:var(--dim)}.nav a:hover{color:var(--gold)}
+h1{color:var(--gold);margin:4px 0 0;font-size:24px}
+.dim{color:var(--dim);font-size:13px}
+.guess{font-size:12px;color:#c9a46a;border:1px solid #6b5430;border-radius:4px;padding:0 4px}
+/* 地圖 */
+.mapbox{position:relative;margin:10px 0 6px;border:2px solid var(--gold2);border-radius:10px;overflow:hidden;background:#15120d;aspect-ratio:1024/732;box-shadow:0 0 0 1px #000 inset}
+.mapbox img.map{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.78) saturate(.9)}
+.mapbox svg{position:absolute;inset:0;width:100%;height:100%}
+.route{fill:none;stroke:#ffd76a;stroke-width:.7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1.6 1.2;filter:drop-shadow(0 0 .6px #000)}
+.route.skip{stroke:#9aa7b5;opacity:.7}
+.node{position:absolute;transform:translate(-50%,-50%);text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.node .pic{width:clamp(34px,6.4vw,64px);height:clamp(34px,6.4vw,64px);border-radius:50%;border:2px solid var(--gold);background:#222 center/cover;box-shadow:0 2px 8px #000c;display:block;margin:0 auto;position:relative}
+.node .num{position:absolute;left:-6px;top:-6px;width:20px;height:20px;border-radius:50%;background:var(--gold);color:#1a1208;font-weight:800;font-size:12px;line-height:20px}
+.node .lbl{margin-top:2px;font-size:clamp(10px,1.5vw,13px);font-weight:700;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 1px 2px #000;white-space:nowrap}
+.node .tm{font-size:clamp(9px,1.2vw,11px);color:#ffe9a8;text-shadow:0 0 3px #000,0 0 3px #000;white-space:nowrap}
+.node.on .pic{border-color:#fff;box-shadow:0 0 0 3px var(--gold),0 0 16px var(--gold)}
+.node.skip .pic{border-color:#9aa7b5;filter:grayscale(.7)}.node.skip .num{background:#9aa7b5}
+.node.try .pic{border-style:dashed}
+.pin{position:absolute;transform:translate(-50%,-50%);font-size:clamp(10px,1.4vw,12px);color:#fff;background:#000a;border:1px solid var(--line);border-radius:4px;padding:0 5px;white-space:nowrap}
+.wingtag{position:absolute;transform:translate(-50%,-50%);font-size:clamp(10px,1.5vw,13px);font-weight:700;padding:0 6px;border-radius:10px;background:#000a;white-space:nowrap}
+.mapwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}.swipe{display:none;text-align:center}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--dim);margin-bottom:10px}
+.legend b{color:var(--text)}
+/* 冒險指南 */
+.dj{display:grid;grid-template-columns:230px 1fr;gap:10px;margin-top:8px}
+.list{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px;align-self:start}
+.bi{display:flex;align-items:center;gap:8px;padding:6px;border-radius:8px;cursor:pointer;border:1px solid transparent}
+.bi:hover{background:var(--panel2)}.bi.on{background:#2b2014;border-color:var(--gold2)}
+.bi .pic{width:38px;height:38px;border-radius:50%;border:2px solid var(--gold2);background:#222 center/cover;flex:none}
+.bi .nm{font-weight:700;font-size:14px;line-height:1.2}.bi .sub{font-size:11.5px;color:var(--dim)}
+.bi.skip{opacity:.65}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+.hd{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.hd .pic{width:72px;height:72px;border-radius:50%;border:3px solid var(--gold);background:#222 center/cover;flex:none}
+.hd h2{margin:0;color:var(--gold);font-size:21px}.hd .en{color:var(--dim);font-size:13px}
+.stats{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.st{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:12.5px}
+.st b{color:var(--gold)}
+.tabs{display:flex;gap:6px;margin:10px 0 8px;border-bottom:1px solid var(--line)}
+.tab{padding:6px 14px;cursor:pointer;border-radius:8px 8px 0 0;color:var(--dim);font-weight:700;border:1px solid transparent;border-bottom:none}
+.tab.on{color:var(--gold);background:var(--panel2);border-color:var(--line)}
+.key{background:#2b2014;border-left:3px solid var(--gold);padding:6px 10px;border-radius:4px;margin:6px 0}
+.say{background:#132013;border-left:3px solid var(--e);padding:8px 10px;border-radius:4px;margin:10px 0}
+.say b{color:var(--e)}
+.mech{margin:6px 0;padding-left:0;list-style:none}
+.mech li{padding:5px 0;border-bottom:1px dashed var(--line)}
+.mech li b{color:#f0d79a}
+.pot{font-size:13.5px;color:var(--dim);margin-top:6px}
+.vid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.v{background:var(--panel2);border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer}
+.v .th{aspect-ratio:16/9;background:#000 center/cover;position:relative}
+.v .th:after{content:"▶";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:34px;color:#fff;text-shadow:0 0 10px #000}
+.v .t{padding:6px 8px;font-size:13px}.v .w{color:var(--dim);font-size:12px}
+.player{aspect-ratio:16/9;width:100%;border:0;border-radius:8px;margin-bottom:10px;background:#000}
+.ext{margin-top:10px;font-size:13.5px}
+.loot .it{display:flex;gap:8px;align-items:center;padding:5px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.loot .it img{width:32px;height:32px;border-radius:4px;border:1px solid #555;flex:none}
+.loot .nm{font-weight:700}.loot .mt{font-size:12px;color:var(--dim)}
+.loot .ch{margin-left:auto;font-size:12px;color:var(--dim);white-space:nowrap}
+.q4{color:#a335ee}.q3{color:#0070dd}.q2{color:#1eff00}.q5{color:#ff8000}.q1{color:#fff}.q{color:#ffd100}
+.tmp{font-size:11px;color:#c9a46a;border:1px solid #6b5430;border-radius:3px;padding:0 3px;margin-left:4px;font-weight:400}
+.tip{display:none;background:#0b0907;border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:2px 0 8px;font-size:13px}
+.tip table{width:100%;border-collapse:collapse}.tip th{text-align:right;font-weight:400}.tip a{text-decoration:none}
+.tip .whtt-extra,.tip .whtt-sellprice{color:var(--dim)}
+h2.sec{color:var(--gold);font-size:19px;margin:22px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.tw{overflow-x:auto;margin:8px 0}.cons{min-width:640px;background:var(--panel);border:1px solid var(--line);border-radius:8px}.cons td{vertical-align:top}.cons td:first-child{white-space:nowrap}
+.quick{border:1px solid var(--gold);background:#2b2014;border-radius:10px;padding:10px 14px;margin-bottom:10px}.quick ol{margin:6px 0 6px 22px;padding:0;font-size:16px;font-weight:700}.quick .comp{font-size:13.5px}
+.dia{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:10px;background:var(--panel)}.dia svg{display:block;width:100%;max-width:640px;margin:8px auto}.dia .cap{font-size:14.5px;line-height:1.7}.dia .lg{font-size:12.5px;text-align:center;margin-bottom:6px}.dia .lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 3px 0 8px;vertical-align:-1px}
+.ver{border:1px solid #2f6b46;background:#12241a;border-radius:10px;padding:8px 14px;margin-bottom:10px;font-size:14px;line-height:1.7}.why2{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:10px 14px;margin-bottom:10px;font-size:14.5px;line-height:1.75}.why2 ol{margin:6px 0 6px 22px;padding:0}.why2 li{margin-bottom:6px}
+.ver.pdf{border-color:#35507a;background:#121b2a}
+.ver.no{border-color:#7a5a1e;background:#2a2010}
+.en{margin:6px 0 8px;font-size:13.5px}.en code{display:block;background:#15120e;border:1px solid var(--line);border-radius:6px;padding:6px 8px;margin:4px 0;font-family:inherit;user-select:all;white-space:normal}.en button{background:var(--gold);border:0;border-radius:6px;padding:4px 12px;font-weight:700;cursor:pointer}
+.why{font-weight:400;font-size:13.5px;color:#b9ad96;margin-left:4px}
+.rolebar{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.rb{padding:5px 12px;border:1px solid var(--line);border-radius:16px;cursor:pointer;background:var(--panel);font-weight:700}.rb.on{background:#2b2014;border-color:var(--gold);color:var(--gold)}
+#constab{min-width:860px}#constab td{font-size:13.5px}#constab td:nth-child(5),#constab td:nth-child(6),#constab td:nth-child(7),#constab td:nth-child(4){white-space:nowrap}.ty td:first-child{color:#e8c26b}.tr{opacity:.7}
+.rules{font-size:14px;padding-left:20px}.rules li{margin:4px 0}
+.plan{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+.plan td,.plan th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}.plan th{color:var(--dim);font-weight:400}
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:12px}
+summary{cursor:pointer;color:var(--gold);font-weight:700}
+@media(max-width:760px){.mapbox{min-width:720px}.swipe{display:block}.node .pic{width:46px;height:46px}.node .lbl{font-size:11.5px}.node .tm{font-size:10px}.pin,.wingtag{font-size:11px}.dj{grid-template-columns:1fr}.list{display:flex;overflow-x:auto;gap:4px}.bi{flex:none;flex-direction:column;width:76px;text-align:center;gap:2px}.bi .sub{display:none}.bi .nm{font-size:11.5px}}
+.ftab{border-collapse:collapse;margin:6px 0;font-size:13px}.ftab th,.ftab td{border:1px solid rgba(128,128,128,.4);padding:3px 7px;text-align:left}
+
+/* 新版攻略（hyjal-guide.html）內嵌樣式 */
+.ng{--ink:#ece3d2;--mute:#a8998a;--deep:#e8c26b;--moon:#241c13;--warn:#e06b5a;--line:#3a2e20;--tag:#1f1913;--plat:#2a2219;--plat2:#4a3c2a;--panel:#17130f;color:var(--ink)}
+.ng article>header{padding:26px 0 8px}
+.ng article>header h2{font-size:clamp(24px,4.4vw,36px);line-height:1.15;margin:0 0 6px;font-weight:900;color:var(--deep)}
+.ng .sub{color:var(--mute);margin:0 0 14px}
+.ng .k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ng .k div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px}
+.ng .k b{display:block;font-size:24px;line-height:1.1;color:var(--warn)}
+.ng .k span{font-size:13px;color:var(--mute)}
+.ng .jump{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 0}
+.ng .jump a{font-size:13px;padding:4px 9px;border-radius:6px;background:var(--tag);text-decoration:none}
+.ng section{margin-top:26px}
+.ng section h3{font-size:21px;margin:0 0 10px;border-bottom:2px solid var(--deep);padding-bottom:4px}
+.ng .t{display:inline-block;font-size:12px;padding:0 6px;border-radius:4px;background:transparent;border:1px solid #6b5430;color:#c9a46a;vertical-align:1px}
+.ng .s{display:inline-block;font-size:12px;padding:0 6px;border-radius:4px;background:var(--tag);color:var(--mute);vertical-align:1px}
+.ng .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.ng .box h4{margin:0 0 6px;font-size:17px}
+.ng .box ul,.ng .box ol{margin:6px 0;padding-left:1.3em}
+.ng .chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.ng .chain span{background:var(--moon);border-radius:8px;padding:6px 10px;font-weight:500}
+.ng .chain i{font-style:normal;color:var(--mute)}
+.ng .mapw{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;align-items:start}
+.ng svg{width:100%;height:auto;display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.ng svg text{font-family:"Noto Sans TC",sans-serif}
+.ng .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ng .card{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:12px 14px}
+.ng .card h4{margin:0 0 6px;color:var(--c);font-size:18px}
+.ng .card ul{margin:0;padding-left:1.2em}
+.ng .card li{margin:3px 0}
+.ng .wipe{background:#3a1714;border:1px solid var(--warn);border-radius:12px;padding:12px 14px;margin:10px 0}
+.ng .wipe b{color:var(--warn)}
+.ng table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ng th,.ng td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.ng th{background:var(--tag);font-size:14px}
+.ng td:first-child{font-weight:700;white-space:nowrap}
+.ng .tl{display:grid;gap:4px}
+.ng .tl div{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;padding:7px 10px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.ng .tl div b{font-variant-numeric:tabular-nums}
+.ng .tl .hot{border-color:var(--warn);background:#2a1614}
+.ng .rw{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.ng .rw li{display:flex;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.ng .rw code{flex:1;font-size:14px}
+.ng .rw small{color:var(--mute);flex:none}
+.ng .rw button{flex:none;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--deep);background:var(--deep);color:#1a1208;font:inherit;font-size:14px;cursor:pointer}
+.ng .rw button:focus-visible{outline:3px solid var(--warn)}
+.ng .note{background:var(--moon);border-radius:12px;padding:14px 16px;margin:10px 0}
+@media(max-width:760px){.ng .mapw,.ng .cards{grid-template-columns:minmax(0,1fr)}
+.ng .k{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ng table{font-size:14px}
+.ng .stack thead{display:none}
+.ng .stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+.ng .stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:6.5em;white-space:normal}
+.ng .stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6em;color:var(--mute);font-weight:500;white-space:normal}
+.ng .stack td:empty{display:none}
+.ng td:first-child{white-space:normal}}
+.ng article>header{padding:4px 0 8px}.ng article>header h2{font-size:20px}.ng section h3{font-size:18px}.ng table{min-width:0}
+.quick ol{margin:6px 0}.quick .comp{font-size:13.5px}
+details.old{margin-top:16px}
+details.full{margin-top:12px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--panel)}details.full>summary{cursor:pointer;color:var(--gold);font-weight:700}
+</style></head><body><div class="wrap">
+<div class="nav"><a href="hyjal.html">🗺️ 海加爾山路線圖</a><a href="hyjal-guide.html">📘 13 王完整攻略</a><a href="index.html">⚔️ 團本掉落</a><a href="../ah/index.html">💰 拍賣場</a></div>
+<h1>🧪 海加爾山消耗品清單</h1>
+
+<div class="dim">這個本官方沒要求抗性裝，抗性靠藥水和光環就好。每人基本：合劑 1 瓶、對應藥劑、食物、武器油或磨刀石、治療藥水 5 瓶以上、健康石。中文名以遊戲內為準。</div>
+<div class="dim">價格是美服聯盟拍賣場 <b>12/12 18:32</b> 的最低價（<a href="../ah/index.html">拍賣場頁</a>有即時價）。「每小時」＝單價 ×（60 ÷ 持續分鐘）。🟢 必買＝便宜又有感；🟡 有錢再加；🔴 不划算。</div>
+<div class="rolebar" id="rolebar"></div>
+<div class="tw"><table class="plan cons" id="constab"></table></div>
+<div class="key" id="conssum"></div>
+<div class="dim"><b>能不能疊：</b>我看了 WCL 邦達拉爾傷害榜第一名那場（20 人）每個人身上的 buff。有「✔」的是那場確定有人這樣一起喝、能疊的；沒有 ✔ 的是榜上沒人喝，能不能疊<b>沒驗證</b>，先買 1 瓶試。確定的組合：合劑＋藥劑可以疊；貓鼬＋強效力量＋強效防禦＋冬泉火水可以疊；強效秘法＋暗影之力＋超級能量可以疊。只看了一場、一個公會<span class="guess">【推測：其他組合照經典規則判斷】</span>。食物 buff 15 分鐘、藥劑死了會掉（合劑不會）。</div>
+<h2 class="sec">各王建議多帶的藥水</h2>
+<div class="tw"><table class="plan cons">
+<tr><th>今晚的王</th><th>主要傷害</th><th>建議多帶</th></tr>
+<tr><td>1 邦達拉爾</td><td>自然</td><td>強效自然防護藥水（主坦、近戰）；被點名跑位比藥水重要</td></tr>
+<tr><td>2 腐朽古樹</td><td>自然疾病</td><td>強效自然防護藥水；有自然抗性圖騰或野性印記更好</td></tr>
+<tr><td>3 時光流逝軍團</td><td>奧術、混沌、物理</td><td>治療藥水為主；強效奧術防護藥水給常被打的人</td></tr>
+<tr><td>4 暮歌</td><td>自然閃電、暗影詛咒</td><td>治療藥水；詛咒來不及解時喝強效暗影防護藥水</td></tr>
+<tr><td>8 老陰潛者</td><td>自然（小怪引導）</td><td>強效自然防護藥水可用；重點是快殺小怪</td></tr>
+<tr><td>9 加拉利斯</td><td>物理（尖嘯流血）</td><td>治療藥水、健康石、繃帶</td></tr>
+<tr><td>10 卡瑟瑞斯</td><td>幾乎全暗影</td><td>強效暗影防護藥水全員；聖騎開暗影抗性光環、牧師暗影防護；坦補要防恐懼</td></tr>
+</table></div>
+<div class="dim">哪隻王帶什麼是照傷害類型判斷的<span class="guess">【推測】</span>，官方沒寫。</div>
+<ul class="rules">
+<li><b>藥劑</b>持續 30 分鐘或 1 小時（看種類），死了會掉。<b>合劑</b>一次只能一瓶，持續 2 小時，死了不會掉。新的 Natural 合劑四種都是 +30 耐力，在海加爾山和地深獸穴裡另外多 2%（爆擊、命中、不被閃躲招架、加速其中一種），要鍊金 300 加 Death Lotus 才做得出來。</li>
+<li><b>所有藥水共用 2 分鐘冷卻</b>，抗性藥水和治療藥水同一場只能挑一個時機喝；惡魔符文、黑暗符文是另外的冷卻。</li>
+<li><b>世界 buff</b> 進團本會掉，不用去拿。</li>
+<li><b>開打前檢查</b>：解詛咒（法師、德魯伊：暮歌、卡瑟瑞斯必需）、驅疾病（牧師、聖騎、薩滿：腐朽古樹必需）、驅魔法（牧師、聖騎：邦達拉爾、時光流逝軍團必需）、打斷（卡瑟瑞斯的尖嘯）、防恐懼（卡瑟瑞斯）、第三個能坦的人（時光流逝軍團可能要）。</li>
+</ul>
+<script>
+const $=s=>document.querySelector(s);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+// 消耗品：[等級 g必買/y有錢再加/r不划算, 名稱, 效果, 持續分鐘(0=一次性), 單價金, 三小時用量, 備註]
+const CONS={
+'🛡️ 坦':[
+['g','強效防禦藥劑','護甲 +450',60,0.22,3,'✔ 榜一兩個坦都喝'],
+['y','方陣藥劑','生命上限 +400、護甲 +500',30,1.11,6,'榜一沒人喝，能不能跟強效防禦疊沒驗證；先買 1 瓶喝了看 buff 有沒有被蓋掉'],
+['g','貓鼬藥劑','敏捷 +25、致命 +2%',30,0.71,6,'✔ 榜一兩個坦都喝'],
+['g','強效力量藥劑','力量 +25',60,0.98,3,'✔ 榜一兩個坦都喝（仇恨、格擋值）'],
+['r','強效敏捷藥劑','敏捷 +25',60,0.35,3,'跟貓鼬同類不能疊【推測：經典規則，榜一也沒人兩個一起喝】'],
+['g','美味烏龜燉肉','耐力 +20（食物）',15,0.14,12,''],
+['g','緻密磨刀石／平衡石','武器傷害 +8',30,0.10,6,''],
+['g','極效治療藥水','回 1050～1750 血',0,0.37,6,'跟其他藥水共用 2 分鐘冷卻'],
+['g','強效石盾藥水','護甲 +2000，2 分鐘',0,0.23,4,'✔ 榜一主坦開場喝'],
+['y','泰坦精煉藥水','生命上限 +1200（合劑，死了不掉）',120,26.65,2,'✔ 榜一兩個坦都喝，而且合劑跟藥劑確定能疊；但一瓶抵上面全部'],
+['y','強效堅韌藥劑','生命上限 +400',30,0.80,6,'榜一沒人喝，能不能疊沒驗證'],
+['y','阿薩斯的禮物','暗影抗 +10，被打有機率讓王多受 8 點物理傷害',30,1.03,6,'卡瑟瑞斯可用'],
+['r','自然精準精煉藥劑','耐力 +30、被閃招 -2%',120,24.20,2,'跟泰坦差不多貴，坦克血量差一大截'],
+['r','蠻力藥劑','力量 +18、耐力 +18',60,2.15,3,'太貴']],
+'💚 補':[
+['g','賢者的茶','治療 +44（飲料 buff），順便回 2821 魔',15,0.21,12,'CP 值最高的一項，每場開打前喝'],
+['g','次級法力之油','每 5 秒回 10 魔、治療 +20（武器油，5 次充能）',150,0.32,2,'一瓶可以上 5 次，等於整晚'],
+['g','強效聰穎藥劑','智力 +25',60,0.39,3,'便宜，榜一沒人喝'],
+['y','先知藥劑','智力 +18、精神 +18',60,0.69,3,'跟強效聰穎可能不能疊【推測】，二選一'],
+['y','強效教士藥劑','治療 +40',30,1.10,6,'榜一補師沒人喝，跟法師之血能不能疊沒驗證'],
+['y','強效法師之血藥劑','每 5 秒回 20 魔',30,1.45,6,'榜一補師沒人喝；他們打得快不缺魔，我們打得久比較用得到【推測】'],
+['g','超強法力藥水','回 900～1500 魔',0,0.72,6,'每金回的魔比極效多 5 成；短的戰鬥用這個'],
+['y','極效法力藥水','回 1350～2250 魔',0,1.64,6,'長戰（時光流逝軍團、卡瑟瑞斯）才用'],
+['y','黑暗符文','扣 600～1000 血換 900～1500 魔',0,1.60,6,'跟藥水不同冷卻，缺魔的王才吃'],
+['y','邪惡再生藥劑','每 5 秒回 9 血、10 魔',30,1.40,6,'回魔只有法師之血的一半'],
+['y','智慧精煉藥水','法力上限 +2000（合劑）',120,27.00,2,'✔ 榜一三個補師都只喝這瓶加食物。貴，有錢再喝'],
+['r','自然迅捷精煉藥劑','耐力 +30、加速 +2%',120,30.00,2,'最貴的合劑'],
+['r','貓頭鷹藥劑／賢者藥劑','智力或精神 +25、致命 +2%',30,2.52,6,'對補師太貴']],
+'⚔️ 物理輸出':[
+['g','水煮陽鱗鮭魚','攻擊強度 +40（食物）',15,0.04,12,'大魚片效果一樣但要 0.09 金；烤魷魚是致命 +1%（0.03 金）'],
+['g','貓鼬藥劑','敏捷 +25、致命 +2%',30,0.71,6,'✔ 榜一 20 人裡 16 人喝，最划算'],
+['r','強效敏捷藥劑','敏捷 +25',60,0.35,3,'跟貓鼬同類不能疊【推測：經典規則，榜一沒人兩個一起喝】；沒錢才拿它代替貓鼬'],
+['g','強效力量藥劑','力量 +25',60,0.98,3,'✔ 戰士、懲戒騎、貓德；榜一跟貓鼬一起喝'],
+['g','冬泉火水','近戰攻擊強度 +35',20,0.83,9,'✔ 榜一近戰都喝，跟貓鼬、力量能疊。蒸餾火水效果一樣卻要 1.86 金'],
+['g','緻密磨刀石／平衡石','武器傷害 +8',30,0.10,6,'雙持要兩顆'],
+['g','極效治療藥水','回 1050～1750 血',0,0.37,5,''],
+['r','灰熊藥劑','力量 +25、致命 +2%',30,1.85,6,'榜一沒人喝，可能跟貓鼬或強效力量互蓋【推測】'],
+['y','元素磨刀石','武器致命 +2%',30,2.70,6,'一小時 5.4 金，比緻密磨刀石貴 27 倍'],
+['y','自然侵略精煉藥劑','耐力 +30、致命 +2%（合劑）',120,27.46,2,'榜一近戰輸出沒人吃合劑'],
+['r','凶暴藥劑','力量 +18、敏捷 +18',30,2.16,6,'貓鼬加強效力量更便宜、數值更高'],
+['r','極效狂亂藥水','攻擊強度 +80，只有 30 秒',0,1.55,6,'太短'],
+['r','蒸餾火水','近戰攻擊強度 +35',20,1.86,9,'跟冬泉火水同效果，貴一倍多']],
+'🔥 法系輸出':[
+['g','烤鮭魚／燉龍蝦','法術傷害 +28（食物）',15,0.06,12,'夜鱗魚湯只有 +22'],
+['g','巫師之油','法術傷害 +24（武器油，5 次充能）',150,0.88,2,'一瓶上 5 次，等於整晚'],
+['g','強效聰穎藥劑','智力 +25',60,0.39,3,''],
+['g','強效秘法藥劑','法術傷害 +35',60,1.76,3,'✔ 榜一法系全喝，跟合劑、暗影之力能疊'],
+['g','超強法力藥水','回 900～1500 魔',0,0.72,6,'每金回的魔比極效多 5 成'],
+['y','暗影／自然／神聖之力藥劑','該系法術傷害 +40',30,1.31,6,'✔ 榜一術士跟強效秘法一起喝。暗影 1.31、自然 1.20、神聖 0.62 金'],
+['y','貓鼬藥劑','敏捷 +25、致命 +2%',30,0.71,6,'✔ 榜一法系也都喝，應該是 2% 致命對法術有效【推測】'],
+['y','超級能量精煉藥水','法術傷害 +150（合劑，死了不掉）',120,26.40,2,'✔ 榜一法系幾乎人人喝，確定跟藥劑能疊；一瓶等於上面全部的三倍價'],
+['y','極效法力藥水／黑暗符文','回魔',0,1.64,6,'長戰才用'],
+['r','貓頭鷹藥劑','智力 +25、致命 +2%',30,2.52,6,'太貴'],
+['r','極效法爆藥水','法術傷害 +47，只有 30 秒',0,1.77,6,'太短'],
+['r','自然迅捷精煉藥劑','耐力 +30、加速 +2%',120,30.00,2,'比超級能量貴，效果比較小']]
+};
+
+let crole=Object.keys(CONS)[0];
+function drawCons(){
+  $('#rolebar').innerHTML=Object.keys(CONS).map(r=>'<span class="rb '+(r===crole?'on':'')+'" onclick="crole=\''+r+'\';drawCons()">'+r+'</span>').join('');
+  const L=CONS[crole],lab={g:'🟢 必買',y:'🟡 有錢再加',r:'🔴 不划算'},f=n=>n.toFixed(2);
+  $('#constab').innerHTML='<tr><th></th><th>物品</th><th>效果</th><th>持續</th><th>單價</th><th>每小時</th><th>三小時</th><th>備註</th></tr>'+L.map(c=>{
+    const hr=c[3]?c[4]*60/c[3]:null,tot=c[4]*c[5];
+    return '<tr class="t'+c[0]+'"><td>'+lab[c[0]]+'</td><td><b>'+esc(c[1])+'</b></td><td>'+esc(c[2])+'</td><td>'+(c[3]?(c[3]>=60?(c[3]/60)+' 小時':c[3]+' 分'):'一次')+'</td><td>'+f(c[4])+' 金</td><td>'+(hr!=null?f(hr)+' 金':'—')+'</td><td>'+c[5]+' 個 '+f(tot)+' 金</td><td class="dim">'+esc(c[6])+'</td></tr>'}).join('');
+  const sum=k=>L.filter(c=>c[0]===k).reduce((s,c)=>s+c[4]*c[5],0);
+  $('#conssum').innerHTML='<b>'+crole+' 三小時預算：</b>只買 🟢 必買約 <b>'+Math.round(sum('g'))+' 金</b>；🟡 全加再多約 '+Math.round(sum('y'))+' 金。'+(crole.indexOf('補')>=0?'補師的錢大半花在回魔藥水，魔夠用就少喝。':crole.indexOf('坦')>=0?'泰坦一瓶 26.65 金，兩瓶就比其他全部加起來貴 3 倍，錢不夠先不吃。':'合劑是最大一筆，不吃合劑也能拿到大部分的加成。');
+}
+
+drawCons();
+</script>
+</div></body></html>
