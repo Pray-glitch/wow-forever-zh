@@ -23,7 +23,7 @@ code{overflow-wrap:anywhere}
 .top .in,.wrap{max-width:1100px;margin:0 auto}
 .top h1{font-size:clamp(24px,4.6vw,34px);line-height:1.15;margin:0 0 8px;font-weight:900;color:var(--deep)}
 .top p{margin:4px 0;color:var(--mute)}
-.bnav{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 12px}
+.bnav{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;overflow-x:auto;padding:8px max(12px,calc((100% - 1100px)/2))}
 .bnav a,.bnav span{flex:none;padding:6px 10px;border-radius:999px;font-size:14px;text-decoration:none;border:1px solid var(--line);color:var(--mute)}
 .bnav a{color:var(--deep);border-color:var(--deep);font-weight:500}.bnav a.on{background:var(--deep);color:#1a1208;border-color:var(--deep)}
 .wrap{padding:0 16px 60px}
