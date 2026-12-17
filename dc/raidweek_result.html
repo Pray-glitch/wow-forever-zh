@@ -141,7 +141,7 @@
     const C = [];
     {
       const parts = CFG.d20.map((d, i) => {
-        const n = L20[i].length, lk = lack(L20[i], 2, 4); // 20 人抓 2 坦 4 補（海加爾山速度榜前段的配置）
+        const n = L20[i].length, lk = lack(L20[i], 2, 5); // 20 人抓 2 坦 5 補（12/17 團長定的）
         return '<b>' + esc(d) + '</b> ' + n + ' 人' + (n >= CFG.need20 ? '，夠開' : '，還差 ' + (CFG.need20 - n)) + (lk.length ? '（' + lk.join('、') + '）' : '');
       });
       C.push('<p><b>20 人團：</b>' + parts.join('；') + '。兩天都能的有 ' + both + ' 人。</p>');
