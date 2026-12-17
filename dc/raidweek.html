@@ -108,10 +108,6 @@
       <div class="chips" id="t10"></div>
     </section>
 
-    <section id="sflex" hidden>
-      <h2>缺人時可以補的位置 <small>沒有就跳過</small></h2>
-      <div class="chips" id="flex"></div>
-    </section>
 
     <section>
       <h2>想說的話 <small>選填</small></h2>
@@ -173,8 +169,7 @@
   chips($('r20'), 'r20', 'radio', R20);
   chips($('d10'), 'd10', 'checkbox', CFG.d10, v => { const m = /^(.+)（(.)）$/.exec(v); return m ? '<b>週' + m[2] + '</b>' + m[1] : esc(v); });
   chips($('t10'), 't10', 'radio', T10);
-  chips($('flex'), 'flex', 'checkbox', ['坦克', '治療', '輸出']);
-  // 十人團：勾了日子就取消「都不行」，選了「都不行」就清掉日子
+    // 十人團：勾了日子就取消「都不行」，選了「都不行」就清掉日子
   const d10 = () => [...document.querySelectorAll('[name=d10]')], t10 = () => [...document.querySelectorAll('[name=t10]')];
   d10().forEach(c => c.addEventListener('change', () => { if (c.checked) t10().forEach(r => r.checked = false); }));
   t10().forEach(r => r.addEventListener('change', () => { if (r.checked) d10().forEach(c => c.checked = false); }));
@@ -195,6 +190,7 @@
     return '輸出';
   }
   function fillFlex(){
+    if (!$('flex')) return; // 12/17：這題拿掉了（大家只打一個專精）
     const cls = $('cls').value, spec = $('spec').value;
     const keep = [...document.querySelectorAll('[name=flex]:checked')].map(x => x.value);
     const items = spec ? (CAN[cls] || []).filter(r => r !== specRole(cls, spec)) : [];
