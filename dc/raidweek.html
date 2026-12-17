@@ -62,6 +62,11 @@
   .who{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
   .who button{background:#120f0b;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:4px 12px;font:inherit;font-size:14px;cursor:pointer}
   .who button.on{background:var(--gold);border-color:var(--gold);color:var(--gold-ink);font-weight:600}
+  #s10.off{opacity:.45}
+  #s10.off .days,#s10.off .or,#s10.off #t10{pointer-events:none}
+  #s10 .offnote{display:none;font-size:14px;color:var(--ink);margin:0 0 10px}
+  #s10.off .offnote{display:block}
+  #s10.off .req{display:none}
   #closed{border:1px solid var(--bad);color:var(--bad);border-radius:10px;padding:10px 14px;margin:0 0 16px}
   .dl{color:var(--gold)}
   @media (max-width:520px){.row{grid-template-columns:1fr}table.slots th.day{width:3.4em}}
@@ -97,6 +102,7 @@
     <section id="s10">
       <h2>十人團 地深獸穴 <span class="req">必選</span></h2>
       <p class="hint" style="margin:0 0 10px">這週四、五、六選一天打，晚上 21–24。可以的日子都勾（可以複選），團長挑最多人能到的那天。</p>
+      <p class="offnote">這題只開放上次那團的人填（上面點自己的名字才會打開）。其他人不用填，直接送出就好。</p>
       <div class="days" id="d10"></div>
       <div class="or">都沒辦法的話選一個：</div>
       <div class="chips" id="t10"></div>
@@ -183,7 +189,15 @@
   $('cls').onchange = fillSpec;
 
   $('who').innerHTML = KNOWN.map((k, i) => '<button type="button" data-i="'+i+'">'+esc(k[0])+'</button>').join('');
-  function markWho(){ const c = $('char').value.trim().toLowerCase(); document.querySelectorAll('#who button').forEach(b => b.classList.toggle('on', KNOWN[+b.dataset.i][0].toLowerCase() === c)); }
+  const isKnown = () => { const c = $('char').value.trim().toLowerCase(); return KNOWN.some(k => k[0].toLowerCase() === c); };
+  function markWho(){
+    const c = $('char').value.trim().toLowerCase();
+    document.querySelectorAll('#who button').forEach(b => b.classList.toggle('on', KNOWN[+b.dataset.i][0].toLowerCase() === c));
+    // 十人團那題只給上次那團的人填：不是名單上的名字就灰掉、清空
+    const on = isKnown();
+    $('s10').classList.toggle('off', !on);
+    document.querySelectorAll('#s10 input').forEach(i => { i.disabled = !on; if (!on) i.checked = false; });
+  }
   $('who').addEventListener('click', ev => {
     const b = ev.target.closest('button'); if (!b) return;
     const k = KNOWN[+b.dataset.i];
@@ -196,8 +210,8 @@
     return {
       char: $('char').value.trim(), name: $('name').value.trim(), cls: $('cls').value, spec: $('spec').value,
       r20: (document.querySelector('[name=r20]:checked') || {}).value || '',
-      d10: d10().filter(c => c.checked).map(c => c.value),
-      t10: (document.querySelector('[name=t10]:checked') || {}).value || '',
+      d10: isKnown() ? d10().filter(c => c.checked).map(c => c.value) : [],
+      t10: isKnown() ? ((document.querySelector('[name=t10]:checked') || {}).value || '') : '不打十人團',
       flex: [...document.querySelectorAll('[name=flex]:checked')].map(x => x.value),
       note: $('note').value.trim().replace(/\s*\n\s*/g, ' ')
     };
