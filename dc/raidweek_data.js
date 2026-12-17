@@ -1,1 +1,1 @@
-window.RAIDWEEK = {"rows": []};
+window.RAIDWEEK = {"rows": [{"char":"Pray","name":"Pray","cls":"聖騎士","spec":"防護","d10":["12/17（四）","12/18（五）","12/19（六）"],"r20":"兩天都能","at":"12-17 09:51"}]};
