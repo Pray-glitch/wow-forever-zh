@@ -159,7 +159,7 @@
     '盜賊':['戰鬥','刺殺','敏銳'], '牧師':['神聖','戒律','暗影'], '薩滿':['恢復','元素','增強'],
     '法師':['冰霜','火焰','秘法'], '術士':['痛苦','惡魔學識','毀滅'], '德魯伊':['恢復','平衡','野性（貓）','野性（熊坦）']
   };
-  const R20 = ['兩天都能', '只能 ' + CFG.d20[0], '只能 ' + CFG.d20[1], '這週不能', '不打 20 人團'];
+  const R20 = ['兩天都能', '只能 ' + CFG.d20[0], '只能 ' + CFG.d20[1], '這週不能'];
   const T10 = ['這週都不行', '不打十人團'];
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -250,7 +250,7 @@
     mark($('s20'), false); mark($('s10'), false);
     let why = '';
     if (bad.length) why = /[（）]/.test(s.char) ? '角色名稱不要有全形括號' : '角色名稱、職業、專精要填';
-    else if (!s.r20) { why = '20 人團那題要選一個（不打也請選「不打 20 人團」）'; mark($('s20'), true); }
+    else if (!s.r20) { why = '20 人團那題要選一個'; mark($('s20'), true); }
     else if (!s.d10.length && !s.t10) { why = '十人團那題要勾日子，或選「這週都不行／不打十人團」'; mark($('s10'), true); }
     if (bad.length) { bad[0].scrollIntoView({ block: 'center', behavior: 'smooth' }); if (bad[0].focus) bad[0].focus({ preventScroll: true }); }
     return why;
