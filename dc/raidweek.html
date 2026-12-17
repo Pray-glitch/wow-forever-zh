@@ -104,11 +104,11 @@
       <p class="hint" style="margin:0 0 10px">這週四、五、六選一天打，晚上 21–24。可以的日子都勾（可以複選），團長挑最多人能到的那天。</p>
       <p class="offnote">這題只開放上次那團的人填（上面點自己的名字才會打開）。其他人不用填，直接送出就好。</p>
       <div class="days" id="d10"></div>
-      <div class="or">都沒辦法的話選一個：</div>
+      <div class="or">三天都沒辦法的話：</div>
       <div class="chips" id="t10"></div>
     </section>
 
-    <section>
+    <section id="sflex" hidden>
       <h2>缺人時可以補的位置 <small>沒有就跳過</small></h2>
       <div class="chips" id="flex"></div>
     </section>
@@ -160,7 +160,7 @@
     '法師':['冰霜','火焰','秘法'], '術士':['痛苦','惡魔學識','毀滅'], '德魯伊':['恢復','平衡','野性（貓）','野性（熊坦）']
   };
   const R20 = ['兩天都能', '只能 ' + CFG.d20[0], '只能 ' + CFG.d20[1], '這週不能'];
-  const T10 = ['這週都不行', '不打十人團'];
+  const T10 = ['這週都不行'];
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -186,7 +186,24 @@
     sel.add(new Option(CLASSES[cls] ? '請選擇' : '先選職業', ''));
     (CLASSES[cls] || []).forEach(s => sel.add(new Option(s, s)));
   }
-  $('cls').onchange = fillSpec;
+  // 可以補的位置：只列這個職業做得到、又不是現在專精的位置；純輸出職業（法師、獵人、盜賊、術士）整題不顯示
+  const CAN = { '戰士':['坦克','輸出'], '聖騎士':['坦克','治療','輸出'], '牧師':['治療','輸出'], '薩滿':['治療','輸出'], '德魯伊':['坦克','治療','輸出'] };
+  function specRole(cls, spec){
+    const k = cls + '／' + spec;
+    if (k === '戰士／防護' || k === '聖騎士／防護' || k === '德魯伊／野性（熊坦）') return '坦克';
+    if (k === '聖騎士／神聖' || k === '牧師／神聖' || k === '牧師／戒律' || k === '薩滿／恢復' || k === '德魯伊／恢復') return '治療';
+    return '輸出';
+  }
+  function fillFlex(){
+    const cls = $('cls').value, spec = $('spec').value;
+    const keep = [...document.querySelectorAll('[name=flex]:checked')].map(x => x.value);
+    const items = spec ? (CAN[cls] || []).filter(r => r !== specRole(cls, spec)) : [];
+    chips($('flex'), 'flex', 'checkbox', items);
+    document.querySelectorAll('[name=flex]').forEach(c => c.checked = keep.includes(c.value));
+    $('sflex').hidden = items.length === 0;
+  }
+  $('cls').onchange = () => { fillSpec(); fillFlex(); };
+  $('spec').onchange = fillFlex;
 
   $('who').innerHTML = KNOWN.map((k, i) => '<button type="button" data-i="'+i+'">'+esc(k[0])+'</button>').join('');
   const isKnown = () => { const c = $('char').value.trim().toLowerCase(); return KNOWN.some(k => k[0].toLowerCase() === c); };
@@ -201,7 +218,7 @@
   $('who').addEventListener('click', ev => {
     const b = ev.target.closest('button'); if (!b) return;
     const k = KNOWN[+b.dataset.i];
-    $('char').value = k[0]; $('name').value = k[1]; $('cls').value = k[2]; fillSpec(); $('spec').value = k[3];
+    $('char').value = k[0]; $('name').value = k[1]; $('cls').value = k[2]; fillSpec(); $('spec').value = k[3]; fillFlex();
     markWho(); save();
   });
 
@@ -221,7 +238,7 @@
     let s; try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
     if (!s) return;
     $('char').value = s.char || ''; $('name').value = s.name || ''; $('note').value = s.note || '';
-    $('cls').value = s.cls || ''; fillSpec(); $('spec').value = s.spec || '';
+    $('cls').value = s.cls || ''; fillSpec(); $('spec').value = s.spec || ''; fillFlex();
     document.querySelectorAll('[name=r20]').forEach(r => r.checked = (r.value === s.r20));
     d10().forEach(c => c.checked = (s.d10 || []).includes(c.value));
     t10().forEach(r => r.checked = (r.value === s.t10));
@@ -251,7 +268,7 @@
     let why = '';
     if (bad.length) why = /[（）]/.test(s.char) ? '角色名稱不要有全形括號' : '角色名稱、職業、專精要填';
     else if (!s.r20) { why = '20 人團那題要選一個'; mark($('s20'), true); }
-    else if (!s.d10.length && !s.t10) { why = '十人團那題要勾日子，或選「這週都不行／不打十人團」'; mark($('s10'), true); }
+    else if (!s.d10.length && !s.t10) { why = '十人團那題要勾日子，或選「這週都不行」'; mark($('s10'), true); }
     if (bad.length) { bad[0].scrollIntoView({ block: 'center', behavior: 'smooth' }); if (bad[0].focus) bad[0].focus({ preventScroll: true }); }
     return why;
   }
