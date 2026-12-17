@@ -240,6 +240,8 @@
     t10().forEach(r => r.checked = (r.value === s.t10));
     document.querySelectorAll('[name=flex]').forEach(c => c.checked = (s.flex || []).includes(c.value));
   }
+  // 填過的人再點同一個連結，直接跳結果頁（網址加 ?edit=1 才會留在這裡改）
+  try { if (localStorage.getItem(KEY + ':sent') && !/[?&]edit=1/.test(location.search)) { location.replace('raidweek_result.html'); } } catch (e) {}
   load(); markWho();
   $('f').addEventListener('input', () => { save(); markWho(); });
   $('f').addEventListener('change', () => { save(); document.querySelectorAll('.err').forEach(e => e.classList.remove('err')); $('msg').textContent = ''; });
@@ -300,7 +302,7 @@
       } catch (e) {}
       $('go').disabled = false;
     }
-    if (sent) { location.href = 'raidweek_result.html?sent=1'; return; }
+    if (sent) { try { localStorage.setItem(KEY + ':sent', '1'); } catch (e) {} location.replace('raidweek_result.html?sent=1'); return; }
     msg.textContent = '';
     $('f').style.display = 'none'; $('done').style.display = 'block';
     $('done').querySelector('h2').style.color = 'var(--gold)';
