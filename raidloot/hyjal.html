@@ -335,7 +335,7 @@ const B=[
  pot:'強效自然防護藥水、自然抗性；補師回魔用品加倍。',
  vids:[['BxL1lmmMdKc','Numen 團首殺狂野之王','實戰 9:23']]}
 ];
-const ALL=[['4BrHsKipUDY','全 13 王攻略（10 分鐘）','Ctrl Alt Flex'],['9zCQEi4jHkg','前 6 王・防騎視角','SubtleFW 31:08'],['itCVJvogAM0','海加爾山初見導覽','Shindigg 53:01']];
+const ALL=[['4BrHsKipUDY','全 13 王攻略（10 分鐘）','Ctrl Alt Flex'],['9zCQEi4jHkg','前 6 王・防騎視角','SubtleFW 31:08',['Anara Chillwind']],['itCVJvogAM0','海加爾山初見導覽','Shindigg 53:01']];
 const BILI={'Elder Minderel':674,'Tracker Stillwind':600,'Council of Thorns':989,'Nythus the Dreambound':1201,'The Wild King':1318,'Bandalar':9,'Ancient of Decay':44,'Time-Lost Battalion':115,'Anara Chillwind':303,'Old Gloomlurker':431,'Gharalis the Abyssal':472,'Kathris the Haunted':529,'Sylvestris Dusksong':880};
 const BILINOTE={'Tracker Stillwind':'影片裡這段標成「8 號 安娜拉寒風」，我判斷內容是這隻【推測】','Anara Chillwind':'影片裡這段標成「4 號 希爾維斯翠斯」，名字標錯了，內容是安娜拉','Sylvestris Dusksong':'影片裡這段標成「10 號 追蹤者勁風」，名字標錯了，內容是暮歌'};
 const NGA='https://ngabbs.com/read.php?tid=48077110';
@@ -386,7 +386,7 @@ function vids(b){
   if(playing)h+='<iframe class="player" src="https://www.youtube-nocookie.com/embed/'+playing+'?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
   const card=v=>'<div class="v" onclick="play(\''+v[0]+'\')"><div class="th" style="background-image:url('+YT(v[0])+')"></div><div class="t">'+esc(v[1])+'<div class="w">'+esc(v[2])+'・<a href="https://www.youtube.com/watch?v='+v[0]+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">在 YouTube 開</a></div></div></div>';
   h+='<div class="dim">這隻王的影片（英文）。點縮圖直接在這裡播。</div><div class="vid">'+b.vids.map(card).join('')+'</div>';
-  h+='<div class="dim" style="margin-top:12px">整個團本的影片</div><div class="vid">'+ALL.map(card).join('')+'</div>';
+  h+='<div class="dim" style="margin-top:12px">整個團本的影片</div><div class="vid">'+ALL.filter(v=>!(v[3]||[]).includes(b.k)).map(card).join('')+'</div>';
   if(BILI[b.k]!=null){const t=BILI[b.k];h+='<div class="ext">📺 <b>中文影片（B 站・音灬涼，全 13 王）</b>：<a href="https://www.bilibili.com/video/BV1CpCjzCEg9?t='+t+'" target="_blank" rel="noopener">從 '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0')+' 開始看這隻王</a>'+(BILINOTE[b.k]?'（'+BILINOTE[b.k]+'）':'')+'</div>'}
   h+='<div class="ext">📝 NGA 中文攻略：<a href="'+NGA+'" target="_blank" rel="noopener">無限海加爾山 1～5 號 BOSS 詳細攻略</a>（簡體，NGA 要先點「可點此連結」才看得到）</div>';
   if(b.tav!==false)h+='<div class="ext">📖 英文圖文攻略：<a href="https://www.warcrafttavern.com/forever/guides/'+b.en.split(',')[0].toLowerCase().replace(/[^a-z]+/g,'-').replace(/-$/,'')+'/" target="_blank" rel="noopener">Warcraft Tavern・'+esc(b.en.split(',')[0])+'</a></div>';
