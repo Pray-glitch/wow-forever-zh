@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-v="6">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>開預約 Create Soft Reserve｜一輩子玩魔獸</title>
@@ -10,6 +10,7 @@
 <main style="padding-bottom:60px">
   <h1>開預約 (Create a raid)</h1>
   <p class="lead">團長用。填好按「產生連結」，把公告貼給團員就好，馬上能用。時間都是台灣時間。<span class="en">For raid leaders. All times are Taiwan time (GMT+8).</span></p>
+  <div class="note" id="editing" hidden><b id="et"></b><div style="margin-top:8px"><button type="button" class="ghost" id="fresh">不改了，開新的一團 (New raid)</button></div></div>
   <section>
     <h2>團本 (Raid)</h2><div class="chips" id="z"></div>
     <div class="row">
@@ -25,7 +26,7 @@
     <input type="search" id="q" placeholder="搜尋要保留的裝備 (Search item)" style="margin-top:8px">
     <div id="hits"></div>
   </section>
-  <p><button type="button" class="btn" id="go">產生連結<span class="en">Create link</span></button> <span class="hint" id="msg" role="status"></span></p>
+  <p><button type="button" class="btn" id="go"><span id="gt">產生連結</span><span class="en" id="ge">Create link</span></button> <span class="hint" id="msg" role="status"></span></p>
   <section id="out" hidden>
     <h2 id="oh"></h2>
     <p style="margin:0 0 6px"><a id="a1" target="_blank">預約頁 (Reserve page)</a>　<a id="a2" target="_blank">名單＋匯出 Gargul (List / export)</a></p>
@@ -35,7 +36,7 @@
   </section>
   <section id="hist" hidden><h2>我開過的 (My raids)<small>在這個瀏覽器開的才能修改、取消</small></h2><div id="hl"></div></section>
 </main>
-<script src="../raidloot/data.js"></script>
+<script>document.write('<script src="../raidloot/data.js?h='+Math.floor(Date.now()/36e5)+'"><\/script>')</script>
 <script>['softres_data.js','softres_cfg.js','softres_core.js','raid10_hook.js'].forEach(f=>document.write('<script src="'+f+'?t='+Date.now()+'"><\/script>'));</script>
 <script>
 (function(){
@@ -57,14 +58,17 @@
   }
   const click = (id, k, f) => $(id).addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; st[k] = f(b.dataset.v); draw(); });
   click('e', 'e', Number); click('n', 'n', Number);
-  $('z').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b || b.dataset.v === st.z) return; st.z = b.dataset.v; st.h = st.z === 'hs' ? [TOME] : []; st.key = ''; draw(); });
+  $('z').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b || b.dataset.v === st.z) return; st.z = b.dataset.v; st.h = st.z === 'hs' ? [TOME] : []; if (st.key) { st.key = ''; mode(''); $('out').hidden = true; } draw(); });
+  $('fresh').onclick = () => location.replace(location.pathname);
   ['hard', 'hits'].forEach(id => $(id).addEventListener('click', ev => { const b = ev.target.closest('.pk'); if (!b) return; const i = +b.closest('.it').dataset.id; st.h = st.h.includes(i) ? st.h.filter(x => x !== i) : st.h.concat(i); draw(); }));
   $('q').addEventListener('input', draw);
 
   const hist = () => { try { return JSON.parse(localStorage.getItem(HK) || '[]').filter(q => window.SRMAKE(new URLSearchParams(q))); } catch (e) { return []; } };
+  const cnt = k => new Set(((window.SOFTRES || {}).rows || []).filter(r => r.key === k).map(r => X.nameKey(r.char))).size;
+  function mode(t){ $('editing').hidden = !t; if (t) $('et').textContent = '正在修改：' + t + '。改好下面的設定，按「儲存修改」。(Editing this raid)'; $('gt').textContent = t ? '儲存修改' : '產生連結'; $('ge').textContent = t ? 'Save changes' : 'Create link'; }
   function drawHist(){
     const H = hist(); $('hist').hidden = !H.length;
-    $('hl').innerHTML = H.map((q, i) => { const c = window.SRMAKE(new URLSearchParams(q)); return '<div class="it"><div class="m" style="cursor:default"><div><b>' + esc(c.title) + '</b></div><div class="s">' + esc(c.deadlineText) + '，每人 ' + c.limit + ' 件・<a href="softres_result.html?' + esc(q) + '">名單</a></div></div><button type="button" class="pk" data-i="' + i + '">打開／修改</button><button type="button" class="pk" data-x="' + i + '" style="border-color:var(--bad);color:var(--bad)">取消這團</button></div>'; }).join('');
+    $('hl').innerHTML = H.map((q, i) => { const c = window.SRMAKE(new URLSearchParams(q)); return '<div class="it"><div class="m" style="cursor:default"><div><b>' + esc(c.title) + '</b></div><div class="s">' + esc(c.deadlineText) + '，每人 ' + c.limit + ' 件</div><div style="font-size:15px"><a href="softres.html?' + esc(q) + '">預約頁</a>　<a href="softres_result.html?' + esc(q) + '">名單</a>　<span class="s">' + cnt(c.key) + ' 人預約・代號 ' + esc(c.key) + '</span></div></div><button type="button" class="pk" data-i="' + i + '">修改</button><button type="button" class="pk" data-x="' + i + '" style="border-color:var(--bad);color:var(--bad)">取消這團</button></div>'; }).join('');
   }
   function show(q, scroll){
     const c = window.SRMAKE(new URLSearchParams(q)), base = location.href.replace(/softres_new\.html.*$/, ''), u = base + 'softres.html?' + q, H = c.hard.map(h => item(h.id)).filter(Boolean);
@@ -92,21 +96,21 @@
     store([q].concat(hist().filter(x => new URLSearchParams(x).get('r') !== st.key)));
     $('go').disabled = true; $('msg').textContent = '建立中…'; const ok = await register(q); $('go').disabled = false;
     $('msg').style.color = 'var(--ok)'; $('msg').textContent = !ok ? '連結可以用，但沒登記成功，這團不會出現在大家的名單頁。再按一次試試。' : edit ? '已更新，約 2 分鐘後生效，公告不用重貼。已經送出的預約會留著。' : '建好了，約 2 分鐘後大家的名單頁也會列出這團。';
-    drawHist(); show(q, true);
+    drawHist(); mode(window.SRMAKE(p).title); show(q, true);
   };
   $('hl').addEventListener('click', ev => {
     const b = ev.target.closest('.pk'); if (!b) return;
     if (b.dataset.x) { // 按兩次才取消
       if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = '確定取消?'; return; }
       const H = hist(), q0 = H[+b.dataset.x]; b.disabled = true;
-      register(q0.replace(/&m=\d+/, '') + '&m=' + Math.floor(Date.now() / 1000) + '&x=1').then(ok => { if (ok) { store(H.filter(x => x !== q0)); drawHist(); $('out').hidden = true; } else { b.disabled = false; b.textContent = '失敗，再試一次'; } });
+      register(q0.replace(/&m=\d+/, '') + '&m=' + Math.floor(Date.now() / 1000) + '&x=1').then(ok => { if (ok) { store(H.filter(x => x !== q0)); drawHist(); $('out').hidden = true; if (st.key === new URLSearchParams(q0).get('r')) { st.key = ''; mode(''); } } else { b.disabled = false; b.textContent = '失敗，再試一次'; } });
       return;
     }
     const q = hist()[+b.dataset.i], c = window.SRMAKE(new URLSearchParams(q)), p = new URLSearchParams(q), t = p.get('t');
     st.key = c.key; st.z = p.get('z'); st.n = c.limit; st.h = c.hard.map(h => h.id).filter(item);
     $('d').value = t.slice(0, 4) + '-' + t.slice(4, 6) + '-' + t.slice(6, 8); $('t').value = t.slice(8, 10) + ':' + t.slice(10, 12);
     st.e = Math.round((Date.parse(t.slice(0, 4) + '-' + t.slice(4, 6) + '-' + t.slice(6, 8) + 'T' + $('t').value + ':00+08:00') - Date.parse(c.deadline)) / 6e4);
-    $('msg').style.color = ''; $('msg').textContent = '正在修改「' + c.title + '」。要開新的一團，重新整理這頁就好。'; draw(); show(q, true);
+    $('msg').textContent = ''; mode(c.title); draw(); show(q, false); $('editing').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('txt').value); } catch (e) { $('txt').select(); document.execCommand('copy'); } $('copy').textContent = '已複製 (Copied)'; };
   draw(); drawHist();

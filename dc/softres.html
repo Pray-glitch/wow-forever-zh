@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-v="6">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裝備預約 Soft Reserve｜一輩子玩魔獸</title>
@@ -41,7 +41,7 @@
   </section>
 </main>
 <div class="bar" id="bar"><div><div class="t" id="sum" role="status"></div><button type="button" class="btn" id="go">送出預約<span class="en">Submit</span></button></div></div>
-<script src="../raidloot/data.js"></script>
+<script>document.write('<script src="../raidloot/data.js?h='+Math.floor(Date.now()/36e5)+'"><\/script>')</script>
 <script>['softres_data.js','softres_cfg.js','softres_core.js','raid10_hook.js'].forEach(f=>document.write('<script src="'+f+'?t='+Date.now()+'"><\/script>'));</script>
 <script>
 (function(){

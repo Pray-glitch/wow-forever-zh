@@ -1,3 +1,9 @@
+// 瀏覽器還存著舊頁面就自動換新的：改了 softres*.html 就把這裡和三個 html 的 data-v 一起加 1
+(function(){
+  const V = '6', u = new URL(location.href);
+  if (document.documentElement.dataset.v !== V && u.searchParams.get('v') !== V) { u.searchParams.set('v', V); location.replace(u); }
+})();
+
 // ===== 裝備預約的場次：每開一團就在清單最上面加一場，舊的留著（還看得到當時的名單） =====
 // key 是場次代號，不能重複，開始收單後不要改；連結是 softres.html?r=代號
 window.SRLIST = [{
@@ -16,6 +22,7 @@ window.SRLIST = [{
 // 團長在 softres_new.html 開的團：設定全部寫在網址裡（r 代號、z 團本、t 開打、e 截止、n 件數、h 團長保留），不用改這個檔
 window.SRRAID = { hs: ['海加爾山', 'Hyjal Summit'], bd: ['地深獸穴', 'Barrow Deeps'], ony: ['奧妮克希亞', "Onyxia's Lair"] };
 window.SRMAKE = function(q){
+  q = new URLSearchParams(q); q.delete('v');
   const z = q.get('z'), n = +q.get('n'), T = s => { const m = /^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)$/.exec(s || ''); return m ? m[1] + '-' + m[2] + '-' + m[3] + 'T' + m[4] + ':' + m[5] + ':00+08:00' : ''; };
   const t = T(q.get('t')), e = T(q.get('e'));
   if (!/^[\w-]{1,30}$/.test(q.get('r') || '') || !window.SRRAID[z] || isNaN(Date.parse(t)) || isNaN(Date.parse(e)) || !(n >= 1 && n <= 5)) return null;

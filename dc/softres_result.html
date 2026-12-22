@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-v="6">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裝備預約名單 Soft Reserves｜一輩子玩魔獸</title>
@@ -22,7 +22,7 @@
   <p class="hint" id="upd"></p>
   <p><a href="softres_new.html">團長：開新的預約 (Create a new raid)</a></p>
 </main>
-<script src="../raidloot/data.js"></script>
+<script>document.write('<script src="../raidloot/data.js?h='+Math.floor(Date.now()/36e5)+'"><\/script>')</script>
 <script>['softres_data.js','softres_cfg.js','softres_core.js'].forEach(f=>document.write('<script src="'+f+'?t='+Date.now()+'"><\/script>'));</script>
 <script>
 (function(){
