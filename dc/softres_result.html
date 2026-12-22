@@ -19,6 +19,7 @@
     <textarea class="x" id="gtxt" readonly hidden style="margin-top:12px"></textarea>
   </section>
   <p class="hint" id="upd"></p>
+  <p><a href="softres_new.html">團長：開新的預約 (Create a new raid)</a></p>
 </main>
 <script src="../raidloot/data.js"></script>
 <script>['softres_cfg.js','softres_core.js'].forEach(f=>document.write('<script src="'+f+'?t='+Date.now()+'"><\/script>'));</script>
@@ -27,7 +28,7 @@
   const X = window.SRX, C = X.CFG, esc = X.esc, $ = id => document.getElementById(id);
   let rows = [];
   X.tabs($('tabs'), 'softres_result.html', false);
-  $('lead').innerHTML = '<b>' + esc(C.title) + '</b>，' + esc(C.deadlineText) + '，每人 ' + C.limit + ' 件。<a href="' + X.link('softres.html') + '">我要預約／修改 (Reserve / edit)</a><span class="en" style="margin-top:6px"><b>' + esc(C.titleEn) + '</b>, ' + esc(C.deadlineEn) + ', ' + C.limit + ' per player.</span>';
+  $('lead').innerHTML = '<b>' + esc(C.title) + '</b>，' + esc(C.deadlineText) + '，每人 ' + C.limit + ' 件。<a href="' + esc(X.link('softres.html')) + '">我要預約／修改 (Reserve / edit)</a><span class="en" style="margin-top:6px"><b>' + esc(C.titleEn) + '</b>, ' + esc(C.deadlineEn) + ', ' + C.limit + ' per player.</span>';
   function calc(all){ // 同一個角色以截止前最後一次為準；超過件數、團長保留的不算
     const m = {}, hard = new Set(C.hard.map(h => h.id));
     (all || []).filter(r => r.key === C.key && Date.parse(r.at) <= Date.parse(C.deadline) && X.CLSE[r.cls]).sort((a, b) => Date.parse(a.at) - Date.parse(b.at)).forEach(r => { m[X.nameKey(r.char)] = r; });
@@ -51,7 +52,7 @@
   }
   // Gargul 匯入格式：JSON → zlib → base64（Gargul 的 SoftRes:importGargulData）
   async function gargul(){
-    const now = Math.floor(Date.now() / 1000), url = location.href.split(/[?#]/)[0];
+    const now = Math.floor(Date.now() / 1000), url = location.href.split('#')[0];
     const j = { metadata: { id: 'pray' + C.key, createdAt: now, updatedAt: now, discordUrl: '', hidden: false, url: url, raidStartsAt: 0 },
       softreserves: rows.map(r => ({ name: r.char, class: X.CLSE[r.cls].toLowerCase(), note: '', plusOnes: 0, items: r.ids.map((id, k) => ({ id: id, order: k + 1 })) })),
       hardreserves: C.hard.map(h => ({ id: h.id, for: '', note: '' })) };

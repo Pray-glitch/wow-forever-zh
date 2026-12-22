@@ -33,6 +33,9 @@ window.SRX = (function(){
     if (s === 'R') return ['Ranged','Thrown','Relic'].includes(sl);
     return sl === s && !token(it);
   }
+  // 掉落清單沒有、但團長可能要保留的
+  const EXTRA = { 16665: { id: 16665, zh: '秘典：寧神射擊', en: 'Tome of Tranquilizing Shot', i: 'inv_misc_book_11', who: '團隊獵人', whoEn: 'raid hunters' } };
+  CFG.hard = CFG.hard.map(h => h.zh ? h : Object.assign({ zh: '物品 ' + h.id, en: '' }, RL.items.find(x => x.id === h.id), EXTRA[h.id]));
   const hardIds = new Set(CFG.hard.map(h => h.id));
   const pool = RL.items.filter(it => CFG.raids.includes(it.r || '') && !hardIds.has(it.id));
   const byId = Object.fromEntries(RL.items.map(it => [it.id, it]));
@@ -46,8 +49,8 @@ window.SRX = (function(){
   function tabs(el, page, openOnly){
     const L = window.SRLIST.filter(x => x === CFG || !openOnly || Date.parse(x.deadline) > Date.now());
     el.hidden = L.length < 2;
-    el.innerHTML = L.map(x => '<a href="' + page + '?r=' + encodeURIComponent(x.key) + '"' + (x === CFG ? ' class="on" aria-current="page"' : '') + '>' + esc(x.title) + '<span class="en">' + esc(x.titleEn) + '</span></a>').join('');
+    el.innerHTML = L.map(x => '<a href="' + page + '?' + esc(x.query || 'r=' + encodeURIComponent(x.key)) + '"' + (x === CFG ? ' class="on" aria-current="page"' : '') + '>' + esc(x.title) + '<span class="en">' + esc(x.titleEn) + '</span></a>').join('');
   }
-  const link = page => page + '?r=' + encodeURIComponent(CFG.key);
-  return { tabs, link, RL, CFG, CLS, CLSZ, CLSE, SLOTS, esc, usable, ownArmor, slotOk, pool, byId, bossOf, sub, subEn, name, SLOTE, icon, nameKey };
+  const link = page => page + '?' + (CFG.query || 'r=' + encodeURIComponent(CFG.key));
+  return { EXTRA, tabs, link, RL, CFG, CLS, CLSZ, CLSE, SLOTS, esc, usable, ownArmor, slotOk, pool, byId, bossOf, sub, subEn, name, SLOTE, icon, nameKey };
 })();

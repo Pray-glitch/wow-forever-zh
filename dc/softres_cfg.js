@@ -13,8 +13,29 @@ window.SRLIST = [{
   hard: [{ id: 16665, zh: '秘典：寧神射擊', en: 'Tome of Tranquilizing Shot', who: '團隊獵人', whoEn: 'raid hunters' }]  // 團長保留，不能預約
 }];
 
+// 團長在 softres_new.html 開的團：設定全部寫在網址裡（r 代號、z 團本、t 開打、e 截止、n 件數、h 團長保留），不用改這個檔
+window.SRRAID = { hs: ['海加爾山', 'Hyjal Summit'], bd: ['地深獸穴', 'Barrow Deeps'], ony: ['奧妮克希亞', "Onyxia's Lair"] };
+window.SRMAKE = function(q){
+  const z = q.get('z'), n = +q.get('n'), T = s => { const m = /^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)$/.exec(s || ''); return m ? m[1] + '-' + m[2] + '-' + m[3] + 'T' + m[4] + ':' + m[5] + ':00+08:00' : ''; };
+  const t = T(q.get('t')), e = T(q.get('e'));
+  if (!/^[\w-]{1,30}$/.test(q.get('r') || '') || !window.SRRAID[z] || isNaN(Date.parse(t)) || isNaN(Date.parse(e)) || !(n >= 1 && n <= 5)) return null;
+  const f = (d, tz, o) => new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: tz }, o)).format(new Date(d));
+  const day = d => { const p = new Date(Date.parse(d) + 288e5); return (p.getUTCMonth() + 1) + '/' + p.getUTCDate() + '（' + '日一二三四五六'[p.getUTCDay()] + '）'; };
+  const hm = d => new Date(Date.parse(d) + 288e5).toISOString().slice(11, 16), O = { month: 'short', day: 'numeric' }, H = { hour: 'numeric', minute: '2-digit' };
+  return { key: q.get('r'), title: window.SRRAID[z][0] + ' ' + day(t), titleEn: window.SRRAID[z][1] + ', ' + f(t, 'Asia/Taipei', { weekday: 'short', month: 'short', day: 'numeric' }) + ' (Taiwan)',
+    when: day(t) + ' ' + hm(t), whenEn: f(t, 'America/New_York', Object.assign({ weekday: 'short' }, O, H)) + ' ET / ' + f(t, 'America/Los_Angeles', H) + ' PT',
+    deadline: e, deadlineText: day(e) + hm(e) + ' 截止', deadlineEn: 'closes ' + f(e, 'America/New_York', Object.assign({}, O, H)) + ' ET / ' + f(e, 'America/Los_Angeles', H) + ' PT',
+    limit: Math.floor(n), raids: [z, ''], hard: (q.get('h') || '').split('.').map(Number).filter(x => x > 0).map(id => ({ id: id })), query: q.toString() };
+};
+
 // 網址有 ?r=代號 就開那一場；沒有就開「還沒截止、最快要打」的那場，全部截止了就開最近一場
 window.SRCFG = (function(){
-  const L = window.SRLIST, t = x => Date.parse(x.deadline), k = new URLSearchParams(location.search).get('r');
-  return L.find(x => x.key === k) || L.filter(x => t(x) > Date.now()).sort((a, b) => t(a) - t(b))[0] || L.slice().sort((a, b) => t(b) - t(a))[0];
+  const L = window.SRLIST, t = x => Date.parse(x.deadline), q = new URLSearchParams(location.search), k = q.get('r');
+  const hit = L.find(x => x.key === k); if (hit) return hit;
+  if (k) { // 清單沒有的代號：設定要從網址讀；網址缺東西就當作不能預約，不要跳到別團
+    const c = window.SRMAKE(q);
+    if (c) { L.unshift(c); return c; }
+    return { key: k, bad: true, title: '連結不完整', titleEn: 'Broken link', deadline: '2000-01-01T00:00:00Z', deadlineText: '請跟團長要完整的連結', deadlineEn: 'ask the raid leader for the full link', limit: 1, raids: [], hard: [] };
+  }
+  return L.filter(x => t(x) > Date.now()).sort((a, b) => t(a) - t(b))[0] || L.slice().sort((a, b) => t(b) - t(a))[0];
 })();
