@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="19">
+<html lang="zh-Hant" data-v="20">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裝備預約名單 Soft Reserves｜一輩子玩魔獸</title>
@@ -19,17 +19,18 @@
     <textarea class="x" id="gtxt" readonly hidden style="margin-top:12px"></textarea>
   </section>
   <p class="hint">「可能是副天賦」是看裝備數值推測的，會有誤判，由團長決定。</p>
-  <p class="hint" id="rlDel" hidden>團長：要把某人的預約從名單拿掉，到 DC 的「十人團本調查」頻道刪掉他送出的那幾則訊息，幾分鐘後名單就會拿掉。</p>
+  <p class="hint" id="rlDel" hidden>團長：要把某人從名單拿掉，在下面「每個人選了什麼」按他那一列的「移除」，按兩次確認。他重新送出就會再出現。</p>
   <p class="hint" id="upd"></p>
   <p id="rl" hidden><a href="softres_new.html">團長：開新的預約 (Create a new raid)</a></p>
 </main>
 <script>document.write('<script src="../raidloot/data.js?h='+Math.floor(Date.now()/36e5)+'"><\/script>')</script>
-<script>['softres_data.js','softres_cfg.js','softres_core.js'].forEach(f=>document.write('<script src="'+f+'?t='+Date.now()+'"><\/script>'));</script>
+<script>['softres_data.js','softres_cfg.js','softres_core.js','raid10_hook.js'].forEach(f=>document.write('<script src="'+f+'?t='+Date.now()+'"><\/script>'));</script>
 <script>
 (function(){
   const X = window.SRX, C = X.CFG, esc = X.esc, $ = id => document.getElementById(id);
   // 開團連結只給團長：開過 softres_new.html 的瀏覽器才顯示
-  try { $('rl').hidden = $('rlDel').hidden = !localStorage.getItem('softres_rl') && !localStorage.getItem('softres_raids'); } catch (e) {}
+  let RL = false; try { RL = !!(localStorage.getItem('softres_rl') || localStorage.getItem('softres_raids')); } catch (e) {}
+  $('rl').hidden = $('rlDel').hidden = !RL;
   let rows = [];
   X.tabs($('tabs'), 'softres_result.html', false);
   if (C.bad) document.querySelectorAll('section').forEach(e => { e.hidden = true; });
@@ -46,12 +47,25 @@
   const open = new Set(); // 展開中的裝備數值
   const nm = (k, i, it) => '<button type="button" class="nmb" data-k="' + esc(k + i) + '" data-i="' + i + '" aria-expanded="' + open.has(k + i) + '">' + esc(X.name(it)) + '</button>';
   document.querySelector('main').addEventListener('click', ev => { const b = ev.target.closest('.nmb'); if (!b) return; const k = b.dataset.k; open.has(k) ? open.delete(k) : open.add(k); draw(); if (open.has(k)) X.loadEn(+b.dataset.i); });
+  // 團長移除某人：送一則「預約 [0]」蓋掉他之前的（名單以每人最後一則為準，沒有有效裝備的不列），不用改機器人
+  let arm = '', extra = [];
+  const HOOK_RE = /https:\/\/(?:[a-z]+\.)?discord(?:app)?\.com\/api\/webhooks\/\d+\/[\w-]+/;
+  $('people').addEventListener('click', async ev => {
+    const b = ev.target.closest('.rm'); if (!b) return;
+    const k = X.nameKey(b.dataset.n), row = rows.find(x => X.nameKey(x.char) === k); if (!row) return;
+    if (arm !== k) { arm = k; return draw(); }
+    arm = ''; b.disabled = true; b.textContent = '移除中…';
+    const m = HOOK_RE.exec(window.RAID10_HOOK || ''), cls = row.cls + '／' + row.spec; let ok = false;
+    if (m) try { ok = (await fetch(m[0], { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: '裝備預約', content: '【裝備預約】' + row.char + '\n場次：' + C.key + '\n職業：' + cls + '\n預約：[0] 團長移除', allowed_mentions: { parse: [] } }) })).ok; } catch (e) {}
+    if (ok) { extra.push({ char: row.char, key: C.key, cls: cls, ids: [0], at: new Date().toISOString() }); rows = rows.filter(x => x !== row); }
+    $('rlDel').textContent = ok ? '已移除 ' + row.char + '。' : '移除失敗，請再試一次。'; draw();
+  });
   function draw(){
     const by = {}; rows.forEach(r => r.ids.forEach(i => (by[i] = by[i] || []).push(r)));
     const ids = Object.keys(by).sort((a, b) => by[b].length - by[a].length);
     $('c1').textContent = ids.length + ' 件 (items)'; $('c2').textContent = rows.length + ' 人 (players)';
     $('items').innerHTML = ids.map(i => { const it = X.byId[i], n = by[i].length; return '<div class="it"><img src="' + X.icon(it) + '" alt=""><div class="m" style="cursor:default">' + nm('i', i, it) + '<div class="s">' + X.tag(it) + esc(X.bossOf(it)) + (it.b ? ' (' + esc(it.b) + ')' : '') + '</div><div>' + by[i].map(r => who(r, +i)).join('') + '</div></div><div class="cnt' + (n > 1 ? ' hot' : '') + '">' + (n > 1 ? n + ' 人搶<span class="en">contested</span>' : '1 人') + '</div></div>' + (open.has('i' + i) ? X.tip(it) : ''); }).join('') || '<p class="hint">還沒有人預約。(No reserves yet.)</p>';
-    $('people').innerHTML = rows.map(r => '<div class="it"><div class="m" style="cursor:default">' + who(r) + ' <span class="nm">' + r.ids.map(i => nm('p' + X.nameKey(r.char), i, X.byId[i]) + off(r, i)).join('') + '</span></div><div class="cnt">' + esc(time(r.at)) + '</div></div>' + r.ids.filter(i => open.has('p' + X.nameKey(r.char) + i)).map(i => X.tip(X.byId[i])).join('')).join('') || '<p class="hint">還沒有人預約。(No reserves yet.)</p>';
+    $('people').innerHTML = rows.map(r => '<div class="it"><div class="m" style="cursor:default">' + who(r) + ' <span class="nm">' + r.ids.map(i => nm('p' + X.nameKey(r.char), i, X.byId[i]) + off(r, i)).join('') + '</span></div><div class="cnt">' + esc(time(r.at)) + (RL ? '<br><button type="button" class="ghost rm" data-n="' + esc(r.char) + '" style="padding:4px 10px;font-size:13px;margin-top:6px">' + (arm === X.nameKey(r.char) ? '確定移除? (Sure?)' : '移除 (Remove)') + '</button>' : '') + '</div></div>' + r.ids.filter(i => open.has('p' + X.nameKey(r.char) + i)).map(i => X.tip(X.byId[i])).join('')).join('') || '<p class="hint">還沒有人預約。(No reserves yet.)</p>';
     $('gcopy').disabled = !rows.length;
     if (!rows.length) $('gmsg').textContent = '還沒有人預約，所以不能複製。(No reserves to export yet.)'; else if (/還沒有人/.test($('gmsg').textContent)) $('gmsg').textContent = '';
   }
@@ -70,7 +84,7 @@
     if (!all) try { const r = await fetch('softres_data.js?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) all = await r.text(); } catch (e) {}
     try {
       const got = JSON.parse(all.slice(all.indexOf('{'), all.lastIndexOf('}') + 1)).rows;
-      if (api || got.length >= n0) { n0 = got.length; rows = calc(got.concat(mine())); }
+      if (api || got.length >= n0) { n0 = got.length; rows = calc(got.concat(mine(), extra)); }
     } catch (e) {}
     draw();
   }

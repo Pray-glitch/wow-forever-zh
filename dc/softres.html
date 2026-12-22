@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="19">
+<html lang="zh-Hant" data-v="20">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裝備預約 Soft Reserve｜一輩子玩魔獸</title>
@@ -159,10 +159,14 @@
     const odd = st.ids.filter(i => !X.suits(X.byId[i], st.cls, st.spec)), ok2 = st.spec + st.ids.join();
     if (odd.length && sure !== ok2) { sure = ok2; return bar('「' + odd.map(i => X.byId[i].zh || X.byId[i].en).join('、') + '」看起來不是' + st.spec + '的裝備。規則是只能預約主天賦的，確定要的話再按一次。(Looks off-spec. Press again to confirm.)', true); }
     const body = text(n), m = HOOK_RE.exec(window.RAID10_HOOK || '');
-    let ok = false;
+    let ok = false, same = false;
+    // 跟上次送出的一模一樣就不再送（有人會連按兩次，頻道裡就多一則）
+    try { same = localStorage.getItem('softres_body_' + C.key) === body && Date.now() - Date.parse(JSON.parse(localStorage.getItem('softres_sent_' + C.key)).at) < 9e5; } catch (e) {}
+    if (same) { ok = true; } else {
     $('go').disabled = true; bar('送出中… (Sending…)'); $('go').disabled = true;
     if (m) try { ok = (await fetch(m[0], { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: '裝備預約', content: body, allowed_mentions: { parse: [] } }) })).ok; } catch (e) {}
-    if (ok) try { localStorage.setItem('softres_sent_' + C.key, JSON.stringify({ char: n, key: C.key, cls: X.CLSZ[st.cls] + '／' + st.spec, ids: st.ids, at: new Date().toISOString() })); } catch (e) {}
+    }
+    if (ok && !same) try { localStorage.setItem('softres_body_' + C.key, body); localStorage.setItem('softres_sent_' + C.key, JSON.stringify({ char: n, key: C.key, cls: X.CLSZ[st.cls] + '／' + st.spec, ids: st.ids, at: new Date().toISOString() })); } catch (e) {}
     $('formBox').hidden = true; $('bar').hidden = true; $('done').hidden = false; window.scrollTo(0, 0);
     $('doneH').textContent = ok ? '預約成功 (Reserved!)' : '沒有送出去 (Not sent)';
     $('doneH').style.color = ok ? 'var(--ok)' : 'var(--bad)';
