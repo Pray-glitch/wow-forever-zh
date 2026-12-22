@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="12">
+<html lang="zh-Hant" data-v="13">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裝備預約 Soft Reserve｜一輩子玩魔獸</title>
@@ -59,6 +59,9 @@
   const plain = h => String(h || '').replace(/<[^>]+>/g, ' ');
   $('char').value = st.char;
 
+  // 補師會跨甲：選補師天賦就預設列出低階護甲，其他天賦預設不列（都可以自己勾）
+  function autoLow(){ const a = X.specOf(st.cls, st.spec); st.low = !!a && a[2] === 'h'; $('low').checked = st.low; }
+  autoLow();
   function row(it){
     const on = st.ids.includes(it.id);
     return '<div class="it' + (on ? ' on' : '') + '" data-id="' + it.id + '"><img src="' + X.icon(it) + '" alt="" loading="lazy"><div class="m" tabindex="0" role="button" aria-expanded="' + !!st.open[it.id] + '"><div class="nm">' + esc(it.zh || it.en) + '</div>' + (it.zh && it.zh !== it.en ? '<div class="nm" style="font-size:14px;font-weight:400">(' + esc(it.en) + ')</div>' : '') + '<div class="s">' + X.tag(it) + esc(X.sub(it) + ' (' + X.subEn(it) + ')') + '</div>' + (st.spec && !X.suits(it, st.cls, st.spec) ? '<div class="warn">看起來不是主天賦的裝備 (looks off-spec)</div>' : '') + '</div><button type="button" class="pk" aria-pressed="' + on + '">' + (on ? '✓ 已選<span class="en">Reserved</span>' : '預約<span class="en">Reserve</span>') + '</button></div>'
@@ -94,7 +97,7 @@
   }
   $('char').addEventListener('input', () => { st.char = $('char').value; $('char').classList.remove('err'); save(); bar(); });
   $('cls').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (st.cls !== b.dataset.k) st.spec = ''; st.cls = b.dataset.k; st.ids = st.ids.filter(i => X.usable(X.byId[i], st.cls)); save(); draw(); });
-  $('spec').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.spec = b.dataset.k; save(); draw(); });
+  $('spec').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.spec = b.dataset.k; autoLow(); save(); draw(); });
   $('slots').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.slot = b.dataset.k; draw(); });
   $('q').addEventListener('input', draw);
   $('allB').addEventListener('change', () => { st.all = $('allB').checked; draw(); });
