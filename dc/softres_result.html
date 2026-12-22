@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="23">
+<html lang="zh-Hant" data-v="24">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裝備預約名單 Soft Reserves｜一輩子玩魔獸</title>
@@ -71,25 +71,48 @@
   }
   // 先問 GitHub 最新的檔案（不用等網站部署）；問不到（同一個網路一小時限 60 次）就讀網站上的
   // 自己剛送出的預約先直接顯示（存在這台裝置 15 分鐘），不用等機器人收進來
-  const mine = () => { try { const v = JSON.parse(localStorage.getItem('softres_sent_' + C.key) || 'null'); return v && Date.now() - Date.parse(v.at) < 9e5 ? [v] : []; } catch (e) { return []; } };
+  // 機器人一收到（名單裡出現同一個人、時間不比它早的一筆）就不再墊，不然之後被移除了自己這台還看得到；最多墊 2 分鐘
+  let seenMine = false;
+  const mine = () => { try { const v = JSON.parse(localStorage.getItem('softres_sent_' + C.key) || 'null'); return !seenMine && v && Date.now() - Date.parse(v.at) < 12e4 ? [v] : []; } catch (e) { return []; } };
+  const use = got => {
+    const m = mine()[0];
+    if (m && got.some(x => x.key === m.key && X.nameKey(x.char) === X.nameKey(m.char) && Date.parse(x.at) >= Date.parse(m.at) - 5000)) seenMine = true;
+    rows = calc(got.concat(mine(), extra));
+  };
   rows = calc(mine());
-  // GitHub 同一個網路一小時只給問 60 次：剛打開的 3 分鐘每 15 秒問一次，之後每 90 秒；被擋就改讀網站上的（慢 1～2 分鐘）
-  const t0 = Date.now(); let ban = 0;
-  async function load(){
-    let all = null, api = false;
-    if (Date.now() > ban) try {
-      const r = await fetch('https://api.github.com/repos/pray-glitch/wow-forever-zh/contents/dc/softres_data.js', { headers: { Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' });
-      if (r.ok) { all = await r.text(); api = true; } else ban = Date.now() + 6e5;
-    } catch (e) {}
-    if (!all) try { const r = await fetch('softres_data.js?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) all = await r.text(); } catch (e) {}
+  // 名單來源有兩個：
+  // 1. 即時：機器人把名單寫在 DC 頻道一則固定訊息裡（id 在 softres_data.js 的 live），這裡每 8 秒直接跟 Discord 拿。
+  // 2. 備援：GitHub 上的 softres_data.js（API 同一個網路一小時限 60 次；網站上那份要等部署 1～2 分鐘）。即時拿不到才用。
+  const HOOK = (HOOK_RE.exec(window.RAID10_HOOK || '') || [''])[0];
+  let liveId = (window.SOFTRES || {}).live || '', liveBan = 0, ban = 0, lastGit = 0;
+  async function live(){
+    if (!HOOK || !liveId || Date.now() < liveBan) return false;
     try {
-      const got = JSON.parse(all.slice(all.indexOf('{'), all.lastIndexOf('}') + 1)).rows;
-      if (api || got.length >= n0) { n0 = got.length; rows = calc(got.concat(mine(), extra)); }
-    } catch (e) {}
-    draw();
+      const q = await fetch(HOOK + '/messages/' + liveId, { cache: 'no-store' });
+      if (q.status === 404) { liveId = ''; return false; }
+      if (!q.ok) { liveBan = Date.now() + 2e4; return false; }
+      const t = ((await q.json()).embeds || []).map(e => e.description || '').join('\n').trim();
+      if (t === 'FULL' || !t) return false;
+      use(t === 'EMPTY' ? [] : t.split('\n').map(l => l.split('|')).filter(a => a.length === 5).map(a => ({ char: a[0], key: a[1], cls: a[2], ids: a[3].split(',').map(Number), at: a[4] })));
+      return true;
+    } catch (e) { liveBan = Date.now() + 2e4; return false; }
   }
-  const loop = async () => { if (!document.hidden) await load(); setTimeout(loop, Date.now() - t0 < 18e4 ? 15000 : 90000); };
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - t0 > 18e4) load(); });
+  async function git(){
+    let all = null, api = false; lastGit = Date.now();
+    if (Date.now() > ban) try {
+      const q = await fetch('https://api.github.com/repos/pray-glitch/wow-forever-zh/contents/dc/softres_data.js', { headers: { Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' });
+      if (q.ok) { all = await q.text(); api = true; } else ban = Date.now() + 6e5;
+    } catch (e) {}
+    if (!all) try { const q = await fetch('softres_data.js?t=' + Date.now(), { cache: 'no-store' }); if (q.ok) all = await q.text(); } catch (e) {}
+    try {
+      const j = JSON.parse(all.slice(all.indexOf('{'), all.lastIndexOf('}') + 1)), got = j.rows;
+      if (j.live && !liveId) liveId = j.live;
+      if (api || got.length >= n0) { n0 = got.length; use(got); }
+    } catch (e) {}
+  }
+  async function load(){ if (!(await live()) && Date.now() - lastGit > 6e4) { await git(); await live(); } draw(); }
+  const loop = async () => { if (!document.hidden) await load(); setTimeout(loop, 8000); };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
   let n0 = 0;
   // Gargul 匯入格式：JSON → zlib → base64（Gargul 的 SoftRes:importGargulData）
   async function gargul(){
