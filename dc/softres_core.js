@@ -69,6 +69,7 @@ window.SRX = (function(){
     Druid: { '恢復': 'spell_nature_healingtouch', '平衡': 'spell_nature_starfall', '野性（貓）': 'ability_druid_catform', '野性（熊坦）': 'ability_racial_bearform' } };
   const pic = n => '<img class="ci" src="https://wow.zamimg.com/images/wow/icons/medium/' + n + '.jpg" alt="" width="24" height="24">';
   const clsPic = c => pic('classicon_' + c.toLowerCase());
+  const spUrl = (c, z) => 'https://wow.zamimg.com/images/wow/icons/large/' + ((SPI[c] || {})[z] || 'classicon_' + String(c).toLowerCase()) + '.jpg'; // DC 訊息頭像用
   const spPic = (c, z) => (SPI[c] || {})[z] ? pic(SPI[c][z]) : clsPic(c);
   const specOf = (c, z) => (SPECS[c] || []).find(a => a[0] === z);
   // 看數值推測這件適不適合這個天賦：只提醒，不擋。看不出屬性的（兌換物、特效裝）一律當適合
@@ -139,5 +140,5 @@ window.SRX = (function(){
     document.querySelectorAll('[data-en="' + id + '"]').forEach(el => { el.innerHTML = h || 'English stats not available here, use the Wowhead link below.'; });
   }
   const tip = it => '<div class="tip">' + (it.h || '沒有資料') + '</div><div class="tip" data-en="' + it.id + '">' + (EN[it.id] || 'Loading English stats…') + '</div><p class="hint" style="margin:-4px 0 10px"><a href="https://www.wowhead.com/forever/item=' + it.id + '" target="_blank" rel="noopener">English tooltip on Wowhead</a></p>';
-  return { clsPic, spPic, tip, loadEn, SPECS, specOf, suits, core, tag, kind, EXTRA, tabs, link, RL, CFG, CLS, CLSZ, CLSE, SLOTS, esc, usable, ownArmor, slotOk, pool, byId, bossOf, sub, subEn, name, SLOTE, icon, nameKey };
+  return { clsPic, spPic, spUrl, tip, loadEn, SPECS, specOf, suits, core, tag, kind, EXTRA, tabs, link, RL, CFG, CLS, CLSZ, CLSE, SLOTS, esc, usable, ownArmor, slotOk, pool, byId, bossOf, sub, subEn, name, SLOTE, icon, nameKey };
 })();

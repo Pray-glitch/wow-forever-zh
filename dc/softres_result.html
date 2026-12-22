@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="20">
+<html lang="zh-Hant" data-v="21">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裝備預約名單 Soft Reserves｜一輩子玩魔獸</title>
@@ -56,7 +56,7 @@
     if (arm !== k) { arm = k; return draw(); }
     arm = ''; b.disabled = true; b.textContent = '移除中…';
     const m = HOOK_RE.exec(window.RAID10_HOOK || ''), cls = row.cls + '／' + row.spec; let ok = false;
-    if (m) try { ok = (await fetch(m[0], { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: '裝備預約', content: '【裝備預約】' + row.char + '\n場次：' + C.key + '\n職業：' + cls + '\n預約：[0] 團長移除', allowed_mentions: { parse: [] } }) })).ok; } catch (e) {}
+    if (m) try { ok = (await fetch(m[0], { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: '裝備預約', avatar_url: X.spUrl(X.CLSE[row.cls], row.spec), content: '【裝備預約】' + row.char + '\n場次：' + C.key + '\n職業：' + cls + '\n預約：[0] 團長移除', allowed_mentions: { parse: [] } }) })).ok; } catch (e) {}
     if (ok) { extra.push({ char: row.char, key: C.key, cls: cls, ids: [0], at: new Date().toISOString() }); rows = rows.filter(x => x !== row); }
     $('rlDel').textContent = ok ? '已移除 ' + row.char + '。' : '移除失敗，請再試一次。'; draw();
   });
