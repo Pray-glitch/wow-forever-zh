@@ -8,6 +8,7 @@
 <body>
 <main style="padding-bottom:60px">
   <h1>裝備預約名單 (Soft Reserves)</h1>
+  <nav class="tabs" id="tabs" aria-label="場次 Raid" hidden></nav>
   <p class="lead" id="lead"></p>
   <section><h2>依裝備看 (By item)<small id="c1"></small></h2><div id="items"></div></section>
   <section><h2>依人看 (By player)<small id="c2"></small></h2><div id="people"></div></section>
@@ -25,7 +26,8 @@
 (function(){
   const X = window.SRX, C = X.CFG, esc = X.esc, $ = id => document.getElementById(id);
   let rows = [];
-  $('lead').innerHTML = '<b>' + esc(C.title) + '</b>，' + esc(C.deadlineText) + '，每人 ' + C.limit + ' 件。<a href="softres.html">我要預約／修改 (Reserve / edit)</a><span class="en" style="margin-top:6px"><b>' + esc(C.titleEn) + '</b>, ' + esc(C.deadlineEn) + ', ' + C.limit + ' per player.</span>';
+  X.tabs($('tabs'), 'softres_result.html', false);
+  $('lead').innerHTML = '<b>' + esc(C.title) + '</b>，' + esc(C.deadlineText) + '，每人 ' + C.limit + ' 件。<a href="' + X.link('softres.html') + '">我要預約／修改 (Reserve / edit)</a><span class="en" style="margin-top:6px"><b>' + esc(C.titleEn) + '</b>, ' + esc(C.deadlineEn) + ', ' + C.limit + ' per player.</span>';
   function calc(all){ // 同一個角色以截止前最後一次為準；超過件數、團長保留的不算
     const m = {}, hard = new Set(C.hard.map(h => h.id));
     (all || []).filter(r => r.key === C.key && Date.parse(r.at) <= Date.parse(C.deadline) && X.CLSE[r.cls]).sort((a, b) => Date.parse(a.at) - Date.parse(b.at)).forEach(r => { m[X.nameKey(r.char)] = r; });

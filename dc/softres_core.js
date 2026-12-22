@@ -42,5 +42,12 @@ window.SRX = (function(){
   const name = it => it.zh && it.zh !== it.en ? it.zh + ' (' + it.en + ')' : it.en;
   const icon = it => 'https://wow.zamimg.com/images/wow/icons/medium/' + esc(it.i || 'inv_misc_questionmark') + '.jpg';
   const nameKey = s => String(s || '').trim().replace(/\s+/g, ' ').toLowerCase();
-  return { RL, CFG, CLS, CLSZ, CLSE, SLOTS, esc, usable, ownArmor, slotOk, pool, byId, bossOf, sub, subEn, name, SLOTE, icon, nameKey };
+  // 場次切換：只有一場就不顯示；預約頁只列還沒截止的
+  function tabs(el, page, openOnly){
+    const L = window.SRLIST.filter(x => x === CFG || !openOnly || Date.parse(x.deadline) > Date.now());
+    el.hidden = L.length < 2;
+    el.innerHTML = L.map(x => '<a href="' + page + '?r=' + encodeURIComponent(x.key) + '"' + (x === CFG ? ' class="on" aria-current="page"' : '') + '>' + esc(x.title) + '<span class="en">' + esc(x.titleEn) + '</span></a>').join('');
+  }
+  const link = page => page + '?r=' + encodeURIComponent(CFG.key);
+  return { tabs, link, RL, CFG, CLS, CLSZ, CLSE, SLOTS, esc, usable, ownArmor, slotOk, pool, byId, bossOf, sub, subEn, name, SLOTE, icon, nameKey };
 })();
