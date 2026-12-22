@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="26">
+<html lang="zh-Hant" data-v="27">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裝備預約名單 Soft Reserves｜一輩子玩魔獸</title>
@@ -86,7 +86,7 @@
   const HOOK = (HOOK_RE.exec(window.RAID10_HOOK || '') || [''])[0];
   let liveId = (window.SOFTRES || {}).live || '', liveBan = 0, ban = 0, lastGit = 0;
   async function live(){
-    if (!HOOK || !liveId || Date.now() < liveBan) return false;
+    if (!HOOK || !liveId || Date.now() < liveBan || Date.now() > Date.parse(C.deadline)) return false; // 截止的場次不在即時名單裡，讀 GitHub 那份留底
     try {
       const q = await fetch(HOOK + '/messages/' + liveId, { cache: 'no-store' });
       if (q.status === 404) { liveId = ''; return false; }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="26">
+<html lang="zh-Hant" data-v="27">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裝備預約 Soft Reserve｜一輩子玩魔獸</title>
@@ -178,7 +178,7 @@
   $('again').onclick = () => { $('done').hidden = true; $('formBox').hidden = false; draw(); };
   // 團長在名單頁按「移除」會送一則「預約：[0]」。這台裝置如果還留著被移除前選的，要清掉並講一聲。
   async function kicked(){
-    if (!st.char) return false;
+    if (!st.char || closed()) return false; // 截止後名單凍結留底，不再對
     let all = null, sure2 = false; // sure2：來源是即時的（DC 那則即時名單或 GitHub API），才敢說「名單上沒有你」
     const hk = (HOOK_RE.exec(window.RAID10_HOOK || '') || [''])[0], lv = (window.SOFTRES || {}).live;
     if (hk && lv) try {
