@@ -40,3 +40,5 @@ input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px soli
 .who{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:14px;margin:2px 4px 2px 0}
 .cnt{flex:none;font-size:14px;color:var(--dim)}.cnt.hot{color:var(--gold);font-weight:700}
 textarea.x{height:90px;font:13px/1.4 monospace;word-break:break-all}
+
+.who.me{display:inline-block;font-size:17px;padding:10px 18px 10px 20px;border:1px solid var(--gold);border-radius:999px;font-weight:700;margin:0 8px 8px 0}.who.me .ci{width:26px;height:26px;vertical-align:-7px;margin:0 8px 0 -8px}.hint.bad{color:var(--bad)}
