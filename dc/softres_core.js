@@ -86,6 +86,17 @@ window.SRX = (function(){
     if ((c === 'Warrior' || c === 'Paladin') && agi && int && !str) return false; // 敏＋智：獵人、薩滿的
     return true;
   }
+  // 選天賦後預設只列這些：比 suits 嚴，坦克只留坦裝（防禦、格擋、閃招、單手武器、盾；防騎再加法傷＋耐力）
+  function core(it, c, z){
+    if (!suits(it, c, z)) return false;
+    const sp = specOf(c, z); if (!sp || sp[2] !== 't') return true;
+    const h = String(it.h || '').replace(/<[^>]+>/g, ' ');
+    if (/防禦提高|格擋|使你閃躲攻擊的機率|使你招架攻擊的機率|威脅值提高/.test(h) || (it.c || []).length || (!it.s && !it.ty)) return true;
+    const n = k => +((new RegExp('\\+(\\d+) ' + k).exec(h) || [])[1] || 0);
+    if (c === 'Druid') return n('耐力') >= 12;
+    if (it.ty === 'Shield' || it.s === 'One-Hand' || it.s === 'Main Hand' || it.s === 'Relic') return true;
+    return c === 'Paladin' && n('耐力') >= 12 && /魔法法術和效果造成的(傷害和)?治療|神聖法術和效果所造成的傷害/.test(h);
+  }
   // 裝備數值：點名稱展開，中文用掉落頁的，英文點開才去 Wowhead 抓；只留文字標籤和 class
   const EN = {};
   function clean(h){
@@ -102,5 +113,5 @@ window.SRX = (function(){
     document.querySelectorAll('[data-en="' + id + '"]').forEach(el => { el.innerHTML = h || 'English stats not available here, use the Wowhead link below.'; });
   }
   const tip = it => '<div class="tip">' + (it.h || '沒有資料') + '</div><div class="tip" data-en="' + it.id + '">' + (EN[it.id] || 'Loading English stats…') + '</div><p class="hint" style="margin:-4px 0 10px"><a href="https://www.wowhead.com/forever/item=' + it.id + '" target="_blank" rel="noopener">English tooltip on Wowhead</a></p>';
-  return { tip, loadEn, SPECS, specOf, suits, EXTRA, tabs, link, RL, CFG, CLS, CLSZ, CLSE, SLOTS, esc, usable, ownArmor, slotOk, pool, byId, bossOf, sub, subEn, name, SLOTE, icon, nameKey };
+  return { tip, loadEn, SPECS, specOf, suits, core, EXTRA, tabs, link, RL, CFG, CLS, CLSZ, CLSE, SLOTS, esc, usable, ownArmor, slotOk, pool, byId, bossOf, sub, subEn, name, SLOTE, icon, nameKey };
 })();

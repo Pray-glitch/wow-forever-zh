@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="10">
+<html lang="zh-Hant" data-v="11">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裝備預約 Soft Reserve｜一輩子玩魔獸</title>
@@ -22,10 +22,11 @@
     </section>
     <section>
       <h2>2. 選裝備 (Pick your items)<small id="lim"></small></h2>
-      <p class="hint" id="needCls" style="margin:0">先選上面的職業，這裡就會列出你能用的裝備。<span class="en">Pick your class above to see the items you can use.</span></p>
+      <p class="hint" id="needCls" style="margin:0">先選上面的職業和主天賦，這裡就會列出適合你的裝備。<span class="en">Pick your class and main spec above to see items for you.</span></p>
       <div id="pick" hidden>
         <input type="search" id="q" placeholder="搜尋 (Search)：裝備名 item name、治療、命中">
         <div class="chips sm" id="slots" style="margin:12px 0 8px"></div>
+        <label class="hint" style="display:block;cursor:pointer;color:var(--ink)"><input type="checkbox" id="allB"> <span id="allT"></span></label>
         <label class="hint" id="lowBox" style="display:block;cursor:pointer"><input type="checkbox" id="low"> <span id="lowT"></span></label>
         <p class="hint">只能預約主天賦要穿的，副天賦的裝備等沒人要再骰。<span class="en">Main spec items only. Off-spec gear is rolled when nobody needs it.</span></p>
         <p class="hint">點裝備名稱看完整數值。<span class="en">Tap an item name for stats and a Wowhead link.</span></p>
@@ -46,7 +47,7 @@
 <script>
 (function(){
   const X = window.SRX, C = X.CFG, esc = X.esc, $ = id => document.getElementById(id), KEY = 'softres_' + C.key;
-  const st = { char: '', cls: '', spec: '', ids: [], slot: '', low: false, open: {} };
+  const st = { char: '', cls: '', spec: '', ids: [], slot: '', low: false, all: false, open: {} };
   const closed = () => Date.now() > Date.parse(C.deadline);
   $('lead').innerHTML = '<b>' + esc(C.title) + '</b>，' + esc(C.deadlineText) + '。開打前先選你最想要的裝備，掉了只有預約的人能骰；沒人預約的照 MS &gt; OS +1 骰。<a href="' + esc(X.link('softres_result.html')) + '">看大家的預約 (See all reserves)</a><span class="en" style="margin-top:6px"><b>' + esc(C.titleEn) + '</b>, ' + esc(C.deadlineEn) + '. Reserve the items you want most. If one drops, only players who reserved it can roll. Everything else is MS &gt; OS +1.</span>';
   X.tabs($('tabs'), 'softres.html', true); $('toList').href = X.link('softres_result.html');
@@ -67,14 +68,16 @@
     $('cls').innerHTML = X.CLS.map(([k, z]) => '<button type="button" data-k="' + k + '" aria-pressed="' + (st.cls === k) + '" class="' + (st.cls === k ? 'on' : '') + '">' + z + ' (' + k + ')' + '</button>').join('');
     $('specBox').hidden = !st.cls;
     $('spec').innerHTML = (X.SPECS[st.cls] || []).map(a => '<button type="button" data-k="' + a[0] + '" aria-pressed="' + (st.spec === a[0]) + '" class="' + (st.spec === a[0] ? 'on' : '') + '">' + a[0] + ' (' + a[1] + ')</button>').join('');
-    $('needCls').hidden = !!st.cls; $('pick').hidden = !st.cls;
-    if (st.cls) {
+    $('needCls').hidden = !!st.spec; $('pick').hidden = !st.spec;
+    if (st.spec) {
       $('slots').innerHTML = X.SLOTS.map(([k, z]) => '<button type="button" data-k="' + k + '" aria-pressed="' + (st.slot === k) + '" class="' + (st.slot === k ? 'on' : '') + '">' + z + ' (' + X.SLOTE[k] + ')' + '</button>').join('');
       $('lowBox').hidden = ['Priest','Mage','Warlock'].includes(st.cls);
       $('lowBox').style.display = $('lowBox').hidden ? 'none' : 'block';
       $('lowT').textContent = '也列出比較低階的護甲（例如聖騎拿布甲）(Also show lower armor types)';
       const q = $('q').value.trim().toLowerCase();
-      const L = X.pool.filter(it => X.usable(it, st.cls) && (st.low || st.ids.includes(it.id) || X.ownArmor(it, st.cls)) && X.slotOk(it, st.slot) && (!q || ((it.zh || '') + ' ' + it.en + ' ' + plain(it.h)).toLowerCase().includes(q)));
+      const L0 = X.pool.filter(it => X.usable(it, st.cls) && (st.low || st.ids.includes(it.id) || X.ownArmor(it, st.cls)) && X.slotOk(it, st.slot) && (!q || ((it.zh || '') + ' ' + it.en + ' ' + plain(it.h)).toLowerCase().includes(q)));
+      const L = L0.filter(it => st.all || st.ids.includes(it.id) || X.core(it, st.cls, st.spec)), nHid = L0.filter(it => !X.core(it, st.cls, st.spec)).length;
+      $('allT').innerHTML = '只列適合「' + esc(st.spec) + '」的裝備，勾這裡看其他 ' + nHid + ' 件 <span class="en">Filtered for ' + esc(X.specOf(st.cls, st.spec)[1]) + '. Tick to show ' + nHid + ' other items.</span>';
       let h = '';
       X.RL.order.concat('').forEach(b => {
         const G = L.filter(it => (it.b || '') === b);
@@ -94,6 +97,7 @@
   $('spec').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.spec = b.dataset.k; save(); draw(); });
   $('slots').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.slot = b.dataset.k; draw(); });
   $('q').addEventListener('input', draw);
+  $('allB').addEventListener('change', () => { st.all = $('allB').checked; draw(); });
   $('low').addEventListener('change', () => { st.low = $('low').checked; draw(); });
   $('list').addEventListener('click', e => {
     const r = e.target.closest('.it'); if (!r) return;
