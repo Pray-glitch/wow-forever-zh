@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="16">
+<html lang="zh-Hant" data-v="17">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裝備預約名單 Soft Reserves｜一輩子玩魔獸</title>
@@ -18,7 +18,8 @@
     <button type="button" class="btn" id="gcopy">複製給 Gargul<span class="en">Copy for Gargul</span></button> <span class="hint" id="gmsg" role="status"></span>
     <textarea class="x" id="gtxt" readonly hidden style="margin-top:12px"></textarea>
   </section>
-  <p class="hint">「可能是副天賦」是看裝備數值推測的，會有誤判，由團長決定。要取消某人的預約，到 DC 的「十人團本調查」頻道刪掉他送出的那幾則訊息，幾分鐘後名單就會拿掉。</p>
+  <p class="hint">「可能是副天賦」是看裝備數值推測的，會有誤判，由團長決定。</p>
+  <p class="hint" id="rlDel" hidden>團長：要把某人的預約從名單拿掉，到 DC 的「十人團本調查」頻道刪掉他送出的那幾則訊息，幾分鐘後名單就會拿掉。</p>
   <p class="hint" id="upd"></p>
   <p id="rl" hidden><a href="softres_new.html">團長：開新的預約 (Create a new raid)</a></p>
 </main>
@@ -28,7 +29,7 @@
 (function(){
   const X = window.SRX, C = X.CFG, esc = X.esc, $ = id => document.getElementById(id);
   // 開團連結只給團長：開過 softres_new.html 的瀏覽器才顯示
-  try { $('rl').hidden = !localStorage.getItem('softres_rl') && !localStorage.getItem('softres_raids'); } catch (e) {}
+  try { $('rl').hidden = $('rlDel').hidden = !localStorage.getItem('softres_rl') && !localStorage.getItem('softres_raids'); } catch (e) {}
   let rows = [];
   X.tabs($('tabs'), 'softres_result.html', false);
   if (C.bad) document.querySelectorAll('section').forEach(e => { e.hidden = true; });
@@ -67,7 +68,7 @@
       const got = JSON.parse(all.slice(all.indexOf('{'), all.lastIndexOf('}') + 1)).rows;
       if (got.length >= n0 || tick % 2 === 1) { n0 = got.length; rows = calc(got); }
     } catch (e) { return draw(); }
-    draw(); $('upd').textContent = '這頁每分鐘自己更新，剛送出的大約 1 分鐘後出現。(Updates every minute; new reserves show in about 1 min.) 上次更新 ' + time(Date.now());
+    draw(); $('upd').textContent = '';
   }
   let n0 = 0;
   // Gargul 匯入格式：JSON → zlib → base64（Gargul 的 SoftRes:importGargulData）
