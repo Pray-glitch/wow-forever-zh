@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="24">
+<html lang="zh-Hant" data-v="25">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裝備預約 Soft Reserve｜一輩子玩魔獸</title>
@@ -179,18 +179,26 @@
   // 團長在名單頁按「移除」會送一則「預約：[0]」。這台裝置如果還留著被移除前選的，要清掉並講一聲。
   async function kicked(){
     if (!st.char) return false;
-    let all = null;
-    try { const q = await fetch('https://api.github.com/repos/pray-glitch/wow-forever-zh/contents/dc/softres_data.js', { headers: { Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' }); if (q.ok) { const x = await q.text(); all = JSON.parse(x.slice(x.indexOf('{'), x.lastIndexOf('}') + 1)).rows; } } catch (e) {}
+    let all = null, sure2 = false; // sure2：來源是即時的（DC 那則即時名單或 GitHub API），才敢說「名單上沒有你」
+    const hk = (HOOK_RE.exec(window.RAID10_HOOK || '') || [''])[0], lv = (window.SOFTRES || {}).live;
+    if (hk && lv) try {
+      const q = await fetch(hk + '/messages/' + lv, { cache: 'no-store' });
+      if (q.ok) { const d = ((await q.json()).embeds || []).map(e => e.description || '').join('\n').trim(); if (d && d !== 'FULL') { all = d === 'EMPTY' ? [] : d.split('\n').map(l => l.split('|')).filter(x => x.length === 5).map(x => ({ char: x[0], key: x[1], cls: x[2], ids: x[3].split(',').map(Number), at: x[4] })); sure2 = true; } }
+    } catch (e) {}
+    if (!all) try { const q = await fetch('https://api.github.com/repos/pray-glitch/wow-forever-zh/contents/dc/softres_data.js', { headers: { Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' }); if (q.ok) { const x = await q.text(); all = JSON.parse(x.slice(x.indexOf('{'), x.lastIndexOf('}') + 1)).rows; sure2 = true; } } catch (e) {}
     if (!all) all = (window.SOFTRES || {}).rows || [];
     const k = X.nameKey(st.char), last = all.filter(x => x.key === C.key && X.nameKey(x.char) === k).sort((a, b) => Date.parse(a.at) - Date.parse(b.at)).pop();
-    if (!last || (last.ids || []).some(i => i > 0)) return false;
-    let seen = ''; try { seen = localStorage.getItem('softres_kick_' + C.key) || ''; } catch (e) {}
-    if (seen === last.at) return false;
-    try { localStorage.setItem('softres_kick_' + C.key, last.at); localStorage.removeItem('softres_sent_' + C.key); localStorage.removeItem('softres_body_' + C.key); } catch (e) {}
+    let sent = null, seen = ''; try { sent = JSON.parse(localStorage.getItem('softres_sent_' + C.key) || 'null'); seen = localStorage.getItem('softres_kick_' + C.key) || ''; } catch (e) {}
+    let gone = false;
+    if (last && !(last.ids || []).some(i => i > 0)) gone = seen !== last.at;                       // 團長按了「移除」
+    else if (!last && sure2 && sent && Date.now() - Date.parse(sent.at) > 3e4) gone = true;        // 送出過，但訊息被刪掉了（給機器人 30 秒收）
+    if (!gone) return false;
+    try { if (last) localStorage.setItem('softres_kick_' + C.key, last.at); localStorage.removeItem('softres_sent_' + C.key); localStorage.removeItem('softres_body_' + C.key); } catch (e) {}
     st.ids = []; sure = ''; save(); $('done').hidden = true; $('formBox').hidden = false; draw();
     bar('團長把你這一場的預約移除了，要的話請重新選再送出。(The raid leader removed your reserve. Pick again if needed.)', true);
     return true;
   }
+  setInterval(() => { if (!document.hidden && !$('formBox').hidden && !st.edit) kicked(); }, 20000);
   $('closed').hidden = !closed();
   if (C.bad) { $('closed').innerHTML = C.title !== '連結不完整' ? esc(C.title) + '。<span class="en" style="color:inherit">' + esc(C.titleEn) + '</span>' : '這個連結不完整，請跟團長要完整的連結。<span class="en" style="color:inherit">This link is incomplete. Ask the raid leader for the full link.</span>'; $('formBox').hidden = $('bar').hidden = true; }
   draw(); kicked();
