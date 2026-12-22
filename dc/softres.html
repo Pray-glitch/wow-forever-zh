@@ -42,7 +42,7 @@
 </main>
 <div class="bar" id="bar"><div><div class="t" id="sum" role="status"></div><button type="button" class="btn" id="go">送出預約<span class="en">Submit</span></button></div></div>
 <script src="../raidloot/data.js"></script>
-<script>['softres_cfg.js','softres_core.js','raid10_hook.js'].forEach(f=>document.write('<script src="'+f+'?t='+Date.now()+'"><\/script>'));</script>
+<script>['softres_data.js','softres_cfg.js','softres_core.js','raid10_hook.js'].forEach(f=>document.write('<script src="'+f+'?t='+Date.now()+'"><\/script>'));</script>
 <script>
 (function(){
   const X = window.SRX, C = X.CFG, esc = X.esc, $ = id => document.getElementById(id), KEY = 'softres_' + C.key;
@@ -149,7 +149,7 @@
   $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('txt').value); } catch (e) { $('txt').select(); document.execCommand('copy'); } $('copy').textContent = '已複製 (Copied)'; };
   $('again').onclick = () => { $('done').hidden = true; $('formBox').hidden = false; $('bar').hidden = false; draw(); };
   $('closed').hidden = !closed();
-  if (C.bad) { $('closed').innerHTML = '這個連結不完整，請跟團長要完整的連結。<span class="en" style="color:inherit">This link is incomplete. Ask the raid leader for the full link.</span>'; $('formBox').hidden = $('bar').hidden = true; }
+  if (C.bad) { $('closed').innerHTML = C.title === '這團取消了' ? '這團取消了。<span class="en" style="color:inherit">This raid was cancelled.</span>' : '這個連結不完整，請跟團長要完整的連結。<span class="en" style="color:inherit">This link is incomplete. Ask the raid leader for the full link.</span>'; $('formBox').hidden = $('bar').hidden = true; }
   draw();
 })();
 </script>

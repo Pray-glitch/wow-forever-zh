@@ -33,10 +33,10 @@
     <textarea class="x" id="txt" readonly></textarea>
     <p style="margin:10px 0 0"><button type="button" class="ghost" id="copy">複製公告 (Copy)</button></p>
   </section>
-  <section id="hist" hidden><h2>我開過的 (My raids)<small>只存在這個瀏覽器</small></h2><div id="hl"></div></section>
+  <section id="hist" hidden><h2>我開過的 (My raids)<small>在這個瀏覽器開的才能修改、取消</small></h2><div id="hl"></div></section>
 </main>
 <script src="../raidloot/data.js"></script>
-<script>['softres_cfg.js','softres_core.js'].forEach(f=>document.write('<script src="'+f+'?t='+Date.now()+'"><\/script>'));</script>
+<script>['softres_data.js','softres_cfg.js','softres_core.js','raid10_hook.js'].forEach(f=>document.write('<script src="'+f+'?t='+Date.now()+'"><\/script>'));</script>
 <script>
 (function(){
   const X = window.SRX, esc = X.esc, $ = id => document.getElementById(id), HK = 'softres_raids', TOME = 16665;
@@ -64,7 +64,7 @@
   const hist = () => { try { return JSON.parse(localStorage.getItem(HK) || '[]').filter(q => window.SRMAKE(new URLSearchParams(q))); } catch (e) { return []; } };
   function drawHist(){
     const H = hist(); $('hist').hidden = !H.length;
-    $('hl').innerHTML = H.map((q, i) => { const c = window.SRMAKE(new URLSearchParams(q)); return '<div class="it"><div class="m" style="cursor:default"><div><b>' + esc(c.title) + '</b></div><div class="s">' + esc(c.deadlineText) + '，每人 ' + c.limit + ' 件・<a href="softres_result.html?' + esc(q) + '">名單</a></div></div><button type="button" class="pk" data-i="' + i + '">打開／修改</button></div>'; }).join('');
+    $('hl').innerHTML = H.map((q, i) => { const c = window.SRMAKE(new URLSearchParams(q)); return '<div class="it"><div class="m" style="cursor:default"><div><b>' + esc(c.title) + '</b></div><div class="s">' + esc(c.deadlineText) + '，每人 ' + c.limit + ' 件・<a href="softres_result.html?' + esc(q) + '">名單</a></div></div><button type="button" class="pk" data-i="' + i + '">打開／修改</button><button type="button" class="pk" data-x="' + i + '" style="border-color:var(--bad);color:var(--bad)">取消這團</button></div>'; }).join('');
   }
   function show(q, scroll){
     const c = window.SRMAKE(new URLSearchParams(q)), base = location.href.replace(/softres_new\.html.*$/, ''), u = base + 'softres.html?' + q, H = c.hard.map(h => item(h.id)).filter(Boolean);
@@ -74,20 +74,34 @@
     $('out').hidden = false; $('copy').textContent = '複製公告 (Copy)';
     if (scroll) $('out').scrollIntoView({ behavior: 'smooth' });
   }
-  $('go').onclick = () => {
+  // 登記到 DC 調查頻道，機器人收了之後大家的名單頁都會列出這團
+  async function register(q){
+    const m = /https:\/\/(?:[a-z]+\.)?discord(?:app)?\.com\/api\/webhooks\/\d+\/[\w-]+/.exec(window.RAID10_HOOK || ''), c = window.SRMAKE(new URLSearchParams(q));
+    if (!m) return false;
+    try { return (await fetch(m[0], { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: '裝備預約', content: '【開預約】' + c.title + (/&x=1/.test(q) ? '（取消）' : '') + '\n設定：' + q, allowed_mentions: { parse: [] } }) })).ok; } catch (e) { return false; }
+  }
+  const store = L => { try { localStorage.setItem(HK, JSON.stringify(L.slice(0, 20))); } catch (e) {} };
+  $('go').onclick = async () => {
     const s = Date.parse($('d').value + 'T' + $('t').value + ':00+08:00'), bad = m => { $('msg').style.color = 'var(--bad)'; $('msg').textContent = m; };
     if (isNaN(s)) return bad('日期和時間要填 (Pick a date and time)');
     if (s - st.e * 6e4 <= Date.now()) return bad('截止時間已經過了，改一下日期或時間 (Closing time is in the past)');
     const c = ms => tw(ms).replace(/[-T:]/g, '').slice(0, 12), t = c(s), edit = !!st.key;
     if (!st.key) st.key = st.z + t.slice(4, 8) + '-' + Array.from(crypto.getRandomValues(new Uint8Array(4)), x => 'abcdefghjkmnpqrstuvwxyz23456789'[x % 31]).join('');
-    const p = new URLSearchParams({ r: st.key, z: st.z, t: t, e: c(s - st.e * 6e4), n: st.n }); if (st.h.length) p.set('h', st.h.join('.'));
+    const p = new URLSearchParams({ r: st.key, z: st.z, t: t, e: c(s - st.e * 6e4), n: st.n, m: Math.floor(Date.now() / 1000) }); if (st.h.length) p.set('h', st.h.join('.'));
     const q = p.toString();
-    try { localStorage.setItem(HK, JSON.stringify([q].concat(hist().filter(x => new URLSearchParams(x).get('r') !== st.key)).slice(0, 20))); } catch (e) {}
-    $('msg').style.color = 'var(--ok)'; $('msg').textContent = edit ? '已更新，連結也換了，請重貼公告。已經送出的預約會留著。' : '好了';
+    store([q].concat(hist().filter(x => new URLSearchParams(x).get('r') !== st.key)));
+    $('go').disabled = true; $('msg').textContent = '建立中…'; const ok = await register(q); $('go').disabled = false;
+    $('msg').style.color = 'var(--ok)'; $('msg').textContent = !ok ? '連結可以用，但沒登記成功，這團不會出現在大家的名單頁。再按一次試試。' : edit ? '已更新，約 2 分鐘後生效，公告不用重貼。已經送出的預約會留著。' : '建好了，約 2 分鐘後大家的名單頁也會列出這團。';
     drawHist(); show(q, true);
   };
   $('hl').addEventListener('click', ev => {
     const b = ev.target.closest('.pk'); if (!b) return;
+    if (b.dataset.x) { // 按兩次才取消
+      if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = '確定取消?'; return; }
+      const H = hist(), q0 = H[+b.dataset.x]; b.disabled = true;
+      register(q0.replace(/&m=\d+/, '') + '&m=' + Math.floor(Date.now() / 1000) + '&x=1').then(ok => { if (ok) { store(H.filter(x => x !== q0)); drawHist(); $('out').hidden = true; } else { b.disabled = false; b.textContent = '失敗，再試一次'; } });
+      return;
+    }
     const q = hist()[+b.dataset.i], c = window.SRMAKE(new URLSearchParams(q)), p = new URLSearchParams(q), t = p.get('t');
     st.key = c.key; st.z = p.get('z'); st.n = c.limit; st.h = c.hard.map(h => h.id).filter(item);
     $('d').value = t.slice(0, 4) + '-' + t.slice(4, 6) + '-' + t.slice(6, 8); $('t').value = t.slice(8, 10) + ':' + t.slice(10, 12);

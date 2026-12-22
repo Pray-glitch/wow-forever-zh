@@ -23,12 +23,13 @@
   <p><a href="softres_new.html">團長：開新的預約 (Create a new raid)</a></p>
 </main>
 <script src="../raidloot/data.js"></script>
-<script>['softres_cfg.js','softres_core.js'].forEach(f=>document.write('<script src="'+f+'?t='+Date.now()+'"><\/script>'));</script>
+<script>['softres_data.js','softres_cfg.js','softres_core.js'].forEach(f=>document.write('<script src="'+f+'?t='+Date.now()+'"><\/script>'));</script>
 <script>
 (function(){
   const X = window.SRX, C = X.CFG, esc = X.esc, $ = id => document.getElementById(id);
   let rows = [];
   X.tabs($('tabs'), 'softres_result.html', false);
+  if (C.bad) document.querySelectorAll('section').forEach(e => { e.hidden = true; });
   $('lead').innerHTML = '<b>' + esc(C.title) + '</b>，' + esc(C.deadlineText) + '，每人 ' + C.limit + ' 件。<a href="' + esc(X.link('softres.html')) + '">我要預約／修改 (Reserve / edit)</a><span class="en" style="margin-top:6px"><b>' + esc(C.titleEn) + '</b>, ' + esc(C.deadlineEn) + ', ' + C.limit + ' per player.</span>';
   function calc(all){ // 同一個角色以截止前最後一次為準；超過件數、團長保留的不算
     const m = {}, hard = new Set(C.hard.map(h => h.id));

@@ -28,14 +28,28 @@ window.SRMAKE = function(q){
     limit: Math.floor(n), raids: [z, ''], hard: (q.get('h') || '').split('.').map(Number).filter(x => x > 0).map(id => ({ id: id })), query: q.toString() };
 };
 
+// 團長開過的團：機器人從 DC 收的（SOFTRES.raids，最新設定）＋這個瀏覽器自己開的（還沒登記到的先頂著）
+(function(){
+  const seen = new Set(window.SRLIST.map(x => x.key)), L = window.SRLIST;
+  let mine = []; try { mine = JSON.parse(localStorage.getItem('softres_raids') || '[]'); } catch (e) {}
+  const qs = ((window.SOFTRES || {}).raids || []).map(x => ({ q: x.q, at: Date.parse(x.at) || 0 })).concat(mine.map(q => ({ q: q, at: +(new URLSearchParams(q).get('m') || 0) * 1000 })));
+  qs.sort((a, b) => b.at - a.at).forEach(x => {
+    const p = new URLSearchParams(x.q), c = window.SRMAKE(p); if (!c || seen.has(c.key)) return;
+    seen.add(c.key); if (p.get('x') === '1') { window.SRGONE = (window.SRGONE || []).concat(c.key); return; }
+    if (Date.now() - Date.parse(c.deadline) < 14 * 864e5) L.push(c); // 截止超過兩週的不列
+  });
+  L.sort((a, b) => Date.parse(a.deadline) - Date.parse(b.deadline));
+})();
+
 // 網址有 ?r=代號 就開那一場；沒有就開「還沒截止、最快要打」的那場，全部截止了就開最近一場
 window.SRCFG = (function(){
   const L = window.SRLIST, t = x => Date.parse(x.deadline), q = new URLSearchParams(location.search), k = q.get('r');
   const hit = L.find(x => x.key === k); if (hit) return hit;
   if (k) { // 清單沒有的代號：設定要從網址讀；網址缺東西就當作不能預約，不要跳到別團
     const c = window.SRMAKE(q);
-    if (c) { L.unshift(c); return c; }
-    return { key: k, bad: true, title: '連結不完整', titleEn: 'Broken link', deadline: '2000-01-01T00:00:00Z', deadlineText: '請跟團長要完整的連結', deadlineEn: 'ask the raid leader for the full link', limit: 1, raids: [], hard: [] };
+    const gone = (window.SRGONE || []).includes(k);
+    if (c && !gone) { L.unshift(c); return c; }
+    return { key: k, bad: true, title: gone ? '這團取消了' : '連結不完整', titleEn: gone ? 'Cancelled' : 'Broken link', deadline: '2000-01-01T00:00:00Z', deadlineText: '請跟團長要完整的連結', deadlineEn: 'ask the raid leader for the full link', limit: 1, raids: [], hard: [] };
   }
   return L.filter(x => t(x) > Date.now()).sort((a, b) => t(a) - t(b))[0] || L.slice().sort((a, b) => t(b) - t(a))[0];
 })();
