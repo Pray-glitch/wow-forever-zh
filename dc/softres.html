@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="7">
+<html lang="zh-Hant" data-v="8">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裝備預約 Soft Reserve｜一輩子玩魔獸</title>
@@ -149,7 +149,7 @@
   $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('txt').value); } catch (e) { $('txt').select(); document.execCommand('copy'); } $('copy').textContent = '已複製 (Copied)'; };
   $('again').onclick = () => { $('done').hidden = true; $('formBox').hidden = false; $('bar').hidden = false; draw(); };
   $('closed').hidden = !closed();
-  if (C.bad) { $('closed').innerHTML = C.title === '這團取消了' ? '這團取消了。<span class="en" style="color:inherit">This raid was cancelled.</span>' : '這個連結不完整，請跟團長要完整的連結。<span class="en" style="color:inherit">This link is incomplete. Ask the raid leader for the full link.</span>'; $('formBox').hidden = $('bar').hidden = true; }
+  if (C.bad) { $('closed').innerHTML = C.title !== '連結不完整' ? esc(C.title) + '。<span class="en" style="color:inherit">' + esc(C.titleEn) + '</span>' : '這個連結不完整，請跟團長要完整的連結。<span class="en" style="color:inherit">This link is incomplete. Ask the raid leader for the full link.</span>'; $('formBox').hidden = $('bar').hidden = true; }
   draw();
 })();
 </script>

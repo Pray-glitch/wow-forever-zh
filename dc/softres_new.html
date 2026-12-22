@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="7">
+<html lang="zh-Hant" data-v="8">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>開預約 Create Soft Reserve｜一輩子玩魔獸</title>
@@ -34,7 +34,7 @@
     <textarea class="x" id="txt" readonly></textarea>
     <p style="margin:10px 0 0"><button type="button" class="ghost" id="copy">複製公告 (Copy)</button></p>
   </section>
-  <section id="hist" hidden><h2>我開過的 (My raids)<small>在這個瀏覽器開的才能修改、取消</small></h2><div id="hl"></div></section>
+  <section id="hist" hidden><h2>目前的團 (Raids)<small>大家開的都在這，可以修改、取消</small></h2><div id="hl"></div></section>
 </main>
 <script>document.write('<script src="../raidloot/data.js?h='+Math.floor(Date.now()/36e5)+'"><\/script>')</script>
 <script>['softres_data.js','softres_cfg.js','softres_core.js','raid10_hook.js'].forEach(f=>document.write('<script src="'+f+'?t='+Date.now()+'"><\/script>'));</script>
@@ -63,7 +63,14 @@
   ['hard', 'hits'].forEach(id => $(id).addEventListener('click', ev => { const b = ev.target.closest('.pk'); if (!b) return; const i = +b.closest('.it').dataset.id; st.h = st.h.includes(i) ? st.h.filter(x => x !== i) : st.h.concat(i); draw(); }));
   $('q').addEventListener('input', draw);
 
-  const hist = () => { try { return JSON.parse(localStorage.getItem(HK) || '[]').filter(q => window.SRMAKE(new URLSearchParams(q))); } catch (e) { return []; } };
+  // 所有開著的團（誰開的都列）＋這個瀏覽器剛開、機器人還沒收到的
+  const local = () => { try { return JSON.parse(localStorage.getItem(HK) || '[]'); } catch (e) { return []; } };
+  const gone = new Set(window.SRGONE || []);
+  const hist = () => {
+    const m = {}, when = q => +(new URLSearchParams(q).get('m') || 0);
+    window.SRLIST.map(x => x.query).filter(Boolean).concat(local()).forEach(q => { const c = window.SRMAKE(new URLSearchParams(q)); if (c && !gone.has(c.key) && (!m[c.key] || when(q) > when(m[c.key]))) m[c.key] = q; });
+    return Object.values(m).sort((a, b) => new URLSearchParams(a).get('t') < new URLSearchParams(b).get('t') ? -1 : 1);
+  };
   const cnt = k => new Set(((window.SOFTRES || {}).rows || []).filter(r => r.key === k).map(r => X.nameKey(r.char))).size;
   function mode(t){ $('editing').hidden = !t; if (t) $('et').textContent = '正在修改：' + t + '。改好下面的設定，按「儲存修改」。(Editing this raid)'; $('gt').textContent = t ? '儲存修改' : '產生連結'; $('ge').textContent = t ? 'Save changes' : 'Create link'; }
   function drawHist(){
@@ -93,7 +100,7 @@
     if (!st.key) st.key = st.z + t.slice(4, 8) + '-' + Array.from(crypto.getRandomValues(new Uint8Array(4)), x => 'abcdefghjkmnpqrstuvwxyz23456789'[x % 31]).join('');
     const p = new URLSearchParams({ r: st.key, z: st.z, t: t, e: c(s - st.e * 6e4), n: st.n, m: Math.floor(Date.now() / 1000) }); if (st.h.length) p.set('h', st.h.join('.'));
     const q = p.toString();
-    store([q].concat(hist().filter(x => new URLSearchParams(x).get('r') !== st.key)));
+    store([q].concat(local().filter(x => new URLSearchParams(x).get('r') !== st.key)));
     $('go').disabled = true; $('msg').textContent = '建立中…'; const ok = await register(q); $('go').disabled = false;
     $('msg').style.color = 'var(--ok)'; $('msg').textContent = !ok ? '連結可以用，但沒登記成功，這團不會出現在大家的名單頁。再按一次試試。' : edit ? '已更新，約 2 分鐘後生效，公告不用重貼。已經送出的預約會留著。' : '建好了，約 2 分鐘後大家的名單頁也會列出這團。';
     drawHist(); mode(window.SRMAKE(p).title); show(q, true);
@@ -103,7 +110,7 @@
     if (b.dataset.x) { // 按兩次才取消
       if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = '確定取消?'; return; }
       const H = hist(), q0 = H[+b.dataset.x]; b.disabled = true;
-      register(q0.replace(/&m=\d+/, '') + '&m=' + Math.floor(Date.now() / 1000) + '&x=1').then(ok => { if (ok) { store(H.filter(x => x !== q0)); drawHist(); $('out').hidden = true; if (st.key === new URLSearchParams(q0).get('r')) { st.key = ''; mode(''); } } else { b.disabled = false; b.textContent = '失敗，再試一次'; } });
+      register(q0.replace(/&m=\d+/, '') + '&m=' + Math.floor(Date.now() / 1000) + '&x=1').then(ok => { if (ok) { const k0 = new URLSearchParams(q0).get('r'); gone.add(k0); store(local().filter(x => new URLSearchParams(x).get('r') !== k0)); try { localStorage.setItem('softres_gone', JSON.stringify(JSON.parse(localStorage.getItem('softres_gone') || '[]').concat(k0).slice(-30))); } catch (e) {} drawHist(); $('out').hidden = true; if (st.key === new URLSearchParams(q0).get('r')) { st.key = ''; mode(''); } } else { b.disabled = false; b.textContent = '失敗，再試一次'; } });
       return;
     }
     const q = hist()[+b.dataset.i], c = window.SRMAKE(new URLSearchParams(q)), p = new URLSearchParams(q), t = p.get('t');

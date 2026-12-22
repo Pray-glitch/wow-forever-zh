@@ -1,23 +1,13 @@
 // 瀏覽器還存著舊頁面就自動換新的：改了 softres*.html 就把這裡和三個 html 的 data-v 一起加 1
 (function(){
-  const V = '7', u = new URL(location.href);
+  const V = '8', u = new URL(location.href);
   if (document.documentElement.dataset.v !== V && u.searchParams.get('v') !== V) { u.searchParams.set('v', V); location.replace(u); }
 })();
 
-// ===== 裝備預約的場次：每開一團就在清單最上面加一場，舊的留著（還看得到當時的名單） =====
-// key 是場次代號，不能重複，開始收單後不要改；連結是 softres.html?r=代號
-window.SRLIST = [{
-  key: '1227',                              // 場次代號：20 人團用日期 1227，10 人團用 10-1226 這種
-  title: '海加爾山 12/27（日）',
-  titleEn: 'Hyjal Summit, Sun Dec 27',
-  when: '12/27（日）晚上 21 點到凌晨 1 點',
-  deadline: '2026-12-27T20:30:00+08:00',    // 截止後不能再送出
-  deadlineText: '12/27（日）20:30 截止',
-  deadlineEn: 'closes Dec 27, 7:30 AM ET / 4:30 AM PT',
-  limit: 2,                                 // 每人可以預約幾件
-  raids: ['hs', ''],                        // hs＝海加爾山、bd＝地深獸穴、ony＝奧妮克希亞、''＝還沒確認哪隻王掉的
-  hard: [{ id: 16665, zh: '秘典：寧神射擊', en: 'Tome of Tranquilizing Shot', who: '團隊獵人', whoEn: 'raid hunters' }]  // 團長保留，不能預約
-}];
+// ===== 裝備預約的場次：都從開團頁（softres_new.html）開，這裡不用改 =====
+window.SRLIST = [];
+// 12/22 改版前就開好的團；之後在開團頁修改或取消，會以新的為準
+window.SRSEED = ['r=1227&z=hs&t=202612272100&e=202612272030&n=2&h=16665'];
 
 // 團長在 softres_new.html 開的團：設定全部寫在網址裡（r 代號、z 團本、t 開打、e 截止、n 件數、h 團長保留），不用改這個檔
 window.SRRAID = { hs: ['海加爾山', 'Hyjal Summit'], bd: ['地深獸穴', 'Barrow Deeps'], ony: ['奧妮克希亞', "Onyxia's Lair"] };
@@ -39,7 +29,8 @@ window.SRMAKE = function(q){
 (function(){
   const seen = new Set(window.SRLIST.map(x => x.key)), L = window.SRLIST;
   let mine = []; try { mine = JSON.parse(localStorage.getItem('softres_raids') || '[]'); } catch (e) {}
-  const qs = ((window.SOFTRES || {}).raids || []).map(x => ({ q: x.q, at: Date.parse(x.at) || 0 })).concat(mine.map(q => ({ q: q, at: +(new URLSearchParams(q).get('m') || 0) * 1000 })));
+  const qs = ((window.SOFTRES || {}).raids || []).map(x => ({ q: x.q, at: Date.parse(x.at) || 0 })).concat(mine.map(q => ({ q: q, at: +(new URLSearchParams(q).get('m') || 0) * 1000 })), window.SRSEED.map(q => ({ q: q, at: -1 })));
+  try { JSON.parse(localStorage.getItem('softres_gone') || '[]').forEach(k => { seen.add(k); window.SRGONE = (window.SRGONE || []).concat(k); }); } catch (e) {} // 剛取消、機器人還沒收到的
   qs.sort((a, b) => b.at - a.at).forEach(x => {
     const p = new URLSearchParams(x.q), c = window.SRMAKE(p); if (!c || seen.has(c.key)) return;
     seen.add(c.key); if (p.get('x') === '1') { window.SRGONE = (window.SRGONE || []).concat(c.key); return; }
@@ -58,5 +49,6 @@ window.SRCFG = (function(){
     if (c && !gone) { L.unshift(c); return c; }
     return { key: k, bad: true, title: gone ? '這團取消了' : '連結不完整', titleEn: gone ? 'Cancelled' : 'Broken link', deadline: '2000-01-01T00:00:00Z', deadlineText: '請跟團長要完整的連結', deadlineEn: 'ask the raid leader for the full link', limit: 1, raids: [], hard: [] };
   }
+  if (!L.length) return { key: '-', bad: true, title: '目前沒有開放預約的團', titleEn: 'No open raids', deadline: '2000-01-01T00:00:00Z', deadlineText: '等團長開團', deadlineEn: 'wait for the raid leader', limit: 1, raids: [], hard: [] };
   return L.filter(x => t(x) > Date.now()).sort((a, b) => t(a) - t(b))[0] || L.slice().sort((a, b) => t(b) - t(a))[0];
 })();
