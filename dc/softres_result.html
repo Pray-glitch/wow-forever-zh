@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="6">
+<html lang="zh-Hant" data-v="7">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裝備預約名單 Soft Reserves｜一輩子玩魔獸</title>
@@ -20,13 +20,15 @@
   </section>
   <p class="hint">「可能是副天賦」是看裝備數值推測的，會有誤判，由團長決定。要取消某人的預約，到 DC 的「十人團本調查」頻道刪掉他送出的那幾則訊息，幾分鐘後名單就會拿掉。</p>
   <p class="hint" id="upd"></p>
-  <p><a href="softres_new.html">團長：開新的預約 (Create a new raid)</a></p>
+  <p id="rl" hidden><a href="softres_new.html">團長：開新的預約 (Create a new raid)</a></p>
 </main>
 <script>document.write('<script src="../raidloot/data.js?h='+Math.floor(Date.now()/36e5)+'"><\/script>')</script>
 <script>['softres_data.js','softres_cfg.js','softres_core.js'].forEach(f=>document.write('<script src="'+f+'?t='+Date.now()+'"><\/script>'));</script>
 <script>
 (function(){
   const X = window.SRX, C = X.CFG, esc = X.esc, $ = id => document.getElementById(id);
+  // 開團連結只給團長：開過 softres_new.html 的瀏覽器才顯示
+  try { $('rl').hidden = !localStorage.getItem('softres_rl') && !localStorage.getItem('softres_raids'); } catch (e) {}
   let rows = [];
   X.tabs($('tabs'), 'softres_result.html', false);
   if (C.bad) document.querySelectorAll('section').forEach(e => { e.hidden = true; });

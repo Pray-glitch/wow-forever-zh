@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="6">
+<html lang="zh-Hant" data-v="7">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>開預約 Create Soft Reserve｜一輩子玩魔獸</title>
@@ -113,6 +113,7 @@
     $('msg').textContent = ''; mode(c.title); draw(); show(q, false); $('editing').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('txt').value); } catch (e) { $('txt').select(); document.execCommand('copy'); } $('copy').textContent = '已複製 (Copied)'; };
+  try { localStorage.setItem('softres_rl', '1'); } catch (e) {}
   draw(); drawHist();
 })();
 </script>
