@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="27">
+<html lang="zh-Hant" data-v="28">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裝備預約名單 Soft Reserves｜一輩子玩魔獸</title>
@@ -86,16 +86,13 @@
   const HOOK = (HOOK_RE.exec(window.RAID10_HOOK || '') || [''])[0];
   let liveId = (window.SOFTRES || {}).live || '', liveBan = 0, ban = 0, lastGit = 0;
   async function live(){
-    if (!HOOK || !liveId || Date.now() < liveBan || Date.now() > Date.parse(C.deadline)) return false; // 截止的場次不在即時名單裡，讀 GitHub 那份留底
-    try {
-      const q = await fetch(HOOK + '/messages/' + liveId, { cache: 'no-store' });
-      if (q.status === 404) { liveId = ''; return false; }
-      if (!q.ok) { liveBan = Date.now() + 2e4; return false; }
-      const t = ((await q.json()).embeds || []).map(e => e.description || '').join('\n').trim();
-      if (t === 'FULL' || !t) return false;
-      use(t === 'EMPTY' ? [] : t.split('\n').map(l => l.split('|')).filter(a => a.length === 5).map(a => ({ char: a[0], key: a[1], cls: a[2], ids: a[3].split(',').map(Number), at: a[4] })));
-      return true;
-    } catch (e) { liveBan = Date.now() + 2e4; return false; }
+    if (!HOOK || !liveId || Date.now() < liveBan) return false; // 截止的場次不在即時名單裡，讀 GitHub 那份留底
+    const v = await X.liveGet(liveId);
+    if (v.status === 404) { liveId = ''; return false; }
+    if (v.status !== 200) { liveBan = Date.now() + 2e4; return false; }
+    if (X.liveRaids(v.raids)) { location.reload(); return true; }
+    if (!v.rows || Date.now() > Date.parse(C.deadline)) return false; // 截止的場次不在即時名單裡，讀 GitHub 那份留底
+    use(v.rows); return true;
   }
   async function git(){
     let all = null, api = false; lastGit = Date.now();

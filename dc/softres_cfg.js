@@ -1,6 +1,6 @@
 // 瀏覽器還存著舊頁面就自動換新的：改了 softres*.html 就把這裡和三個 html 的 data-v 一起加 1
 (function(){
-  const V = '27', u = new URL(location.href);
+  const V = '28', u = new URL(location.href);
   if (document.documentElement.dataset.v !== V && u.searchParams.get('v') !== V) { u.searchParams.set('v', V); location.replace(u); }
 })();
 
@@ -29,7 +29,8 @@ window.SRMAKE = function(q){
 (function(){
   const seen = new Set(window.SRLIST.map(x => x.key)), L = window.SRLIST;
   let mine = []; try { mine = JSON.parse(localStorage.getItem('softres_raids') || '[]'); } catch (e) {}
-  const qs = ((window.SOFTRES || {}).raids || []).map(x => ({ q: x.q, at: Date.parse(x.at) || 0 })).concat(mine.map(q => ({ q: q, at: +(new URLSearchParams(q).get('m') || 0) * 1000 })), window.SRSEED.map(q => ({ q: q, at: -1 })));
+  let lr = []; try { lr = (sessionStorage.getItem('softres_lr') || '').split('\n').filter(Boolean); } catch (e) {} // 即時名單帶來的（比網站上那份新）
+  const qs = ((window.SOFTRES || {}).raids || []).map(x => ({ q: x.q, at: Date.parse(x.at) || 0 })).concat(lr.map(q => ({ q: q, at: +(new URLSearchParams(q).get('m') || 0) * 1000 })), mine.map(q => ({ q: q, at: +(new URLSearchParams(q).get('m') || 0) * 1000 })), window.SRSEED.map(q => ({ q: q, at: -1 })));
   try { JSON.parse(localStorage.getItem('softres_gone') || '[]').forEach(k => { seen.add(k); window.SRGONE = (window.SRGONE || []).concat(k); }); } catch (e) {} // 剛取消、機器人還沒收到的
   qs.sort((a, b) => b.at - a.at).forEach(x => {
     const p = new URLSearchParams(x.q), c = window.SRMAKE(p); if (!c || seen.has(c.key)) return;

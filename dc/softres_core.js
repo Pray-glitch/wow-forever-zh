@@ -140,5 +140,29 @@ window.SRX = (function(){
     document.querySelectorAll('[data-en="' + id + '"]').forEach(el => { el.innerHTML = h || 'English stats not available here, use the Wowhead link below.'; });
   }
   const tip = it => '<div class="tip">' + (it.h || '沒有資料') + '</div><div class="tip" data-en="' + it.id + '">' + (EN[it.id] || 'Loading English stats…') + '</div><p class="hint" style="margin:-4px 0 10px"><a href="https://www.wowhead.com/forever/item=' + it.id + '" target="_blank" rel="noopener">English tooltip on Wowhead</a></p>';
-  return { clsPic, spPic, spUrl, tip, loadEn, SPECS, specOf, suits, core, tag, kind, EXTRA, tabs, link, RL, CFG, CLS, CLSZ, CLSE, SLOTS, esc, usable, ownArmor, slotOk, pool, byId, bossOf, sub, subEn, name, SLOTE, icon, nameKey };
+  // 即時名單：機器人寫在 DC 頻道一則固定訊息裡（id 在 softres_data.js 的 live），一行一筆「角色|場次|職業／天賦|id,id|時間」，場次設定是「R|設定」。
+  // 回傳 { status, rows, raids }；讀不到或太長（FULL）時 rows 是 null。
+  const liveGet = async id => {
+    const hk = (/https:\/\/(?:[a-z]+\.)?discord(?:app)?\.com\/api\/webhooks\/\d+\/[\w-]+/.exec(window.RAID10_HOOK || '') || [''])[0];
+    id = id || (window.SOFTRES || {}).live;
+    if (!hk || !id) return { status: 0, rows: null, raids: [] };
+    try {
+      const q = await fetch(hk + '/messages/' + id, { cache: 'no-store' });
+      if (!q.ok) return { status: q.status, rows: null, raids: [] };
+      const d = ((await q.json()).embeds || []).map(e => e.description || '').join('\n').trim();
+      if (!d || d === 'FULL') return { status: 200, rows: null, raids: [] };
+      const L = d === 'EMPTY' ? [] : d.split('\n');
+      return { status: 200, raids: L.filter(l => l.startsWith('R|')).map(l => l.slice(2)),
+        rows: L.map(l => l.split('|')).filter(a => a.length === 5).map(a => ({ char: a[0], key: a[1], cls: a[2], ids: a[3].split(',').map(Number), at: a[4] })) };
+    } catch (e) { return { status: -1, rows: null, raids: [] }; }
+  };
+  // 即時名單裡有這一頁還不知道的場次設定（新開、改設定、取消）→ 記起來，回傳 true 讓頁面重新整理一次
+  const liveRaids = raids => {
+    const known = new Set(((window.SOFTRES || {}).raids || []).map(x => x.q));
+    if (!raids.some(q => !known.has(q))) return false;
+    const sig = raids.join('\n');
+    try { if (sessionStorage.getItem('softres_lr') === sig) return false; sessionStorage.setItem('softres_lr', sig); } catch (e) { return false; }
+    return true;
+  };
+  return { liveGet, liveRaids, clsPic, spPic, spUrl, tip, loadEn, SPECS, specOf, suits, core, tag, kind, EXTRA, tabs, link, RL, CFG, CLS, CLSZ, CLSE, SLOTS, esc, usable, ownArmor, slotOk, pool, byId, bossOf, sub, subEn, name, SLOTE, icon, nameKey };
 })();
