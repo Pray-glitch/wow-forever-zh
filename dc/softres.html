@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="35">
+<html lang="zh-Hant" data-v="36">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裝備預約 Soft Reserve｜一輩子玩魔獸</title>
@@ -16,7 +16,7 @@
     <ul>
       <li>開打前先選你最想要的裝備。掉了以後，<b>只有預約的人能骰</b>；好幾個人預約同一件就一起骰。<span class="en">Reserve the items you want most. When one drops, only players who reserved it roll. If several reserved it, they roll against each other.</span></li>
       <li>沒人預約的裝備照 <b>MS &gt; OS +1</b>：主天賦 (MS) 的人先骰，沒人要才輪到副天賦 (OS)。每拿到一件「沒人預約的主天賦裝」就 +1，還沒拿過的人 (+0) 優先於 +1 的人。<span class="en">Unreserved items follow MS &gt; OS +1: main spec rolls first, off spec only if no main spec wants it. Each unreserved main-spec item you win adds +1, and players with a lower +1 roll first.</span></li>
-      <li><b>預約的裝備獨立計算</b>：用預約拿到的裝備、還有副天賦拿到的裝備，都不算 +1。<span class="en">Reserves are separate: items won through a reserve, and off-spec wins, do not add +1.</span></li>
+      <li><b>預約的裝備獨立計算</b>：用預約拿到的裝備、還有副天賦拿到的裝備，都不算 +1；反過來，身上有 +1 也不影響你骰自己預約的裝備。<span class="en">Reserves are separate: items won through a reserve, and off-spec wins, do not add +1. Having +1 does not affect your rolls on items you reserved.</span></li>
     </ul>
   </div>
   <p class="jump"><a class="ghost" id="seeList" href="softres_result.html">先看大家預約了什麼<span class="en">See who reserved what</span></a> <a class="ghost" href="../raidloot/index.html">先看團本掉落表<span class="en">Browse the loot tables</span></a></p>
@@ -44,6 +44,7 @@
         <label class="hint" style="display:block;cursor:pointer;color:var(--ink)"><input type="checkbox" id="allB"> <span id="allT"></span></label>
         <label class="hint" id="lowBox" style="display:block;cursor:pointer"><input type="checkbox" id="low"> <span id="lowT"></span></label>
         <p class="hint">只能預約主天賦會用的裝備。副天賦的裝備不用預約，現場沒有主天賦的人要，才輪到副天賦骰。<span class="en">Reserve main-spec items only. Off-spec gear is not reserved: it is rolled in the raid when no main spec wants it.</span></p>
+        <p class="hint" id="diff" hidden></p>
         <p class="hint">按「選這件」只是先勾起來，<b>要按最下面的「送出預約」才算數</b>。點裝備名稱可以看完整數值。<span class="en">Pick only marks an item. Nothing is reserved until you press Submit at the bottom. Tap an item name for full stats and a Wowhead link.</span></p>
         <p class="hint">送出後想整個取消這一場的預約，請跟團長說一聲。<span class="en">To withdraw your reserve after submitting, ask the raid leader.</span></p>
         <div id="list"></div>
@@ -68,6 +69,7 @@
   $('lead').innerHTML = X.lead();
   if (!C.bad) document.title = C.title + '｜裝備預約 Soft Reserve';
   X.tabs($('tabs'), 'softres.html', true); $('toList').href = $('seeList').href = X.link('softres_result.html');
+  if (C.limit > 1) { $('diff').hidden = false; $('diff').innerHTML = '要選 ' + C.limit + ' 件「不同」的裝備，同一件不能選兩次；只想要 1 件也可以只選 1 件。<span class="en">Pick up to ' + C.limit + ' different items. The same item cannot be picked twice, and picking fewer is fine.</span>'; }
   $('lim').textContent = '每人可選 ' + C.limit + ' 件 (' + X.plural(C.limit, 'item') + ' per player)';
   $('hard').innerHTML = '<h2>團長保留，不能預約 (Hard reserved, cannot be picked)</h2>' + C.hard.map(h => '<div><span class="nm">' + esc(h.zh) + '</span> <span class="s">' + esc(h.en) + (h.who ? '・給' + esc(h.who) + ' (for ' + esc(h.whoEn) + ')' : '') + '</span></div>').join('');
   if (!C.hard.length) $('hard').hidden = true;
