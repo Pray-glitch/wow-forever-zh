@@ -9,7 +9,8 @@ window.SRX = (function(){
   const SLOTE = {'':'All',Head:'Head',Neck:'Neck',Shoulder:'Shoulder',Back:'Back',Chest:'Chest',Wrist:'Wrist',Hands:'Hands',Waist:'Waist',Legs:'Legs',Feet:'Feet',Finger:'Ring',Trinket:'Trinket',W:'Weapon',O:'Off-hand',R:'Ranged/Relic',T:'Tokens/Quest'};
   const AR = ['Cloth','Leather','Mail','Plate'];
   const ARMOR = {Warrior:3,Paladin:3,Hunter:2,Shaman:2,Rogue:1,Druid:1,Priest:0,Mage:0,Warlock:0};
-  const W1 = {Sword:'Warrior Paladin Hunter Rogue Mage Warlock',Axe:'Warrior Paladin Hunter Shaman',Mace:'Warrior Paladin Rogue Priest Shaman Druid',Dagger:'Warrior Hunter Rogue Priest Shaman Mage Warlock Druid','Fist Weapon':'Warrior Hunter Rogue Shaman Druid',Bow:'Warrior Hunter Rogue',Gun:'Warrior Hunter Rogue',Crossbow:'Warrior Hunter Rogue',Thrown:'Warrior Hunter Rogue',Wand:'Priest Mage Warlock',Shield:'Warrior Paladin Shaman',Libram:'Paladin',Idol:'Druid',Totem:'Shaman',Polearm:'Warrior Paladin Hunter',Staff:'Warrior Hunter Priest Shaman Mage Warlock Druid'};
+  // 永恆版跟經典不同的地方（12/23 使用者確認）：盜賊可以用單手斧、德魯伊可以用長柄武器
+  const W1 = {Sword:'Warrior Paladin Hunter Rogue Mage Warlock',Axe:'Warrior Paladin Hunter Rogue Shaman',Mace:'Warrior Paladin Rogue Priest Shaman Druid',Dagger:'Warrior Hunter Rogue Priest Shaman Mage Warlock Druid','Fist Weapon':'Warrior Hunter Rogue Shaman Druid',Bow:'Warrior Hunter Rogue',Gun:'Warrior Hunter Rogue',Crossbow:'Warrior Hunter Rogue',Thrown:'Warrior Hunter Rogue',Wand:'Priest Mage Warlock',Shield:'Warrior Paladin Shaman',Libram:'Paladin',Idol:'Druid',Totem:'Shaman',Polearm:'Warrior Paladin Hunter Druid',Staff:'Warrior Hunter Priest Shaman Mage Warlock Druid'};
   const W2 = {Sword:'Warrior Paladin Hunter',Axe:'Warrior Paladin Hunter Shaman',Mace:'Warrior Paladin Shaman Druid'};
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const token = it => /^Corrupted /.test(it.en);
