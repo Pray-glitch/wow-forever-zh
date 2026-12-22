@@ -86,6 +86,8 @@ window.SRX = (function(){
     const melee = c === 'Warrior' || c === 'Paladin'; // 防戰、防騎：拿盾，不用雙手武器
     if (sp[2] === 't' && melee && (two || it.s === 'Held In Off-hand' || (it.s === 'Off Hand' && !shield))) return false;
     if (sp[2] === 'p' && shield) return false;
+    // 弓、槍、弩只有獵人在射；戰士、盜賊是拿來吃屬性的，沒加任何屬性（只有傷害或射擊觸發效果）的就只算獵人的
+    if (c !== 'Hunter' && it.s === 'Ranged' && ['Bow', 'Gun', 'Crossbow'].includes(it.ty) && !/\+[\d,]+ (力量|敏捷|耐力)|裝備：/.test(h)) return false;
     if (!T && !H && !C && !A) return true;
     if (sp[2] === 't') {
       if (T) return true;
