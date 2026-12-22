@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="22">
+<html lang="zh-Hant" data-v="23">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裝備預約名單 Soft Reserves｜一輩子玩魔獸</title>
@@ -29,7 +29,7 @@
 (function(){
   const X = window.SRX, C = X.CFG, esc = X.esc, $ = id => document.getElementById(id);
   // 開團連結只給團長：開過 softres_new.html 的瀏覽器才顯示
-  let RL = false; try { RL = !!(localStorage.getItem('softres_rl') || localStorage.getItem('softres_raids')); } catch (e) {}
+  let RL = false; try { RL = localStorage.getItem('softres_rl') === '5bed485c0dd837fc4d2a60dd4c1bb232451c4d447615070805f66c1c91397c41'; } catch (e) {} // 在團長頁輸入過密碼的裝置
   $('rl').hidden = $('rlDel').hidden = !RL;
   let rows = [];
   X.tabs($('tabs'), 'softres_result.html', false);

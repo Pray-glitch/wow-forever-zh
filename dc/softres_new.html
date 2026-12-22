@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="22">
+<html lang="zh-Hant" data-v="23">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>開預約 Create Soft Reserve｜一輩子玩魔獸</title>
@@ -7,7 +7,8 @@
 <style>.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}input[type=date],input[type=time]{width:100%;min-width:0;background:#120f0b;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;padding:10px 11px;color-scheme:dark}textarea.x{height:230px;font:14px/1.5 inherit;word-break:break-word}#hits{max-height:300px;overflow:auto}</style>
 </head>
 <body>
-<main style="padding-bottom:60px">
+<main id="gate" hidden><h1>開預約 (Create a raid)</h1><section><h2>團長密碼 (Raid leader password)</h2><label class="f"><span>輸入一次，這台裝置之後就不用再輸入。<span class="en">Asked once per device.</span></span><input type="password" id="pw" inputmode="numeric" autocomplete="off" maxlength="20"></label><p style="margin:14px 0 0"><button type="button" class="btn" id="pwGo">進入<span class="en">Enter</span></button></p><p class="hint" id="pwErr" role="alert" style="color:var(--bad)" hidden>密碼不對。(Wrong password.)</p></section></main>
+<main id="app" style="padding-bottom:60px" hidden>
   <h1>開預約 (Create a raid)</h1>
   <p class="lead">團長用。填好按「產生連結」，把公告貼給團員就好，馬上能用。時間都是台灣時間。<span class="en">For raid leaders. All times are Taiwan time (GMT+8).</span></p>
   <div class="note" id="editing" hidden><b id="et"></b><div style="margin-top:8px"><button type="button" class="ghost" id="fresh">不改了，開新的一團 (New raid)</button></div></div>
@@ -40,6 +41,17 @@
 <script>['softres_data.js','softres_cfg.js','softres_core.js','raid10_hook.js'].forEach(f=>document.write('<script src="'+f+'?t='+Date.now()+'"><\/script>'));</script>
 <script>
 (function(){
+  // 團長密碼：頁面裡只放雜湊，不放密碼本身。通過後把雜湊記在這台裝置，名單頁的「移除」也看這個。
+  const RLH = '5bed485c0dd837fc4d2a60dd4c1bb232451c4d447615070805f66c1c91397c41', g = document.getElementById('gate'), app = document.getElementById('app');
+  const ok = () => { try { return localStorage.getItem('softres_rl') === RLH; } catch (e) { return false; } };
+  const tryPw = async () => {
+    const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('pray-sr:' + document.getElementById('pw').value.trim()));
+    const h = [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+    if (h === RLH) { try { localStorage.setItem('softres_rl', h); } catch (e) {} location.reload(); } else document.getElementById('pwErr').hidden = false;
+  };
+  document.getElementById('pwGo').onclick = tryPw;
+  document.getElementById('pw').addEventListener('keydown', e => { if (e.key === 'Enter') tryPw(); });
+  g.hidden = ok(); app.hidden = !ok(); if (!ok()) return;
   const X = window.SRX, esc = X.esc, $ = id => document.getElementById(id), HK = 'softres_raids', TOME = 16665;
   const pad = n => String(n).padStart(2, '0'), tw = ms => new Date(ms + 288e5).toISOString(); // 台灣時間字串
   const st = { z: 'hs', e: 30, n: 2, h: [TOME], key: '' };
@@ -120,7 +132,6 @@
     $('msg').textContent = ''; mode(c.title); draw(); show(q, false); $('editing').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('txt').value); } catch (e) { $('txt').select(); document.execCommand('copy'); } $('copy').textContent = '已複製 (Copied)'; };
-  try { localStorage.setItem('softres_rl', '1'); } catch (e) {}
   draw(); drawHist();
 })();
 </script>
