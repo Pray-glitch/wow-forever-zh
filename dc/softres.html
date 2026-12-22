@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="9">
+<html lang="zh-Hant" data-v="10">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裝備預約 Soft Reserve｜一輩子玩魔獸</title>
@@ -48,7 +48,7 @@
   const X = window.SRX, C = X.CFG, esc = X.esc, $ = id => document.getElementById(id), KEY = 'softres_' + C.key;
   const st = { char: '', cls: '', spec: '', ids: [], slot: '', low: false, open: {} };
   const closed = () => Date.now() > Date.parse(C.deadline);
-  $('lead').innerHTML = '<b>' + esc(C.title) + '</b>，' + esc(C.deadlineText) + '。開打前先選你最想要的裝備，掉了只有預約的人能骰；沒人預約的照一般規則骰。<a href="' + esc(X.link('softres_result.html')) + '">看大家的預約 (See all reserves)</a><span class="en" style="margin-top:6px"><b>' + esc(C.titleEn) + '</b>, ' + esc(C.deadlineEn) + '. Reserve the items you want most. If one drops, only players who reserved it can roll. Everything else is MS &gt; OS +1.</span>';
+  $('lead').innerHTML = '<b>' + esc(C.title) + '</b>，' + esc(C.deadlineText) + '。開打前先選你最想要的裝備，掉了只有預約的人能骰；沒人預約的照 MS &gt; OS +1 骰。<a href="' + esc(X.link('softres_result.html')) + '">看大家的預約 (See all reserves)</a><span class="en" style="margin-top:6px"><b>' + esc(C.titleEn) + '</b>, ' + esc(C.deadlineEn) + '. Reserve the items you want most. If one drops, only players who reserved it can roll. Everything else is MS &gt; OS +1.</span>';
   X.tabs($('tabs'), 'softres.html', true); $('toList').href = X.link('softres_result.html');
   $('lim').textContent = '每人 ' + C.limit + ' 件 (' + C.limit + ' per player)';
   $('hard').innerHTML = '<h2>團長保留，不能預約 (Hard reserved)</h2>' + C.hard.map(h => '<div><span class="nm">' + esc(h.zh) + '</span> <span class="s">' + esc(h.en) + (h.who ? '・給' + esc(h.who) + ' (for ' + esc(h.whoEn) + ')' : '') + '</span></div>').join('');
