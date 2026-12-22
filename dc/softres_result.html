@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="18">
+<html lang="zh-Hant" data-v="19">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裝備預約名單 Soft Reserves｜一輩子玩魔獸</title>
@@ -59,20 +59,23 @@
   // 自己剛送出的預約先直接顯示（存在這台裝置 15 分鐘），不用等機器人收進來
   const mine = () => { try { const v = JSON.parse(localStorage.getItem('softres_sent_' + C.key) || 'null'); return v && Date.now() - Date.parse(v.at) < 9e5 ? [v] : []; } catch (e) { return []; } };
   rows = calc(mine());
-  let tick = 0;
+  // GitHub 同一個網路一小時只給問 60 次：剛打開的 3 分鐘每 15 秒問一次，之後每 90 秒；被擋就改讀網站上的（慢 1～2 分鐘）
+  const t0 = Date.now(); let ban = 0;
   async function load(){
-    let all = null;
-    if (tick++ % 2 === 0) try {
+    let all = null, api = false;
+    if (Date.now() > ban) try {
       const r = await fetch('https://api.github.com/repos/pray-glitch/wow-forever-zh/contents/dc/softres_data.js', { headers: { Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' });
-      if (r.ok) all = await r.text();
+      if (r.ok) { all = await r.text(); api = true; } else ban = Date.now() + 6e5;
     } catch (e) {}
     if (!all) try { const r = await fetch('softres_data.js?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) all = await r.text(); } catch (e) {}
     try {
       const got = JSON.parse(all.slice(all.indexOf('{'), all.lastIndexOf('}') + 1)).rows;
-      if (got.length >= n0 || tick % 2 === 1) { n0 = got.length; rows = calc(got.concat(mine())); }
-    } catch (e) { return draw(); }
-    draw(); $('upd').textContent = '';
+      if (api || got.length >= n0) { n0 = got.length; rows = calc(got.concat(mine())); }
+    } catch (e) {}
+    draw();
   }
+  const loop = async () => { if (!document.hidden) await load(); setTimeout(loop, Date.now() - t0 < 18e4 ? 15000 : 90000); };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - t0 > 18e4) load(); });
   let n0 = 0;
   // Gargul 匯入格式：JSON → zlib → base64（Gargul 的 SoftRes:importGargulData）
   async function gargul(){
@@ -87,7 +90,7 @@
     const t = await gargul(); $('gtxt').hidden = false; $('gtxt').value = t;
     try { await navigator.clipboard.writeText(t); $('gmsg').textContent = '已複製，' + rows.length + ' 人 (Copied)'; } catch (e) { $('gtxt').select(); $('gmsg').textContent = '請自己全選下面這段複製 (Select all and copy)'; }
   };
-  load(); setInterval(load, 60000);
+  loop();
 })();
 </script>
 </body>
