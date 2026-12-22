@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="32">
+<html lang="zh-Hant" data-v="33">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裝備預約 Soft Reserve｜一輩子玩魔獸</title>
@@ -103,7 +103,7 @@
       const q = $('q').value.trim().toLowerCase();
       const L0 = X.pool.filter(it => X.usable(it, st.cls) && (st.low || st.ids.includes(it.id) || X.ownArmor(it, st.cls)) && X.slotOk(it, st.slot) && (!q || ((it.zh || '') + ' ' + it.en + ' ' + plain(it.h)).toLowerCase().includes(q)));
       const L = L0.filter(it => st.all || st.ids.includes(it.id) || X.core(it, st.cls, st.spec)), nHid = L0.filter(it => !X.core(it, st.cls, st.spec)).length;
-      $('allT').innerHTML = '只列適合「' + esc(st.spec) + '」的裝備，勾這裡看其他 ' + nHid + ' 件 <span class="en">Filtered for ' + esc(X.specOf(st.cls, st.spec)[1]) + '. Tick to show ' + nHid + ' other items.</span>';
+      $('allT').innerHTML = '將所有能拿的裝備列出（現在只列適合「' + esc(st.spec) + '」的，還有 ' + nHid + ' 件沒列）<span class="en">Show everything my class can use (' + nHid + ' more; now filtered for ' + esc(X.specOf(st.cls, st.spec)[1]) + ').</span>';
       let h = '';
       X.RL.order.concat('').forEach(b => {
         const G = L.filter(it => (it.b || '') === b);
