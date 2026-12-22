@@ -1,6 +1,6 @@
 // 瀏覽器還存著舊頁面就自動換新的：改了 softres*.html 就把這裡和三個 html 的 data-v 一起加 1
 (function(){
-  const V = '33', u = new URL(location.href);
+  const V = '34', u = new URL(location.href);
   if (document.documentElement.dataset.v !== V && u.searchParams.get('v') !== V) { u.searchParams.set('v', V); location.replace(u); }
 })();
 
@@ -19,7 +19,11 @@ window.SRMAKE = function(q){
   const f = (d, tz, o) => new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: tz }, o)).format(new Date(d));
   const day = d => { const p = new Date(Date.parse(d) + 288e5); return (p.getUTCMonth() + 1) + '/' + p.getUTCDate() + '（' + '日一二三四五六'[p.getUTCDay()] + '）'; };
   const hm = d => new Date(Date.parse(d) + 288e5).toISOString().slice(11, 16), O = { month: 'short', day: 'numeric' }, H = { hour: 'numeric', minute: '2-digit' };
-  return { key: q.get('r'), title: window.SRRAID[z][0] + ' ' + day(t), titleEn: window.SRRAID[z][1] + ', ' + f(t, 'Asia/Taipei', { weekday: 'short', month: 'short', day: 'numeric' }) + ' (Taiwan)',
+  // 頂部摘要用：開打、截止都寫台灣時間，英文再附美東／美西
+  const sameDay = day(t) === day(e), TW = d => f(d, 'Asia/Taipei', H), us = d => f(d, 'America/New_York', Object.assign({ weekday: 'short' }, H)) + ' ET / ' + f(d, 'America/Los_Angeles', H) + ' PT';
+  const sumZh = day(t) + ' ' + hm(t) + ' 開打・' + (sameDay ? '' : day(e) + ' ') + hm(e) + ' 截止預約（台灣時間）';
+  const sumEn = 'Starts ' + f(t, 'Asia/Taipei', Object.assign({ weekday: 'short' }, O)) + ', ' + TW(t) + ' Taiwan time (' + us(t) + '). Reserves close ' + (sameDay ? '' : f(e, 'Asia/Taipei', Object.assign({ weekday: 'short' }, O)) + ', ') + TW(e) + ' Taiwan time (' + us(e) + ').';
+  return { name: window.SRRAID[z][0], nameEn: window.SRRAID[z][1], sumZh: sumZh, sumEn: sumEn, key: q.get('r'), title: window.SRRAID[z][0] + ' ' + day(t), titleEn: window.SRRAID[z][1] + ', ' + f(t, 'Asia/Taipei', { weekday: 'short', month: 'short', day: 'numeric' }) + ' (Taiwan)',
     when: day(t) + ' ' + hm(t), whenEn: f(t, 'America/New_York', Object.assign({ weekday: 'short' }, O, H)) + ' ET / ' + f(t, 'America/Los_Angeles', H) + ' PT',
     deadline: e, deadlineText: day(e) + hm(e) + ' 截止', deadlineEn: 'closes ' + f(e, 'America/New_York', Object.assign({}, O, H)) + ' ET / ' + f(e, 'America/Los_Angeles', H) + ' PT',
     limit: Math.floor(n), raids: z === 'hs' ? [z, ''] : [z], /* 還沒確認哪隻王掉的那幾件都是海加爾山的，其他團本不列 */ hard: (q.get('h') || '').split('.').map(Number).filter(x => x > 0).map(id => ({ id: id })), query: q.toString() };
