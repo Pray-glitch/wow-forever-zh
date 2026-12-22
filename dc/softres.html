@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>裝備預約｜一輩子玩魔獸</title>
+<link rel="stylesheet" href="softres.css">
+</head>
+<body>
+<main>
+  <h1>裝備預約</h1>
+  <p class="lead" id="lead"></p>
+  <div class="note bad" id="closed" hidden>預約已經截止，不能再送出。有問題請找團長。</div>
+  <div id="formBox">
+    <section>
+      <h2>1. 你是誰</h2>
+      <label class="f"><span>遊戲角色全名（英文名＋姓，中間空一格）</span><input type="text" id="char" maxlength="30" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="例如 Pray Pray"></label>
+      <div class="hint" style="margin:0 0 6px">職業</div>
+      <div class="chips" id="cls" style="margin:0"></div>
+    </section>
+    <section>
+      <h2>2. 選裝備<small id="lim"></small></h2>
+      <p class="hint" id="needCls" style="margin:0">先選上面的職業，這裡就會列出你能用的裝備。</p>
+      <div id="pick" hidden>
+        <input type="search" id="q" placeholder="搜尋名稱或效果，例如：治療、命中、格擋">
+        <div class="chips sm" id="slots" style="margin:12px 0 8px"></div>
+        <label class="hint" id="lowBox" style="display:block;cursor:pointer"><input type="checkbox" id="low"> <span id="lowT"></span></label>
+        <p class="hint">點裝備名稱看完整數值。</p>
+        <div id="list"></div>
+      </div>
+    </section>
+    <section id="hard"></section>
+  </div>
+  <section id="done" hidden>
+    <h2 id="doneH"></h2><p id="doneT"></p>
+    <textarea class="x" id="txt" readonly hidden></textarea>
+    <p><button type="button" class="ghost" id="copy" hidden>複製這段文字</button> <a class="ghost" href="softres_result.html">看大家的預約</a> <button type="button" class="ghost" id="again">修改我的預約</button></p>
+  </section>
+</main>
+<div class="bar" id="bar"><div><div class="t" id="sum" role="status"></div><button type="button" class="btn" id="go">送出預約</button></div></div>
+<script src="../raidloot/data.js"></script>
+<script>['softres_cfg.js','softres_core.js','raid10_hook.js'].forEach(f=>document.write('<script src="'+f+'?t='+Date.now()+'"><\/script>'));</script>
+<script>
+(function(){
+  const X = window.SRX, C = X.CFG, esc = X.esc, $ = id => document.getElementById(id), KEY = 'softres_' + C.key;
+  const st = { char: '', cls: '', ids: [], slot: '', low: false, open: {} };
+  const closed = () => Date.now() > Date.parse(C.deadline);
+  $('lead').innerHTML = '<b>' + esc(C.title) + '</b>，' + esc(C.deadlineText) + '。開打前先選你最想要的裝備，掉了只有預約的人能骰；沒人預約的照一般規則骰。<a href="softres_result.html">看大家的預約</a>';
+  $('lim').textContent = '每人 ' + C.limit + ' 件';
+  $('hard').innerHTML = '<h2>團長保留，不能預約</h2>' + C.hard.map(h => '<div><span class="nm">' + esc(h.zh) + '</span> <span class="s">' + esc(h.en) + '・給' + esc(h.who) + '</span></div>').join('');
+  if (!C.hard.length) $('hard').hidden = true;
+  try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v) { st.char = v.char || ''; st.cls = X.CLSZ[v.cls] ? v.cls : ''; st.ids = (v.ids || []).filter(i => X.byId[i]).slice(0, C.limit); } } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ char: st.char, cls: st.cls, ids: st.ids })); } catch (e) {} };
+  const plain = h => String(h || '').replace(/<[^>]+>/g, ' ');
+  $('char').value = st.char;
+
+  function row(it){
+    const on = st.ids.includes(it.id);
+    return '<div class="it' + (on ? ' on' : '') + '" data-id="' + it.id + '"><img src="' + X.icon(it) + '" alt="" loading="lazy"><div class="m" tabindex="0" role="button" aria-expanded="' + !!st.open[it.id] + '"><div class="nm">' + esc(it.zh || it.en) + '</div><div class="s">' + esc([X.sub(it), it.zh && it.zh !== it.en ? it.en : ''].filter(Boolean).join('｜')) + '</div></div><button type="button" class="pk" aria-pressed="' + on + '">' + (on ? '✓ 已選' : '預約') + '</button></div>'
+      + (st.open[it.id] ? '<div class="tip">' + (it.h || '沒有資料') + '</div>' : '');
+  }
+  function draw(){
+    $('cls').innerHTML = X.CLS.map(([k, z]) => '<button type="button" data-k="' + k + '" aria-pressed="' + (st.cls === k) + '" class="' + (st.cls === k ? 'on' : '') + '">' + z + '</button>').join('');
+    $('needCls').hidden = !!st.cls; $('pick').hidden = !st.cls;
+    if (st.cls) {
+      $('slots').innerHTML = X.SLOTS.map(([k, z]) => '<button type="button" data-k="' + k + '" aria-pressed="' + (st.slot === k) + '" class="' + (st.slot === k ? 'on' : '') + '">' + z + '</button>').join('');
+      $('lowBox').hidden = ['Priest','Mage','Warlock'].includes(st.cls);
+      $('lowBox').style.display = $('lowBox').hidden ? 'none' : 'block';
+      $('lowT').textContent = '也列出比較低階的護甲（例如聖騎拿布甲）';
+      const q = $('q').value.trim().toLowerCase();
+      const L = X.pool.filter(it => X.usable(it, st.cls) && (st.low || st.ids.includes(it.id) || X.ownArmor(it, st.cls)) && X.slotOk(it, st.slot) && (!q || ((it.zh || '') + ' ' + it.en + ' ' + plain(it.h)).toLowerCase().includes(q)));
+      let h = '';
+      X.RL.order.concat('').forEach(b => {
+        const G = L.filter(it => (it.b || '') === b);
+        if (G.length) h += '<h3>' + (b ? esc(X.RL.bosses[b] || b) + ' <small>' + esc(b) + '</small>' : '還沒確認哪隻王掉 <small>可能是最後三王或小怪，也可能不在這個團本</small>') + '</h3>' + G.map(row).join('');
+      });
+      $('list').innerHTML = h || '<p class="hint">沒有符合的裝備，換個條件試試。</p>';
+    }
+    bar();
+  }
+  function bar(msg, bad){
+    $('sum').style.color = bad ? 'var(--bad)' : '';
+    $('sum').innerHTML = msg ? esc(msg) : st.ids.length ? '你選了：<span class="nm">' + st.ids.map(i => esc(X.byId[i].zh || X.byId[i].en)).join('、') + '</span>' : '還沒選裝備';
+    $('go').disabled = closed();
+  }
+  $('char').addEventListener('input', () => { st.char = $('char').value; $('char').classList.remove('err'); save(); bar(); });
+  $('cls').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.cls = b.dataset.k; st.ids = st.ids.filter(i => X.usable(X.byId[i], st.cls)); save(); draw(); });
+  $('slots').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.slot = b.dataset.k; draw(); });
+  $('q').addEventListener('input', draw);
+  $('low').addEventListener('change', () => { st.low = $('low').checked; draw(); });
+  $('list').addEventListener('click', e => {
+    const r = e.target.closest('.it'); if (!r) return;
+    const id = +r.dataset.id;
+    if (e.target.closest('.pk')) {
+      if (st.ids.includes(id)) st.ids = st.ids.filter(i => i !== id);
+      else if (C.limit === 1) st.ids = [id];
+      else if (st.ids.length >= C.limit) return bar('最多 ' + C.limit + ' 件，先取消一件再選', true);
+      else st.ids.push(id);
+      save();
+    } else if (e.target.closest('.m')) st.open[id] = !st.open[id];
+    draw();
+  });
+  $('list').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('m')) e.target.click(); });
+
+  // 這段文字的格式要跟機器人 softres.go 的 softresParse 對得上
+  const text = n => '【裝備預約】' + n + '\n場次：' + C.key + '\n職業：' + X.CLSZ[st.cls] + '\n預約：' + st.ids.map(i => '[' + i + '] ' + (X.byId[i].zh || X.byId[i].en)).join('、');
+  const HOOK_RE = /https:\/\/(?:[a-z]+\.)?discord(?:app)?\.com\/api\/webhooks\/\d+\/[\w-]+/;
+  $('go').addEventListener('click', async () => {
+    if (closed()) return draw();
+    const n = $('char').value.trim().replace(/\s+/g, ' ');
+    if (!/^[A-Za-zÀ-ÖØ-öø-ÿ]{2,12} [A-Za-zÀ-ÖØ-öø-ÿ]{2,12}$/.test(n)) { $('char').classList.add('err'); $('char').scrollIntoView({ block: 'center' }); $('char').focus({ preventScroll: true }); return bar('角色名要打英文全名：名＋空格＋姓', true); }
+    if (!st.cls) { $('cls').scrollIntoView({ block: 'center' }); return bar('還沒選職業', true); }
+    if (!st.ids.length) return bar('還沒選裝備', true);
+    const body = text(n), m = HOOK_RE.exec(window.RAID10_HOOK || '');
+    let ok = false;
+    $('go').disabled = true; bar('送出中…'); $('go').disabled = true;
+    if (m) try { ok = (await fetch(m[0], { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: '裝備預約', content: body, allowed_mentions: { parse: [] } }) })).ok; } catch (e) {}
+    $('formBox').hidden = true; $('bar').hidden = true; $('done').hidden = false; window.scrollTo(0, 0);
+    $('doneH').textContent = ok ? '預約成功' : '沒有送出去';
+    $('doneH').style.color = ok ? 'var(--ok)' : 'var(--bad)';
+    $('doneT').textContent = ok ? n + ' 預約了 ' + st.ids.map(i => X.byId[i].zh || X.byId[i].en).join('、') + '。大約 3～5 分鐘後會出現在名單上。' : '請複製下面這段，貼給團長。';
+    $('txt').hidden = $('copy').hidden = ok; $('txt').value = body;
+  });
+  $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('txt').value); } catch (e) { $('txt').select(); document.execCommand('copy'); } $('copy').textContent = '已複製'; };
+  $('again').onclick = () => { $('done').hidden = true; $('formBox').hidden = false; $('bar').hidden = false; draw(); };
+  $('closed').hidden = !closed();
+  draw();
+})();
+</script>
+</body>
+</html>
