@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="13">
+<html lang="zh-Hant" data-v="14">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裝備預約名單 Soft Reserves｜一輩子玩魔獸</title>
-<link rel="stylesheet" href="softres.css?v=12">
+<link rel="stylesheet" href="softres.css?v=14">
 </head>
 <body>
 <main style="padding-bottom:60px">
@@ -40,7 +40,7 @@
   }
   const spec = r => { const a = X.specOf(X.CLSE[r.cls], r.spec); return a ? a[0] + r.cls + ' (' + a[1] + ' ' + X.CLSE[r.cls] + ')' : r.cls + ' (' + X.CLSE[r.cls] + ')'; };
   const off = (r, i) => X.suits(X.byId[i], X.CLSE[r.cls], r.spec) ? '' : '<span class="warn">⚠ 可能是副天賦 (off-spec?)</span>';
-  const who = (r, i) => '<span class="who">' + esc(r.char) + '・' + esc(spec(r)) + '</span>' + (i ? off(r, i) : '');
+  const who = (r, i) => '<span class="who">' + X.spPic(X.CLSE[r.cls], r.spec) + esc(r.char) + '・' + esc(spec(r)) + '</span>' + (i ? off(r, i) : '');
   const time = t => new Date(t).toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
   const open = new Set(); // 展開中的裝備數值
   const nm = (k, i, it) => '<button type="button" class="nmb" data-k="' + esc(k + i) + '" data-i="' + i + '" aria-expanded="' + open.has(k + i) + '">' + esc(X.name(it)) + '</button>';

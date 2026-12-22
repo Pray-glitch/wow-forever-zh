@@ -60,6 +60,16 @@ window.SRX = (function(){
     Priest: [['神聖','Holy','h'],['戒律','Discipline','h'],['暗影','Shadow','c']], Shaman: [['恢復','Restoration','h'],['元素','Elemental','c'],['增強','Enhancement','p']],
     Mage: [['冰霜','Frost','c'],['火焰','Fire','c'],['秘法','Arcane','c']], Warlock: [['痛苦','Affliction','c'],['惡魔學識','Demonology','c'],['毀滅','Destruction','c']],
     Druid: [['恢復','Restoration','h'],['平衡','Balance','c'],['野性（貓）','Feral (Cat)','p'],['野性（熊坦）','Feral (Bear)','t']] };
+  // 職業、天賦圖示（Wowhead 圖庫的遊戲圖示）
+  const SPI = {
+    Warrior: { '防護': 'inv_shield_06', '狂怒': 'ability_warrior_innerrage', '武器': 'ability_rogue_eviscerate' }, Paladin: { '防護': 'spell_holy_devotionaura', '神聖': 'spell_holy_holybolt', '懲戒': 'spell_holy_auraoflight' },
+    Hunter: { '野獸控制': 'ability_hunter_beasttaming', '射擊': 'ability_marksmanship', '生存': 'ability_hunter_swiftstrike' }, Rogue: { '戰鬥': 'ability_backstab', '刺殺': 'ability_rogue_eviscerate', '敏銳': 'ability_stealth' },
+    Priest: { '神聖': 'spell_holy_guardianspirit', '戒律': 'spell_holy_wordfortitude', '暗影': 'spell_shadow_shadowwordpain' }, Shaman: { '恢復': 'spell_nature_magicimmunity', '元素': 'spell_nature_lightning', '增強': 'spell_nature_lightningshield' },
+    Mage: { '冰霜': 'spell_frost_frostbolt02', '火焰': 'spell_fire_firebolt02', '秘法': 'spell_holy_magicalsentry' }, Warlock: { '痛苦': 'spell_shadow_deathcoil', '惡魔學識': 'spell_shadow_metamorphosis', '毀滅': 'spell_shadow_rainoffire' },
+    Druid: { '恢復': 'spell_nature_healingtouch', '平衡': 'spell_nature_starfall', '野性（貓）': 'ability_druid_catform', '野性（熊坦）': 'ability_racial_bearform' } };
+  const pic = n => '<img class="ci" src="https://wow.zamimg.com/images/wow/icons/medium/' + n + '.jpg" alt="" width="24" height="24">';
+  const clsPic = c => pic('classicon_' + c.toLowerCase());
+  const spPic = (c, z) => (SPI[c] || {})[z] ? pic(SPI[c][z]) : clsPic(c);
   const specOf = (c, z) => (SPECS[c] || []).find(a => a[0] === z);
   // 看數值推測這件適不適合這個天賦：只提醒，不擋。看不出屬性的（兌換物、特效裝）一律當適合
   // 有「傷害和治療一樣多」那行的是法傷裝，就算另外有特定地區的治療加成
@@ -129,5 +139,5 @@ window.SRX = (function(){
     document.querySelectorAll('[data-en="' + id + '"]').forEach(el => { el.innerHTML = h || 'English stats not available here, use the Wowhead link below.'; });
   }
   const tip = it => '<div class="tip">' + (it.h || '沒有資料') + '</div><div class="tip" data-en="' + it.id + '">' + (EN[it.id] || 'Loading English stats…') + '</div><p class="hint" style="margin:-4px 0 10px"><a href="https://www.wowhead.com/forever/item=' + it.id + '" target="_blank" rel="noopener">English tooltip on Wowhead</a></p>';
-  return { tip, loadEn, SPECS, specOf, suits, core, tag, kind, EXTRA, tabs, link, RL, CFG, CLS, CLSZ, CLSE, SLOTS, esc, usable, ownArmor, slotOk, pool, byId, bossOf, sub, subEn, name, SLOTE, icon, nameKey };
+  return { clsPic, spPic, tip, loadEn, SPECS, specOf, suits, core, tag, kind, EXTRA, tabs, link, RL, CFG, CLS, CLSZ, CLSE, SLOTS, esc, usable, ownArmor, slotOk, pool, byId, bossOf, sub, subEn, name, SLOTE, icon, nameKey };
 })();

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="13">
+<html lang="zh-Hant" data-v="14">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裝備預約 Soft Reserve｜一輩子玩魔獸</title>
-<link rel="stylesheet" href="softres.css?v=12">
+<link rel="stylesheet" href="softres.css?v=14">
 </head>
 <body>
 <main>
@@ -68,9 +68,9 @@
       + (st.open[it.id] ? X.tip(it) : '');
   }
   function draw(){
-    $('cls').innerHTML = X.CLS.map(([k, z]) => '<button type="button" data-k="' + k + '" aria-pressed="' + (st.cls === k) + '" class="' + (st.cls === k ? 'on' : '') + '">' + z + ' (' + k + ')' + '</button>').join('');
+    $('cls').innerHTML = X.CLS.map(([k, z]) => '<button type="button" data-k="' + k + '" aria-pressed="' + (st.cls === k) + '" class="' + (st.cls === k ? 'on' : '') + '">' + X.clsPic(k) + z + ' (' + k + ')' + '</button>').join('');
     $('specBox').hidden = !st.cls;
-    $('spec').innerHTML = (X.SPECS[st.cls] || []).map(a => '<button type="button" data-k="' + a[0] + '" aria-pressed="' + (st.spec === a[0]) + '" class="' + (st.spec === a[0] ? 'on' : '') + '">' + a[0] + ' (' + a[1] + ')</button>').join('');
+    $('spec').innerHTML = (X.SPECS[st.cls] || []).map(a => '<button type="button" data-k="' + a[0] + '" aria-pressed="' + (st.spec === a[0]) + '" class="' + (st.spec === a[0] ? 'on' : '') + '">' + X.spPic(st.cls, a[0]) + a[0] + ' (' + a[1] + ')</button>').join('');
     $('needCls').hidden = !!st.spec; $('pick').hidden = !st.spec;
     if (st.spec) {
       $('slots').innerHTML = X.SLOTS.map(([k, z]) => '<button type="button" data-k="' + k + '" aria-pressed="' + (st.slot === k) + '" class="' + (st.slot === k ? 'on' : '') + '">' + z + ' (' + X.SLOTE[k] + ')' + '</button>').join('');
