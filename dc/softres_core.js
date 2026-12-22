@@ -6,6 +6,7 @@ window.SRX = (function(){
   const SLOTS = [['', '全部'], ['Head','頭'], ['Neck','頸'], ['Shoulder','肩'], ['Back','披風'], ['Chest','胸'], ['Wrist','手腕'], ['Hands','手'], ['Waist','腰'], ['Legs','腿'], ['Feet','腳'], ['Finger','戒指'], ['Trinket','飾品'], ['W','武器'], ['O','副手／盾'], ['R','遠程／聖物'], ['T','套裝兌換物']];
   const SLOTZ = {Head:'頭部',Neck:'頸部',Shoulder:'肩部',Back:'背部',Chest:'胸部',Wrist:'手腕',Hands:'手',Waist:'腰部',Legs:'腿部',Feet:'腳',Finger:'手指',Trinket:'飾品','One-Hand':'單手','Two-Hand':'雙手','Main Hand':'主手','Off Hand':'副手','Held In Off-hand':'副手物品',Ranged:'遠程',Thrown:'投擲',Relic:'聖物'};
   const TYZ = {Cloth:'布甲',Leather:'皮甲',Mail:'鎖甲',Plate:'板甲',Shield:'盾牌',Sword:'劍',Axe:'斧',Mace:'錘',Dagger:'匕首','Fist Weapon':'拳套',Polearm:'長柄武器',Staff:'法杖',Bow:'弓',Gun:'槍',Crossbow:'弩',Thrown:'投擲武器',Wand:'魔杖',Libram:'聖契',Idol:'塑像',Totem:'圖騰'};
+  const SLOTE = {'':'All',Head:'Head',Neck:'Neck',Shoulder:'Shoulder',Back:'Back',Chest:'Chest',Wrist:'Wrist',Hands:'Hands',Waist:'Waist',Legs:'Legs',Feet:'Feet',Finger:'Ring',Trinket:'Trinket',W:'Weapon',O:'Off-hand',R:'Ranged/Relic',T:'Tier token'};
   const AR = ['Cloth','Leather','Mail','Plate'];
   const ARMOR = {Warrior:3,Paladin:3,Hunter:2,Shaman:2,Rogue:1,Druid:1,Priest:0,Mage:0,Warlock:0};
   const W1 = {Sword:'Warrior Paladin Hunter Rogue Mage Warlock',Axe:'Warrior Paladin Hunter Shaman',Mace:'Warrior Paladin Rogue Priest Shaman Druid',Dagger:'Warrior Hunter Rogue Priest Shaman Mage Warlock Druid','Fist Weapon':'Warrior Hunter Rogue Shaman Druid',Bow:'Warrior Hunter Rogue',Gun:'Warrior Hunter Rogue',Crossbow:'Warrior Hunter Rogue',Thrown:'Warrior Hunter Rogue',Wand:'Priest Mage Warlock',Shield:'Warrior Paladin Shaman',Libram:'Paladin',Idol:'Druid',Totem:'Shaman',Polearm:'Warrior Paladin Hunter',Staff:'Warrior Hunter Priest Shaman Mage Warlock Druid'};
@@ -35,9 +36,11 @@ window.SRX = (function(){
   const hardIds = new Set(CFG.hard.map(h => h.id));
   const pool = RL.items.filter(it => CFG.raids.includes(it.r || '') && !hardIds.has(it.id));
   const byId = Object.fromEntries(RL.items.map(it => [it.id, it]));
-  const bossOf = it => it.b ? (RL.bosses[it.b] || it.b) : '還沒確認哪隻王掉';
+  const bossOf = it => it.b ? (RL.bosses[it.b] || it.b) : '還沒確認哪隻王掉 (boss unknown)';
   const sub = it => [SLOTZ[it.s] || (token(it) ? '套裝兌換物' : ''), TYZ[it.ty] || '', (it.c || []).map(c => CLSZ[c] || c).join('、')].filter(Boolean).join('・');
+  const subEn = it => [it.s || (token(it) ? 'Tier token' : ''), it.ty !== it.s ? it.ty || '' : '', (it.c || []).join('/')].filter(Boolean).join(' ');
+  const name = it => it.zh && it.zh !== it.en ? it.zh + ' (' + it.en + ')' : it.en;
   const icon = it => 'https://wow.zamimg.com/images/wow/icons/medium/' + esc(it.i || 'inv_misc_questionmark') + '.jpg';
   const nameKey = s => String(s || '').trim().replace(/\s+/g, ' ').toLowerCase();
-  return { RL, CFG, CLS, CLSZ, CLSE, SLOTS, esc, usable, ownArmor, slotOk, pool, byId, bossOf, sub, icon, nameKey };
+  return { RL, CFG, CLS, CLSZ, CLSE, SLOTS, esc, usable, ownArmor, slotOk, pool, byId, bossOf, sub, subEn, name, SLOTE, icon, nameKey };
 })();

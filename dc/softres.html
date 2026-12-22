@@ -2,29 +2,29 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>裝備預約｜一輩子玩魔獸</title>
+<title>裝備預約 Soft Reserve｜一輩子玩魔獸</title>
 <link rel="stylesheet" href="softres.css">
 </head>
 <body>
 <main>
-  <h1>裝備預約</h1>
+  <h1>裝備預約 (Soft Reserve)</h1>
   <p class="lead" id="lead"></p>
-  <div class="note bad" id="closed" hidden>預約已經截止，不能再送出。有問題請找團長。</div>
+  <div class="note bad" id="closed" hidden>預約已經截止，不能再送出。有問題請找團長。<span class="en" style="color:inherit">Reserves are closed. Ask the raid leader if you need help.</span></div>
   <div id="formBox">
     <section>
-      <h2>1. 你是誰</h2>
-      <label class="f"><span>遊戲角色全名（英文名＋姓，中間空一格）</span><input type="text" id="char" maxlength="30" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="例如 Pray Pray"></label>
-      <div class="hint" style="margin:0 0 6px">職業</div>
+      <h2>1. 你是誰 (Your character)</h2>
+      <label class="f"><span>遊戲角色全名（英文名＋姓，中間空一格）<span class="en">Full character name: first + last, one space between</span></span><input type="text" id="char" maxlength="30" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="例如 (e.g.) Pray Pray"></label>
+      <div class="hint" style="margin:0 0 6px">職業 (Class)</div>
       <div class="chips" id="cls" style="margin:0"></div>
     </section>
     <section>
-      <h2>2. 選裝備<small id="lim"></small></h2>
-      <p class="hint" id="needCls" style="margin:0">先選上面的職業，這裡就會列出你能用的裝備。</p>
+      <h2>2. 選裝備 (Pick your items)<small id="lim"></small></h2>
+      <p class="hint" id="needCls" style="margin:0">先選上面的職業，這裡就會列出你能用的裝備。<span class="en">Pick your class above to see the items you can use.</span></p>
       <div id="pick" hidden>
-        <input type="search" id="q" placeholder="搜尋名稱或效果，例如：治療、命中、格擋">
+        <input type="search" id="q" placeholder="搜尋 (Search)：裝備名 item name、治療、命中">
         <div class="chips sm" id="slots" style="margin:12px 0 8px"></div>
         <label class="hint" id="lowBox" style="display:block;cursor:pointer"><input type="checkbox" id="low"> <span id="lowT"></span></label>
-        <p class="hint">點裝備名稱看完整數值。</p>
+        <p class="hint">點裝備名稱看完整數值。<span class="en">Tap an item name for stats and a Wowhead link.</span></p>
         <div id="list"></div>
       </div>
     </section>
@@ -33,10 +33,10 @@
   <section id="done" hidden>
     <h2 id="doneH"></h2><p id="doneT"></p>
     <textarea class="x" id="txt" readonly hidden></textarea>
-    <p><button type="button" class="ghost" id="copy" hidden>複製這段文字</button> <a class="ghost" href="softres_result.html">看大家的預約</a> <button type="button" class="ghost" id="again">修改我的預約</button></p>
+    <p><button type="button" class="ghost" id="copy" hidden>複製這段文字 (Copy)</button> <a class="ghost" href="softres_result.html">看大家的預約 (See all reserves)</a> <button type="button" class="ghost" id="again">修改我的預約 (Edit)</button></p>
   </section>
 </main>
-<div class="bar" id="bar"><div><div class="t" id="sum" role="status"></div><button type="button" class="btn" id="go">送出預約</button></div></div>
+<div class="bar" id="bar"><div><div class="t" id="sum" role="status"></div><button type="button" class="btn" id="go">送出預約<span class="en">Submit</span></button></div></div>
 <script src="../raidloot/data.js"></script>
 <script>['softres_cfg.js','softres_core.js','raid10_hook.js'].forEach(f=>document.write('<script src="'+f+'?t='+Date.now()+'"><\/script>'));</script>
 <script>
@@ -44,9 +44,9 @@
   const X = window.SRX, C = X.CFG, esc = X.esc, $ = id => document.getElementById(id), KEY = 'softres_' + C.key;
   const st = { char: '', cls: '', ids: [], slot: '', low: false, open: {} };
   const closed = () => Date.now() > Date.parse(C.deadline);
-  $('lead').innerHTML = '<b>' + esc(C.title) + '</b>，' + esc(C.deadlineText) + '。開打前先選你最想要的裝備，掉了只有預約的人能骰；沒人預約的照一般規則骰。<a href="softres_result.html">看大家的預約</a>';
-  $('lim').textContent = '每人 ' + C.limit + ' 件';
-  $('hard').innerHTML = '<h2>團長保留，不能預約</h2>' + C.hard.map(h => '<div><span class="nm">' + esc(h.zh) + '</span> <span class="s">' + esc(h.en) + '・給' + esc(h.who) + '</span></div>').join('');
+  $('lead').innerHTML = '<b>' + esc(C.title) + '</b>，' + esc(C.deadlineText) + '。開打前先選你最想要的裝備，掉了只有預約的人能骰；沒人預約的照一般規則骰。<a href="softres_result.html">看大家的預約 (See all reserves)</a><span class="en" style="margin-top:6px"><b>' + esc(C.titleEn) + '</b>, ' + esc(C.deadlineEn) + '. Reserve the items you want most. If one drops, only players who reserved it can roll. Everything else is MS &gt; OS +1.</span>';
+  $('lim').textContent = '每人 ' + C.limit + ' 件 (' + C.limit + ' per player)';
+  $('hard').innerHTML = '<h2>團長保留，不能預約 (Hard reserved)</h2>' + C.hard.map(h => '<div><span class="nm">' + esc(h.zh) + '</span> <span class="s">' + esc(h.en) + '・給' + esc(h.who) + ' (for ' + esc(h.whoEn) + ')' + '</span></div>').join('');
   if (!C.hard.length) $('hard').hidden = true;
   try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v) { st.char = v.char || ''; st.cls = X.CLSZ[v.cls] ? v.cls : ''; st.ids = (v.ids || []).filter(i => X.byId[i]).slice(0, C.limit); } } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ char: st.char, cls: st.cls, ids: st.ids })); } catch (e) {} };
@@ -55,31 +55,31 @@
 
   function row(it){
     const on = st.ids.includes(it.id);
-    return '<div class="it' + (on ? ' on' : '') + '" data-id="' + it.id + '"><img src="' + X.icon(it) + '" alt="" loading="lazy"><div class="m" tabindex="0" role="button" aria-expanded="' + !!st.open[it.id] + '"><div class="nm">' + esc(it.zh || it.en) + '</div><div class="s">' + esc([X.sub(it), it.zh && it.zh !== it.en ? it.en : ''].filter(Boolean).join('｜')) + '</div></div><button type="button" class="pk" aria-pressed="' + on + '">' + (on ? '✓ 已選' : '預約') + '</button></div>'
-      + (st.open[it.id] ? '<div class="tip">' + (it.h || '沒有資料') + '</div>' : '');
+    return '<div class="it' + (on ? ' on' : '') + '" data-id="' + it.id + '"><img src="' + X.icon(it) + '" alt="" loading="lazy"><div class="m" tabindex="0" role="button" aria-expanded="' + !!st.open[it.id] + '"><div class="nm">' + esc(it.zh || it.en) + '</div>' + (it.zh && it.zh !== it.en ? '<div class="nm" style="font-size:14px;font-weight:400">(' + esc(it.en) + ')</div>' : '') + '<div class="s">' + esc(X.sub(it) + ' (' + X.subEn(it) + ')') + '</div></div><button type="button" class="pk" aria-pressed="' + on + '">' + (on ? '✓ 已選<span class="en">Reserved</span>' : '預約<span class="en">Reserve</span>') + '</button></div>'
+      + (st.open[it.id] ? '<div class="tip">' + (it.h || '沒有資料') + '</div><p class="hint" style="margin:-4px 0 10px"><a href="https://www.wowhead.com/forever/item=' + it.id + '" target="_blank" rel="noopener">English tooltip on Wowhead</a></p>' : '');
   }
   function draw(){
-    $('cls').innerHTML = X.CLS.map(([k, z]) => '<button type="button" data-k="' + k + '" aria-pressed="' + (st.cls === k) + '" class="' + (st.cls === k ? 'on' : '') + '">' + z + '</button>').join('');
+    $('cls').innerHTML = X.CLS.map(([k, z]) => '<button type="button" data-k="' + k + '" aria-pressed="' + (st.cls === k) + '" class="' + (st.cls === k ? 'on' : '') + '">' + z + ' (' + k + ')' + '</button>').join('');
     $('needCls').hidden = !!st.cls; $('pick').hidden = !st.cls;
     if (st.cls) {
-      $('slots').innerHTML = X.SLOTS.map(([k, z]) => '<button type="button" data-k="' + k + '" aria-pressed="' + (st.slot === k) + '" class="' + (st.slot === k ? 'on' : '') + '">' + z + '</button>').join('');
+      $('slots').innerHTML = X.SLOTS.map(([k, z]) => '<button type="button" data-k="' + k + '" aria-pressed="' + (st.slot === k) + '" class="' + (st.slot === k ? 'on' : '') + '">' + z + ' (' + X.SLOTE[k] + ')' + '</button>').join('');
       $('lowBox').hidden = ['Priest','Mage','Warlock'].includes(st.cls);
       $('lowBox').style.display = $('lowBox').hidden ? 'none' : 'block';
-      $('lowT').textContent = '也列出比較低階的護甲（例如聖騎拿布甲）';
+      $('lowT').textContent = '也列出比較低階的護甲（例如聖騎拿布甲）(Also show lower armor types)';
       const q = $('q').value.trim().toLowerCase();
       const L = X.pool.filter(it => X.usable(it, st.cls) && (st.low || st.ids.includes(it.id) || X.ownArmor(it, st.cls)) && X.slotOk(it, st.slot) && (!q || ((it.zh || '') + ' ' + it.en + ' ' + plain(it.h)).toLowerCase().includes(q)));
       let h = '';
       X.RL.order.concat('').forEach(b => {
         const G = L.filter(it => (it.b || '') === b);
-        if (G.length) h += '<h3>' + (b ? esc(X.RL.bosses[b] || b) + ' <small>' + esc(b) + '</small>' : '還沒確認哪隻王掉 <small>可能是最後三王或小怪，也可能不在這個團本</small>') + '</h3>' + G.map(row).join('');
+        if (G.length) h += '<h3>' + (b ? esc(X.RL.bosses[b] || b) + ' <small>' + esc(b) + '</small>' : '還沒確認哪隻王掉 (Boss unknown) <small>可能是最後三王或小怪，也可能不在這個團本 / last 3 bosses, trash, or another raid</small>') + '</h3>' + G.map(row).join('');
       });
-      $('list').innerHTML = h || '<p class="hint">沒有符合的裝備，換個條件試試。</p>';
+      $('list').innerHTML = h || '<p class="hint">沒有符合的裝備，換個條件試試。(No match, try another filter.)</p>';
     }
     bar();
   }
   function bar(msg, bad){
     $('sum').style.color = bad ? 'var(--bad)' : '';
-    $('sum').innerHTML = msg ? esc(msg) : st.ids.length ? '你選了：<span class="nm">' + st.ids.map(i => esc(X.byId[i].zh || X.byId[i].en)).join('、') + '</span>' : '還沒選裝備';
+    $('sum').innerHTML = msg ? esc(msg) : st.ids.length ? '你選了 (Picked) ' + st.ids.length + '/' + C.limit + '：<span class="nm">' + st.ids.map(i => esc(X.name(X.byId[i]))).join('、') + '</span>' : '還沒選裝備 (Nothing picked yet)';
     $('go').disabled = closed();
   }
   $('char').addEventListener('input', () => { st.char = $('char').value; $('char').classList.remove('err'); save(); bar(); });
@@ -93,7 +93,7 @@
     if (e.target.closest('.pk')) {
       if (st.ids.includes(id)) st.ids = st.ids.filter(i => i !== id);
       else if (C.limit === 1) st.ids = [id];
-      else if (st.ids.length >= C.limit) return bar('最多 ' + C.limit + ' 件，先取消一件再選', true);
+      else if (st.ids.length >= C.limit) return bar('最多 ' + C.limit + ' 件，先取消一件再選 (Max ' + C.limit + ', remove one first)', true);
       else st.ids.push(id);
       save();
     } else if (e.target.closest('.m')) st.open[id] = !st.open[id];
@@ -107,20 +107,20 @@
   $('go').addEventListener('click', async () => {
     if (closed()) return draw();
     const n = $('char').value.trim().replace(/\s+/g, ' ');
-    if (!/^[A-Za-zÀ-ÖØ-öø-ÿ]{2,12} [A-Za-zÀ-ÖØ-öø-ÿ]{2,12}$/.test(n)) { $('char').classList.add('err'); $('char').scrollIntoView({ block: 'center' }); $('char').focus({ preventScroll: true }); return bar('角色名要打英文全名：名＋空格＋姓', true); }
-    if (!st.cls) { $('cls').scrollIntoView({ block: 'center' }); return bar('還沒選職業', true); }
-    if (!st.ids.length) return bar('還沒選裝備', true);
+    if (!/^[A-Za-zÀ-ÖØ-öø-ÿ]{2,12} [A-Za-zÀ-ÖØ-öø-ÿ]{2,12}$/.test(n)) { $('char').classList.add('err'); $('char').scrollIntoView({ block: 'center' }); $('char').focus({ preventScroll: true }); return bar('角色名要打英文全名：名＋空格＋姓 (Enter first + last name)', true); }
+    if (!st.cls) { $('cls').scrollIntoView({ block: 'center' }); return bar('還沒選職業 (Pick a class)', true); }
+    if (!st.ids.length) return bar('還沒選裝備 (Pick an item)', true);
     const body = text(n), m = HOOK_RE.exec(window.RAID10_HOOK || '');
     let ok = false;
-    $('go').disabled = true; bar('送出中…'); $('go').disabled = true;
+    $('go').disabled = true; bar('送出中… (Sending…)'); $('go').disabled = true;
     if (m) try { ok = (await fetch(m[0], { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: '裝備預約', content: body, allowed_mentions: { parse: [] } }) })).ok; } catch (e) {}
     $('formBox').hidden = true; $('bar').hidden = true; $('done').hidden = false; window.scrollTo(0, 0);
-    $('doneH').textContent = ok ? '預約成功' : '沒有送出去';
+    $('doneH').textContent = ok ? '預約成功 (Reserved!)' : '沒有送出去 (Not sent)';
     $('doneH').style.color = ok ? 'var(--ok)' : 'var(--bad)';
-    $('doneT').textContent = ok ? n + ' 預約了 ' + st.ids.map(i => X.byId[i].zh || X.byId[i].en).join('、') + '。大約 3～5 分鐘後會出現在名單上。' : '請複製下面這段，貼給團長。';
+    $('doneT').textContent = ok ? n + '：' + st.ids.map(i => X.name(X.byId[i])).join('、') + '。大約 3～5 分鐘後會出現在名單上。(Shows on the list in about 3-5 minutes.)' : '請複製下面這段，貼給團長。(Copy the text below and send it to the raid leader.)';
     $('txt').hidden = $('copy').hidden = ok; $('txt').value = body;
   });
-  $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('txt').value); } catch (e) { $('txt').select(); document.execCommand('copy'); } $('copy').textContent = '已複製'; };
+  $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('txt').value); } catch (e) { $('txt').select(); document.execCommand('copy'); } $('copy').textContent = '已複製 (Copied)'; };
   $('again').onclick = () => { $('done').hidden = true; $('formBox').hidden = false; $('bar').hidden = false; draw(); };
   $('closed').hidden = !closed();
   draw();
