@@ -67,11 +67,40 @@ window.SRX = (function(){
     const h = String(it.h || '').replace(/<[^>]+>/g, ' ');
     const T = /防禦提高|格擋|使你閃躲攻擊的機率|使你招架攻擊的機率|威脅值提高/.test(h), H = /所造成的治療效果提高/.test(h);
     const C = /魔法法術和效果造成的(傷害和)?治療|系?法術和效果所造成的傷害|法術會穿透|法術和魔法效果對.{2,6}造成的傷害/.test(h), A = /\+[\d,]+ (力量|敏捷|遠程攻擊強度)|攻擊強度|被閃躲或招架/.test(h);
+    const two = it.s === 'Two-Hand', shield = it.ty === 'Shield', sta = /\+[\d,]+ 耐力/.test(h), str = /\+[\d,]+ 力量/.test(h), agi = /\+[\d,]+ 敏捷/.test(h), int = /\+[\d,]+ 智力/.test(h);
+    const melee = c === 'Warrior' || c === 'Paladin'; // 防戰、防騎：拿盾，不用雙手武器
+    if (sp[2] === 't' && melee && (two || it.s === 'Held In Off-hand' || (it.s === 'Off Hand' && !shield))) return false;
+    if (sp[2] === 'p' && shield) return false;
     if (!T && !H && !C && !A) return true;
-    if (sp[2] === 't') return T || A || (c === 'Paladin' && C);
-    if (sp[2] === 'h') return !T && (H || C);
-    if (sp[2] === 'c') return !T && C;
-    return !T && A;
+    if (sp[2] === 't') {
+      if (T) return true;
+      if (H) return false;
+      if (c === 'Paladin' && C) return true;                       // 防騎靠法傷拉仇恨
+      if (melee && agi && !str) return false;                      // 只有敏捷：獵人、盜賊的
+      return A && (sta || ['One-Hand', 'Main Hand'].includes(it.s) || !/^(Head|Shoulder|Chest|Wrist|Hands|Waist|Legs|Feet)$/.test(it.s || ''));
+    }
+    if (sp[2] === 'h') return !T && (H || C) && !str && !agi;
+    if (sp[2] === 'c') return !T && C && !str && !agi;
+    if (T || !A) return false;
+    if (c === 'Hunter' || c === 'Rogue') return agi || !str;       // 只有力量：戰士、懲戒的
+    if ((c === 'Warrior' || c === 'Paladin') && agi && int && !str) return false; // 敏＋智：獵人、薩滿的
+    return true;
   }
-  return { SPECS, specOf, suits, EXTRA, tabs, link, RL, CFG, CLS, CLSZ, CLSE, SLOTS, esc, usable, ownArmor, slotOk, pool, byId, bossOf, sub, subEn, name, SLOTE, icon, nameKey };
+  // 裝備數值：點名稱展開，中文用掉落頁的，英文點開才去 Wowhead 抓；只留文字標籤和 class
+  const EN = {};
+  function clean(h){
+    const d = new DOMParser().parseFromString(h, 'text/html');
+    d.querySelectorAll('script,style,img,iframe,object,embed,svg,link,meta,form,input,video,audio,template,noscript').forEach(e => e.remove());
+    d.body.querySelectorAll('*').forEach(e => [...e.attributes].forEach(a => { if (a.name !== 'class') e.removeAttribute(a.name); }));
+    return d.body.innerHTML;
+  }
+  async function loadEn(id){
+    if (EN[id]) return;
+    let h = '';
+    try { h = clean((await (await fetch('https://nether.wowhead.com/forever/tooltip/item/' + id)).json()).tooltip || ''); } catch (e) {}
+    if (h) EN[id] = h;
+    document.querySelectorAll('[data-en="' + id + '"]').forEach(el => { el.innerHTML = h || 'English stats not available here, use the Wowhead link below.'; });
+  }
+  const tip = it => '<div class="tip">' + (it.h || '沒有資料') + '</div><div class="tip" data-en="' + it.id + '">' + (EN[it.id] || 'Loading English stats…') + '</div><p class="hint" style="margin:-4px 0 10px"><a href="https://www.wowhead.com/forever/item=' + it.id + '" target="_blank" rel="noopener">English tooltip on Wowhead</a></p>';
+  return { tip, loadEn, SPECS, specOf, suits, EXTRA, tabs, link, RL, CFG, CLS, CLSZ, CLSE, SLOTS, esc, usable, ownArmor, slotOk, pool, byId, bossOf, sub, subEn, name, SLOTE, icon, nameKey };
 })();

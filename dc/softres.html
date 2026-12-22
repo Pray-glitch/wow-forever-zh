@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="8">
+<html lang="zh-Hant" data-v="9">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裝備預約 Soft Reserve｜一輩子玩魔獸</title>
-<link rel="stylesheet" href="softres.css">
+<link rel="stylesheet" href="softres.css?v=9">
 </head>
 <body>
 <main>
@@ -58,26 +58,10 @@
   const plain = h => String(h || '').replace(/<[^>]+>/g, ' ');
   $('char').value = st.char;
 
-  // 英文數值：點開才去 Wowhead 抓；只留文字標籤和 class，其他屬性、標籤都拿掉
-  const EN = {};
-  function clean(h){
-    const d = new DOMParser().parseFromString(h, 'text/html');
-    d.querySelectorAll('script,style,img,iframe,object,embed,svg,link,meta,form,input,video,audio,template,noscript').forEach(e => e.remove());
-    d.body.querySelectorAll('*').forEach(e => [...e.attributes].forEach(a => { if (a.name !== 'class') e.removeAttribute(a.name); }));
-    return d.body.innerHTML;
-  }
-  async function loadEn(id){
-    if (EN[id]) return;
-    let h = '';
-    try { h = clean((await (await fetch('https://nether.wowhead.com/forever/tooltip/item/' + id)).json()).tooltip || ''); } catch (e) {}
-    if (h) EN[id] = h;
-    const el = document.querySelector('[data-en="' + id + '"]');
-    if (el) el.innerHTML = h || 'English stats not available here, use the Wowhead link below.';
-  }
   function row(it){
     const on = st.ids.includes(it.id);
     return '<div class="it' + (on ? ' on' : '') + '" data-id="' + it.id + '"><img src="' + X.icon(it) + '" alt="" loading="lazy"><div class="m" tabindex="0" role="button" aria-expanded="' + !!st.open[it.id] + '"><div class="nm">' + esc(it.zh || it.en) + '</div>' + (it.zh && it.zh !== it.en ? '<div class="nm" style="font-size:14px;font-weight:400">(' + esc(it.en) + ')</div>' : '') + '<div class="s">' + esc(X.sub(it) + ' (' + X.subEn(it) + ')') + '</div>' + (st.spec && !X.suits(it, st.cls, st.spec) ? '<div class="warn">看起來不是主天賦的裝備 (looks off-spec)</div>' : '') + '</div><button type="button" class="pk" aria-pressed="' + on + '">' + (on ? '✓ 已選<span class="en">Reserved</span>' : '預約<span class="en">Reserve</span>') + '</button></div>'
-      + (st.open[it.id] ? '<div class="tip">' + (it.h || '沒有資料') + '</div><div class="tip" data-en="' + it.id + '">' + (EN[it.id] || 'Loading English stats…') + '</div><p class="hint" style="margin:-4px 0 10px"><a href="https://www.wowhead.com/forever/item=' + it.id + '" target="_blank" rel="noopener">English tooltip on Wowhead</a></p>' : '');
+      + (st.open[it.id] ? X.tip(it) : '');
   }
   function draw(){
     $('cls').innerHTML = X.CLS.map(([k, z]) => '<button type="button" data-k="' + k + '" aria-pressed="' + (st.cls === k) + '" class="' + (st.cls === k ? 'on' : '') + '">' + z + ' (' + k + ')' + '</button>').join('');
@@ -122,12 +106,13 @@
       save();
     } else if (e.target.closest('.m')) st.open[id] = !st.open[id];
     draw();
-    if (st.open[id]) loadEn(id);
+    if (st.open[id]) X.loadEn(id);
   });
   $('list').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('m')) e.target.click(); });
 
   // 這段文字的格式要跟機器人 softres.go 的 softresParse 對得上
   const text = n => '【裝備預約】' + n + '\n場次：' + C.key + '\n職業：' + X.CLSZ[st.cls] + '／' + st.spec + '\n預約：' + st.ids.map(i => '[' + i + '] ' + (X.byId[i].zh || X.byId[i].en)).join('、');
+  let sure = '';
   const HOOK_RE = /https:\/\/(?:[a-z]+\.)?discord(?:app)?\.com\/api\/webhooks\/\d+\/[\w-]+/;
   $('go').addEventListener('click', async () => {
     if (closed()) return draw();
@@ -136,6 +121,8 @@
     if (!st.cls) { $('cls').scrollIntoView({ block: 'center' }); return bar('還沒選職業 (Pick a class)', true); }
     if (!st.spec) { $('specBox').scrollIntoView({ block: 'center' }); return bar('還沒選主天賦 (Pick your main spec)', true); }
     if (!st.ids.length) return bar('還沒選裝備 (Pick an item)', true);
+    const odd = st.ids.filter(i => !X.suits(X.byId[i], st.cls, st.spec)), ok2 = st.spec + st.ids.join();
+    if (odd.length && sure !== ok2) { sure = ok2; return bar('「' + odd.map(i => X.byId[i].zh || X.byId[i].en).join('、') + '」看起來不是' + st.spec + '的裝備。規則是只能預約主天賦的，確定要的話再按一次。(Looks off-spec. Press again to confirm.)', true); }
     const body = text(n), m = HOOK_RE.exec(window.RAID10_HOOK || '');
     let ok = false;
     $('go').disabled = true; bar('送出中… (Sending…)'); $('go').disabled = true;
