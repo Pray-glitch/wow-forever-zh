@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="31">
+<html lang="zh-Hant" data-v="32">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裝備預約 Soft Reserve｜一輩子玩魔獸</title>
@@ -58,6 +58,7 @@
   $('hard').innerHTML = '<h2>團長保留，不能預約 (Hard reserved)</h2>' + C.hard.map(h => '<div><span class="nm">' + esc(h.zh) + '</span> <span class="s">' + esc(h.en) + (h.who ? '・給' + esc(h.who) + ' (for ' + esc(h.whoEn) + ')' : '') + '</span></div>').join('');
   if (!C.hard.length) $('hard').hidden = true;
   // 個人檔案（角色、職業、天賦）整個網站共用一份，存在這台裝置；每一場選的裝備另外存，並記下是用哪個天賦選的
+  let carried = '';
   const rd = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
   const NAME_RE = /^[A-Za-zÀ-ÖØ-öø-ÿ]{2,12} [A-Za-zÀ-ÖØ-öø-ÿ]{2,12}$/;
   (function(){
@@ -65,6 +66,12 @@
     if (m && X.CLSZ[m.cls] && X.specOf(m.cls, m.spec) && NAME_RE.test(m.char || '')) { st.char = m.char; st.cls = m.cls; st.spec = m.spec; st.edit = false; }
     else if (m) st.char = m.char || '';
     if (v && !st.edit && v.cls === st.cls && v.spec === st.spec) st.ids = (v.ids || []).filter(i => X.byId[i]).slice(0, C.limit);
+    // 這一場還沒選過：帶入最近一場「同一個團本、同職業天賦」選的（只是先勾好，還是要自己按送出）
+    else if (!v && !st.edit && !closed()) {
+      const hard = new Set(C.hard.map(h => h.id)), okId = i => X.byId[i] && !hard.has(i) && X.pool.includes(X.byId[i]);
+      const prev = (window.SRLIST || []).filter(x => x.key !== C.key && x.raids[0] === C.raids[0]).map(x => ({ x: x, v: rd('softres_' + x.key) })).filter(o => o.v && o.v.cls === st.cls && o.v.spec === st.spec && (o.v.ids || []).some(okId)).sort((a, b) => Date.parse(b.x.deadline) - Date.parse(a.x.deadline))[0];
+      if (prev) { st.ids = prev.v.ids.filter(okId).slice(0, C.limit); carried = prev.x.title; }
+    }
     d.cls = st.cls; d.spec = st.spec;
   })();
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ char: st.char, cls: st.cls, spec: st.spec, ids: st.ids })); if (!st.edit) localStorage.setItem(ME, JSON.stringify({ char: st.char, cls: st.cls, spec: st.spec })); } catch (e) {} };
@@ -201,6 +208,7 @@
   $('closed').hidden = !closed();
   if (C.bad) { $('closed').innerHTML = C.title !== '連結不完整' ? esc(C.title) + '。<span class="en" style="color:inherit">' + esc(C.titleEn) + '</span>' : '這個連結不完整，請跟團長要完整的連結。<span class="en" style="color:inherit">This link is incomplete. Ask the raid leader for the full link.</span>'; $('formBox').hidden = $('bar').hidden = true; }
   draw(); kicked();
+  if (carried && st.ids.length) { save(); bar('已帶入你在「' + carried + '」選的 ' + st.ids.length + ' 件，還沒送出。確認或修改後請按送出。(Copied your picks from another raid. Not sent yet, press Submit.)', true); }
   document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('formBox').hidden) kicked(); });
 })();
 </script>
