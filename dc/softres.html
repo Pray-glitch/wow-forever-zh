@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="17">
+<html lang="zh-Hant" data-v="18">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裝備預約 Soft Reserve｜一輩子玩魔獸</title>
@@ -162,10 +162,11 @@
     let ok = false;
     $('go').disabled = true; bar('送出中… (Sending…)'); $('go').disabled = true;
     if (m) try { ok = (await fetch(m[0], { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: '裝備預約', content: body, allowed_mentions: { parse: [] } }) })).ok; } catch (e) {}
+    if (ok) try { localStorage.setItem('softres_sent_' + C.key, JSON.stringify({ char: n, key: C.key, cls: X.CLSZ[st.cls] + '／' + st.spec, ids: st.ids, at: new Date().toISOString() })); } catch (e) {}
     $('formBox').hidden = true; $('bar').hidden = true; $('done').hidden = false; window.scrollTo(0, 0);
     $('doneH').textContent = ok ? '預約成功 (Reserved!)' : '沒有送出去 (Not sent)';
     $('doneH').style.color = ok ? 'var(--ok)' : 'var(--bad)';
-    $('doneT').textContent = ok ? C.title + '｜' + n + '：' + st.ids.map(i => X.name(X.byId[i])).join('、') + '。大約 1 分鐘後會出現在名單上。(Shows on the list in about 1 minute.)' : '請複製下面這段，貼給團長。(Copy the text below and send it to the raid leader.)';
+    $('doneT').textContent = ok ? C.title + '｜' + n + '：' + st.ids.map(i => X.name(X.byId[i])).join('、') + '。名單已經更新。(The list is updated.)' : '請複製下面這段，貼給團長。(Copy the text below and send it to the raid leader.)';
     $('txt').hidden = $('copy').hidden = ok; $('txt').value = body;
   });
   $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('txt').value); } catch (e) { $('txt').select(); document.execCommand('copy'); } $('copy').textContent = '已複製 (Copied)'; };

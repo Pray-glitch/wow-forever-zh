@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="17">
+<html lang="zh-Hant" data-v="18">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裝備預約名單 Soft Reserves｜一輩子玩魔獸</title>
@@ -56,6 +56,9 @@
     if (!rows.length) $('gmsg').textContent = '還沒有人預約，所以不能複製。(No reserves to export yet.)'; else if (/還沒有人/.test($('gmsg').textContent)) $('gmsg').textContent = '';
   }
   // 先問 GitHub 最新的檔案（不用等網站部署）；問不到（同一個網路一小時限 60 次）就讀網站上的
+  // 自己剛送出的預約先直接顯示（存在這台裝置 15 分鐘），不用等機器人收進來
+  const mine = () => { try { const v = JSON.parse(localStorage.getItem('softres_sent_' + C.key) || 'null'); return v && Date.now() - Date.parse(v.at) < 9e5 ? [v] : []; } catch (e) { return []; } };
+  rows = calc(mine());
   let tick = 0;
   async function load(){
     let all = null;
@@ -66,7 +69,7 @@
     if (!all) try { const r = await fetch('softres_data.js?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) all = await r.text(); } catch (e) {}
     try {
       const got = JSON.parse(all.slice(all.indexOf('{'), all.lastIndexOf('}') + 1)).rows;
-      if (got.length >= n0 || tick % 2 === 1) { n0 = got.length; rows = calc(got); }
+      if (got.length >= n0 || tick % 2 === 1) { n0 = got.length; rows = calc(got.concat(mine())); }
     } catch (e) { return draw(); }
     draw(); $('upd').textContent = '';
   }
