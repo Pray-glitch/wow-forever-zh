@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="25">
+<html lang="zh-Hant" data-v="26">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裝備預約名單 Soft Reserves｜一輩子玩魔獸</title>
@@ -71,9 +71,9 @@
   }
   // 先問 GitHub 最新的檔案（不用等網站部署）；問不到（同一個網路一小時限 60 次）就讀網站上的
   // 自己剛送出的預約先直接顯示（存在這台裝置 15 分鐘），不用等機器人收進來
-  // 機器人一收到（名單裡出現同一個人、時間不比它早的一筆）就不再墊，不然之後被移除了自己這台還看得到；最多墊 2 分鐘
+  // 機器人一收到（名單裡出現同一個人、時間不比它早的一筆）就不再墊，不然之後被移除了自己這台還看得到；最多墊 20 秒（機器人 5 秒一輪、這頁 8 秒一輪，夠了）
   let seenMine = false;
-  const mine = () => { try { const v = JSON.parse(localStorage.getItem('softres_sent_' + C.key) || 'null'); return !seenMine && v && Date.now() - Date.parse(v.at) < 12e4 ? [v] : []; } catch (e) { return []; } };
+  const mine = () => { try { const v = JSON.parse(localStorage.getItem('softres_sent_' + C.key) || 'null'); return !seenMine && v && Date.now() - Date.parse(v.at) < 2e4 ? [v] : []; } catch (e) { return []; } };
   const use = got => {
     const m = mine()[0];
     if (m && got.some(x => x.key === m.key && X.nameKey(x.char) === X.nameKey(m.char) && Date.parse(x.at) >= Date.parse(m.at) - 5000)) seenMine = true;
@@ -111,7 +111,7 @@
     } catch (e) {}
   }
   async function load(){ if (!(await live()) && Date.now() - lastGit > 6e4) { await git(); await live(); } draw(); }
-  const loop = async () => { if (!document.hidden) await load(); setTimeout(loop, 8000); };
+  const loop = async () => { if (!document.hidden) await load(); setTimeout(loop, 6000); };
   document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
   let n0 = 0;
   // Gargul 匯入格式：JSON → zlib → base64（Gargul 的 SoftRes:importGargulData）
