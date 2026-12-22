@@ -70,7 +70,7 @@ window.SRX = (function(){
     const sp = specOf(c, z); if (!sp) return true;
     const h = String(it.h || '').replace(/<[^>]+>/g, ' ');
     const T = /防禦提高|格擋|使你閃躲攻擊的機率|使你招架攻擊的機率|威脅值提高/.test(h), H = isHeal(h);
-    const C = isSpell(h), A = /\+[\d,]+ (力量|敏捷|遠程攻擊強度)|攻擊強度|被閃躲或招架/.test(h) || (weapon(it) && !C && !H && !T);
+    const C = isSpell(h) && !H, A = /\+[\d,]+ (力量|敏捷|遠程攻擊強度)|攻擊強度|被閃躲或招架/.test(h) || (weapon(it) && !C && !H && !T);
     const two = it.s === 'Two-Hand', shield = it.ty === 'Shield', sta = /\+[\d,]+ 耐力/.test(h), str = /\+[\d,]+ 力量/.test(h), agi = /\+[\d,]+ 敏捷/.test(h), int = /\+[\d,]+ 智力/.test(h);
     const melee = c === 'Warrior' || c === 'Paladin'; // 防戰、防騎：拿盾，不用雙手武器
     if (sp[2] === 't' && melee && (two || it.s === 'Held In Off-hand' || (it.s === 'Off Hand' && !shield))) return false;
