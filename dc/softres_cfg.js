@@ -1,6 +1,6 @@
 // 瀏覽器還存著舊頁面就自動換新的：改了 softres*.html 就把這裡和三個 html 的 data-v 一起加 1
 (function(){
-  const V = '11', u = new URL(location.href);
+  const V = '12', u = new URL(location.href);
   if (document.documentElement.dataset.v !== V && u.searchParams.get('v') !== V) { u.searchParams.set('v', V); location.replace(u); }
 })();
 

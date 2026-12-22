@@ -62,11 +62,15 @@ window.SRX = (function(){
     Druid: [['恢復','Restoration','h'],['平衡','Balance','c'],['野性（貓）','Feral (Cat)','p'],['野性（熊坦）','Feral (Bear)','t']] };
   const specOf = (c, z) => (SPECS[c] || []).find(a => a[0] === z);
   // 看數值推測這件適不適合這個天賦：只提醒，不擋。看不出屬性的（兌換物、特效裝）一律當適合
+  // 有「傷害和治療一樣多」那行的是法傷裝，就算另外有特定地區的治療加成
+  const isHeal = h => !/造成的傷害和治療效果最多提高/.test(h) && /所造成的治療效果提高|治療效果最多提高\s*\d+\s*點，傷害最多/.test(h);
+  const isSpell = h => /魔法法術和效果造成的(傷害和)?治療|系?法術和效果所造成的傷害|法術會穿透|法術和魔法效果對.{2,8}造成的傷害|施放有害法術/.test(h);
+  const weapon = it => ['One-Hand','Two-Hand','Main Hand','Off Hand','Ranged','Thrown'].includes(it.s) && it.ty !== 'Shield' && it.ty !== 'Wand';
   function suits(it, c, z){
     const sp = specOf(c, z); if (!sp) return true;
     const h = String(it.h || '').replace(/<[^>]+>/g, ' ');
-    const T = /防禦提高|格擋|使你閃躲攻擊的機率|使你招架攻擊的機率|威脅值提高/.test(h), H = /所造成的治療效果提高/.test(h);
-    const C = /魔法法術和效果造成的(傷害和)?治療|系?法術和效果所造成的傷害|法術會穿透|法術和魔法效果對.{2,6}造成的傷害/.test(h), A = /\+[\d,]+ (力量|敏捷|遠程攻擊強度)|攻擊強度|被閃躲或招架/.test(h);
+    const T = /防禦提高|格擋|使你閃躲攻擊的機率|使你招架攻擊的機率|威脅值提高/.test(h), H = isHeal(h);
+    const C = isSpell(h), A = /\+[\d,]+ (力量|敏捷|遠程攻擊強度)|攻擊強度|被閃躲或招架/.test(h) || (weapon(it) && !C && !H && !T);
     const two = it.s === 'Two-Hand', shield = it.ty === 'Shield', sta = /\+[\d,]+ 耐力/.test(h), str = /\+[\d,]+ 力量/.test(h), agi = /\+[\d,]+ 敏捷/.test(h), int = /\+[\d,]+ 智力/.test(h);
     const melee = c === 'Warrior' || c === 'Paladin'; // 防戰、防騎：拿盾，不用雙手武器
     if (sp[2] === 't' && melee && (two || it.s === 'Held In Off-hand' || (it.s === 'Off Hand' && !shield))) return false;
@@ -86,11 +90,23 @@ window.SRX = (function(){
     if ((c === 'Warrior' || c === 'Paladin') && agi && int && !str) return false; // 敏＋智：獵人、薩滿的
     return true;
   }
+  // 裝備類型標籤：t 坦、h 治療、c 法傷、p 物理、空的＝看不出來
+  function kind(it){ // 治療比傷害多的才算治療裝
+    const h = String(it.h || '').replace(/<[^>]+>/g, ' ');
+    if (/防禦提高|格擋|使你閃躲攻擊的機率|使你招架攻擊的機率|威脅值提高/.test(h)) return 't';
+    if (isHeal(h)) return 'h';
+    const c = isSpell(h), p = /\+\d+ (力量|敏捷)|攻擊強度/.test(h) || (weapon(it) && !c);
+    return p && c && !/\+\d+ (力量|敏捷)/.test(h) ? '' : p ? 'p' : c ? 'c' : '';
+  }
+  const KIND = { t: ['坦', 'Tank'], h: ['治療', 'Healing'], c: ['法傷', 'Spell power'], p: ['物理', 'Physical'] };
+  const tag = it => { const k = kind(it); return k ? '<span class="kd k' + k + '">' + KIND[k][0] + ' ' + KIND[k][1] + '</span>' : ''; };
   // 選天賦後預設只列這些：比 suits 嚴，坦克只留坦裝（防禦、格擋、閃招、單手武器、盾；防騎再加法傷＋耐力）
   function core(it, c, z){
     if (!suits(it, c, z)) return false;
-    const sp = specOf(c, z); if (!sp || sp[2] !== 't') return true;
+    const sp = specOf(c, z); if (!sp) return true;
     const h = String(it.h || '').replace(/<[^>]+>/g, ' ');
+    if (sp[2] === 'h') return kind(it) !== 'c'; // 補師只列治療裝，法傷裝要勾「看其他」才出現
+    if (sp[2] !== 't') return true;
     if (/防禦提高|格擋|使你閃躲攻擊的機率|使你招架攻擊的機率|威脅值提高/.test(h) || (it.c || []).length || (!it.s && !it.ty)) return true;
     const n = k => +((new RegExp('\\+(\\d+) ' + k).exec(h) || [])[1] || 0);
     if (c === 'Druid') return n('耐力') >= 12;
@@ -113,5 +129,5 @@ window.SRX = (function(){
     document.querySelectorAll('[data-en="' + id + '"]').forEach(el => { el.innerHTML = h || 'English stats not available here, use the Wowhead link below.'; });
   }
   const tip = it => '<div class="tip">' + (it.h || '沒有資料') + '</div><div class="tip" data-en="' + it.id + '">' + (EN[it.id] || 'Loading English stats…') + '</div><p class="hint" style="margin:-4px 0 10px"><a href="https://www.wowhead.com/forever/item=' + it.id + '" target="_blank" rel="noopener">English tooltip on Wowhead</a></p>';
-  return { tip, loadEn, SPECS, specOf, suits, core, EXTRA, tabs, link, RL, CFG, CLS, CLSZ, CLSE, SLOTS, esc, usable, ownArmor, slotOk, pool, byId, bossOf, sub, subEn, name, SLOTE, icon, nameKey };
+  return { tip, loadEn, SPECS, specOf, suits, core, tag, kind, EXTRA, tabs, link, RL, CFG, CLS, CLSZ, CLSE, SLOTS, esc, usable, ownArmor, slotOk, pool, byId, bossOf, sub, subEn, name, SLOTE, icon, nameKey };
 })();

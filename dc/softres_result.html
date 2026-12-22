@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="11">
+<html lang="zh-Hant" data-v="12">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裝備預約名單 Soft Reserves｜一輩子玩魔獸</title>
-<link rel="stylesheet" href="softres.css?v=9">
+<link rel="stylesheet" href="softres.css?v=12">
 </head>
 <body>
 <main style="padding-bottom:60px">
@@ -49,7 +49,7 @@
     const by = {}; rows.forEach(r => r.ids.forEach(i => (by[i] = by[i] || []).push(r)));
     const ids = Object.keys(by).sort((a, b) => by[b].length - by[a].length);
     $('c1').textContent = ids.length + ' 件 (items)'; $('c2').textContent = rows.length + ' 人 (players)';
-    $('items').innerHTML = ids.map(i => { const it = X.byId[i], n = by[i].length; return '<div class="it"><img src="' + X.icon(it) + '" alt=""><div class="m" style="cursor:default">' + nm('i', i, it) + '<div class="s">' + esc(X.bossOf(it)) + (it.b ? ' (' + esc(it.b) + ')' : '') + '</div><div>' + by[i].map(r => who(r, +i)).join('') + '</div></div><div class="cnt' + (n > 1 ? ' hot' : '') + '">' + (n > 1 ? n + ' 人搶<span class="en">contested</span>' : '1 人') + '</div></div>' + (open.has('i' + i) ? X.tip(it) : ''); }).join('') || '<p class="hint">還沒有人預約。(No reserves yet.)</p>';
+    $('items').innerHTML = ids.map(i => { const it = X.byId[i], n = by[i].length; return '<div class="it"><img src="' + X.icon(it) + '" alt=""><div class="m" style="cursor:default">' + nm('i', i, it) + '<div class="s">' + X.tag(it) + esc(X.bossOf(it)) + (it.b ? ' (' + esc(it.b) + ')' : '') + '</div><div>' + by[i].map(r => who(r, +i)).join('') + '</div></div><div class="cnt' + (n > 1 ? ' hot' : '') + '">' + (n > 1 ? n + ' 人搶<span class="en">contested</span>' : '1 人') + '</div></div>' + (open.has('i' + i) ? X.tip(it) : ''); }).join('') || '<p class="hint">還沒有人預約。(No reserves yet.)</p>';
     $('people').innerHTML = rows.map(r => '<div class="it"><div class="m" style="cursor:default">' + who(r) + ' <span class="nm">' + r.ids.map(i => nm('p' + X.nameKey(r.char), i, X.byId[i]) + off(r, i)).join('') + '</span></div><div class="cnt">' + esc(time(r.at)) + '</div></div>' + r.ids.filter(i => open.has('p' + X.nameKey(r.char) + i)).map(i => X.tip(X.byId[i])).join('')).join('') || '<p class="hint">還沒有人預約。(No reserves yet.)</p>';
     $('gcopy').disabled = !rows.length;
     if (!rows.length) $('gmsg').textContent = '還沒有人預約，所以不能複製。(No reserves to export yet.)'; else if (/還沒有人/.test($('gmsg').textContent)) $('gmsg').textContent = '';

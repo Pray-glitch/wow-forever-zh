@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="11">
+<html lang="zh-Hant" data-v="12">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裝備預約 Soft Reserve｜一輩子玩魔獸</title>
-<link rel="stylesheet" href="softres.css?v=9">
+<link rel="stylesheet" href="softres.css?v=12">
 </head>
 <body>
 <main>
@@ -61,7 +61,7 @@
 
   function row(it){
     const on = st.ids.includes(it.id);
-    return '<div class="it' + (on ? ' on' : '') + '" data-id="' + it.id + '"><img src="' + X.icon(it) + '" alt="" loading="lazy"><div class="m" tabindex="0" role="button" aria-expanded="' + !!st.open[it.id] + '"><div class="nm">' + esc(it.zh || it.en) + '</div>' + (it.zh && it.zh !== it.en ? '<div class="nm" style="font-size:14px;font-weight:400">(' + esc(it.en) + ')</div>' : '') + '<div class="s">' + esc(X.sub(it) + ' (' + X.subEn(it) + ')') + '</div>' + (st.spec && !X.suits(it, st.cls, st.spec) ? '<div class="warn">看起來不是主天賦的裝備 (looks off-spec)</div>' : '') + '</div><button type="button" class="pk" aria-pressed="' + on + '">' + (on ? '✓ 已選<span class="en">Reserved</span>' : '預約<span class="en">Reserve</span>') + '</button></div>'
+    return '<div class="it' + (on ? ' on' : '') + '" data-id="' + it.id + '"><img src="' + X.icon(it) + '" alt="" loading="lazy"><div class="m" tabindex="0" role="button" aria-expanded="' + !!st.open[it.id] + '"><div class="nm">' + esc(it.zh || it.en) + '</div>' + (it.zh && it.zh !== it.en ? '<div class="nm" style="font-size:14px;font-weight:400">(' + esc(it.en) + ')</div>' : '') + '<div class="s">' + X.tag(it) + esc(X.sub(it) + ' (' + X.subEn(it) + ')') + '</div>' + (st.spec && !X.suits(it, st.cls, st.spec) ? '<div class="warn">看起來不是主天賦的裝備 (looks off-spec)</div>' : '') + '</div><button type="button" class="pk" aria-pressed="' + on + '">' + (on ? '✓ 已選<span class="en">Reserved</span>' : '預約<span class="en">Reserve</span>') + '</button></div>'
       + (st.open[it.id] ? X.tip(it) : '');
   }
   function draw(){
