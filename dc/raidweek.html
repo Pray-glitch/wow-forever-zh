@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>本週出團調查｜一輩子玩魔獸</title>
+<title>下週出團調查｜一輩子玩魔獸</title>
 <style>
   :root{
     --bg:#14110d; --panel:#1e1a14; --line:#3a3226; --ink:#ece3d0; --dim:#a89c84;
@@ -53,7 +53,7 @@
   #done h2{justify-content:center;font-size:22px;color:var(--ok)}
   pre#preview{white-space:pre-wrap;word-break:break-word;background:#120f0b;border:1px solid var(--line);border-radius:8px;padding:12px;font:14px/1.6 inherit;text-align:left;margin:14px 0}
   .err{border-color:var(--bad)!important}
-  .days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
   .days .chip span{border-radius:10px;text-align:center;padding:10px 6px;line-height:1.35}
   .days .chip span b{display:block;font-size:18px}
   .or{font-size:13px;color:var(--dim);margin:12px 0 6px}
@@ -63,7 +63,7 @@
   .who button{background:#120f0b;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:4px 12px;font:inherit;font-size:14px;cursor:pointer}
   .who button.on{background:var(--gold);border-color:var(--gold);color:var(--gold-ink);font-weight:600}
   #s10.off{opacity:.45}
-  #s10.off .days,#s10.off .or,#s10.off #t10{pointer-events:none}
+  #s10.off .days,#s10.off #all10,#s10.off .or,#s10.off #t10{pointer-events:none}
   #s10 .offnote{display:none;font-size:14px;color:var(--ink);margin:0 0 10px}
   #s10.off .offnote{display:block}
   #s10.off .req{display:none}
@@ -74,8 +74,8 @@
 </head>
 <body>
 <main>
-  <h1>本週出團調查</h1>
-  <p class="lead">兩件事一起問，30 秒填完：<b style="color:var(--ink)">20 人團海加爾山</b> 12/20（日）、12/21（一）能不能來；<b style="color:var(--ink)">十人團地深獸穴</b> 這週四五六選一天打，你哪天可以。都是晚上 21–24（台灣時間）。<span class="dl" id="dl"></span> <a href="raidweek_result.html" style="color:var(--gold)">看目前結果</a></p>
+  <h1>下週出團調查</h1>
+  <p class="lead">兩件事一起問，30 秒填完：<b style="color:var(--ink)">20 人團海加爾山</b> 12/27（日）打一天，能不能來；<b style="color:var(--ink)">十人團地深獸穴</b> 選一天打，你哪天可以。都是晚上 21 點開始（台灣時間）。<span class="dl" id="dl"></span> <a href="raidweek_result.html" style="color:var(--gold)">看目前結果</a></p>
   <div id="closed" hidden>調查已經截止。還是可以送出，但團長可能已經排好了，送出後請在 LINE 群說一聲。</div>
 
   <form id="f" novalidate>
@@ -95,23 +95,24 @@
 
     <section id="s20">
       <h2>20 人團 海加爾山 <span class="req">必選</span></h2>
-      <p class="hint" style="margin:0 0 10px">12/20（日）和 12/21（一）兩天晚上 21–24。先調查意願，人夠才開。</p>
+      <p class="hint" style="margin:0 0 10px">12/27（日）晚上 21–24，只開一天，目標一次打完 13 隻，可能會加班到凌晨 1 點。凝神射擊的書優先給團隊獵人學，打議會要用。</p>
       <div class="col" id="r20"></div>
     </section>
 
     <section id="s10">
       <h2>十人團 地深獸穴 <span class="req">必選</span></h2>
-      <p class="hint" style="margin:0 0 10px">這週四、五、六選一天打，晚上 21–24。可以的日子都勾（可以複選），團長挑最多人能到的那天。</p>
+      <p class="hint" style="margin:0 0 10px">選一天打，晚上 21–24，打 1～8 王，隱藏王不打。可以的日子都勾（可以複選），團長挑最多人能到的那天。</p>
+      <div class="chips" id="all10" style="margin:0 0 10px"><label class="chip"><input type="checkbox" id="any10"><span>都可以（每天都行）</span></label></div>
       <p class="offnote">這題只開放上次那團的人填（上面點自己的名字才會打開）。其他人不用填，直接送出就好。</p>
       <div class="days" id="d10"></div>
-      <div class="or">三天都沒辦法的話：</div>
+      <div class="or">每天都沒辦法的話：</div>
       <div class="chips" id="t10"></div>
     </section>
 
 
     <section>
       <h2>想說的話 <small>選填</small></h2>
-      <textarea id="note" maxlength="300" placeholder="例如：週五要 21:30 才到、週日只能打到 23 點…"></textarea>
+      <textarea id="note" maxlength="300" placeholder="例如：週五要 21:30 才到、週日最多到 24:30…"></textarea>
     </section>
 
     <div class="send">
@@ -138,24 +139,24 @@
 (function(){
   // ===== 下一週要再調查，改這一段就好（raidweek_result.html 最上面也有一樣的 CFG，兩邊要一致） =====
   const CFG = {
-    key: '1217',                                  // 換一週就換一個字，舊的草稿才不會帶過來
-    deadline: '2026-12-17T23:59:00+08:00',        // 今天截止
-    deadlineText: '今天 12/17（四）截止，越早填越好。',
-    d10: ['12/17（四）', '12/18（五）', '12/19（六）'],
-    d20: ['12/20（日）', '12/21（一）']
+    key: '1227',                                  // 換一週就換一個字，舊的草稿才不會帶過來
+    deadline: '2026-12-23T23:59:00+08:00',
+    deadlineText: '12/23（三）晚上截止，越早填越好。',
+    d10: ['12/24（四）', '12/25（五）', '12/26（六）', '12/28（一）'],
+    d20: ['12/27（日）']
   };
   // 12/6～12/11 填過十人團調查的人（來源：raid10_data.js），點名字自動帶職業專精
   const KNOWN = [
-    ['Pray','Pray','聖騎士','防護'], ['OX','','德魯伊','野性（貓）'], ['Kokobo','','牧師','神聖'], ['Larsson Li','Larsson','德魯伊','恢復'],
+    ['Pray','Pray','聖騎士','防護'], ['OX','','德魯伊','野性（熊坦）'], ['Kokobo','','牧師','神聖'], ['Larsson Li','Larsson','德魯伊','恢復'],
     ['Loser Gym','阿杜','薩滿','增強'], ['卡','卡','盜賊','敏銳'], ['Potential Warrior','Hermesod','戰士','狂怒'], ['Audrien','若有','戰士','狂怒'],
-    ['Oyster omelette','Kenny<3','法師','秘法'], ['Seafoodcat','海薛貓','獵人','射擊'], ['Teistan Pal','晨語','聖騎士','懲戒'], ['Little toy','','術士','惡魔學識']
+    ['Oyster omelette','Kenny<3','法師','秘法'], ['Seafoodcat','海薛貓','獵人','射擊'], ['Teistan Pal','晨語','聖騎士','懲戒'], ['Little toy','L','術士','痛苦']
   ];
   const CLASSES = {
     '戰士':['防護','狂怒','武器'], '聖騎士':['防護','神聖','懲戒'], '獵人':['野獸控制','射擊','生存'],
     '盜賊':['戰鬥','刺殺','敏銳'], '牧師':['神聖','戒律','暗影'], '薩滿':['恢復','元素','增強'],
     '法師':['冰霜','火焰','秘法'], '術士':['痛苦','惡魔學識','毀滅'], '德魯伊':['恢復','平衡','野性（貓）','野性（熊坦）']
   };
-  const R20 = ['兩天都能', '只能 ' + CFG.d20[0], '只能 ' + CFG.d20[1], '這週不能'];
+  const R20 = ['可以，能加班到 1 點', '可以，但只能到 12 點', '這週不能'];  // 結果頁用「可以」開頭判斷
   const T10 = ['這週都不行'];
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -171,8 +172,11 @@
   chips($('t10'), 't10', 'radio', T10);
     // 十人團：勾了日子就取消「都不行」，選了「都不行」就清掉日子
   const d10 = () => [...document.querySelectorAll('[name=d10]')], t10 = () => [...document.querySelectorAll('[name=t10]')];
-  d10().forEach(c => c.addEventListener('change', () => { if (c.checked) t10().forEach(r => r.checked = false); }));
-  t10().forEach(r => r.addEventListener('change', () => { if (r.checked) d10().forEach(c => c.checked = false); }));
+  // 「都可以」＝全部日子一起勾，送出去還是寫日期，機器人不用改
+  const any10 = $('any10'), syncAny = () => { any10.checked = d10().every(c => c.checked); };
+  d10().forEach(c => c.addEventListener('change', () => { if (c.checked) t10().forEach(r => r.checked = false); syncAny(); }));
+  t10().forEach(r => r.addEventListener('change', () => { if (r.checked) d10().forEach(c => c.checked = false); syncAny(); }));
+  any10.addEventListener('change', () => { d10().forEach(c => c.checked = any10.checked); if (any10.checked) t10().forEach(r => r.checked = false); });
 
   for (const c in CLASSES) $('cls').add(new Option(c, c));
   function fillSpec(){
@@ -236,7 +240,7 @@
     $('char').value = s.char || ''; $('name').value = s.name || ''; $('note').value = s.note || '';
     $('cls').value = s.cls || ''; fillSpec(); $('spec').value = s.spec || ''; fillFlex();
     document.querySelectorAll('[name=r20]').forEach(r => r.checked = (r.value === s.r20));
-    d10().forEach(c => c.checked = (s.d10 || []).includes(c.value));
+    d10().forEach(c => c.checked = (s.d10 || []).includes(c.value)); syncAny();
     t10().forEach(r => r.checked = (r.value === s.t10));
     document.querySelectorAll('[name=flex]').forEach(c => c.checked = (s.flex || []).includes(c.value));
   }
@@ -266,7 +270,7 @@
     let why = '';
     if (bad.length) why = /[（）]/.test(s.char) ? '角色名稱不要有全形括號' : '角色名稱、職業、專精要填';
     else if (!s.r20) { why = '20 人團那題要選一個'; mark($('s20'), true); }
-    else if (!s.d10.length && !s.t10) { why = '十人團那題要勾日子，或選「這週都不行」'; mark($('s10'), true); }
+    else if (!s.d10.length && !s.t10) { why = '十人團那題要勾日子，按「都可以」，或選「這週都不行」'; mark($('s10'), true); }
     if (bad.length) { bad[0].scrollIntoView({ block: 'center', behavior: 'smooth' }); if (bad[0].focus) bad[0].focus({ preventScroll: true }); }
     return why;
   }

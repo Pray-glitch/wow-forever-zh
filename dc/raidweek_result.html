@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>本週出團調查結果｜一輩子玩魔獸</title>
+<title>下週出團調查結果｜一輩子玩魔獸</title>
 <style>
   :root{--bg:#14110d;--panel:#1e1a14;--line:#3a3226;--ink:#ece3d0;--dim:#a89c84;--gold:#e0b34a;--gold-ink:#1a1408;--ok:#7fc97f;--bad:#e2725b}
   *{box-sizing:border-box}
@@ -48,8 +48,8 @@
 </head>
 <body>
 <main>
-  <h1>本週出團調查結果</h1>
-  <p class="lead">20 人團海加爾山 12/20（日）、12/21（一），十人團地深獸穴 12/17～12/19 選一天，都是晚上 21–24。大家填完大約 3～5 分鐘會出現在這裡。<a href="raidweek.html?edit=1">我也要填／修改我的回答</a></p>
+  <h1>下週出團調查結果</h1>
+  <p class="lead">20 人團海加爾山 12/27（日）一天，十人團地深獸穴 12/24～12/26、12/28 選一天，都是晚上 21 點開始。大家填完大約 3～5 分鐘會出現在這裡。<a href="raidweek.html?edit=1">我也要填／修改我的回答</a></p>
 
   <div id="sentNote" hidden>已經收到你的回覆，大約 3～5 分鐘後會出現在下面（這頁每分鐘自己更新）。要修改就按上面「修改我的回答」，以最後一次為準。</div>
   <div id="empty" hidden>還沒有人填。<a href="raidweek.html">去填第一份</a></div>
@@ -61,16 +61,16 @@
     </section>
     <section>
       <h2>20 人團 海加爾山<small>要 20 人</small></h2>
-      <div class="cards c2" id="c20"></div>
+      <div class="cards" id="c20"></div>
       <p class="sub" id="n20" style="margin:10px 0 0"></p>
     </section>
     <section>
-      <h2>十人團 地深獸穴<small>四五六選一天，要 10 人</small></h2>
-      <div class="cards c3" id="c10"></div>
+      <h2>十人團 地深獸穴<small>四、五、六、一選一天，要 10 人</small></h2>
+      <div class="cards c2" id="c10"></div>
       <p class="sub" id="n10" style="margin:10px 0 0"></p>
     </section>
     <section id="missBox" hidden>
-      <h2>還沒填的<small>上次（12/6～12/11）填過十人團調查、這次還沒填</small></h2>
+      <h2>還沒填的<small>十人團名單上、這次還沒填</small></h2>
       <div id="miss" class="names"></div>
     </section>
     <section>
@@ -84,7 +84,7 @@
 <script>
 (function(){
   // ===== 下一週要再調查，改這一段（要跟 raidweek.html 的 CFG 一致） =====
-  const CFG = { d10: ['12/17（四）', '12/18（五）', '12/19（六）'], d20: ['12/20（日）', '12/21（一）'], need10: 10, need20: 20 };
+  const CFG = { from: '12-22 11:00', d10: ['12/24（四）', '12/25（五）', '12/26（六）', '12/28（一）'], d20: ['12/27（日）'], need10: 10, need20: 20 };
   // 12/6～12/11 填過十人團調查的人（來源：raid10_data.js）
   const KNOWN = ['Pray','OX','Kokobo','Larsson Li','Loser Gym','卡','Potential Warrior','Audrien','Oyster omelette','Seafoodcat','Teistan Pal','Little toy'];
   const $ = id => document.getElementById(id);
@@ -98,7 +98,9 @@
     return 'd';
   }
   const RN = { t: '坦', h: '補', d: '輸出' };
-  function can20(r, i){ return r.r20 === '兩天都能' || r.r20 === '只能 ' + CFG.d20[i]; }
+  function can20(r){ return /^可以/.test(r.r20); }
+  // 頻道裡還有上週的回覆：只收這次開始填之後的（at 是「月-日 時:分」）
+  const fresh = r => (r.at || '') >= CFG.from || /^01-/.test(r.at || '');
   function can10(r, d){ return (r.d10 || []).includes(d); }
   function tag(r){ const k = role(r); return '<span class="tag ' + k + '">' + esc(r.char) + '・' + esc(r.spec + r.cls.replace('德魯伊', '德').replace('聖騎士', '聖騎')) + '</span>'; }
   function split(list){ const o = { t: [], h: [], d: [] }; list.forEach(r => o[role(r)].push(r)); return o; }
@@ -126,10 +128,10 @@
     if (!rows.length) return;
     // 20 人
     const L20 = CFG.d20.map((d, i) => rows.filter(r => can20(r, i)));
-    const both = rows.filter(r => r.r20 === '兩天都能').length;
+    const late = rows.filter(r => /1 點/.test(r.r20)).length, early = L20[0].filter(r => !/1 點/.test(r.r20)).map(r => r.char);
     $('c20').innerHTML = CFG.d20.map((d, i) => card(d + ' 21–24', L20[i], CFG.need20, false)).join('');
     const no20 = rows.filter(r => r.r20 === '這週不能').map(r => r.char), skip20 = rows.filter(r => r.r20 === '不打 20 人團').map(r => r.char);
-    $('n20').textContent = '兩天都能 ' + both + ' 人' + (no20.length ? '；這週不能：' + no20.join('、') : '') + (skip20.length ? '；不打 20 人團：' + skip20.join('、') : '');
+    $('n20').textContent = '能加班到 1 點的 ' + late + ' 人' + (early.length ? '；只能到 12 點：' + early.join('、') : '') + (no20.length ? '；這週不能：' + no20.join('、') : '') + (skip20.length ? '；不打 20 人團：' + skip20.join('、') : '');
     // 十人
     const L10 = CFG.d10.map(d => rows.filter(r => can10(r, d)));
     const max10 = Math.max.apply(null, L10.map(l => l.length));
@@ -144,7 +146,7 @@
         const n = L20[i].length, lk = lack(L20[i], 2, 5); // 20 人抓 2 坦 5 補（12/17 團長定的）
         return '<b>' + esc(d) + '</b> ' + n + ' 人' + (n >= CFG.need20 ? '，夠開' : '，還差 ' + (CFG.need20 - n)) + (lk.length ? '（' + lk.join('、') + '）' : '');
       });
-      C.push('<p><b>20 人團：</b>' + parts.join('；') + '。兩天都能的有 ' + both + ' 人。</p>');
+      C.push('<p><b>20 人團：</b>' + parts.join('；') + '。能加班到 1 點的有 ' + late + ' 人。</p>');
     }
     if (max10 > 0) {
       const names = bestIdx.map(i => CFG.d10[i]);
@@ -165,15 +167,15 @@
     const miss = KNOWN.filter(k => !have.has(k.toLowerCase()));
     $('missBox').hidden = miss.length === 0;
     $('miss').innerHTML = miss.map(m => '<span class="tag">' + esc(m) + '</span>').join('');
-    if (miss.length) C.push('<p class="sub">上次填過十人團調查、這次還沒填的有 ' + miss.length + ' 人（名單在下面）。</p>');
+    if (miss.length) C.push('<p class="sub">十人團名單上還沒填的有 ' + miss.length + ' 人（名單在下面）。</p>');
     const notes = rows.filter(r => r.note);
     if (notes.length) C.push('<p class="sub">有 ' + notes.length + ' 個人寫了備註，排之前看一下最下面的表。</p>');
     $('concl').innerHTML = C.join('');
     // 全部回覆
     $('cnt').textContent = rows.length + ' 人';
     $('rows').innerHTML = rows.map(r => {
-      const d10 = (r.d10 || []).length ? '<span class="yes">' + r.d10.map(d => esc(d.replace(/^\d+\/\d+（(.)）$/, '週$1'))).join('、') + '</span>' : '<span class="no">' + esc(r.t10 || '—') + '</span>';
-      const ok20 = r.r20 === '兩天都能' || /^只能/.test(r.r20);
+      const d10 = CFG.d10.every(d => can10(r, d)) ? '<span class="yes">都可以</span>' : (r.d10 || []).length ? '<span class="yes">' + r.d10.map(d => esc(d.replace(/^\d+\/\d+（(.)）$/, '週$1'))).join('、') + '</span>' : '<span class="no">' + esc(r.t10 || '—') + '</span>';
+      const ok20 = can20(r);
       return '<tr><td>' + esc(r.char) + (r.name ? '<div class="sub">' + esc(r.name) + '</div>' : '') + '</td><td>' + esc(r.cls) + '<div class="sub">' + esc(r.spec) + '・' + RN[role(r)] + '</div></td><td>' + d10
         + '</td><td><span class="' + (ok20 ? 'yes' : 'no') + '">' + esc(r.r20) + '</span></td><td>' + esc(r.flex || '') + '</td><td>' + esc(r.note || '') + '</td><td class="sub">' + esc(r.at || '') + '</td></tr>';
     }).join('');
@@ -184,7 +186,7 @@
     const s = document.createElement('script');
     s.src = 'raidweek_data.js?t=' + Date.now();
     s.onload = () => {
-      const rows = (window.RAIDWEEK && window.RAIDWEEK.rows) || [];
+      const rows = ((window.RAIDWEEK && window.RAIDWEEK.rows) || []).filter(fresh);
       const j = JSON.stringify(rows);
       if (j !== last) { last = j; render(rows); }
       const d = new Date();
