@@ -53,10 +53,26 @@
   const plain = h => String(h || '').replace(/<[^>]+>/g, ' ');
   $('char').value = st.char;
 
+  // 英文數值：點開才去 Wowhead 抓；只留文字標籤和 class，其他屬性、標籤都拿掉
+  const EN = {};
+  function clean(h){
+    const d = new DOMParser().parseFromString(h, 'text/html');
+    d.querySelectorAll('script,style,img,iframe,object,embed,svg,link,meta,form,input,video,audio,template,noscript').forEach(e => e.remove());
+    d.body.querySelectorAll('*').forEach(e => [...e.attributes].forEach(a => { if (a.name !== 'class') e.removeAttribute(a.name); }));
+    return d.body.innerHTML;
+  }
+  async function loadEn(id){
+    if (EN[id]) return;
+    let h = '';
+    try { h = clean((await (await fetch('https://nether.wowhead.com/forever/tooltip/item/' + id)).json()).tooltip || ''); } catch (e) {}
+    if (h) EN[id] = h;
+    const el = document.querySelector('[data-en="' + id + '"]');
+    if (el) el.innerHTML = h || 'English stats not available here, use the Wowhead link below.';
+  }
   function row(it){
     const on = st.ids.includes(it.id);
     return '<div class="it' + (on ? ' on' : '') + '" data-id="' + it.id + '"><img src="' + X.icon(it) + '" alt="" loading="lazy"><div class="m" tabindex="0" role="button" aria-expanded="' + !!st.open[it.id] + '"><div class="nm">' + esc(it.zh || it.en) + '</div>' + (it.zh && it.zh !== it.en ? '<div class="nm" style="font-size:14px;font-weight:400">(' + esc(it.en) + ')</div>' : '') + '<div class="s">' + esc(X.sub(it) + ' (' + X.subEn(it) + ')') + '</div></div><button type="button" class="pk" aria-pressed="' + on + '">' + (on ? '✓ 已選<span class="en">Reserved</span>' : '預約<span class="en">Reserve</span>') + '</button></div>'
-      + (st.open[it.id] ? '<div class="tip">' + (it.h || '沒有資料') + '</div><p class="hint" style="margin:-4px 0 10px"><a href="https://www.wowhead.com/forever/item=' + it.id + '" target="_blank" rel="noopener">English tooltip on Wowhead</a></p>' : '');
+      + (st.open[it.id] ? '<div class="tip">' + (it.h || '沒有資料') + '</div><div class="tip" data-en="' + it.id + '">' + (EN[it.id] || 'Loading English stats…') + '</div><p class="hint" style="margin:-4px 0 10px"><a href="https://www.wowhead.com/forever/item=' + it.id + '" target="_blank" rel="noopener">English tooltip on Wowhead</a></p>' : '');
   }
   function draw(){
     $('cls').innerHTML = X.CLS.map(([k, z]) => '<button type="button" data-k="' + k + '" aria-pressed="' + (st.cls === k) + '" class="' + (st.cls === k ? 'on' : '') + '">' + z + ' (' + k + ')' + '</button>').join('');
@@ -98,6 +114,7 @@
       save();
     } else if (e.target.closest('.m')) st.open[id] = !st.open[id];
     draw();
+    if (st.open[id]) loadEn(id);
   });
   $('list').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('m')) e.target.click(); });
 

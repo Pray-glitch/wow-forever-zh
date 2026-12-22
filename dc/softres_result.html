@@ -13,7 +13,7 @@
   <section><h2>依人看 (By player)<small id="c2"></small></h2><div id="people"></div></section>
   <section>
     <h2>團長：匯入 Gargul (Raid leader: Gargul export)</h2>
-    <ol style="margin:0 0 12px;padding-left:22px"><li>按「複製給 Gargul」。</li><li>遊戲裡打 <b>/gl sr</b>，把整段貼進去，按匯入。</li><li>裝備掉了，滑鼠指上去就會看到誰有預約。</li></ol>
+    <ol style="margin:0 0 12px;padding-left:22px"><li>按「複製給 Gargul」。<span class="en">Tap Copy for Gargul.</span></li><li>遊戲裡打 <b>/gl sr</b>，把整段貼進去，按匯入。<span class="en">In game type /gl sr, paste it and import.</span></li><li>裝備掉了，滑鼠指上去就會看到誰有預約。<span class="en">Hover an item to see who reserved it.</span></li></ol>
     <button type="button" class="btn" id="gcopy">複製給 Gargul<span class="en">Copy for Gargul</span></button> <span class="hint" id="gmsg" role="status"></span>
     <textarea class="x" id="gtxt" readonly hidden style="margin-top:12px"></textarea>
   </section>
@@ -58,7 +58,7 @@
   }
   $('gcopy').onclick = async () => {
     const t = await gargul(); $('gtxt').hidden = false; $('gtxt').value = t;
-    try { await navigator.clipboard.writeText(t); $('gmsg').textContent = '已複製，' + rows.length + ' 人'; } catch (e) { $('gtxt').select(); $('gmsg').textContent = '請自己全選下面這段複製'; }
+    try { await navigator.clipboard.writeText(t); $('gmsg').textContent = '已複製，' + rows.length + ' 人 (Copied)'; } catch (e) { $('gtxt').select(); $('gmsg').textContent = '請自己全選下面這段複製 (Select all and copy)'; }
   };
   load(); setInterval(load, 60000);
 })();
