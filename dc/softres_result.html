@@ -46,13 +46,24 @@
     $('items').innerHTML = ids.map(i => { const it = X.byId[i], n = by[i].length; return '<div class="it"><img src="' + X.icon(it) + '" alt=""><div class="m" style="cursor:default"><div class="nm">' + esc(X.name(it)) + '</div><div class="s">' + esc(X.bossOf(it)) + (it.b ? ' (' + esc(it.b) + ')' : '') + '</div><div>' + by[i].map(r => who(r, +i)).join('') + '</div></div><div class="cnt' + (n > 1 ? ' hot' : '') + '">' + (n > 1 ? n + ' 人搶<span class="en">contested</span>' : '1 人') + '</div></div>'; }).join('') || '<p class="hint">還沒有人預約。(No reserves yet.)</p>';
     $('people').innerHTML = rows.map(r => '<div class="it"><div class="m" style="cursor:default">' + who(r) + ' <span class="nm">' + r.ids.map(i => esc(X.name(X.byId[i])) + off(r, i)).join('、') + '</span></div><div class="cnt">' + esc(time(r.at)) + '</div></div>').join('') || '<p class="hint">還沒有人預約。(No reserves yet.)</p>';
     $('gcopy').disabled = !rows.length;
+    if (!rows.length) $('gmsg').textContent = '還沒有人預約，所以不能複製。(No reserves to export yet.)'; else if (/還沒有人/.test($('gmsg').textContent)) $('gmsg').textContent = '';
   }
-  function load(){
-    const s = document.createElement('script'); s.src = 'softres_data.js?t=' + Date.now();
-    s.onload = () => { rows = calc((window.SOFTRES || {}).rows); draw(); $('upd').textContent = '這頁每分鐘自己更新。剛送出的大約 3～5 分鐘後出現。(Updates every minute; new reserves take 3-5 min.) 上次更新 ' + time(Date.now()); s.remove(); };
-    s.onerror = () => { draw(); s.remove(); };
-    document.head.appendChild(s);
+  // 先問 GitHub 最新的檔案（不用等網站部署）；問不到（同一個網路一小時限 60 次）就讀網站上的
+  let tick = 0;
+  async function load(){
+    let all = null;
+    if (tick++ % 2 === 0) try {
+      const r = await fetch('https://api.github.com/repos/pray-glitch/wow-forever-zh/contents/dc/softres_data.js', { headers: { Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' });
+      if (r.ok) all = await r.text();
+    } catch (e) {}
+    if (!all) try { const r = await fetch('softres_data.js?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) all = await r.text(); } catch (e) {}
+    try {
+      const got = JSON.parse(all.slice(all.indexOf('{'), all.lastIndexOf('}') + 1)).rows;
+      if (got.length >= n0 || tick % 2 === 1) { n0 = got.length; rows = calc(got); }
+    } catch (e) { return draw(); }
+    draw(); $('upd').textContent = '這頁每分鐘自己更新，剛送出的大約 1 分鐘後出現。(Updates every minute; new reserves show in about 1 min.) 上次更新 ' + time(Date.now());
   }
+  let n0 = 0;
   // Gargul 匯入格式：JSON → zlib → base64（Gargul 的 SoftRes:importGargulData）
   async function gargul(){
     const now = Math.floor(Date.now() / 1000), url = location.href.split('#')[0];

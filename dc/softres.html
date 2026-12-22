@@ -143,7 +143,7 @@
     $('formBox').hidden = true; $('bar').hidden = true; $('done').hidden = false; window.scrollTo(0, 0);
     $('doneH').textContent = ok ? '預約成功 (Reserved!)' : '沒有送出去 (Not sent)';
     $('doneH').style.color = ok ? 'var(--ok)' : 'var(--bad)';
-    $('doneT').textContent = ok ? C.title + '｜' + n + '：' + st.ids.map(i => X.name(X.byId[i])).join('、') + '。大約 3～5 分鐘後會出現在名單上。(Shows on the list in about 3-5 minutes.)' : '請複製下面這段，貼給團長。(Copy the text below and send it to the raid leader.)';
+    $('doneT').textContent = ok ? C.title + '｜' + n + '：' + st.ids.map(i => X.name(X.byId[i])).join('、') + '。大約 1 分鐘後會出現在名單上。(Shows on the list in about 1 minute.)' : '請複製下面這段，貼給團長。(Copy the text below and send it to the raid leader.)';
     $('txt').hidden = $('copy').hidden = ok; $('txt').value = body;
   });
   $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('txt').value); } catch (e) { $('txt').select(); document.execCommand('copy'); } $('copy').textContent = '已複製 (Copied)'; };
