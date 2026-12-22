@@ -75,7 +75,7 @@
 <body>
 <main>
   <h1>下週出團調查</h1>
-  <p class="lead">兩件事一起問，30 秒填完：<b style="color:var(--ink)">20 人團海加爾山</b> 12/27（日）打一天，能不能來；<b style="color:var(--ink)">十人團地深獸穴</b> 選一天打，你哪天可以。都是晚上 21 點開始（台灣時間）。<span class="dl" id="dl"></span> <a href="raidweek_result.html" style="color:var(--gold)">看目前結果</a></p>
+  <p class="lead">兩件事一起問，30 秒填完：<b style="color:var(--ink)">20 人團海加爾山</b> 12/27（日）21 點到凌晨 1 點，能不能來；<b style="color:var(--ink)">十人團地深獸穴</b> 選一天打，你哪天可以。十人團是晚上 21–24（都是台灣時間）。<span class="dl" id="dl"></span> <a href="raidweek_result.html" style="color:var(--gold)">看目前結果</a></p>
   <div id="closed" hidden>調查已經截止。還是可以送出，但團長可能已經排好了，送出後請在 LINE 群說一聲。</div>
 
   <form id="f" novalidate>
@@ -95,7 +95,7 @@
 
     <section id="s20">
       <h2>20 人團 海加爾山 <span class="req">必選</span></h2>
-      <p class="hint" style="margin:0 0 10px">12/27（日）晚上 21–24，只開一天，目標一次打完 13 隻，可能會加班到凌晨 1 點。凝神射擊的書優先給團隊獵人學，打議會要用。</p>
+      <p class="hint" style="margin:0 0 10px">12/27（日）晚上 21 點到凌晨 1 點，共 4 小時，只開一天，目標一次打完 13 隻。凝神射擊的書優先給團隊獵人學，打議會要用。</p>
       <div class="col" id="r20"></div>
     </section>
 
@@ -156,7 +156,7 @@
     '盜賊':['戰鬥','刺殺','敏銳'], '牧師':['神聖','戒律','暗影'], '薩滿':['恢復','元素','增強'],
     '法師':['冰霜','火焰','秘法'], '術士':['痛苦','惡魔學識','毀滅'], '德魯伊':['恢復','平衡','野性（貓）','野性（熊坦）']
   };
-  const R20 = ['可以，能加班到 1 點', '可以，但只能到 12 點', '這週不能'];  // 結果頁用「可以」開頭判斷
+  const R20 = ['可以，能打到 1 點', '可以，但只能到 12 點', '這週不能'];  // 結果頁用「可以」開頭判斷
   const T10 = ['這週都不行'];
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
