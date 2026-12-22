@@ -52,5 +52,25 @@ window.SRX = (function(){
     el.innerHTML = L.map(x => '<a href="' + page + '?' + esc(x.query || 'r=' + encodeURIComponent(x.key)) + '"' + (x === CFG ? ' class="on" aria-current="page"' : '') + '>' + esc(x.title) + '<span class="en">' + esc(x.titleEn) + '</span></a>').join('');
   }
   const link = page => page + '?' + (CFG.query || 'r=' + encodeURIComponent(CFG.key));
-  return { EXTRA, tabs, link, RL, CFG, CLS, CLSZ, CLSE, SLOTS, esc, usable, ownArmor, slotOk, pool, byId, bossOf, sub, subEn, name, SLOTE, icon, nameKey };
+  // 天賦 → 位置（t 坦、h 補、c 法系輸出、p 物理輸出）
+  const SPECS = {
+    Warrior: [['防護','Protection','t'],['狂怒','Fury','p'],['武器','Arms','p']], Paladin: [['防護','Protection','t'],['神聖','Holy','h'],['懲戒','Retribution','p']],
+    Hunter: [['野獸控制','Beast Mastery','p'],['射擊','Marksmanship','p'],['生存','Survival','p']], Rogue: [['戰鬥','Combat','p'],['刺殺','Assassination','p'],['敏銳','Subtlety','p']],
+    Priest: [['神聖','Holy','h'],['戒律','Discipline','h'],['暗影','Shadow','c']], Shaman: [['恢復','Restoration','h'],['元素','Elemental','c'],['增強','Enhancement','p']],
+    Mage: [['冰霜','Frost','c'],['火焰','Fire','c'],['秘法','Arcane','c']], Warlock: [['痛苦','Affliction','c'],['惡魔學識','Demonology','c'],['毀滅','Destruction','c']],
+    Druid: [['恢復','Restoration','h'],['平衡','Balance','c'],['野性（貓）','Feral (Cat)','p'],['野性（熊坦）','Feral (Bear)','t']] };
+  const specOf = (c, z) => (SPECS[c] || []).find(a => a[0] === z);
+  // 看數值推測這件適不適合這個天賦：只提醒，不擋。看不出屬性的（兌換物、特效裝）一律當適合
+  function suits(it, c, z){
+    const sp = specOf(c, z); if (!sp) return true;
+    const h = String(it.h || '').replace(/<[^>]+>/g, ' ');
+    const T = /防禦提高|格擋|使你閃躲攻擊的機率|使你招架攻擊的機率|威脅值提高/.test(h), H = /所造成的治療效果提高/.test(h);
+    const C = /魔法法術和效果造成的(傷害和)?治療|系?法術和效果所造成的傷害|法術會穿透|法術和魔法效果對.{2,6}造成的傷害/.test(h), A = /\+[\d,]+ (力量|敏捷|遠程攻擊強度)|攻擊強度|被閃躲或招架/.test(h);
+    if (!T && !H && !C && !A) return true;
+    if (sp[2] === 't') return T || A || (c === 'Paladin' && C);
+    if (sp[2] === 'h') return !T && (H || C);
+    if (sp[2] === 'c') return !T && C;
+    return !T && A;
+  }
+  return { SPECS, specOf, suits, EXTRA, tabs, link, RL, CFG, CLS, CLSZ, CLSE, SLOTS, esc, usable, ownArmor, slotOk, pool, byId, bossOf, sub, subEn, name, SLOTE, icon, nameKey };
 })();
