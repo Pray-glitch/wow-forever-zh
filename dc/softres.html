@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="21">
+<html lang="zh-Hant" data-v="22">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裝備預約 Soft Reserve｜一輩子玩魔獸</title>
@@ -156,6 +156,7 @@
     if (closed()) return draw();
     const n = st.char; if (st.edit) return;
     if (!st.ids.length) return bar('還沒選裝備 (Pick an item)', true);
+    $('go').disabled = true; const kk = await kicked(); $('go').disabled = false; if (kk) return;
     const odd = st.ids.filter(i => !X.suits(X.byId[i], st.cls, st.spec)), ok2 = st.spec + st.ids.join();
     if (odd.length && sure !== ok2) { sure = ok2; return bar('「' + odd.map(i => X.byId[i].zh || X.byId[i].en).join('、') + '」看起來不是' + st.spec + '的裝備。規則是只能預約主天賦的，確定要的話再按一次。(Looks off-spec. Press again to confirm.)', true); }
     const body = text(n), m = HOOK_RE.exec(window.RAID10_HOOK || '');
@@ -175,9 +176,25 @@
   });
   $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('txt').value); } catch (e) { $('txt').select(); document.execCommand('copy'); } $('copy').textContent = '已複製 (Copied)'; };
   $('again').onclick = () => { $('done').hidden = true; $('formBox').hidden = false; draw(); };
+  // 團長在名單頁按「移除」會送一則「預約：[0]」。這台裝置如果還留著被移除前選的，要清掉並講一聲。
+  async function kicked(){
+    if (!st.char) return false;
+    let all = null;
+    try { const q = await fetch('https://api.github.com/repos/pray-glitch/wow-forever-zh/contents/dc/softres_data.js', { headers: { Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' }); if (q.ok) { const x = await q.text(); all = JSON.parse(x.slice(x.indexOf('{'), x.lastIndexOf('}') + 1)).rows; } } catch (e) {}
+    if (!all) all = (window.SOFTRES || {}).rows || [];
+    const k = X.nameKey(st.char), last = all.filter(x => x.key === C.key && X.nameKey(x.char) === k).sort((a, b) => Date.parse(a.at) - Date.parse(b.at)).pop();
+    if (!last || (last.ids || []).some(i => i > 0)) return false;
+    let seen = ''; try { seen = localStorage.getItem('softres_kick_' + C.key) || ''; } catch (e) {}
+    if (seen === last.at) return false;
+    try { localStorage.setItem('softres_kick_' + C.key, last.at); localStorage.removeItem('softres_sent_' + C.key); localStorage.removeItem('softres_body_' + C.key); } catch (e) {}
+    st.ids = []; sure = ''; save(); $('done').hidden = true; $('formBox').hidden = false; draw();
+    bar('團長把你這一場的預約移除了，要的話請重新選再送出。(The raid leader removed your reserve. Pick again if needed.)', true);
+    return true;
+  }
   $('closed').hidden = !closed();
   if (C.bad) { $('closed').innerHTML = C.title !== '連結不完整' ? esc(C.title) + '。<span class="en" style="color:inherit">' + esc(C.titleEn) + '</span>' : '這個連結不完整，請跟團長要完整的連結。<span class="en" style="color:inherit">This link is incomplete. Ask the raid leader for the full link.</span>'; $('formBox').hidden = $('bar').hidden = true; }
-  draw();
+  draw(); kicked();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('formBox').hidden) kicked(); });
 })();
 </script>
 </body>
