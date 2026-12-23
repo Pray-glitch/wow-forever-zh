@@ -1,6 +1,6 @@
 // 瀏覽器還存著舊頁面就自動換新的：改了 softres*.html 就把這裡和三個 html 的 data-v 一起加 1
 (function(){
-  const V = '36', u = new URL(location.href);
+  const V = '37', u = new URL(location.href);
   if (document.documentElement.dataset.v !== V && u.searchParams.get('v') !== V) { u.searchParams.set('v', V); location.replace(u); }
 })();
 
@@ -11,6 +11,8 @@ window.SRSEED = ['r=1227&z=hs&t=202612272100&e=202612272030&n=2&h=16665'];
 
 // 團長在 softres_new.html 開的團：設定全部寫在網址裡（r 代號、z 團本、t 開打、e 截止、n 件數、h 團長保留），不用改這個檔
 window.SRRAID = { hs: ['海加爾山', 'Hyjal Summit'], bd: ['地深獸穴', 'Barrow Deeps'], ony: ['奧妮克希亞', "Onyxia's Lair"] };
+// +15 許願保底（SR+）的池子：一個團本一池。開團頁可以每場改（網址 b=1 開、b=0 關），沒寫就照這裡
+window.SRPITY = { hs: true, bd: false, ony: false };
 window.SRMAKE = function(q){
   q = new URLSearchParams(q); q.delete('v');
   const z = q.get('z'), n = +q.get('n'), T = s => { const m = /^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)$/.exec(s || ''); return m ? m[1] + '-' + m[2] + '-' + m[3] + 'T' + m[4] + ':' + m[5] + ':00+08:00' : ''; };
@@ -23,7 +25,7 @@ window.SRMAKE = function(q){
   const sameDay = day(t) === day(e), TW = d => f(d, 'Asia/Taipei', H), us = d => f(d, 'America/New_York', Object.assign({ weekday: 'short' }, H)) + ' ET / ' + f(d, 'America/Los_Angeles', H) + ' PT';
   const sumZh = day(t) + ' ' + hm(t) + ' 開打・' + (sameDay ? '' : day(e) + ' ') + hm(e) + ' 截止預約（台灣時間）';
   const sumEn = 'Starts ' + f(t, 'Asia/Taipei', Object.assign({ weekday: 'short' }, O)) + ', ' + TW(t) + ' Taiwan time (' + us(t) + '). Reserves close ' + (sameDay ? '' : f(e, 'Asia/Taipei', Object.assign({ weekday: 'short' }, O)) + ', ') + TW(e) + ' Taiwan time (' + us(e) + ').';
-  return { name: window.SRRAID[z][0], nameEn: window.SRRAID[z][1], sumZh: sumZh, sumEn: sumEn, key: q.get('r'), title: window.SRRAID[z][0] + ' ' + day(t), titleEn: window.SRRAID[z][1] + ', ' + f(t, 'Asia/Taipei', { weekday: 'short', month: 'short', day: 'numeric' }) + ' (Taiwan)',
+  return { z: z, start: t, pity: q.get('b') ? q.get('b') === '1' : !!window.SRPITY[z], name: window.SRRAID[z][0], nameEn: window.SRRAID[z][1], sumZh: sumZh, sumEn: sumEn, key: q.get('r'), title: window.SRRAID[z][0] + ' ' + day(t), titleEn: window.SRRAID[z][1] + ', ' + f(t, 'Asia/Taipei', { weekday: 'short', month: 'short', day: 'numeric' }) + ' (Taiwan)',
     when: day(t) + ' ' + hm(t), whenEn: f(t, 'America/New_York', Object.assign({ weekday: 'short' }, O, H)) + ' ET / ' + f(t, 'America/Los_Angeles', H) + ' PT',
     deadline: e, deadlineText: day(e) + hm(e) + ' 截止', deadlineEn: 'closes ' + f(e, 'America/New_York', Object.assign({}, O, H)) + ' ET / ' + f(e, 'America/Los_Angeles', H) + ' PT',
     limit: Math.floor(n), raids: z === 'hs' ? [z, ''] : [z], /* 還沒確認哪隻王掉的那幾件都是海加爾山的，其他團本不列 */ hard: (q.get('h') || '').split('.').map(Number).filter(x => x > 0).map(id => ({ id: id })), query: q.toString() };
