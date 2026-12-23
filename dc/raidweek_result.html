@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>下週出團調查結果｜一輩子玩魔獸</title>
+<title>十人團日期調查結果｜一輩子玩魔獸</title>
 <style>
   :root{--bg:#14110d;--panel:#1e1a14;--line:#3a3226;--ink:#ece3d0;--dim:#a89c84;--gold:#e0b34a;--gold-ink:#1a1408;--ok:#7fc97f;--bad:#e2725b}
   *{box-sizing:border-box}
@@ -37,7 +37,7 @@
   .tag.t{border-color:#8fb7e8;color:#8fb7e8}.tag.h{border-color:var(--ok);color:var(--ok)}
   .sub{font-size:13px;color:var(--dim)}
   .wrap{overflow-x:auto}
-  table.list{width:100%;border-collapse:collapse;min-width:640px}
+  table.list{width:100%;border-collapse:collapse;min-width:0}
   table.list th{font-size:13px;color:var(--dim);font-weight:400;text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
   table.list td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
   .yes{color:var(--ok)}.no{color:var(--dim)}
@@ -48,8 +48,8 @@
 </head>
 <body>
 <main>
-  <h1>下週出團調查結果</h1>
-  <p class="lead">20 人團海加爾山 12/27（日）21 點到凌晨 1 點，十人團地深獸穴 12/24～12/26、12/28 選一天，晚上 21–24。大家填完大約 3～5 分鐘會出現在這裡。<a href="raidweek.html?edit=1">我也要填／修改我的回答</a></p>
+  <h1>十人團 日期調查結果</h1>
+  <p class="lead">十人團地深獸穴 12/24～12/26、12/28 選一天，晚上 21–24。大家填完大約 3～5 分鐘會出現在這裡。<a href="raidweek.html?edit=1">我也要填／修改我的回答</a></p>
 
   <div id="sentNote" hidden>已經收到你的回覆，大約 3～5 分鐘後會出現在下面（這頁每分鐘自己更新）。要修改就按上面「修改我的回答」，以最後一次為準。</div>
   <div id="empty" hidden>還沒有人填。<a href="raidweek.html">去填第一份</a></div>
@@ -58,11 +58,6 @@
     <section>
       <h2>結論<small>依大家填的資料自動算，有人新填就會跟著變</small></h2>
       <div id="concl" class="concl"></div>
-    </section>
-    <section>
-      <h2>20 人團 海加爾山<small>要 20 人</small></h2>
-      <div class="cards" id="c20"></div>
-      <p class="sub" id="n20" style="margin:10px 0 0"></p>
     </section>
     <section>
       <h2>十人團 地深獸穴<small>四、五、六、一選一天，要 10 人</small></h2>
@@ -75,7 +70,7 @@
     </section>
     <section>
       <h2>全部回覆<small id="cnt"></small></h2>
-      <div class="wrap"><table class="list"><thead><tr><th>角色</th><th>職業</th><th>十人團</th><th>20 人團</th><th>可以補</th><th>備註</th><th>填的時間</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <div class="wrap"><table class="list"><thead><tr><th>角色</th><th>職業</th><th>十人團</th><th>備註</th><th>填的時間</th></tr></thead><tbody id="rows"></tbody></table></div>
     </section>
   </div>
   <p class="sub" id="upd"></p>
@@ -84,9 +79,9 @@
 <script>
 (function(){
   // ===== 下一週要再調查，改這一段（要跟 raidweek.html 的 CFG 一致） =====
-  const CFG = { from: '12-22 11:00', d10: ['12/24（四）', '12/25（五）', '12/26（六）', '12/28（一）'], d20: ['12/27（日）'], need10: 10, need20: 20 };
-  // 12/6～12/11 填過十人團調查的人（來源：raid10_data.js）
-  const KNOWN = ['Pray','OX','Kokobo','Larsson Li','Loser Gym','卡','Potential Warrior','Audrien','Oyster omelette','Seafoodcat','Teistan Pal','Little toy'];
+  const CFG = { from: '12-22 11:00', d10: ['12/24（四）', '12/25（五）', '12/26（六）', '12/28（一）'], need10: 10 };
+  // 固定 10 人（12/23 團長確認）
+  const KNOWN = ['Pray','OX','Kokobo','Larsson Li','Loser Gym','卡','Audrien','Oyster omelette','Seafoodcat','Teistan Pal'];
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -98,7 +93,6 @@
     return 'd';
   }
   const RN = { t: '坦', h: '補', d: '輸出' };
-  function can20(r){ return /^可以/.test(r.r20); }
   // 頻道裡還有上週的回覆：只收這次開始填之後的（at 是「月-日 時:分」）
   const fresh = r => (r.at || '') >= CFG.from || /^01-/.test(r.at || '');
   function can10(r, d){ return (r.d10 || []).includes(d); }
@@ -126,28 +120,15 @@
   function render(rows){
     $('empty').hidden = rows.length > 0; $('body').hidden = rows.length === 0;
     if (!rows.length) return;
-    // 20 人
-    const L20 = CFG.d20.map((d, i) => rows.filter(r => can20(r, i)));
-    const late = rows.filter(r => /1 點/.test(r.r20)).length, early = L20[0].filter(r => !/1 點/.test(r.r20)).map(r => r.char);
-    $('c20').innerHTML = CFG.d20.map((d, i) => card(d + ' 21–01', L20[i], CFG.need20, false)).join('');
-    const no20 = rows.filter(r => r.r20 === '這週不能').map(r => r.char), skip20 = rows.filter(r => r.r20 === '不打 20 人團').map(r => r.char);
-    $('n20').textContent = '能打到 1 點的 ' + late + ' 人' + (early.length ? '；只能到 12 點：' + early.join('、') : '') + (no20.length ? '；這週不能：' + no20.join('、') : '') + (skip20.length ? '；不打 20 人團：' + skip20.join('、') : '');
     // 十人
     const L10 = CFG.d10.map(d => rows.filter(r => can10(r, d)));
     const max10 = Math.max.apply(null, L10.map(l => l.length));
     const bestIdx = L10.map((l, i) => l.length === max10 && max10 > 0 ? i : -1).filter(i => i >= 0);
     $('c10').innerHTML = CFG.d10.map((d, i) => card(d + ' 21–24', L10[i], CFG.need10, bestIdx.includes(i))).join('');
-    const no10 = rows.filter(r => !(r.d10 || []).length && r.t10 === '這週都不行').map(r => r.char), skip10 = rows.filter(r => !(r.d10 || []).length && r.t10 === '不打十人團').length;
-    $('n10').textContent = (no10.length ? '這週都不行：' + no10.join('、') + '；' : '') + '不打十人團 ' + skip10 + ' 人（只填 20 人團的）';
+    const no10 = rows.filter(r => !(r.d10 || []).length && r.t10 === '這週都不行').map(r => r.char);
+    $('n10').textContent = no10.length ? '這週都不行：' + no10.join('、') : '';
     // 結論
     const C = [];
-    {
-      const parts = CFG.d20.map((d, i) => {
-        const n = L20[i].length, lk = lack(L20[i], 2, 5); // 20 人抓 2 坦 5 補（12/17 團長定的）
-        return '<b>' + esc(d) + '</b> ' + n + ' 人' + (n >= CFG.need20 ? '，夠開' : '，還差 ' + (CFG.need20 - n)) + (lk.length ? '（' + lk.join('、') + '）' : '');
-      });
-      C.push('<p><b>20 人團：</b>' + parts.join('；') + '。能打到 1 點的有 ' + late + ' 人。</p>');
-    }
     if (max10 > 0) {
       const names = bestIdx.map(i => CFG.d10[i]);
       let t = '<p><b>十人團：</b>' + (bestIdx.length > 1 ? names.map(esc).join('、') + ' 一樣多，各 ' : '<b>' + esc(names[0]) + '</b> 最多，') + max10 + ' 人能到'
@@ -175,9 +156,8 @@
     $('cnt').textContent = rows.length + ' 人';
     $('rows').innerHTML = rows.map(r => {
       const d10 = CFG.d10.every(d => can10(r, d)) ? '<span class="yes">都可以</span>' : (r.d10 || []).length ? '<span class="yes">' + r.d10.map(d => esc(d.replace(/^\d+\/\d+（(.)）$/, '週$1'))).join('、') + '</span>' : '<span class="no">' + esc(r.t10 || '—') + '</span>';
-      const ok20 = can20(r);
       return '<tr><td>' + esc(r.char) + (r.name ? '<div class="sub">' + esc(r.name) + '</div>' : '') + '</td><td>' + esc(r.cls) + '<div class="sub">' + esc(r.spec) + '・' + RN[role(r)] + '</div></td><td>' + d10
-        + '</td><td><span class="' + (ok20 ? 'yes' : 'no') + '">' + esc(r.r20) + '</span></td><td>' + esc(r.flex || '') + '</td><td>' + esc(r.note || '') + '</td><td class="sub">' + esc(r.at || '') + '</td></tr>';
+        + '</td><td>' + esc(r.note || '') + '</td><td class="sub">' + esc(r.at || '') + '</td></tr>';
     }).join('');
   }
 
@@ -186,7 +166,7 @@
     const s = document.createElement('script');
     s.src = 'raidweek_data.js?t=' + Date.now();
     s.onload = () => {
-      const rows = ((window.RAIDWEEK && window.RAIDWEEK.rows) || []).filter(fresh);
+      const rows = ((window.RAIDWEEK && window.RAIDWEEK.rows) || []).filter(r => fresh(r) && r.t10 !== '不打十人團');
       const j = JSON.stringify(rows);
       if (j !== last) { last = j; render(rows); }
       const d = new Date();
