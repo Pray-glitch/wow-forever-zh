@@ -148,16 +148,16 @@ window.SRX = (function(){
   const liveGet = async id => {
     const hk = (/https:\/\/(?:[a-z]+\.)?discord(?:app)?\.com\/api\/webhooks\/\d+\/[\w-]+/.exec(window.RAID10_HOOK || '') || [''])[0];
     id = id || (window.SOFTRES || {}).live;
-    if (!hk || !id) return { status: 0, rows: null, raids: [] };
+    if (!hk || !id) return { status: 0, rows: null, raids: [], pity: [] };
     try {
       const q = await fetch(hk + '/messages/' + id, { cache: 'no-store' });
-      if (!q.ok) return { status: q.status, rows: null, raids: [] };
+      if (!q.ok) return { status: q.status, rows: null, raids: [], pity: [] };
       const d = ((await q.json()).embeds || []).map(e => e.description || '').join('\n').trim();
-      if (!d || d === 'FULL') return { status: 200, rows: null, raids: [] };
+      if (!d || d === 'FULL') return { status: 200, rows: null, raids: [], pity: [] };
       const L = d === 'EMPTY' ? [] : d.split('\n');
-      return { status: 200, raids: L.filter(l => l.startsWith('R|')).map(l => l.slice(2)),
+      return { status: 200, pity: L.filter(l => l.startsWith('P|')).map(l => l.split('|')).map(a => ({ pool: a[1], at: a[2], done: a[3].split(',').filter(Boolean), list: a[4].split(';').filter(Boolean) })), raids: L.filter(l => l.startsWith('R|')).map(l => l.slice(2)),
         rows: L.map(l => l.split('|')).filter(a => a.length === 5).map(a => ({ char: a[0], key: a[1], cls: a[2], ids: a[3].split(',').map(Number), at: a[4] })) };
-    } catch (e) { return { status: -1, rows: null, raids: [] }; }
+    } catch (e) { return { status: -1, rows: null, raids: [], pity: [] }; }
   };
   // 即時名單裡有這一頁還不知道的場次設定（新開、改設定、取消）→ 記起來，回傳 true 讓頁面重新整理一次
   const liveRaids = raids => {
@@ -169,9 +169,38 @@ window.SRX = (function(){
   };
   // 顯示用的天賦名稱（資料裡的「野性（貓）」不能改，會對不到已經送出的預約；只改畫面上的寫法）
   const spLabel = (c, z) => { const a = specOf(c, z); return a ? [a[0].replace('（', '－').replace('）', ''), a[1].replace(/[()]/g, '')] : [z || '', '']; };
+  // ===== +15 許願保底（SR+）：規則只寫在這裡，畫面文案、結算、Gargul 匯出都用同一組數字 =====
+  // 只有固定團員有；綁角色不綁裝備；全程出席、有預約但都沒拿到 → +15，封頂 +60；拿到任一件預約裝 → +0；公海裝不影響
+  const PT = { step: 15, max: 60 };
+  PT.levels = Array.from({ length: PT.max / PT.step + 1 }, (_, i) => i * PT.step);
+  PT.next = (p, full, won) => won ? 0 : full ? Math.min(PT.max, p + PT.step) : p;
+  PT.range = p => (p + 1) + '–' + (p + 100); // 跟 Gargul 的 Boosted Roll 一樣：+15 是 /rnd 16-115
+  PT.btn = p => p ? 'BR' : 'MS';
+  let pit = { at: '', done: [], map: {} };
+  // 收到新的保底名單就換上（只收這一場的池子、只收比手上新的）；有換回傳 true
+  PT.set = L => {
+    const x = CFG.pity && (L || []).filter(a => a.pool === CFG.z).sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0];
+    if (!x || (pit.at && Date.parse(x.at) <= Date.parse(pit.at))) return false;
+    const map = {};
+    x.list.forEach(s => { const i = s.lastIndexOf('='), n = s.slice(0, i), p = +s.slice(i + 1); if (i > 0 && PT.levels.includes(p)) map[nameKey(n)] = { n: n, p: p }; });
+    pit = { at: x.at, done: x.done || [], map: map }; return true;
+  };
+  PT.get = () => pit;
+  PT.of = n => { const a = CFG.pity && pit.map[nameKey(n)]; return { core: !!a, p: a ? a.p : 0 }; };
+  PT.set((window.SOFTRES || {}).pity);
+  // 規則說明：依這一場自動換
+  PT.rules = () => CFG.bad || !CFG.z ? '' : !CFG.pity
+    ? '<b>+15 許願保底 (SR+)：這一場沒有</b><p>' + esc(CFG.name) + '不累計保底，也不會用掉或歸零其他團本累積的保底。預約的裝備大家都骰 1–100 (MS)。<span class="en">No SR+ in this raid. ' + esc(CFG.nameEn) + ' does not build the bonus, and does not spend or reset a bonus built in another raid. Everyone rolls 1–100 (MS) on reserved items.</span></p>'
+    : '<b>+15 許願保底 (SR+)：這一場有，只給固定團員</b><ul>'
+      + '<li><b>固定團員</b>全程出席，而且預約的裝備一件都沒拿到，下次 <b>+' + PT.step + '</b>，最多 <b>+' + PT.max + '</b>。<span class="en">Core raiders who attend the full raid and win none of their reserved items get +' + PT.step + ' next time, up to +' + PT.max + '.</span></li>'
+      + '<li>保底<b>跟著角色，不跟著裝備</b>：下次換預約別件，加成還在。<span class="en">The bonus belongs to your character, not to an item. It stays if you reserve something else next time.</span></li>'
+      + '<li>拿到<b>任 1 件</b>預約的裝備，保底馬上<b>歸零 (+0)</b>。拿再多沒人預約的裝備（主天賦、副天賦都算）<b>完全不影響</b>保底。<span class="en">Winning any 1 reserved item resets the bonus to +0 right away. Unreserved items, main spec or off spec, never affect it.</span></li>'
+      + '<li><b>外喊／野人</b>固定 +0，其他規則都一樣。<span class="en">Guests (PUG) always roll at +0. All other rules are the same.</span></li>'
+      + '<li>保底依團本分開算：這裡累積的只用在' + esc(CFG.name) + '。<span class="en">Each raid has its own bonus. This one only counts in ' + esc(CFG.nameEn) + '.</span></li></ul>'
+      + '<table class="pt"><tr><th>保底<span class="en">Bonus</span></th><th>骰點<span class="en">Roll</span></th><th>Gargul 按鈕<span class="en">Button</span></th></tr>' + PT.levels.map(p => '<tr><td>+' + p + (p === PT.max ? ' 封頂 (max)' : '') + '</td><td>' + PT.range(p) + '</td><td>' + PT.btn(p) + '</td></tr>').join('') + '</table>';
   const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
   // 兩頁共用的場次摘要：團本、開打與截止（台灣時間）、每人幾件
   const lead = () => CFG.bad || !CFG.sumZh ? '<b>' + esc(CFG.title) + '</b>，' + esc(CFG.deadlineText) + '<span class="en" style="margin-top:4px"><b>' + esc(CFG.titleEn) + '</b>, ' + esc(CFG.deadlineEn) + '</span>'
     : '<b>' + esc(CFG.name) + '</b>　' + esc(CFG.sumZh) + '・每人可選 ' + CFG.limit + ' 件<span class="en" style="margin-top:4px"><b>' + esc(CFG.nameEn) + '</b>. ' + esc(CFG.sumEn) + ' ' + plural(CFG.limit, 'item') + ' per player.</span>';
-  return { spLabel, plural, lead, liveGet, liveRaids, clsPic, spPic, spUrl, tip, loadEn, SPECS, specOf, suits, core, tag, kind, EXTRA, tabs, link, RL, CFG, CLS, CLSZ, CLSE, SLOTS, esc, usable, ownArmor, slotOk, pool, byId, bossOf, sub, subEn, name, SLOTE, icon, nameKey };
+  return { PT, spLabel, plural, lead, liveGet, liveRaids, clsPic, spPic, spUrl, tip, loadEn, SPECS, specOf, suits, core, tag, kind, EXTRA, tabs, link, RL, CFG, CLS, CLSZ, CLSE, SLOTS, esc, usable, ownArmor, slotOk, pool, byId, bossOf, sub, subEn, name, SLOTE, icon, nameKey };
 })();
