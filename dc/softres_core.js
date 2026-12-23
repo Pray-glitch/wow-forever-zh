@@ -46,7 +46,9 @@ window.SRX = (function(){
   const subEn = it => [it.s || (token(it) ? 'Tier token' : quest(it) ? 'Quest item' : ''), it.ty !== it.s ? it.ty || '' : '', (it.c || []).join('/')].filter(Boolean).join(' ');
   const name = it => it.zh && it.zh !== it.en ? it.zh + ' (' + it.en + ')' : it.en;
   const icon = it => 'https://wow.zamimg.com/images/wow/icons/medium/' + esc(it.i || 'inv_misc_questionmark') + '.jpg';
-  const nameKey = s => String(s || '').trim().replace(/\s+/g, ' ').toLowerCase();
+  // 角色名：寫出去用 cleanName（單一空格的 First Last，大小寫照原樣），比對用 nameKey（再加不分大小寫）。機器人 softres.go softresNameKey 是同一套
+  const cleanName = s => String(s || '').normalize('NFC').trim().replace(/\s+/g, ' ').replace(/^([^\s-]+)-([^\s-]+)$/, '$1 $2');
+  const nameKey = s => cleanName(s).toLowerCase();
   // 場次切換：只有一場就不顯示；預約頁只列還沒截止的
   function tabs(el, page, openOnly){
     const L = window.SRLIST.filter(x => x === CFG || !openOnly || Date.parse(x.deadline) > Date.now());
@@ -176,6 +178,18 @@ window.SRX = (function(){
   PT.next = (p, full, won) => won ? 0 : full ? Math.min(PT.max, p + PT.step) : p;
   PT.range = p => (p + 1) + '–' + (p + 100); // 跟 Gargul 的 Boosted Roll 一樣：+15 是 /rnd 16-115
   PT.btn = p => p ? 'BR' : 'MS';
+  PT.cmd = p => '/roll ' + (p + 1) + '-' + (p + 100);
+  PT.ver = '8.1.7-forever';
+  // 固定名單收的名字：英文「名 姓」，或中文名
+  PT.nameOk = n => /^(?:[A-Za-zÀ-ÖØ-öø-ÿ]{2,12} [A-Za-zÀ-ÖØ-öø-ÿ]{2,12}|[\u4e00-\u9fff]{2,12})$/.test(n);
+  // 差一點點的名字（少打姓、打錯兩個字以內）→ 提醒團長，不自動當成同一個人
+  PT.near = (a, b) => {
+    a = nameKey(a); b = nameKey(b); if (a === b) return false;
+    if (a.split(' ')[0] === b.split(' ')[0] || a.replace(/ /g, '') === b.replace(/ /g, '')) return true;
+    let d = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) { const e = [i]; for (let j = 1; j <= b.length; j++) e[j] = Math.min(d[j] + 1, e[j - 1] + 1, d[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); d = e; }
+    return Math.min(a.length, b.length) > 5 && d[b.length] <= 2;
+  };
   let pit = { at: '', done: [], map: {} };
   // 收到新的保底名單就換上（只收這一場的池子、只收比手上新的）；有換回傳 true
   PT.set = L => {
@@ -192,15 +206,17 @@ window.SRX = (function(){
   PT.rules = () => CFG.bad || !CFG.z ? '' : !CFG.pity
     ? '<b>+15 許願保底 (SR+)：這一場沒有</b><p>' + esc(CFG.name) + '不累計保底，也不會用掉或歸零其他團本累積的保底。預約的裝備大家都骰 1–100 (MS)。<span class="en">No SR+ in this raid. ' + esc(CFG.nameEn) + ' does not build the bonus, and does not spend or reset a bonus built in another raid. Everyone rolls 1–100 (MS) on reserved items.</span></p>'
     : '<b>+15 許願保底 (SR+)：這一場有，只給固定團員</b><ul>'
-      + '<li><b>固定團員</b>全程出席，而且預約的裝備一件都沒拿到，下次 <b>+' + PT.step + '</b>，最多 <b>+' + PT.max + '</b>。<span class="en">Core raiders who attend the full raid and win none of their reserved items get +' + PT.step + ' next time, up to +' + PT.max + '.</span></li>'
-      + '<li>保底<b>跟著角色，不跟著裝備</b>：下次換預約別件，加成還在。<span class="en">The bonus belongs to your character, not to an item. It stays if you reserve something else next time.</span></li>'
-      + '<li>拿到<b>任 1 件</b>預約的裝備，保底馬上<b>歸零 (+0)</b>。拿再多沒人預約的裝備（主天賦、副天賦都算）<b>完全不影響</b>保底。<span class="en">Winning any 1 reserved item resets the bonus to +0 right away. Unreserved items, main spec or off spec, never affect it.</span></li>'
+      + '<li><b>固定團員</b>全程出席，而且預約的裝備一件都沒拿到，下次 <b>+' + PT.step + '</b>，最多 <b>+' + PT.max + '</b>。那一場沒預約任何裝備就不累計。<span class="en">Core raiders who attend the full raid and win none of their reserved items get +' + PT.step + ' next time, up to +' + PT.max + '. No reserves that raid, no bonus added.</span></li>'
+      + '<li>保底<b>跟著角色，不跟著裝備</b>：下次換預約別件，加成還在。分身不能用本尊的保底。<span class="en">The bonus belongs to one character, not to an item. It stays if you reserve something else next time. Alts do not share it.</span></li>'
+      + '<li>拿到<b>任 1 件</b>預約的裝備，保底馬上<b>歸零 (+0)</b>，同一場後面的預約裝也沒有保底了。只有你一個人預約、直接分給你，或沒按 BR、用 MS 骰到的，都算。<span class="en">Winning any 1 reserved item resets the bonus to +0 right away, including for your other reserves that night. It counts even if you were the only one who reserved it, or if you won with an MS roll instead of BR.</span></li>'
+      + '<li>沒全程出席：沒拿到預約裝，保底不變；有拿到，一樣歸零。<span class="en">Did not stay for the full raid: the bonus stays the same if you won no reserve, and still resets if you did.</span></li>'
+      + '<li>拿再多沒人預約的裝備（主天賦、副天賦都算）<b>完全不影響</b>保底。<span class="en">Unreserved items, main spec or off spec, never affect it.</span></li>'
       + '<li><b>外喊／野人</b>固定 +0，其他規則都一樣。<span class="en">Guests (PUG) always roll at +0. All other rules are the same.</span></li>'
       + '<li>保底依團本分開算：這裡累積的只用在' + esc(CFG.name) + '。<span class="en">Each raid has its own bonus. This one only counts in ' + esc(CFG.nameEn) + '.</span></li></ul>'
-      + '<table class="pt"><tr><th>保底<span class="en">Bonus</span></th><th>骰點<span class="en">Roll</span></th><th>Gargul 按鈕<span class="en">Button</span></th></tr>' + PT.levels.map(p => '<tr><td>+' + p + (p === PT.max ? ' 封頂 (max)' : '') + '</td><td>' + PT.range(p) + '</td><td>' + PT.btn(p) + '</td></tr>').join('') + '</table>';
+      + '<table class="pt"><tr><th>保底<span class="en">Bonus</span></th><th>骰點<span class="en">Roll</span></th><th>Gargul 按鈕<span class="en">Button</span></th><th>沒裝 Gargul<span class="en">No addon</span></th></tr>' + PT.levels.map(p => '<tr><td>+' + p + (p === PT.max ? ' 封頂 (max)' : '') + '</td><td>' + PT.range(p) + '</td><td>' + PT.btn(p) + '</td><td>' + PT.cmd(p) + '</td></tr>').join('') + '</table><p>Gargul 要 <b>' + PT.ver + '</b> 以上。開打前可以密語團長 <b>!sr</b> 查自己的預約、<b>!br</b> 查骰點。<span class="en">Gargul ' + PT.ver + ' or newer. Before the raid, whisper the raid leader !sr to check your reserves or !br to check your roll range.</span></p>';
   const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
   // 兩頁共用的場次摘要：團本、開打與截止（台灣時間）、每人幾件
   const lead = () => CFG.bad || !CFG.sumZh ? '<b>' + esc(CFG.title) + '</b>，' + esc(CFG.deadlineText) + '<span class="en" style="margin-top:4px"><b>' + esc(CFG.titleEn) + '</b>, ' + esc(CFG.deadlineEn) + '</span>'
     : '<b>' + esc(CFG.name) + '</b>　' + esc(CFG.sumZh) + '・每人可選 ' + CFG.limit + ' 件<span class="en" style="margin-top:4px"><b>' + esc(CFG.nameEn) + '</b>. ' + esc(CFG.sumEn) + ' ' + plural(CFG.limit, 'item') + ' per player.</span>';
-  return { PT, spLabel, plural, lead, liveGet, liveRaids, clsPic, spPic, spUrl, tip, loadEn, SPECS, specOf, suits, core, tag, kind, EXTRA, tabs, link, RL, CFG, CLS, CLSZ, CLSE, SLOTS, esc, usable, ownArmor, slotOk, pool, byId, bossOf, sub, subEn, name, SLOTE, icon, nameKey };
+  return { PT, spLabel, plural, lead, liveGet, liveRaids, clsPic, spPic, spUrl, tip, loadEn, SPECS, specOf, suits, core, tag, kind, EXTRA, tabs, link, RL, CFG, CLS, CLSZ, CLSE, SLOTS, esc, usable, ownArmor, slotOk, pool, byId, bossOf, sub, subEn, name, SLOTE, icon, nameKey, cleanName };
 })();
