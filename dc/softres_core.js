@@ -179,7 +179,6 @@ window.SRX = (function(){
   PT.range = p => (p + 1) + '–' + (p + 100); // 跟 Gargul 的 Boosted Roll 一樣：+15 是 /rnd 16-115
   PT.btn = p => p ? 'BR' : 'MS';
   PT.cmd = p => '/roll ' + (p + 1) + '-' + (p + 100);
-  PT.ver = '8.1.7-forever';
   // 固定名單收的名字：英文「名 姓」，或中文名
   PT.nameOk = n => /^(?:[A-Za-zÀ-ÖØ-öø-ÿ]{2,12} [A-Za-zÀ-ÖØ-öø-ÿ]{2,12}|[\u4e00-\u9fff]{2,12})$/.test(n);
   // 差一點點的名字（少打姓、打錯兩個字以內）→ 提醒團長，不自動當成同一個人
@@ -213,7 +212,7 @@ window.SRX = (function(){
       + '<li>拿再多沒人預約的裝備（主天賦、副天賦都算）<b>完全不影響</b>保底。<span class="en">Unreserved items, main spec or off spec, never affect it.</span></li>'
       + '<li><b>外喊／野人</b>固定 +0，其他規則都一樣。<span class="en">Guests (PUG) always roll at +0. All other rules are the same.</span></li>'
       + '<li>保底依團本分開算：這裡累積的只用在' + esc(CFG.name) + '。<span class="en">Each raid has its own bonus. This one only counts in ' + esc(CFG.nameEn) + '.</span></li></ul>'
-      + '<table class="pt"><tr><th>保底<span class="en">Bonus</span></th><th>骰點<span class="en">Roll</span></th><th>Gargul 按鈕<span class="en">Button</span></th><th>沒裝 Gargul<span class="en">No addon</span></th></tr>' + PT.levels.map(p => '<tr><td>+' + p + (p === PT.max ? ' 封頂 (max)' : '') + '</td><td>' + PT.range(p) + '</td><td>' + PT.btn(p) + '</td><td>' + PT.cmd(p) + '</td></tr>').join('') + '</table><p>Gargul 要 <b>' + PT.ver + '</b> 以上。開打前可以密語團長 <b>!sr</b> 查自己的預約、<b>!br</b> 查骰點。<span class="en">Gargul ' + PT.ver + ' or newer. Before the raid, whisper the raid leader !sr to check your reserves or !br to check your roll range.</span></p>';
+      + '<table class="pt"><tr><th>保底<span class="en">Bonus</span></th><th>骰點<span class="en">Roll</span></th><th>Gargul 按鈕<span class="en">Button</span></th><th>沒裝 Gargul<span class="en">No addon</span></th></tr>' + PT.levels.map(p => '<tr><td>+' + p + (p === PT.max ? ' 封頂 (max)' : '') + '</td><td>' + PT.range(p) + '</td><td>' + PT.btn(p) + '</td><td>' + PT.cmd(p) + '</td></tr>').join('') + '</table><p>Gargul 請<b>更新到最新版</b>。開打前可以密語團長 <b>!sr</b> 查自己的預約、<b>!br</b> 查骰點。<span class="en">Please update Gargul to the latest version. Before the raid, whisper the raid leader !sr to check your reserves or !br to check your roll range.</span></p>';
   const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
   // 兩頁共用的場次摘要：團本、開打與截止（台灣時間）、每人幾件
   const lead = () => CFG.bad || !CFG.sumZh ? '<b>' + esc(CFG.title) + '</b>，' + esc(CFG.deadlineText) + '<span class="en" style="margin-top:4px"><b>' + esc(CFG.titleEn) + '</b>, ' + esc(CFG.deadlineEn) + '</span>'
