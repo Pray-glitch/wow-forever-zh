@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="37">
+<html lang="zh-Hant" data-v="38">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裝備預約名單 Soft Reserves｜一輩子玩魔獸</title>
-<link rel="stylesheet" href="softres.css?v=37">
+<link rel="stylesheet" href="softres.css?v=38">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314110d'/%3E%3Cpath d='M16 5l9 3v7c0 6-4 10-9 12-5-2-9-6-9-12V8z' fill='%23e0b34a'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -28,7 +28,8 @@
     <h2>團長專用：匯入 Gargul (Raid leader only: Gargul import)</h2>
     <p class="hint" style="margin:-6px 0 10px">這一段是給團長把名單帶進遊戲用的，一般團員不用按。<span class="en">This section is for the raid leader to load the list into the game. Members can ignore it.</span></p>
     <ol style="margin:0 0 12px;padding-left:22px"><li>按「複製給 Gargul」。<span class="en">Tap Copy for Gargul.</span></li><li>遊戲裡打 <b>/gl sr</b>，把整段貼進去，按匯入。<span class="en">In game type /gl sr, paste it and import.</span></li><li>裝備掉了，滑鼠指上去就會看到誰有預約。<span class="en">Hover an item to see who reserved it.</span></li></ol>
-    <div id="gPt" hidden><p class="hint" style="margin:0 0 4px">保底會一起匯進去，Gargul 要 <b>8.1.6 以上</b>。</p><ul class="hint" style="margin:0 0 12px;padding-left:20px"><li>有保底的人，擲骰視窗會多一個 <b>BR</b> 按鈕，骰點自動算好。固定團員也要裝 Gargul。</li><li>骰預約裝看<b>點數最高</b>的人，不要只看第一列：Gargul 會把 +1 少的人排前面，但 +1 不影響預約裝。</li><li>發裝時選他 <b>BR</b> 那一筆，遊戲裡的保底才會歸零。發預約裝不要勾 +1。</li><li>開打後不要再匯入一次，不然已歸零的保底會回來。</li></ul></div>
+    <p class="hint" style="margin:0 0 10px">Gargul 要 <b>8.1.7-forever 以上</b>。切換不同副本匯入前，建議先在遊戲內 <b>/gl sr</b> 按 Clear 再貼新字串。</p>
+    <div id="gPt" hidden><p class="hint" style="margin:0 0 4px">保底會一起匯進去：</p><ul class="hint" style="margin:0 0 12px;padding-left:20px"><li>有保底的人，擲骰視窗會多一個 <b>BR</b> 按鈕，骰點自動算好。固定團員也要裝 Gargul。</li><li>Gargul 設定 → Roll Tracking：<b>Sort rolls by Softres status 打開</b>、<b>Sort by +1 選 No</b>。不關的話，骰預約裝時 +1 少的人會被排到前面。關了之後，公海裝的 +1 要自己看欄位比。</li><li>發裝時選他 <b>BR</b> 那一筆，遊戲裡的保底才會歸零。發預約裝不要勾 +1。</li><li><b>保底團員一個人預約直接拿走，或按 MS 骰到預約裝</b>：Gargul 不會自動歸零，請馬上打 <b>/gl br</b>，選他，把點數改成 <b>100</b>（100 就是 +0）或按 Delete。</li><li>開打後不要再匯入一次，不然已歸零的保底會回來。</li></ul></div>
     <p class="hint bad" id="gWarn" hidden></p>
     <button type="button" class="btn" id="gcopy">複製給 Gargul<span class="en">Copy for Gargul</span></button>
     <div class="hint" id="gmsg" role="status"></div>
@@ -56,11 +57,11 @@
   function calc(all){ // 同一個角色以截止前最後一次為準；超過件數、團長保留的不算
     const m = {}, hard = new Set(C.hard.map(h => h.id));
     (all || []).filter(r => r.key === C.key && Date.parse(r.at) <= Date.parse(C.deadline) && X.CLSE[String(r.cls).split('／')[0]]).map(r => Object.assign({}, r, { cls: r.cls.split('／')[0], spec: r.cls.split('／')[1] || '' })).sort((a, b) => Date.parse(a.at) - Date.parse(b.at)).forEach(r => { m[X.nameKey(r.char)] = r; });
-    return Object.values(m).map(r => ({ char: r.char, cls: r.cls, spec: r.spec, at: r.at, ids: [...new Set(r.ids)].filter(i => X.byId[i] && !hard.has(i) && X.usable(X.byId[i], X.CLSE[r.cls])).slice(0, C.limit) })).filter(r => r.ids.length);
+    return Object.values(m).map(r => ({ char: X.cleanName(r.char), cls: r.cls, spec: r.spec, at: r.at, ids: [...new Set(r.ids)].filter(i => X.byId[i] && !hard.has(i) && X.usable(X.byId[i], X.CLSE[r.cls])).slice(0, C.limit) })).filter(r => r.ids.length);
   }
   const spec = r => { const a = X.specOf(X.CLSE[r.cls], r.spec), l = X.spLabel(X.CLSE[r.cls], r.spec); return a ? l[0] + r.cls + ' (' + l[1] + ' ' + X.CLSE[r.cls] + ')' : r.cls + ' (' + X.CLSE[r.cls] + ')'; };
   const off = (r, i) => X.suits(X.byId[i], X.CLSE[r.cls], r.spec) ? '' : '<span class="warn">⚠ 可能是副天賦 (may be off-spec)</span>';
-  const pb = r => { if (!C.pity) return ''; const a = X.PT.of(r.char); return a.core ? '<span class="pb">+' + a.p + '・' + X.PT.range(a.p) + '</span>' : '<span class="pb z">外喊 +0 (Guest)</span>'; };
+  const pb = r => { if (!C.pity) return ''; const a = X.PT.of(r.char); return a.core ? '<span class="pb">固定團員 +' + a.p + '・' + X.PT.range(a.p) + '</span>' : '<span class="pb z">不在固定名單・外喊 +0</span>'; };
   const who = (r, i) => '<span class="who">' + X.spPic(X.CLSE[r.cls], r.spec) + esc(r.char) + '・' + esc(spec(r)) + pb(r) + '</span>' + (i ? off(r, i) : '');
   const time = t => new Date(t).toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
   const open = new Set(); // 展開中的裝備數值
@@ -92,7 +93,6 @@
   // ===== 固定團員與保底：改在草稿 ed 裡，按儲存／結算才送出「【保底】」（機器人 softres.go softresPityParse 收） =====
   let ed = null, base = '', busy = false, sure = false; const att = {}, won = {};
   const PT = X.PT, started = () => Date.now() > Date.parse(C.start), settled = () => PT.get().done.includes(C.key);
-  const NAME_RE = /^[A-Za-zÀ-ÖØ-öø-ÿ]{2,12} [A-Za-zÀ-ÖØ-öø-ÿ]{2,12}$/;
   const cur = () => ed || Object.fromEntries(Object.entries(PT.get().map).map(([k, v]) => [k, { n: v.n, p: v.p }]));
   const edit = () => { if (!ed) { ed = cur(); base = PT.get().at; } sure = false; return ed; };
   // 同一個團本更早、已經打過還沒結算的場次：先結算那場，這場匯出的保底才對
@@ -105,10 +105,10 @@
     const keys = [...new Set(Object.keys(M).concat(Object.keys(R)))].sort((a, b) => (!!M[b] - !!M[a]) || (a < b ? -1 : 1));
     $('ptN').textContent = Object.keys(M).length + ' 位固定團員 (core)';
     $('ptState').innerHTML = settled() ? '這一場已經結算，下面是<b>下一次</b>要用的保底。結算錯了可以直接改點數再儲存。<span class="en">This raid is settled. Values below are for the next raid. Fix mistakes by editing and saving.</span>'
-      : st ? '打完了：把<b>沒有全程出席</b>的取消勾選，<b>有拿到預約裝</b>的打勾，再按「結算這一場」。每場只能結算一次。<span class="en">After the raid: untick anyone who did not stay for the full raid, tick anyone who won a reserved item, then press Settle. Once per raid.</span>'
+      : st ? '打完了：把<b>沒有全程出席</b>的取消勾選，<b>有拿到任 1 件預約裝</b>的打勾（一個人預約直接拿走、按 MS 骰到的都算），再按「結算這一場」。每場只能結算一次。<span class="en">After the raid: untick anyone who did not stay for the full raid, tick anyone who won a reserved item, then press Settle. Once per raid.</span>'
       : '勾「固定團員」的人才有保底。開打後這裡會多出結算用的勾選。<span class="en">Only players ticked as core have a bonus. Settle options appear here after the raid starts.</span>';
-    $('ptList').innerHTML = keys.map(k => { const m = M[k], r = R[k], n = m ? m.n : r.char, full = att[k] !== false, w = !!won[k];
-      return '<div class="pr" data-k="' + esc(k) + '" data-n="' + esc(n) + '"><b>' + esc(n) + '</b>' + (r ? ' <span class="s">' + esc(spec(r)) + '</span>' : ' <span class="s">這一場沒預約 (no reserve)</span>') + '<div class="r"><label><input type="checkbox" data-a="core"' + (m ? ' checked' : '') + '>固定團員 (Core)</label>'
+    $('ptList').innerHTML = keys.map(k => { const m = M[k], r = R[k], n = r ? r.char : m.n, like = m ? '' : Object.values(M).filter(v => !R[X.nameKey(v.n)] && PT.near(v.n, n)).map(v => v.n)[0], full = att[k] !== false, w = !!won[k];
+      return '<div class="pr" data-k="' + esc(k) + '" data-n="' + esc(n) + '"><b>' + esc(n) + '</b>' + (r ? ' <span class="s">' + esc(spec(r)) + '</span>' : ' <span class="s">這一場沒預約 (no reserve)</span>') + (like ? '<div class="warn" style="margin:4px 0 0">⚠ 跟固定團員「' + esc(like) + '」很像，是不是打錯名字? (Typo?)</div>' : '') + '<div class="r"><label><input type="checkbox" data-a="core"' + (m ? ' checked' : '') + '>固定團員 (Core)</label>'
         + (m ? '<label>保底 (Bonus) <select data-a="p">' + PT.levels.map(p => '<option value="' + p + '"' + (p === m.p ? ' selected' : '') + '>+' + p + '</option>').join('') + '</select></label>' : '')
         + (m && r && st ? '<label><input type="checkbox" data-a="att"' + (full ? ' checked' : '') + '>全程出席 (Full raid)</label><label><input type="checkbox" data-a="won"' + (w ? ' checked' : '') + '>拿到預約裝 (Won a reserve)</label><span class="nx">下次 (next) +' + PT.next(m.p, full, w) + '</span>' : '') + '</div></div>'; }).join('') || '<p class="hint">還沒有人。(Nobody yet.)</p>';
     $('ptSave').disabled = busy || !ed; $('ptDone').hidden = !st; $('ptDone').disabled = busy;
@@ -123,7 +123,7 @@
   });
   $('ptAddGo').onclick = () => {
     const bad = [], m = edit();
-    $('ptAdd').value.split(/[\n,;，、]+/).map(s => s.trim().replace(/\s+/g, ' ')).filter(Boolean).forEach(n => { if (!NAME_RE.test(n)) bad.push(n); else if (!m[X.nameKey(n)]) m[X.nameKey(n)] = { n: n, p: 0 }; });
+    $('ptAdd').value.split(/[\n,;，、]+/).map(X.cleanName).filter(Boolean).forEach(n => { if (!PT.nameOk(n)) bad.push(n); else if (!m[X.nameKey(n)]) m[X.nameKey(n)] = { n: n, p: 0 }; });
     $('ptAdd').value = bad.join('\n'); $('ptMsg').textContent = bad.length ? '這幾個不是「名＋空格＋姓」的英文全名，沒加進去：' + bad.join('、') + ' (Not a full name.)' : '加好了，還沒儲存。(Added, not saved yet.)'; drawPt();
   };
   async function sendPt(M, done, note){
@@ -196,7 +196,7 @@
   // Gargul 匯入格式：JSON → zlib → base64（Gargul 的 SoftRes:importGargulData）
   async function gargul(){
     const now = Math.floor(Date.now() / 1000), url = location.href.split('#')[0];
-    // 保底走 bonusrolls（Gargul 8.1.6 起的 Softres 保底：100＋bonus，+15 就是 /rnd 16-115，贏了自動歸零，只能用在自己預約的裝備）。
+    // 保底走 bonusrolls（Gargul 8.1.7-forever 起的 Softres 保底：100＋bonus，+15 就是 /rnd 16-115，贏了自動歸零，只能用在自己預約的裝備）。
     // 不能放 plusOnes：那是公海 +1，數字大的排後面，會讓固定團員骰公海裝墊底。
     // 沒有人有保底時也要放一筆假的：Gargul 收到空的會跳過，上一場（例如海加爾山）的保底就會留在黑龍場。
     const bonus = rows.map(r => ({ name: r.char, bonus: PT.of(r.char).p })).filter(b => b.bonus > 0);
