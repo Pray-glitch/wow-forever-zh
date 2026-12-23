@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="40">
+<html lang="zh-Hant" data-v="41">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>開預約 Create Soft Reserve｜一輩子玩魔獸</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314110d'/%3E%3Cpath d='M16 5l9 3v7c0 6-4 10-9 12-5-2-9-6-9-12V8z' fill='%23e0b34a'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="softres.css?v=40">
+<link rel="stylesheet" href="softres.css?v=41">
 <style>.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}input[type=date],input[type=time]{width:100%;min-width:0;background:#120f0b;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;padding:10px 11px;color-scheme:dark}textarea.x{height:230px;font:14px/1.5 inherit;word-break:break-word}#hits{max-height:300px;overflow:auto}</style>
 </head>
 <body>
@@ -19,7 +19,8 @@
       <label class="f"><span>日期 (Date)</span><input type="date" id="d"></label>
       <label class="f"><span>開打時間 (Start)</span><input type="time" id="t" value="21:00"></label>
     </div>
-    <label class="f"><span>開打前幾分鐘截止 (Close before start)</span></label><div class="chips" id="e"></div>
+    <label class="f"><span>截止時間 (When reserves close)</span></label><div class="chips" id="e"></div>
+    <p class="hint" id="eh">手動鎖定：開打後還能預約，組滿了到名單頁按「🔒 鎖定預約」再匯入 Gargul。忘記鎖的話，開打 3 小時後自動截止。<span class="en">Manual lock: reserves stay open until you press Lock on the list page, right before the Gargul import. If you forget, they close 3 hours after the start.</span></p>
     <label class="f"><span>每人幾件 (Reserves per player)</span></label><div class="chips" id="n"></div>
     <label class="f"><span>+15 許願保底，只給固定團員 (SR+ bonus, core raiders only)</span></label><div class="chips" id="b" style="margin:0"></div>
     <p class="hint">選「有」：這一場會用到、也會累積這個團本自己的保底。選「沒有」：大家都骰 1–100，累積的保底不會動。<span class="en">On: this raid uses and builds its own bonus. Off: everyone rolls 1–100 and no bonus changes.</span></p>
@@ -56,16 +57,16 @@
   document.getElementById('pwGo').onclick = tryPw;
   document.getElementById('pw').addEventListener('keydown', e => { if (e.key === 'Enter') tryPw(); });
   g.hidden = ok(); app.hidden = !ok(); if (!ok()) return;
-  const X = window.SRX, esc = X.esc, $ = id => document.getElementById(id), HK = 'softres_raids', TOME = 16665;
+  const X = window.SRX, esc = X.esc, $ = id => document.getElementById(id), HK = 'softres_raids', TOME = 16665, MAN = -180; // MAN：手動鎖定，保險截止＝開打後 180 分鐘
   const pad = n => String(n).padStart(2, '0'), tw = ms => new Date(ms + 288e5).toISOString(); // 台灣時間字串
-  const st = { z: 'hs', e: 30, n: 2, h: [TOME], b: window.SRPITY.hs ? 1 : 0, key: '' };
+  const st = { z: 'hs', e: MAN, n: 2, h: [TOME], b: window.SRPITY.hs ? 1 : 0, key: '', l: '' };
   $('d').value = tw(Date.now()).slice(0, 10);
   const item = id => X.EXTRA[id] || X.byId[id];
   const pick = (id, L, k) => { $(id).innerHTML = L.map(a => '<button type="button" data-v="' + a[0] + '" aria-pressed="' + (st[k] === a[0]) + '" class="' + (st[k] === a[0] ? 'on' : '') + '">' + a[1] + '</button>').join(''); };
   const line = (it, on) => '<div class="it" data-id="' + it.id + '"><img src="' + X.icon(it) + '" alt=""><div class="m" style="cursor:default"><div class="nm">' + esc(X.name(it)) + '</div></div><button type="button" class="pk">' + (on ? '取消' : '保留') + '</button></div>';
   function draw(){
     pick('z', Object.keys(window.SRRAID).map(k => [k, window.SRRAID[k].join(' (') + ')']), 'z');
-    pick('e', [[0, '開打時 (at start)'], [30, '30 分'], [60, '1 小時'], [180, '3 小時'], [1440, '前一天']], 'e');
+    pick('e', [[MAN, '開打匯入前手動鎖定 (Manual lock)'], [0, '開打時 (at start)'], [30, '開打前 30 分'], [60, '前 1 小時'], [180, '前 3 小時'], [1440, '前一天']], 'e'); $('eh').hidden = st.e !== MAN;
     pick('n', [[1, '1 件'], [2, '2 件'], [3, '3 件']], 'n');
     pick('b', [[1, '有 (On)'], [0, '沒有 (Off)']], 'b');
     $('hard').innerHTML = st.h.map(id => line(item(id), true)).join('') || '<p class="hint" style="margin:0">沒有保留。</p>';
@@ -75,7 +76,7 @@
   }
   const click = (id, k, f) => $(id).addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; st[k] = f(b.dataset.v); draw(); });
   click('e', 'e', Number); click('n', 'n', Number); click('b', 'b', Number);
-  $('z').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b || b.dataset.v === st.z) return; st.z = b.dataset.v; st.h = st.z === 'hs' ? [TOME] : []; st.b = window.SRPITY[st.z] ? 1 : 0; if (st.key) { st.key = ''; mode(''); $('out').hidden = true; } draw(); });
+  $('z').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b || b.dataset.v === st.z) return; st.z = b.dataset.v; st.h = st.z === 'hs' ? [TOME] : []; st.b = window.SRPITY[st.z] ? 1 : 0; if (st.key) { st.key = ''; st.l = ''; mode(''); $('out').hidden = true; } draw(); });
   $('fresh').onclick = () => location.replace(location.pathname);
   ['hard', 'hits'].forEach(id => $(id).addEventListener('click', ev => { const b = ev.target.closest('.pk'); if (!b) return; const i = +b.closest('.it').dataset.id; st.h = st.h.includes(i) ? st.h.filter(x => x !== i) : st.h.concat(i); draw(); }));
   $('q').addEventListener('input', draw);
@@ -115,7 +116,7 @@
     if (s - st.e * 6e4 <= Date.now()) return bad('截止時間已經過了，改一下日期或時間 (Closing time is in the past)');
     const c = ms => tw(ms).replace(/[-T:]/g, '').slice(0, 12), t = c(s), edit = !!st.key;
     if (!st.key) st.key = st.z + t.slice(4, 8) + '-' + Array.from(crypto.getRandomValues(new Uint8Array(4)), x => 'abcdefghjkmnpqrstuvwxyz23456789'[x % 31]).join('');
-    const p = new URLSearchParams({ r: st.key, z: st.z, t: t, e: c(s - st.e * 6e4), n: st.n, b: st.b, m: Math.floor(Date.now() / 1000) }); if (st.h.length) p.set('h', st.h.join('.'));
+    const p = new URLSearchParams({ r: st.key, z: st.z, t: t, e: c(s - st.e * 6e4), n: st.n, b: st.b, m: Math.floor(Date.now() / 1000) }); if (st.h.length) p.set('h', st.h.join('.')); if (st.e === MAN) p.set('ml', 1); if (st.l) p.set('l', st.l); // 已經鎖定的團，改別的設定不會解鎖
     const q = p.toString();
     store([q].concat(local().filter(x => new URLSearchParams(x).get('r') !== st.key)));
     $('go').disabled = true; $('msg').textContent = '建立中…'; const ok = await register(q); $('go').disabled = false;
@@ -127,13 +128,13 @@
     if (b.dataset.x) { // 按兩次才取消
       if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = '確定取消?'; return; }
       const H = hist(), q0 = H[+b.dataset.x]; b.disabled = true;
-      register(q0.replace(/&m=\d+/, '') + '&m=' + Math.floor(Date.now() / 1000) + '&x=1').then(ok => { if (ok) { const k0 = new URLSearchParams(q0).get('r'); gone.add(k0); store(local().filter(x => new URLSearchParams(x).get('r') !== k0)); try { localStorage.setItem('softres_gone', JSON.stringify(JSON.parse(localStorage.getItem('softres_gone') || '[]').concat(k0).slice(-30))); } catch (e) {} drawHist(); $('out').hidden = true; if (st.key === new URLSearchParams(q0).get('r')) { st.key = ''; mode(''); } } else { b.disabled = false; b.textContent = '失敗，再試一次'; } });
+      register(q0.replace(/&m=\d+/, '') + '&m=' + Math.floor(Date.now() / 1000) + '&x=1').then(ok => { if (ok) { const k0 = new URLSearchParams(q0).get('r'); gone.add(k0); store(local().filter(x => new URLSearchParams(x).get('r') !== k0)); try { localStorage.setItem('softres_gone', JSON.stringify(JSON.parse(localStorage.getItem('softres_gone') || '[]').concat(k0).slice(-30))); } catch (e) {} drawHist(); $('out').hidden = true; if (st.key === new URLSearchParams(q0).get('r')) { st.key = st.l = ''; mode(''); } } else { b.disabled = false; b.textContent = '失敗，再試一次'; } });
       return;
     }
     const q = hist()[+b.dataset.i], c = window.SRMAKE(new URLSearchParams(q)), p = new URLSearchParams(q), t = p.get('t');
-    st.key = c.key; st.z = p.get('z'); st.n = c.limit; st.b = c.pity ? 1 : 0; st.h = c.hard.map(h => h.id).filter(item);
+    st.key = c.key; st.z = p.get('z'); st.n = c.limit; st.b = c.pity ? 1 : 0; st.h = c.hard.map(h => h.id).filter(item); st.l = p.get('l') || '';
     $('d').value = t.slice(0, 4) + '-' + t.slice(4, 6) + '-' + t.slice(6, 8); $('t').value = t.slice(8, 10) + ':' + t.slice(10, 12);
-    st.e = Math.round((Date.parse(t.slice(0, 4) + '-' + t.slice(4, 6) + '-' + t.slice(6, 8) + 'T' + $('t').value + ':00+08:00') - Date.parse(c.deadline)) / 6e4);
+    st.e = c.manual ? MAN : Math.round((Date.parse(t.slice(0, 4) + '-' + t.slice(4, 6) + '-' + t.slice(6, 8) + 'T' + $('t').value + ':00+08:00') - Date.parse(c.close)) / 6e4);
     $('msg').textContent = ''; mode(c.title); draw(); show(q, false); $('editing').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('txt').value); } catch (e) { $('txt').select(); document.execCommand('copy'); } $('copy').textContent = '已複製 (Copied)'; };
