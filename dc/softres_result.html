@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="39">
+<html lang="zh-Hant" data-v="40">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裝備預約名單 Soft Reserves｜一輩子玩魔獸</title>
-<link rel="stylesheet" href="softres.css?v=39">
+<link rel="stylesheet" href="softres.css?v=40">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314110d'/%3E%3Cpath d='M16 5l9 3v7c0 6-4 10-9 12-5-2-9-6-9-12V8z' fill='%23e0b34a'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -24,9 +24,9 @@
     <p style="margin:14px 0 0"><button type="button" class="btn" id="ptSave">儲存名單<span class="en">Save list</span></button> <button type="button" class="ghost" id="ptDone">結算這一場<span class="en">Settle this raid</span></button></p>
     <p class="hint" id="ptMsg" role="status"></p>
   </section>
-  <section>
+  <section id="gBox" hidden>
     <h2>團長專用：匯入 Gargul (Raid leader only: Gargul import)</h2>
-    <p class="hint" style="margin:-6px 0 10px">這一段是給團長把名單帶進遊戲用的，一般團員不用按。<span class="en">This section is for the raid leader to load the list into the game. Members can ignore it.</span></p>
+    <p class="hint" style="margin:-6px 0 10px">這一段是給團長把名單帶進遊戲用的，只有輸入過團長密碼的裝置看得到。<span class="en">This section loads the list into the game. It only shows on devices where the raid leader password was entered.</span></p>
     <ol style="margin:0 0 12px;padding-left:22px"><li>按「複製給 Gargul」。<span class="en">Tap Copy for Gargul.</span></li><li>遊戲裡打 <b>/gl sr</b>，把整段貼進去，按匯入。<span class="en">In game type /gl sr, paste it and import.</span></li><li>裝備掉了，滑鼠指上去就會看到誰有預約。<span class="en">Hover an item to see who reserved it.</span></li></ol>
     <p class="hint" style="margin:0 0 10px">Gargul 請先<b>更新到最新版</b>。切換不同副本匯入前，建議先在遊戲內 <b>/gl sr</b> 按 Clear 再貼新字串。</p>
     <div id="gPt" hidden><p class="hint" style="margin:0 0 4px">保底會一起匯進去：</p><ul class="hint" style="margin:0 0 12px;padding-left:20px"><li>有保底的人，擲骰視窗會多一個 <b>BR</b> 按鈕，骰點自動算好。固定團員也要裝 Gargul。</li><li>Gargul 設定 → Roll Tracking：<b>Sort rolls by Softres status 打開</b>、<b>Sort by +1 選 No</b>。不關的話，骰預約裝時 +1 少的人會被排到前面。關了之後，公海裝的 +1 要自己看欄位比。</li><li>發裝時選他 <b>BR</b> 那一筆，遊戲裡的保底才會歸零。發預約裝不要勾 +1。</li><li><b>保底團員一個人預約直接拿走，或按 MS 骰到預約裝</b>：Gargul 不會自動歸零，請馬上打 <b>/gl br</b>，選他，把點數改成 <b>100</b>（100 就是 +0）或按 Delete。</li><li>開打後不要再匯入一次，不然已歸零的保底會回來。</li></ul></div>
@@ -47,7 +47,7 @@
   const X = window.SRX, C = X.CFG, esc = X.esc, $ = id => document.getElementById(id);
   // 開團連結只給團長：開過 softres_new.html 的瀏覽器才顯示
   let RL = false; try { RL = localStorage.getItem('softres_rl') === '5bed485c0dd837fc4d2a60dd4c1bb232451c4d447615070805f66c1c91397c41'; } catch (e) {} // 在團長頁輸入過密碼的裝置
-  $('rl').hidden = $('rlDel').hidden = !RL;
+  $('rl').hidden = $('rlDel').hidden = $('gBox').hidden = !RL; // 12/23：匯入 Gargul 也只有輸入過團長密碼的裝置看得到
   let rows = [];
   X.tabs($('tabs'), 'softres_result.html', false);
   if (C.bad) document.querySelectorAll('section').forEach(e => { e.hidden = true; });
