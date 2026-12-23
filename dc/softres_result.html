@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="36">
+<html lang="zh-Hant" data-v="37">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裝備預約名單 Soft Reserves｜一輩子玩魔獸</title>
-<link rel="stylesheet" href="softres.css?v=34">
+<link rel="stylesheet" href="softres.css?v=37">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314110d'/%3E%3Cpath d='M16 5l9 3v7c0 6-4 10-9 12-5-2-9-6-9-12V8z' fill='%23e0b34a'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -12,12 +12,24 @@
   <nav class="tabs" id="tabs" aria-label="場次 Raid" hidden></nav>
   <p class="lead" id="lead"></p>
   <p class="jump"><a class="ghost" id="toForm" href="softres.html">我要預約／修改我的預約<span class="en">Reserve, or edit my reserve</span></a></p>
+  <div class="rules" id="pity"></div>
   <section><h2>依裝備看 (By item)<small id="c1"></small></h2><p class="hint" style="margin:-6px 0 8px">多人預約同一件，掉了就一起骰。點裝備名稱看數值。<span class="en">If several players reserved the same item, they roll against each other. Tap an item name for stats.</span></p><div id="items"></div></section>
   <section><h2>依人看 (By player)<small id="c2"></small></h2><div id="people"></div></section>
+  <section id="ptBox" hidden>
+    <h2>團長專用：固定團員與保底 (Raid leader only: core list and SR+)<small id="ptN"></small></h2>
+    <p class="hint" id="ptState" style="margin:-6px 0 8px"></p>
+    <label class="f"><span>加固定團員：遊戲角色全名，一行一個<span class="en">Add core raiders: full character names, one per line</span></span><textarea class="x" id="ptAdd" style="font:inherit" placeholder="Pray Pray"></textarea></label>
+    <button type="button" class="ghost" id="ptAddGo">加進名單<span class="en">Add to list</span></button>
+    <div id="ptList" style="margin-top:12px"></div>
+    <p style="margin:14px 0 0"><button type="button" class="btn" id="ptSave">儲存名單<span class="en">Save list</span></button> <button type="button" class="ghost" id="ptDone">結算這一場<span class="en">Settle this raid</span></button></p>
+    <p class="hint" id="ptMsg" role="status"></p>
+  </section>
   <section>
     <h2>團長專用：匯入 Gargul (Raid leader only: Gargul import)</h2>
     <p class="hint" style="margin:-6px 0 10px">這一段是給團長把名單帶進遊戲用的，一般團員不用按。<span class="en">This section is for the raid leader to load the list into the game. Members can ignore it.</span></p>
     <ol style="margin:0 0 12px;padding-left:22px"><li>按「複製給 Gargul」。<span class="en">Tap Copy for Gargul.</span></li><li>遊戲裡打 <b>/gl sr</b>，把整段貼進去，按匯入。<span class="en">In game type /gl sr, paste it and import.</span></li><li>裝備掉了，滑鼠指上去就會看到誰有預約。<span class="en">Hover an item to see who reserved it.</span></li></ol>
+    <div id="gPt" hidden><p class="hint" style="margin:0 0 4px">保底會一起匯進去，Gargul 要 <b>8.1.6 以上</b>。</p><ul class="hint" style="margin:0 0 12px;padding-left:20px"><li>有保底的人，擲骰視窗會多一個 <b>BR</b> 按鈕，骰點自動算好。固定團員也要裝 Gargul。</li><li>骰預約裝看<b>點數最高</b>的人，不要只看第一列：Gargul 會把 +1 少的人排前面，但 +1 不影響預約裝。</li><li>發裝時選他 <b>BR</b> 那一筆，遊戲裡的保底才會歸零。發預約裝不要勾 +1。</li><li>開打後不要再匯入一次，不然已歸零的保底會回來。</li></ul></div>
+    <p class="hint bad" id="gWarn" hidden></p>
     <button type="button" class="btn" id="gcopy">複製給 Gargul<span class="en">Copy for Gargul</span></button>
     <div class="hint" id="gmsg" role="status"></div>
     <textarea class="x" id="gtxt" readonly hidden style="margin-top:12px"></textarea>
@@ -38,7 +50,7 @@
   let rows = [];
   X.tabs($('tabs'), 'softres_result.html', false);
   if (C.bad) document.querySelectorAll('section').forEach(e => { e.hidden = true; });
-  $('lead').innerHTML = X.lead();
+  $('lead').innerHTML = X.lead(); $('pity').innerHTML = X.PT.rules(); $('pity').hidden = !X.PT.rules();
   if (!C.bad) document.title = C.title + '｜裝備預約名單 Soft Reserves';
   $('toForm').href = X.link('softres.html');
   function calc(all){ // 同一個角色以截止前最後一次為準；超過件數、團長保留的不算
@@ -48,7 +60,8 @@
   }
   const spec = r => { const a = X.specOf(X.CLSE[r.cls], r.spec), l = X.spLabel(X.CLSE[r.cls], r.spec); return a ? l[0] + r.cls + ' (' + l[1] + ' ' + X.CLSE[r.cls] + ')' : r.cls + ' (' + X.CLSE[r.cls] + ')'; };
   const off = (r, i) => X.suits(X.byId[i], X.CLSE[r.cls], r.spec) ? '' : '<span class="warn">⚠ 可能是副天賦 (may be off-spec)</span>';
-  const who = (r, i) => '<span class="who">' + X.spPic(X.CLSE[r.cls], r.spec) + esc(r.char) + '・' + esc(spec(r)) + '</span>' + (i ? off(r, i) : '');
+  const pb = r => { if (!C.pity) return ''; const a = X.PT.of(r.char); return a.core ? '<span class="pb">+' + a.p + '・' + X.PT.range(a.p) + '</span>' : '<span class="pb z">外喊 +0 (Guest)</span>'; };
+  const who = (r, i) => '<span class="who">' + X.spPic(X.CLSE[r.cls], r.spec) + esc(r.char) + '・' + esc(spec(r)) + pb(r) + '</span>' + (i ? off(r, i) : '');
   const time = t => new Date(t).toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
   const open = new Set(); // 展開中的裝備數值
   const nm = (k, i, it) => '<button type="button" class="nmb" data-k="' + esc(k + i) + '" data-i="' + i + '" aria-expanded="' + open.has(k + i) + '">' + esc(X.name(it)) + '</button>';
@@ -72,9 +85,71 @@
     $('c1').textContent = ids.length + ' 件 (' + X.plural(ids.length, 'item') + ')'; $('c2').textContent = rows.length + ' 人 (' + X.plural(rows.length, 'player') + ')';
     $('items').innerHTML = ids.map(i => { const it = X.byId[i], n = by[i].length; return '<div class="it"><img src="' + X.icon(it) + '" alt=""><div class="m" style="cursor:default">' + nm('i', i, it) + '<div class="s">' + X.tag(it) + esc(X.bossOf(it)) + (it.b ? ' (' + esc(it.b) + ')' : '') + '</div><div>' + by[i].map(r => who(r, +i)).join('') + '</div></div><div class="cnt' + (n > 1 ? ' hot' : '') + '">' + (n > 1 ? n + ' 人一起骰<span class="en">' + n + ' players roll</span>' : '1 人<span class="en">1 player</span>') + '</div></div>' + (open.has('i' + i) ? X.tip(it) : ''); }).join('') || '<p class="hint">還沒有人預約。<span class="en">No reserves yet.</span></p>';
     $('people').innerHTML = rows.map(r => '<div class="it"><div class="m" style="cursor:default">' + who(r) + ' <span class="nm">' + r.ids.map(i => nm('p' + X.nameKey(r.char), i, X.byId[i]) + off(r, i)).join('') + '</span></div><div class="cnt">' + esc(time(r.at)) + (RL ? '<br><button type="button" class="ghost rm" data-n="' + esc(r.char) + '" style="padding:4px 10px;font-size:13px;margin-top:6px">' + (arm === X.nameKey(r.char) ? '確定移除? (Sure?)' : '移除 (Remove)') + '</button>' : '') + '</div></div>' + r.ids.filter(i => open.has('p' + X.nameKey(r.char) + i)).map(i => X.tip(X.byId[i])).join('')).join('') || '<p class="hint">還沒有人預約。<span class="en">No reserves yet.</span></p>';
+    drawPt();
     $('gcopy').disabled = !rows.length;
     if (!rows.length) $('gmsg').textContent = '還沒有人預約，所以還不能複製。(Nothing to copy yet: no reserves.)'; else if (/還沒有人/.test($('gmsg').textContent)) $('gmsg').textContent = '';
   }
+  // ===== 固定團員與保底：改在草稿 ed 裡，按儲存／結算才送出「【保底】」（機器人 softres.go softresPityParse 收） =====
+  let ed = null, base = '', busy = false, sure = false; const att = {}, won = {};
+  const PT = X.PT, started = () => Date.now() > Date.parse(C.start), settled = () => PT.get().done.includes(C.key);
+  const NAME_RE = /^[A-Za-zÀ-ÖØ-öø-ÿ]{2,12} [A-Za-zÀ-ÖØ-öø-ÿ]{2,12}$/;
+  const cur = () => ed || Object.fromEntries(Object.entries(PT.get().map).map(([k, v]) => [k, { n: v.n, p: v.p }]));
+  const edit = () => { if (!ed) { ed = cur(); base = PT.get().at; } sure = false; return ed; };
+  // 同一個團本更早、已經打過還沒結算的場次：先結算那場，這場匯出的保底才對
+  const owed = () => !C.pity ? [] : window.SRLIST.filter(x => x.pity && x.z === C.z && x.key !== C.key && Date.parse(x.start) < Date.parse(C.start) && Date.parse(x.start) < Date.now() && !PT.get().done.includes(x.key) && ((window.SOFTRES || {}).rows || []).some(r => r.key === x.key));
+  function drawPt(){
+    const o = owed(); $('gPt').hidden = !C.pity; $('gWarn').hidden = !o.length && !ed;
+    $('gWarn').textContent = ed ? '上面的固定團員與保底改了還沒儲存，先儲存再複製。(Save the core list above first.)' : o.length ? o.map(x => x.title).join('、') + ' 還沒結算，保底可能還是舊的。先到那一場結算再匯出。(An earlier raid is not settled yet.)' : '';
+    $('ptBox').hidden = !RL || !C.pity || C.bad; if ($('ptBox').hidden || $('ptList').contains(document.activeElement) && document.activeElement.tagName === 'SELECT') return;
+    const M = cur(), R = Object.fromEntries(rows.map(r => [X.nameKey(r.char), r])), st = started() && !settled();
+    const keys = [...new Set(Object.keys(M).concat(Object.keys(R)))].sort((a, b) => (!!M[b] - !!M[a]) || (a < b ? -1 : 1));
+    $('ptN').textContent = Object.keys(M).length + ' 位固定團員 (core)';
+    $('ptState').innerHTML = settled() ? '這一場已經結算，下面是<b>下一次</b>要用的保底。結算錯了可以直接改點數再儲存。<span class="en">This raid is settled. Values below are for the next raid. Fix mistakes by editing and saving.</span>'
+      : st ? '打完了：把<b>沒有全程出席</b>的取消勾選，<b>有拿到預約裝</b>的打勾，再按「結算這一場」。每場只能結算一次。<span class="en">After the raid: untick anyone who did not stay for the full raid, tick anyone who won a reserved item, then press Settle. Once per raid.</span>'
+      : '勾「固定團員」的人才有保底。開打後這裡會多出結算用的勾選。<span class="en">Only players ticked as core have a bonus. Settle options appear here after the raid starts.</span>';
+    $('ptList').innerHTML = keys.map(k => { const m = M[k], r = R[k], n = m ? m.n : r.char, full = att[k] !== false, w = !!won[k];
+      return '<div class="pr" data-k="' + esc(k) + '" data-n="' + esc(n) + '"><b>' + esc(n) + '</b>' + (r ? ' <span class="s">' + esc(spec(r)) + '</span>' : ' <span class="s">這一場沒預約 (no reserve)</span>') + '<div class="r"><label><input type="checkbox" data-a="core"' + (m ? ' checked' : '') + '>固定團員 (Core)</label>'
+        + (m ? '<label>保底 (Bonus) <select data-a="p">' + PT.levels.map(p => '<option value="' + p + '"' + (p === m.p ? ' selected' : '') + '>+' + p + '</option>').join('') + '</select></label>' : '')
+        + (m && r && st ? '<label><input type="checkbox" data-a="att"' + (full ? ' checked' : '') + '>全程出席 (Full raid)</label><label><input type="checkbox" data-a="won"' + (w ? ' checked' : '') + '>拿到預約裝 (Won a reserve)</label><span class="nx">下次 (next) +' + PT.next(m.p, full, w) + '</span>' : '') + '</div></div>'; }).join('') || '<p class="hint">還沒有人。(Nobody yet.)</p>';
+    $('ptSave').disabled = busy || !ed; $('ptDone').hidden = !st; $('ptDone').disabled = busy;
+    $('ptDone').innerHTML = sure ? '確定結算？再按一次<span class="en">Press again to confirm</span>' : '結算這一場<span class="en">Settle this raid</span>';
+  }
+  $('ptList').addEventListener('change', ev => {
+    const x = ev.target.dataset.a, d = ev.target.closest('.pr'); if (!x || !d) return; const k = d.dataset.k;
+    if (x === 'core') { const m = edit(); if (ev.target.checked) m[k] = { n: d.dataset.n, p: (PT.get().map[k] || { p: 0 }).p }; else delete m[k]; }
+    else if (x === 'p') edit()[k].p = +ev.target.value;
+    else { (x === 'att' ? att : won)[k] = ev.target.checked; sure = false; }
+    ev.target.blur(); $('ptMsg').textContent = ed ? '改了還沒儲存。(Not saved yet.)' : ''; drawPt();
+  });
+  $('ptAddGo').onclick = () => {
+    const bad = [], m = edit();
+    $('ptAdd').value.split(/[\n,;，、]+/).map(s => s.trim().replace(/\s+/g, ' ')).filter(Boolean).forEach(n => { if (!NAME_RE.test(n)) bad.push(n); else if (!m[X.nameKey(n)]) m[X.nameKey(n)] = { n: n, p: 0 }; });
+    $('ptAdd').value = bad.join('\n'); $('ptMsg').textContent = bad.length ? '這幾個不是「名＋空格＋姓」的英文全名，沒加進去：' + bad.join('、') + ' (Not a full name.)' : '加好了，還沒儲存。(Added, not saved yet.)'; drawPt();
+  };
+  async function sendPt(M, done, note){
+    const m = HOOK_RE.exec(window.RAID10_HOOK || ''), list = Object.values(M).map(v => v.n + '=' + v.p);
+    const body = '【保底】' + C.name + '（' + note + '）\n池：' + C.z + '\n名單：' + list.join(';') + '\n已結算：' + done.slice(-12).join(',');
+    if (!m || body.length > 1950) return false;
+    try { if (!(await fetch(m[0], { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: '裝備預約', content: body, allowed_mentions: { parse: [] } }) })).ok) return false; } catch (e) { return false; }
+    PT.set([{ pool: C.z, at: new Date(Math.max(Date.now(), Date.parse(PT.get().at || 0) + 1)).toISOString(), done: done.slice(-12), list: list }]); return true;
+  }
+  async function commit(settle){
+    if (busy) return; busy = true; drawPt(); $('ptMsg').textContent = '儲存中… (Saving…)';
+    // 送出前先拿最新的：別的裝置剛改過或剛結算過，就不要蓋掉
+    const from = ed ? base : PT.get().at, v = await X.liveGet(liveId); if (v.status === 200) PT.set(v.pity);
+    if (v.status !== 200) $('ptMsg').textContent = '讀不到最新名單，先不存，等一下再按。(Could not read the latest list. Try again.)';
+    else if (PT.get().at !== from) { ed = null; $('ptMsg').textContent = '名單剛剛在別的裝置改過，已換成最新的，請再確認一次。(The list changed on another device. Please check again.)'; }
+    else {
+      const M = JSON.parse(JSON.stringify(cur())), R = new Set(rows.map(r => X.nameKey(r.char)));
+      if (settle) Object.keys(M).forEach(k => { if (R.has(k)) M[k].p = PT.next(M[k].p, att[k] !== false, !!won[k]); });
+      const ok = await sendPt(M, settle ? PT.get().done.concat(C.key) : PT.get().done, settle ? C.title + ' 結算' : '團長修改');
+      if (ok) ed = null;
+      $('ptMsg').textContent = ok ? (settle ? '結算好了。(Settled.)' : '存好了，幾秒內大家就看得到。(Saved.)') : '沒存成功，請再試一次。(Save failed, try again.)';
+    }
+    busy = false; sure = false; draw();
+  }
+  $('ptSave').onclick = () => commit(false);
+  $('ptDone').onclick = () => { if (settled()) return; if (!sure) { sure = true; return drawPt(); } commit(true); };
   // 先問 GitHub 最新的檔案（不用等網站部署）；問不到（同一個網路一小時限 60 次）就讀網站上的
   // 自己剛送出的預約先直接顯示（存在這台裝置 15 分鐘），不用等機器人收進來
   // 機器人一收到（名單裡出現同一個人、時間不比它早的一筆）就不再墊，不然之後被移除了自己這台還看得到；最多墊 20 秒（機器人 5 秒一輪、這頁 8 秒一輪，夠了）
@@ -85,7 +160,6 @@
     if (m && got.some(x => x.key === m.key && X.nameKey(x.char) === X.nameKey(m.char) && Date.parse(x.at) >= Date.parse(m.at) - 5000)) seenMine = true;
     rows = calc(got.concat(mine(), extra));
   };
-  rows = calc(mine());
   // 名單來源有兩個：
   // 1. 即時：機器人把名單寫在 DC 頻道一則固定訊息裡（id 在 softres_data.js 的 live），這裡每 8 秒直接跟 Discord 拿。
   // 2. 備援：GitHub 上的 softres_data.js（API 同一個網路一小時限 60 次；網站上那份要等部署 1～2 分鐘）。即時拿不到才用。
@@ -96,6 +170,7 @@
     const v = await X.liveGet(liveId);
     if (v.status === 404) { liveId = ''; return false; }
     if (v.status !== 200) { liveBan = Date.now() + 2e4; return false; }
+    PT.set(v.pity); // 保底不分截止沒截止，都用即時的
     if (X.liveRaids(v.raids)) { location.reload(); return true; }
     if (!v.rows || Date.now() > Date.parse(C.deadline)) return false; // 截止的場次不在即時名單裡，讀 GitHub 那份留底
     use(v.rows); return true;
@@ -108,7 +183,7 @@
     } catch (e) {}
     if (!all) try { const q = await fetch('softres_data.js?t=' + Date.now(), { cache: 'no-store' }); if (q.ok) all = await q.text(); } catch (e) {}
     try {
-      const j = JSON.parse(all.slice(all.indexOf('{'), all.lastIndexOf('}') + 1)), got = j.rows;
+      const j = JSON.parse(all.slice(all.indexOf('{'), all.lastIndexOf('}') + 1)), got = j.rows; PT.set(j.pity);
       if (j.live && !liveId) liveId = j.live;
       if (api || got.length >= n0) { n0 = got.length; use(got); }
     } catch (e) {}
@@ -117,11 +192,17 @@
   const loop = async () => { if (!document.hidden) await load(); setTimeout(loop, 6000); };
   document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
   let n0 = 0;
+  rows = calc(mine());
   // Gargul 匯入格式：JSON → zlib → base64（Gargul 的 SoftRes:importGargulData）
   async function gargul(){
     const now = Math.floor(Date.now() / 1000), url = location.href.split('#')[0];
-    const j = { metadata: { id: 'pray' + C.key, createdAt: now, updatedAt: now, discordUrl: '', hidden: false, url: url, raidStartsAt: 0 },
-      softreserves: rows.map(r => ({ name: r.char, class: X.CLSE[r.cls].toLowerCase(), note: '', plusOnes: 0, items: r.ids.map((id, k) => ({ id: id, order: k + 1 })) })),
+    // 保底走 bonusrolls（Gargul 8.1.6 起的 Softres 保底：100＋bonus，+15 就是 /rnd 16-115，贏了自動歸零，只能用在自己預約的裝備）。
+    // 不能放 plusOnes：那是公海 +1，數字大的排後面，會讓固定團員骰公海裝墊底。
+    // 沒有人有保底時也要放一筆假的：Gargul 收到空的會跳過，上一場（例如海加爾山）的保底就會留在黑龍場。
+    const bonus = rows.map(r => ({ name: r.char, bonus: PT.of(r.char).p })).filter(b => b.bonus > 0);
+    const j = { metadata: { id: 'pray' + C.key + (C.pity && PT.get().at ? '-' + Math.floor(Date.parse(PT.get().at) / 1000).toString(36) : ''), createdAt: now, updatedAt: now, discordUrl: '', hidden: false, url: url, raidStartsAt: 0, bonusrolls_consumed_on_use: false, bonusrolls_reserved_only: true },
+      bonusrolls: bonus.length ? bonus : [{ name: 'No Bonus', bonus: 1 }],
+      softreserves: rows.map(r => ({ name: r.char, class: X.CLSE[r.cls].toLowerCase(), note: PT.of(r.char).p ? '+' + PT.of(r.char).p : '', plusOnes: 0, items: r.ids.map((id, k) => ({ id: id, order: k + 1 })) })),
       hardreserves: C.hard.map(h => ({ id: h.id, for: '', note: '' })) };
     const buf = await new Response(new Blob([JSON.stringify(j)]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer();
     return btoa(String.fromCharCode(...new Uint8Array(buf)));
