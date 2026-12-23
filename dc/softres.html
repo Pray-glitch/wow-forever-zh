@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="40">
+<html lang="zh-Hant" data-v="41">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裝備預約 Soft Reserve｜一輩子玩魔獸</title>
-<link rel="stylesheet" href="softres.css?v=40">
+<link rel="stylesheet" href="softres.css?v=41">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314110d'/%3E%3Cpath d='M16 5l9 3v7c0 6-4 10-9 12-5-2-9-6-9-12V8z' fill='%23e0b34a'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -66,7 +66,7 @@
 (function(){
   const X = window.SRX, C = X.CFG, esc = X.esc, $ = id => document.getElementById(id), KEY = 'softres_' + C.key, ME = 'softres_me';
   const st = { char: '', cls: '', spec: '', ids: [], slot: '', low: false, all: false, open: {}, edit: true }, d = { cls: '', spec: '' };
-  const closed = () => Date.now() > Date.parse(C.deadline);
+  const closed = () => C.locked || Date.now() > Date.parse(C.deadline);
   $('lead').innerHTML = X.lead(); $('pity').innerHTML = X.PT.rules(); $('pity').hidden = !X.PT.rules();
   if (!C.bad) document.title = C.title + '｜裝備預約 Soft Reserve';
   X.tabs($('tabs'), 'softres.html', true); $('toList').href = $('seeList').href = X.link('softres_result.html');
@@ -215,6 +215,7 @@
     if (!st.char || closed()) return false; // 截止後名單凍結留底，不再對
     let all = null, sure2 = false; // sure2：來源是即時的（DC 那則即時名單或 GitHub API），才敢說「名單上沒有你」
     const v = await X.liveGet(); if (v.rows) { all = v.rows; sure2 = true; }
+    if (v.status === 200 && X.liveRaids(v.raids)) { location.reload(); return true; } // 團長剛鎖定／改設定：先換成新的，不要讓人在鎖定後送出
     if (!all) try { const q = await fetch('https://api.github.com/repos/pray-glitch/wow-forever-zh/contents/dc/softres_data.js', { headers: { Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' }); if (q.ok) { const x = await q.text(); all = JSON.parse(x.slice(x.indexOf('{'), x.lastIndexOf('}') + 1)).rows; sure2 = true; } } catch (e) {}
     if (!all) all = (window.SOFTRES || {}).rows || [];
     const k = X.nameKey(st.char), last = all.filter(x => x.key === C.key && X.nameKey(x.char) === k).sort((a, b) => Date.parse(a.at) - Date.parse(b.at)).pop();
@@ -233,6 +234,7 @@
   const raidsCheck = async () => { if (document.hidden || st.edit || $('formBox').hidden) return; const v = await X.liveGet(); if (v.status === 200 && X.liveRaids(v.raids)) return location.reload(); if (X.PT.set(v.pity)) myPt(); };
   raidsCheck(); setInterval(raidsCheck, 15000);
   $('closed').hidden = !closed();
+  if (C.locked) $('closed').innerHTML = '團長已經鎖定預約，不能再送出或修改。臨時補進來的人，請團長解除鎖定。<span class="en" style="color:inherit">The raid leader locked reserves. If you just joined, ask the raid leader to unlock them.</span>';
   if (C.bad) { $('closed').innerHTML = C.title !== '連結不完整' ? esc(C.title) + '。<span class="en" style="color:inherit">' + esc(C.titleEn) + '</span>' : '這個連結不完整，請跟團長要完整的連結。<span class="en" style="color:inherit">This link is incomplete. Ask the raid leader for the full link.</span>'; $('formBox').hidden = $('bar').hidden = $('rules').hidden = $('pity').hidden = true; }
   draw(); kicked();
   if (carried && st.ids.length) { save(); bar('已帶入你在「' + carried + '」選的 ' + st.ids.length + ' 件，這一場還沒送出。確認或修改後請按「送出預約」。(Copied your picks from another raid. Not submitted for this raid yet: check them and press Submit.)', true); }
