@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="36">
+<html lang="zh-Hant" data-v="37">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>開預約 Create Soft Reserve｜一輩子玩魔獸</title>
@@ -20,7 +20,9 @@
       <label class="f"><span>開打時間 (Start)</span><input type="time" id="t" value="21:00"></label>
     </div>
     <label class="f"><span>開打前幾分鐘截止 (Close before start)</span></label><div class="chips" id="e"></div>
-    <label class="f"><span>每人幾件 (Reserves per player)</span></label><div class="chips" id="n" style="margin:0"></div>
+    <label class="f"><span>每人幾件 (Reserves per player)</span></label><div class="chips" id="n"></div>
+    <label class="f"><span>+15 許願保底，只給固定團員 (SR+ bonus, core raiders only)</span></label><div class="chips" id="b" style="margin:0"></div>
+    <p class="hint">選「有」：這一場會用到、也會累積這個團本自己的保底。選「沒有」：大家都骰 1–100，累積的保底不會動。<span class="en">On: this raid uses and builds its own bonus. Off: everyone rolls 1–100 and no bonus changes.</span></p>
   </section>
   <section>
     <h2>團長保留 (Hard reserve)<small>選填，保留的不能預約</small></h2>
@@ -55,7 +57,7 @@
   g.hidden = ok(); app.hidden = !ok(); if (!ok()) return;
   const X = window.SRX, esc = X.esc, $ = id => document.getElementById(id), HK = 'softres_raids', TOME = 16665;
   const pad = n => String(n).padStart(2, '0'), tw = ms => new Date(ms + 288e5).toISOString(); // 台灣時間字串
-  const st = { z: 'hs', e: 30, n: 2, h: [TOME], key: '' };
+  const st = { z: 'hs', e: 30, n: 2, h: [TOME], b: window.SRPITY.hs ? 1 : 0, key: '' };
   $('d').value = tw(Date.now()).slice(0, 10);
   const item = id => X.EXTRA[id] || X.byId[id];
   const pick = (id, L, k) => { $(id).innerHTML = L.map(a => '<button type="button" data-v="' + a[0] + '" aria-pressed="' + (st[k] === a[0]) + '" class="' + (st[k] === a[0] ? 'on' : '') + '">' + a[1] + '</button>').join(''); };
@@ -64,14 +66,15 @@
     pick('z', Object.keys(window.SRRAID).map(k => [k, window.SRRAID[k].join(' (') + ')']), 'z');
     pick('e', [[0, '開打時 (at start)'], [30, '30 分'], [60, '1 小時'], [180, '3 小時'], [1440, '前一天']], 'e');
     pick('n', [[1, '1 件'], [2, '2 件'], [3, '3 件']], 'n');
+    pick('b', [[1, '有 (On)'], [0, '沒有 (Off)']], 'b');
     $('hard').innerHTML = st.h.map(id => line(item(id), true)).join('') || '<p class="hint" style="margin:0">沒有保留。</p>';
     const q = $('q').value.trim().toLowerCase();
     const L = q ? Object.values(X.EXTRA).concat(X.RL.items.filter(i => (i.r || '') === st.z || !i.r)).filter(i => !st.h.includes(i.id) && ((i.zh || '') + ' ' + i.en).toLowerCase().includes(q)).slice(0, 20) : [];
     $('hits').innerHTML = L.map(i => line(i, false)).join('') || (q ? '<p class="hint">找不到，換個字試試。(No match)</p>' : '');
   }
   const click = (id, k, f) => $(id).addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; st[k] = f(b.dataset.v); draw(); });
-  click('e', 'e', Number); click('n', 'n', Number);
-  $('z').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b || b.dataset.v === st.z) return; st.z = b.dataset.v; st.h = st.z === 'hs' ? [TOME] : []; if (st.key) { st.key = ''; mode(''); $('out').hidden = true; } draw(); });
+  click('e', 'e', Number); click('n', 'n', Number); click('b', 'b', Number);
+  $('z').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b || b.dataset.v === st.z) return; st.z = b.dataset.v; st.h = st.z === 'hs' ? [TOME] : []; st.b = window.SRPITY[st.z] ? 1 : 0; if (st.key) { st.key = ''; mode(''); $('out').hidden = true; } draw(); });
   $('fresh').onclick = () => location.replace(location.pathname);
   ['hard', 'hits'].forEach(id => $(id).addEventListener('click', ev => { const b = ev.target.closest('.pk'); if (!b) return; const i = +b.closest('.it').dataset.id; st.h = st.h.includes(i) ? st.h.filter(x => x !== i) : st.h.concat(i); draw(); }));
   $('q').addEventListener('input', draw);
@@ -93,8 +96,8 @@
   function show(q, scroll){
     const c = window.SRMAKE(new URLSearchParams(q)), base = location.href.replace(/softres_new\.html.*$/, ''), u = base + 'softres.html?' + q, H = c.hard.map(h => item(h.id)).filter(Boolean);
     $('a1').href = u; $('a2').href = base + 'softres_result.html?' + q; $('oh').textContent = c.title;
-    $('txt').value = '【' + c.title + ' 裝備預約】\n開打：' + c.when + '（台灣時間）\n每人預約 ' + c.limit + ' 件，' + c.deadlineText + '，不用登入：\n' + u + (H.length ? '\n團長保留：' + H.map(i => i.zh || i.en).join('、') : '')
-      + '\n\n[Soft Reserve] ' + window.SRRAID[new URLSearchParams(q).get('z')][1] + '\nStart: ' + c.whenEn + '\n' + c.limit + ' per player, no login, ' + c.deadlineEn + '. Same link as above.' + (H.length ? '\nHard reserved: ' + H.map(i => i.en).join(', ') : '');
+    $('txt').value = '【' + c.title + ' 裝備預約】\n開打：' + c.when + '（台灣時間）\n每人預約 ' + c.limit + ' 件，' + c.deadlineText + '，不用登入：\n' + u + '\n' + (c.pity ? '固定團員有 +15 許願保底（最多 +60），外喊固定 +0' : '這場沒有 +15 保底，大家都骰 1–100') + (H.length ? '\n團長保留：' + H.map(i => i.zh || i.en).join('、') : '')
+      + '\n\n[Soft Reserve] ' + window.SRRAID[new URLSearchParams(q).get('z')][1] + '\nStart: ' + c.whenEn + '\n' + c.limit + ' per player, no login, ' + c.deadlineEn + '. Same link as above.' + (c.pity ? '\nSR+ bonus for core raiders (+15 per dry raid, max +60). Guests roll at +0.' : '\nNo SR+ bonus in this raid. Everyone rolls 1–100.') + (H.length ? '\nHard reserved: ' + H.map(i => i.en).join(', ') : '');
     $('out').hidden = false; $('copy').textContent = '複製公告 (Copy)';
     if (scroll) $('out').scrollIntoView({ behavior: 'smooth' });
   }
@@ -111,7 +114,7 @@
     if (s - st.e * 6e4 <= Date.now()) return bad('截止時間已經過了，改一下日期或時間 (Closing time is in the past)');
     const c = ms => tw(ms).replace(/[-T:]/g, '').slice(0, 12), t = c(s), edit = !!st.key;
     if (!st.key) st.key = st.z + t.slice(4, 8) + '-' + Array.from(crypto.getRandomValues(new Uint8Array(4)), x => 'abcdefghjkmnpqrstuvwxyz23456789'[x % 31]).join('');
-    const p = new URLSearchParams({ r: st.key, z: st.z, t: t, e: c(s - st.e * 6e4), n: st.n, m: Math.floor(Date.now() / 1000) }); if (st.h.length) p.set('h', st.h.join('.'));
+    const p = new URLSearchParams({ r: st.key, z: st.z, t: t, e: c(s - st.e * 6e4), n: st.n, b: st.b, m: Math.floor(Date.now() / 1000) }); if (st.h.length) p.set('h', st.h.join('.'));
     const q = p.toString();
     store([q].concat(local().filter(x => new URLSearchParams(x).get('r') !== st.key)));
     $('go').disabled = true; $('msg').textContent = '建立中…'; const ok = await register(q); $('go').disabled = false;
@@ -127,7 +130,7 @@
       return;
     }
     const q = hist()[+b.dataset.i], c = window.SRMAKE(new URLSearchParams(q)), p = new URLSearchParams(q), t = p.get('t');
-    st.key = c.key; st.z = p.get('z'); st.n = c.limit; st.h = c.hard.map(h => h.id).filter(item);
+    st.key = c.key; st.z = p.get('z'); st.n = c.limit; st.b = c.pity ? 1 : 0; st.h = c.hard.map(h => h.id).filter(item);
     $('d').value = t.slice(0, 4) + '-' + t.slice(4, 6) + '-' + t.slice(6, 8); $('t').value = t.slice(8, 10) + ':' + t.slice(10, 12);
     st.e = Math.round((Date.parse(t.slice(0, 4) + '-' + t.slice(4, 6) + '-' + t.slice(6, 8) + 'T' + $('t').value + ':00+08:00') - Date.parse(c.deadline)) / 6e4);
     $('msg').textContent = ''; mode(c.title); draw(); show(q, false); $('editing').scrollIntoView({ behavior: 'smooth', block: 'start' });
