@@ -1,6 +1,6 @@
 // 瀏覽器還存著舊頁面就自動換新的：改了 softres*.html 就把這裡和三個 html 的 data-v 一起加 1
 (function(){
-  const V = '41', u = new URL(location.href);
+  const V = '42', u = new URL(location.href);
   if (document.documentElement.dataset.v !== V && u.searchParams.get('v') !== V) { u.searchParams.set('v', V); location.replace(u); }
 })();
 
@@ -14,7 +14,7 @@ window.SRRAID = { hs: ['海加爾山', 'Hyjal Summit'], bd: ['地深獸穴', 'Ba
 // +15 許願保底（SR+）的池子：一個團本一池。開團頁可以每場改（網址 b=1 開、b=0 關），沒寫就照這裡
 window.SRPITY = { hs: true, bd: false, ony: false };
 window.SRMAKE = function(q){
-  q = new URLSearchParams(q); q.delete('v');
+  q = new URLSearchParams(q); q.delete('v'); q.delete('lang');
   const z = q.get('z'), n = +q.get('n'), T = s => { const m = /^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)$/.exec(s || ''); return m ? m[1] + '-' + m[2] + '-' + m[3] + 'T' + m[4] + ':' + m[5] + ':00+08:00' : ''; };
   const t = T(q.get('t')), e = T(q.get('e'));
   if (!/^[\w-]{1,30}$/.test(q.get('r') || '') || !window.SRRAID[z] || isNaN(Date.parse(t)) || isNaN(Date.parse(e)) || !(n >= 1 && n <= 5)) return null;
