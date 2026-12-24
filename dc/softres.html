@@ -1,53 +1,55 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="41">
+<html lang="zh-Hant" data-v="42">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裝備預約 Soft Reserve｜一輩子玩魔獸</title>
-<link rel="stylesheet" href="softres.css?v=41">
+<script src="softres_lang.js?v=42"></script>
+<link rel="stylesheet" href="softres.css?v=42">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314110d'/%3E%3Cpath d='M16 5l9 3v7c0 6-4 10-9 12-5-2-9-6-9-12V8z' fill='%23e0b34a'/%3E%3C/svg%3E">
 </head>
 <body>
 <main>
-  <h1>裝備預約 (Soft Reserve)</h1>
+  <div class="lang" role="group" aria-label="語言 Language"><button type="button" data-l="zh" lang="zh-Hant">中文</button><button type="button" data-l="en" lang="en">English</button></div>
+  <h1><span class="zh">裝備預約</span><span class="en">Soft Reserve</span></h1>
   <nav class="tabs" id="tabs" aria-label="場次 Raid" hidden></nav>
   <p class="lead" id="lead"></p>
   <div class="rules" id="rules">
-    <b>怎麼分裝 (How loot works)</b>
+    <b><span class="zh">怎麼分裝</span><span class="en">How loot works</span></b>
     <ul>
-      <li>開打前先選你最想要的裝備。掉了以後，<b>只有預約的人能骰</b>；好幾個人預約同一件就一起骰。<span class="en">Reserve the items you want most. When one drops, only players who reserved it roll. If several reserved it, they roll against each other.</span></li>
-      <li>沒人預約的裝備照 <b>MS &gt; OS +1</b>：主天賦 (MS) 的人先骰，沒人要才輪到副天賦 (OS)。每拿到一件「沒人預約的主天賦裝」就 +1，還沒拿過的人 (+0) 優先於 +1 的人。<span class="en">Unreserved items follow MS &gt; OS +1: main spec rolls first, off spec only if no main spec wants it. Each unreserved main-spec item you win adds +1, and players with a lower +1 roll first.</span></li>
-      <li><b>預約的裝備獨立計算</b>：用預約拿到的裝備、還有副天賦拿到的裝備，都不算 +1；反過來，身上有 +1 也不影響你骰自己預約的裝備。<span class="en">Reserves are separate: items won through a reserve, and off-spec wins, do not add +1. Having +1 does not affect your rolls on items you reserved.</span></li>
+      <li><span class="zh">開打前先選你最想要的裝備。掉了以後，<b>只有預約的人能骰</b>；好幾個人預約同一件就一起骰。</span><span class="en">Reserve the items you want most. When one drops, only players who reserved it roll. If several reserved it, they roll against each other.</span></li>
+      <li><span class="zh">沒人預約的裝備照 <b>MS &gt; OS +1</b>：主天賦 (MS) 的人先骰，沒人要才輪到副天賦 (OS)。每拿到一件「沒人預約的主天賦裝」就 +1，還沒拿過的人 (+0) 優先於 +1 的人。</span><span class="en">Unreserved items follow MS &gt; OS +1: main spec rolls first, off spec only if no main spec wants it. Each unreserved main-spec item you win adds +1, and players with a lower +1 roll first.</span></li>
+      <li><span class="zh"><b>預約的裝備獨立計算</b>：用預約拿到的裝備、還有副天賦拿到的裝備，都不算 +1；反過來，身上有 +1 也不影響你骰自己預約的裝備。</span><span class="en">Reserves are separate: items won through a reserve, and off-spec wins, do not add +1. Having +1 does not affect your rolls on items you reserved.</span></li>
     </ul>
   </div>
   <div class="rules" id="pity"></div>
-  <p class="jump"><a class="ghost" id="seeList" href="softres_result.html">先看大家預約了什麼<span class="en">See who reserved what</span></a> <a class="ghost" href="../raidloot/index.html">先看團本掉落表<span class="en">Browse the loot tables</span></a></p>
-  <div class="note bad" id="closed" hidden>預約已經截止，不能再送出。有問題請找團長。<span class="en" style="color:inherit">Reserves are closed. Ask the raid leader if you need help.</span></div>
+  <p class="jump"><a class="ghost" id="seeList" href="softres_result.html"><span class="zh">先看大家預約了什麼</span><span class="en">See who reserved what</span></a> <a class="ghost" href="../raidloot/index.html"><span class="zh">先看團本掉落表</span><span class="en">Browse the loot tables</span></a></p>
+  <div class="note bad" id="closed" hidden><span class="zh">預約已經截止，不能再送出。有問題請找團長。</span><span class="en" style="color:inherit">Reserves are closed. Ask the raid leader if you need help.</span></div>
   <div id="formBox">
     <section>
-      <h2>1. 個人檔案 (Your profile)</h2>
-      <div id="meBox" hidden><span class="who me" id="me"></span> <button type="button" class="ghost" id="meEdit">改個人檔案<span class="en">Edit profile</span></button><p class="hint" id="myPt" style="margin:4px 0 0"></p></div>
+      <h2>1. <span class="zh">個人檔案</span><span class="en">Your profile</span></h2>
+      <div id="meBox" hidden><span class="who me" id="me"></span> <button type="button" class="ghost" id="meEdit"><span class="zh">改個人檔案</span><span class="en">Edit profile</span></button><p class="hint" id="myPt" style="margin:4px 0 0"></p></div>
       <div id="meForm"><p class="hint" id="meHint" style="margin:0 0 12px"></p>
-      <label class="f"><span>遊戲角色全名，要跟遊戲裡完全一樣（名＋空格＋姓，兩個都要填）<span class="en">Full character name exactly as shown in game: first name, a space, then last name. Both are required.</span></span><input type="text" id="char" maxlength="30" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="例如 (e.g.) Pray Pray"></label>
-      <p class="hint" style="margin:-6px 0 14px">拼錯或少了姓，團長把名單匯入 Gargul 時會對不到你，裝備掉了就看不到你的預約。<span class="en">If the name is misspelled or the last name is missing, the Gargul import will not match you and your reserve will not show up when the item drops.</span></p>
-      <div class="hint" style="margin:0 0 6px">職業 (Class)</div>
+      <label class="f"><span><span class="zh">遊戲角色全名，要跟遊戲裡完全一樣（名＋空格＋姓，兩個都要填）</span><span class="en">Full character name exactly as shown in game: first name, a space, then last name. Both are required.</span></span><input type="text" id="char" maxlength="30" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Pray Pray"></label>
+      <p class="hint" style="margin:-6px 0 14px"><span class="zh">拼錯或少了姓，團長把名單匯入 Gargul 時會對不到你，裝備掉了就看不到你的預約。</span><span class="en">If the name is misspelled or the last name is missing, the Gargul import will not match you and your reserve will not show up when the item drops.</span></p>
+      <div class="hint" style="margin:0 0 6px"><span class="zh">職業</span><span class="en">Class</span></div>
       <div class="chips" id="cls" style="margin:0"></div>
-      <div id="specBox"><div class="hint" style="margin:14px 0 6px">主天賦：這一場上場要打的天賦 (Main spec: the spec you will play in this raid)</div>
+      <div id="specBox"><div class="hint" style="margin:14px 0 6px"><span class="zh">主天賦：這一場上場要打的天賦</span><span class="en">Main spec: the spec you will play in this raid</span></div>
       <div class="chips" id="spec" style="margin:0"></div></div>
-      <p style="margin:16px 0 0"><button type="button" class="btn" id="meSave"></button> <button type="button" class="ghost" id="meCancel" hidden>不改了<span class="en">Cancel</span></button></p>
-      <p class="hint" id="meNote">這一步只存在這台裝置，還沒登記到名單。選好裝備、按下「送出預約」才算預約成功。<span class="en">This step is saved on this device only. You are not on the list until you pick items and press Submit.</span></p>
+      <p style="margin:16px 0 0"><button type="button" class="btn" id="meSave"></button> <button type="button" class="ghost" id="meCancel" hidden><span class="zh">不改了</span><span class="en">Cancel</span></button></p>
+      <p class="hint" id="meNote"><span class="zh">這一步只存在這台裝置，還沒登記到名單。選好裝備、按下「送出預約」才算預約成功。</span><span class="en">This step is saved on this device only. You are not on the list until you pick items and press Submit.</span></p>
       <p class="hint bad" id="meErr" role="alert" hidden></p></div>
     </section>
     <section id="sec2">
-      <h2>2. 選裝備 (Pick your items)<small id="lim"></small></h2>
+      <h2>2. <span class="zh">選裝備</span><span class="en">Pick your items</span><small id="lim"></small></h2>
       <div id="pick">
-        <input type="search" id="q" aria-label="搜尋裝備 Search items" placeholder="搜尋裝備名或屬性，例如 治療、命中 (Search by name or stat)">
+        <input type="search" id="q" data-zh="搜尋裝備名或屬性，例如 治療、命中" data-en="Search, e.g. healing, plate, sword">
         <div class="chips sm" id="slots" style="margin:12px 0 8px"></div>
         <label class="hint" style="display:block;cursor:pointer;color:var(--ink)"><input type="checkbox" id="allB"> <span id="allT"></span></label>
         <label class="hint" id="lowBox" style="display:block;cursor:pointer"><input type="checkbox" id="low"> <span id="lowT"></span></label>
-        <p class="hint">只能預約主天賦會用的裝備。副天賦的裝備不用預約，現場沒有主天賦的人要，才輪到副天賦骰。<span class="en">Reserve main-spec items only. Off-spec gear is not reserved: it is rolled in the raid when no main spec wants it.</span></p>
+        <p class="hint"><span class="zh">只能預約主天賦會用的裝備。副天賦的裝備不用預約，現場沒有主天賦的人要，才輪到副天賦骰。</span><span class="en">Reserve main-spec items only. Off-spec gear is not reserved: it is rolled in the raid when no main spec wants it.</span></p>
         <p class="hint" id="diff" hidden></p>
-        <p class="hint">按「選這件」只是先勾起來，<b>要按最下面的「送出預約」才算數</b>。點裝備名稱可以看完整數值。<span class="en">Pick only marks an item. Nothing is reserved until you press Submit at the bottom. Tap an item name for full stats and a Wowhead link.</span></p>
-        <p class="hint">送出後想整個取消這一場的預約，請跟團長說一聲。<span class="en">To withdraw your reserve after submitting, ask the raid leader.</span></p>
+        <p class="hint"><span class="zh">按「選這件」只是先勾起來，<b>要按最下面的「送出預約」才算數</b>。點裝備名稱可以看完整數值。</span><span class="en">Pick only marks an item. Nothing is reserved until you press Submit at the bottom. Tap an item name for full stats.</span></p>
+        <p class="hint"><span class="zh">送出後想整個取消這一場的預約，請跟團長說一聲。</span><span class="en">To withdraw your reserve after submitting, ask the raid leader.</span></p>
         <div id="list"></div>
       </div>
     </section>
@@ -56,26 +58,26 @@
   <section id="done" hidden>
     <h2 id="doneH"></h2><p id="doneT"></p>
     <textarea class="x" id="txt" readonly hidden></textarea>
-    <p><button type="button" class="ghost" id="copy" hidden>複製這段文字<span class="en">Copy this text</span></button> <a class="ghost" id="toList" href="softres_result.html">看大家的預約<span class="en">See all reserves</span></a> <button type="button" class="ghost" id="again">修改我的預約<span class="en">Edit my reserve</span></button></p>
+    <p><button type="button" class="ghost" id="copy" hidden><span class="zh">複製這段文字</span><span class="en">Copy this text</span></button> <a class="ghost" id="toList" href="softres_result.html"><span class="zh">看大家的預約</span><span class="en">See all reserves</span></a> <button type="button" class="ghost" id="again"><span class="zh">修改我的預約</span><span class="en">Edit my reserve</span></button></p>
   </section>
 </main>
-<div class="bar" id="bar"><div><div class="t" id="sum" role="status"></div><button type="button" class="btn" id="go">送出預約<span class="en">Submit</span></button></div></div>
+<div class="bar" id="bar"><div><div class="t" id="sum" role="status"></div><button type="button" class="btn" id="go"><span class="zh">送出預約</span><span class="en">Submit</span></button></div></div>
 <script>document.write('<script src="../raidloot/data.js?h='+Math.floor(Date.now()/36e5)+'"><\/script>')</script>
 <script>['softres_data.js','softres_cfg.js','softres_core.js','raid10_hook.js'].forEach(f=>document.write('<script src="'+f+'?t='+Date.now()+'"><\/script>'));</script>
 <script>
 (function(){
-  const X = window.SRX, C = X.CFG, esc = X.esc, $ = id => document.getElementById(id), KEY = 'softres_' + C.key, ME = 'softres_me';
+  const X = window.SRX, C = X.CFG, T = X.T, esc = X.esc, $ = id => document.getElementById(id), KEY = 'softres_' + C.key, ME = 'softres_me';
   const st = { char: '', cls: '', spec: '', ids: [], slot: '', low: false, all: false, open: {}, edit: true }, d = { cls: '', spec: '' };
   const closed = () => C.locked || Date.now() > Date.parse(C.deadline);
   $('lead').innerHTML = X.lead(); $('pity').innerHTML = X.PT.rules(); $('pity').hidden = !X.PT.rules();
-  if (!C.bad) document.title = C.title + '｜裝備預約 Soft Reserve';
+  if (window.SRTITLE) C.bad ? SRTITLE('裝備預約', 'Soft Reserve') : SRTITLE(C.title + '｜裝備預約', C.titleEn + ' | Soft Reserve');
   X.tabs($('tabs'), 'softres.html', true); $('toList').href = $('seeList').href = X.link('softres_result.html');
-  if (C.limit > 1) { $('diff').hidden = false; $('diff').innerHTML = '要選 ' + C.limit + ' 件「不同」的裝備，同一件不能選兩次；只想要 1 件也可以只選 1 件。<span class="en">Pick up to ' + C.limit + ' different items. The same item cannot be picked twice, and picking fewer is fine.</span>'; }
-  $('lim').textContent = '每人可選 ' + C.limit + ' 件 (' + X.plural(C.limit, 'item') + ' per player)';
-  $('hard').innerHTML = '<h2>團長保留，不能預約 (Hard reserved, cannot be picked)</h2>' + C.hard.map(h => '<div><span class="nm">' + esc(h.zh) + '</span> <span class="s">' + esc(h.en) + (h.who ? '・給' + esc(h.who) + ' (for ' + esc(h.whoEn) + ')' : '') + '</span></div>').join('');
+  if (C.limit > 1) { $('diff').hidden = false; $('diff').innerHTML = '<span class="zh">要選 ' + C.limit + ' 件「不同」的裝備，同一件不能選兩次；只想要 1 件也可以只選 1 件。</span><span class="en">Pick up to ' + C.limit + ' different items. The same item cannot be picked twice, and picking fewer is fine.</span>'; }
+  $('lim').innerHTML = T('每人可選 ' + C.limit + ' 件', X.plural(C.limit, 'item') + ' per player');
+  $('hard').innerHTML = '<h2>' + T('團長保留，不能預約', 'Hard reserved, cannot be picked') + '</h2>' + C.hard.map(h => '<div><span class="nm">' + X.nameH(h) + '</span>' + (h.who ? ' <span class="s">' + T('給' + esc(h.who), 'for ' + esc(h.whoEn)) + '</span>' : '') + '</div>').join('');
   if (!C.hard.length) $('hard').hidden = true;
   // 個人檔案（角色、職業、天賦）整個網站共用一份，存在這台裝置；每一場選的裝備另外存，並記下是用哪個天賦選的
-  let carried = '';
+  let carried = null;
   const rd = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
   const NAME_RE = /^[A-Za-zÀ-ÖØ-öø-ÿ]{2,12} [A-Za-zÀ-ÖØ-öø-ÿ]{2,12}$/;
   (function(){
@@ -87,7 +89,7 @@
     else if (!v && !st.edit && !closed()) {
       const hard = new Set(C.hard.map(h => h.id)), okId = i => X.byId[i] && !hard.has(i) && X.pool.includes(X.byId[i]);
       const prev = (window.SRLIST || []).filter(x => x.key !== C.key && x.raids[0] === C.raids[0]).map(x => ({ x: x, v: rd('softres_' + x.key) })).filter(o => o.v && o.v.cls === st.cls && o.v.spec === st.spec && (o.v.ids || []).some(okId)).sort((a, b) => Date.parse(b.x.deadline) - Date.parse(a.x.deadline))[0];
-      if (prev) { st.ids = prev.v.ids.filter(okId).slice(0, C.limit); carried = prev.x.title; }
+      if (prev) { st.ids = prev.v.ids.filter(okId).slice(0, C.limit); carried = prev.x; }
     }
     d.cls = st.cls; d.spec = st.spec;
   })();
@@ -100,53 +102,54 @@
   autoLow();
   function row(it){
     const on = st.ids.includes(it.id);
-    return '<div class="it' + (on ? ' on' : '') + '" data-id="' + it.id + '"><img src="' + X.icon(it) + '" alt="" loading="lazy"><div class="m" tabindex="0" role="button" aria-expanded="' + !!st.open[it.id] + '"><div class="nm">' + esc(it.zh || it.en) + '</div>' + (it.zh && it.zh !== it.en ? '<div class="nm" style="font-size:14px;font-weight:400">(' + esc(it.en) + ')</div>' : '') + '<div class="s">' + X.tag(it) + esc(X.sub(it) + ' (' + X.subEn(it) + ')') + '</div>' + (st.spec && !X.suits(it, st.cls, st.spec) ? '<div class="warn">⚠ 可能是副天賦裝 (may be off-spec)</div>' : '') + '</div><button type="button" class="pk" aria-pressed="' + on + '">' + (on ? '✓ 已選<span class="en">Tap to remove</span>' : '選這件<span class="en">Pick</span>') + '</button></div>'
+    return '<div class="it' + (on ? ' on' : '') + '" data-id="' + it.id + '"><img src="' + X.icon(it) + '" alt="" loading="lazy"><div class="m" tabindex="0" role="button" aria-expanded="' + !!st.open[it.id] + '"><div class="nm">' + X.nameH(it) + '</div>' + '<div class="s">' + X.tag(it) + T(esc(X.sub(it)), esc(X.subEn(it))) + '</div>' + (st.spec && !X.suits(it, st.cls, st.spec) ? '<div class="warn">⚠ ' + T('可能是副天賦裝', 'May be off-spec') + '</div>' : '') + '</div><button type="button" class="pk" aria-pressed="' + on + '">' + (on ? T('✓ 已選', '✓ Picked') : T('選這件', 'Pick')) + '</button></div>'
       + (st.open[it.id] ? X.tip(it) : '');
   }
   function draw(){
-    $('cls').innerHTML = X.CLS.map(([k, z]) => '<button type="button" data-k="' + k + '" aria-pressed="' + (d.cls === k) + '" class="' + (d.cls === k ? 'on' : '') + '">' + X.clsPic(k) + '<span>' + z + '<span class="en">' + k + '</span></span></button>').join('');
-    $('spec').innerHTML = d.cls ? X.SPECS[d.cls].map(a => { const l = X.spLabel(d.cls, a[0]); return '<button type="button" data-k="' + a[0] + '" aria-pressed="' + (d.spec === a[0]) + '" class="' + (d.spec === a[0] ? 'on' : '') + '">' + X.spPic(d.cls, a[0]) + esc(l[0]) + ' (' + esc(l[1]) + ')</button>'; }).join('') : '<span class="hint" style="margin:0">請先選上面的職業，這裡才會列出天賦。(Pick a class above first.)</span>';
+    $('cls').innerHTML = X.CLS.map(([k, z]) => '<button type="button" data-k="' + k + '" aria-pressed="' + (d.cls === k) + '" class="' + (d.cls === k ? 'on' : '') + '">' + X.clsPic(k) + '<span>' + T(z, k) + '</span></button>').join('');
+    $('spec').innerHTML = d.cls ? X.SPECS[d.cls].map(a => { const l = X.spLabel(d.cls, a[0]); return '<button type="button" data-k="' + a[0] + '" aria-pressed="' + (d.spec === a[0]) + '" class="' + (d.spec === a[0] ? 'on' : '') + '">' + X.spPic(d.cls, a[0]) + T(esc(l[0]), esc(l[1])) + '</button>'; }).join('') : '<span class="hint" style="margin:0">' + T('請先選上面的職業，這裡才會列出天賦。', 'Pick a class above first.') + '</span>';
     const has = !!st.spec && !!st.cls && NAME_RE.test(st.char);
     $('meBox').hidden = st.edit; $('meForm').hidden = !st.edit; $('sec2').hidden = st.edit; $('hard').hidden = st.edit || !C.hard.length; $('bar').hidden = st.edit || $('formBox').hidden;
     $('meCancel').hidden = !has;
-    $('meHint').innerHTML = has ? '改完按「儲存個人檔案」。<b>換職業或天賦的話，已選的裝備會清掉，要重新選。</b><span class="en">Press Save profile when done. Changing class or spec clears the items you picked.</span>' : '第一次來先設定角色資料（這台裝置會自動記住，之後每一場都不用再填；換裝置或換瀏覽器要重填）。先選職業，再選這一場要打的主天賦。<span class="en">Set up your character once. It is remembered on this device for every raid; on another device or browser you fill it in again. Pick your class first, then your main spec.</span>';
-    $('meSave').innerHTML = has ? '儲存個人檔案<span class="en">Save profile</span>' : '下一步：選裝備<span class="en">Next: pick items</span>';
-    if (!st.edit) { const l = X.spLabel(st.cls, st.spec); $('me').innerHTML = X.spPic(st.cls, st.spec) + esc(st.char.toUpperCase()) + '・' + esc(l[0] + X.CLSZ[st.cls]) + ' (' + esc(l[1] + ' ' + st.cls) + ')'; }
+    $('meHint').innerHTML = has ? '<span class="zh">改完按「儲存個人檔案」。<b>換職業或天賦的話，已選的裝備會清掉，要重新選。</b></span><span class="en">Press Save profile when done. Changing class or spec clears the items you picked.</span>' : '<span class="zh">第一次來先設定角色資料（這台裝置會自動記住，之後每一場都不用再填；換裝置或換瀏覽器要重填）。先選職業，再選這一場要打的主天賦。</span><span class="en">Set up your character once. It is remembered on this device for every raid; on another device or browser you fill it in again. Pick your class first, then your main spec.</span>';
+    $('meSave').innerHTML = has ? T('儲存個人檔案', 'Save profile') : T('下一步：選裝備', 'Next: pick items');
+    if (!st.edit) { const l = X.spLabel(st.cls, st.spec); $('me').innerHTML = X.spPic(st.cls, st.spec) + esc(st.char.toUpperCase()) + T('・', ' · ') + T(esc(l[0] + X.CLSZ[st.cls]), esc(l[1] + ' ' + st.cls)); }
     myPt();
     if (!st.edit) {
-      $('slots').innerHTML = X.SLOTS.map(([k, z]) => '<button type="button" data-k="' + k + '" aria-pressed="' + (st.slot === k) + '" class="' + (st.slot === k ? 'on' : '') + '">' + z + ' (' + X.SLOTE[k] + ')' + '</button>').join('');
+      $('slots').innerHTML = X.SLOTS.map(([k, z]) => '<button type="button" data-k="' + k + '" aria-pressed="' + (st.slot === k) + '" class="' + (st.slot === k ? 'on' : '') + '">' + T(z, X.SLOTE[k]) + '</button>').join('');
       $('lowBox').hidden = ['Priest','Mage','Warlock'].includes(st.cls);
       $('lowBox').style.display = $('lowBox').hidden ? 'none' : 'block';
-      $('lowT').innerHTML = '也列出比自己職業輕的護甲（例如聖騎士拿布甲、皮甲）<span class="en">Also show lighter armor types, e.g. cloth or leather for a paladin.</span>';
+      $('lowT').innerHTML = '<span class="zh">也列出比自己職業輕的護甲（例如聖騎士拿布甲、皮甲）</span><span class="en">Also show lighter armor types, e.g. cloth or leather for a paladin.</span>';
       const q = $('q').value.trim().toLowerCase();
-      const L0 = X.pool.filter(it => X.usable(it, st.cls) && (st.low || st.ids.includes(it.id) || X.ownArmor(it, st.cls)) && X.slotOk(it, st.slot) && (!q || ((it.zh || '') + ' ' + it.en + ' ' + plain(it.h)).toLowerCase().includes(q)));
+      const L0 = X.pool.filter(it => X.usable(it, st.cls) && (st.low || st.ids.includes(it.id) || X.ownArmor(it, st.cls)) && X.slotOk(it, st.slot) && (!q || ((it.zh || '') + ' ' + it.en + ' ' + X.subEn(it) + ' ' + (X.KIND[X.kind(it)] || ['', ''])[1] + ' ' + plain(it.h)).toLowerCase().includes(q)));
       const L = L0.filter(it => st.all || st.ids.includes(it.id) || X.core(it, st.cls, st.spec)), nHid = L0.filter(it => !X.core(it, st.cls, st.spec)).length;
       const sl = X.spLabel(st.cls, st.spec);
-      $('allT').innerHTML = '將所有能拿的裝備列出（現在只列適合「' + esc(sl[0]) + '」的，還有 ' + nHid + ' 件沒列）<span class="en">Show everything my class can use (' + nHid + ' more; the list is now filtered for ' + esc(sl[1]) + ').</span>';
+      $('allT').innerHTML = '<span class="zh">將所有能拿的裝備列出（現在只列適合「' + esc(sl[0]) + '」的，還有 ' + nHid + ' 件沒列）</span><span class="en">Show everything my class can use (' + nHid + ' more; the list is now filtered for ' + esc(sl[1]) + ').</span>';
       let h = '';
       X.RL.order.concat('').forEach(b => {
         const G = L.filter(it => (it.b || '') === b);
-        if (G.length) h += '<h3>' + (b ? esc(X.RL.bosses[b] || b) + ' <small>' + esc(b) + '</small>' : '還沒確認哪隻王掉 (Boss unknown) <small>可能是最後三王、小怪或任務給的 / may come from the last 3 bosses, trash, or a quest</small>') + '</h3>' + G.map(row).join('');
+        if (G.length) h += '<h3>' + (b ? T(esc(X.RL.bosses[b] || b), esc(b)) : T('還沒確認哪隻王掉 <small>可能是最後三王、小怪或任務給的</small>', 'Boss unknown <small>may come from the last 3 bosses, trash, or a quest</small>')) + '</h3>' + G.map(row).join('');
       });
-      $('list').innerHTML = h || '<p class="hint">沒有符合的裝備。換個部位或搜尋字，或勾上面的「將所有能拿的裝備列出」。<span class="en">No items match. Try another slot or search word, or tick Show everything above.</span></p>';
+      $('list').innerHTML = h || '<p class="hint"><span class="zh">沒有符合的裝備。換個部位或搜尋字，或勾上面的「將所有能拿的裝備列出」。</span><span class="en">No items match. Try another slot or search word, or tick Show everything above.</span></p>';
     }
     bar();
   }
   // 自己這一場的保底與骰點
   function myPt(){
     const a = X.PT.of(st.char); $('myPt').hidden = !C.pity || st.edit;
-    $('myPt').innerHTML = a.core ? '你目前的保底：<b style="color:var(--gold)">+' + a.p + '</b>，預約的裝備骰 <b>' + X.PT.range(a.p) + '</b>，Gargul 按 ' + X.PT.btn(a.p) + '。<span class="en">Your current bonus is +' + a.p + '. On reserved items, roll ' + X.PT.range(a.p) + ' with the ' + X.PT.btn(a.p) + ' button in Gargul.</span>'
-      : '這個角色不在固定團員名單上，預約的裝備骰 1–100 (MS)。你是固定團員的話，請跟團長說一聲。<span class="en">This character is not on the core list, so it rolls 1–100 (MS) on reserved items. If you are a core raider, tell the raid leader.</span>';
+    $('myPt').innerHTML = a.core ? '<span class="zh">你目前的保底：<b style="color:var(--gold)">+' + a.p + '</b>，預約的裝備骰 <b>' + X.PT.range(a.p) + '</b>，Gargul 按 ' + X.PT.btn(a.p) + '。</span><span class="en">Your current bonus is +' + a.p + '. On reserved items, roll ' + X.PT.range(a.p) + ' with the ' + X.PT.btn(a.p) + ' button in Gargul.</span>'
+      : '<span class="zh">這個角色不在固定團員名單上，預約的裝備骰 1–100 (MS)。你是固定團員的話，請跟團長說一聲。</span><span class="en">This character is not on the core list, so it rolls 1–100 (MS) on reserved items. If you are a core raider, tell the raid leader.</span>';
   }
-  function bar(msg, bad){
+  const names = L => T(L.map(i => { const it = X.byId[i]; return esc(it.zh || it.en); }).join('、'), L.map(i => esc(X.byId[i].en)).join(', ')); // 一排裝備名
+  function bar(msg, bad){ // msg 是 HTML，用 T(中, 英) 組
     $('sum').style.color = bad ? 'var(--bad)' : '';
     let sent = false; try { sent = !!st.ids.length && localStorage.getItem('softres_body_' + C.key) === text(st.char); } catch (e) {} // 現在勾的跟上次送出的一樣＝已經在名單上
-    $('sum').innerHTML = msg ? esc(msg) : st.ids.length ? (sent ? '✓ 已送出 (Submitted)' : '已選 ' + st.ids.length + '/' + C.limit + '，<b>還沒送出</b> (Picked, not submitted yet)') + '：<span class="nm">' + st.ids.map(i => esc(X.name(X.byId[i]))).join('、') + '</span>' : '還沒選裝備 (Nothing picked yet)';
+    $('sum').innerHTML = msg ? msg : st.ids.length ? (sent ? T('✓ 已送出：', '✓ Submitted: ') : T('已選 ' + st.ids.length + '/' + C.limit + '，<b>還沒送出</b>：', 'Picked ' + st.ids.length + '/' + C.limit + ', <b>not submitted yet</b>: ')) + '<span class="nm">' + names(st.ids) + '</span>' : T('還沒選裝備', 'Nothing picked yet');
     $('go').disabled = closed();
   }
   $('char').addEventListener('input', () => { st.char = $('char').value; $('char').classList.remove('err'); save(); bar(); });
   // 職業、天賦只能在個人檔案改；改了就把這一場選的裝備和篩選清掉，不然會兩個天賦各選一件
-  const meErr = t => { $('meErr').hidden = !t; $('meErr').textContent = t || ''; };
+  const meErr = t => { $('meErr').hidden = !t; $('meErr').innerHTML = t || ''; };
   $('char').addEventListener('input', () => { $('char').classList.remove('err'); meErr(); });
   $('cls').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || d.cls === b.dataset.k) return; d.cls = b.dataset.k; d.spec = ''; meErr(); draw(); });
   $('spec').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; d.spec = b.dataset.k; meErr(); draw(); });
@@ -154,13 +157,13 @@
   $('meCancel').onclick = () => { st.edit = false; draw(); };
   $('meSave').onclick = () => {
     const n = X.cleanName($('char').value);
-    if (!NAME_RE.test(n)) { $('char').classList.add('err'); $('char').focus(); return meErr('角色名要跟遊戲裡一樣，打英文全名：名＋空格＋姓，例如 Pray Pray。(Enter the full name as in game: first name, space, last name.)'); }
-    if (!d.cls) return meErr('還沒選職業。(Pick a class.)');
-    if (!d.spec) return meErr('還沒選主天賦。(Pick your main spec.)');
+    if (!NAME_RE.test(n)) { $('char').classList.add('err'); $('char').focus(); return meErr(T('角色名要跟遊戲裡一樣，打英文全名：名＋空格＋姓，例如 Pray Pray。', 'Enter the full name as in game: first name, space, last name.')); }
+    if (!d.cls) return meErr(T('還沒選職業。', 'Pick a class.'));
+    if (!d.spec) return meErr(T('還沒選主天賦。', 'Pick your main spec.'));
     const ch = d.cls !== st.cls || d.spec !== st.spec, k = ch ? st.ids.length : 0;
     if (ch) { st.ids = []; st.slot = ''; st.all = false; $('allB').checked = false; $('q').value = ''; st.open = {}; sure = ''; }
     st.char = n; st.cls = d.cls; st.spec = d.spec; st.edit = false; if (ch) autoLow(); save(); draw(); window.scrollTo(0, 0);
-    if (k) bar('職業或天賦換了，之前選的 ' + k + ' 件已清掉，請重新選。(Class or spec changed. Your picks were cleared, please pick again.)', true);
+    if (k) bar(T('職業或天賦換了，之前選的 ' + k + ' 件已清掉，請重新選。', 'Class or spec changed. Your picks were cleared, please pick again.'), true);
   };
   $('slots').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.slot = b.dataset.k; draw(); });
   $('q').addEventListener('input', draw);
@@ -170,10 +173,10 @@
     const r = e.target.closest('.it'); if (!r) return;
     const id = +r.dataset.id;
     if (e.target.closest('.pk')) {
-      if (closed()) return bar('預約已經截止，不能再改。有問題請找團長。(Reserves are closed. Ask the raid leader.)', true);
+      if (closed()) return bar(T('預約已經截止，不能再改。有問題請找團長。', 'Reserves are closed. Ask the raid leader.'), true);
       if (st.ids.includes(id)) st.ids = st.ids.filter(i => i !== id);
       else if (C.limit === 1) st.ids = [id];
-      else if (st.ids.length >= C.limit) return bar('最多選 ' + C.limit + ' 件。要換的話，先按一下已選的那件取消。(Limit is ' + X.plural(C.limit, 'item') + '. Tap a picked item to remove it first.)', true);
+      else if (st.ids.length >= C.limit) return bar(T('最多選 ' + C.limit + ' 件。要換的話，先按一下已選的那件取消。', 'Limit is ' + X.plural(C.limit, 'item') + '. Tap a picked item to remove it first.'), true);
       else st.ids.push(id);
       save();
     } else if (e.target.closest('.m')) st.open[id] = !st.open[id];
@@ -189,26 +192,26 @@
   $('go').addEventListener('click', async () => {
     if (closed()) return draw();
     const n = st.char; if (st.edit) return;
-    if (!st.ids.length) return bar('還沒選裝備，至少選一件再送出。(Pick at least one item first.)', true);
+    if (!st.ids.length) return bar(T('還沒選裝備，至少選一件再送出。', 'Pick at least one item first.'), true);
     $('go').disabled = true; const kk = await kicked(); $('go').disabled = false; if (kk) return;
     const odd = st.ids.filter(i => !X.suits(X.byId[i], st.cls, st.spec)), ok2 = st.spec + st.ids.join();
-    if (odd.length && sure !== ok2) { sure = ok2; return bar('「' + odd.map(i => X.name(X.byId[i])).join('、') + '」可能不是「' + X.spLabel(st.cls, st.spec)[0] + '」用的裝備。這是系統看數值猜的，可能猜錯；規則是只能預約主天賦的，確定是主天賦要用就再按一次「送出預約」。(These may be off-spec for ' + X.spLabel(st.cls, st.spec)[1] + '. This is a guess from the stats and can be wrong. Only main-spec items may be reserved; if it is for your main spec, press Submit again.)', true); }
+    if (odd.length && sure !== ok2) { sure = ok2; return bar(T('「' + odd.map(i => esc(X.byId[i].zh || X.byId[i].en)).join('、') + '」可能不是「' + esc(X.spLabel(st.cls, st.spec)[0]) + '」用的裝備。這是系統看數值猜的，可能猜錯；規則是只能預約主天賦的，確定是主天賦要用就再按一次「送出預約」。', odd.map(i => esc(X.byId[i].en)).join(', ') + ' may be off-spec for ' + esc(X.spLabel(st.cls, st.spec)[1]) + '. This is a guess from the stats and can be wrong. Only main-spec items may be reserved; if it is for your main spec, press Submit again.'), true); }
     const body = text(n), m = HOOK_RE.exec(window.RAID10_HOOK || '');
     let ok = false, same = false;
     // 跟上次送出的一模一樣就不再送（有人會連按兩次，頻道裡就多一則）
     try { same = localStorage.getItem('softres_body_' + C.key) === body && Date.now() - Date.parse(JSON.parse(localStorage.getItem('softres_sent_' + C.key)).at) < 9e5; } catch (e) {}
     if (same) { ok = true; } else {
-    $('go').disabled = true; bar('送出中… (Sending…)'); $('go').disabled = true;
+    $('go').disabled = true; bar(T('送出中…', 'Sending…')); $('go').disabled = true;
     if (m) try { ok = (await fetch(m[0], { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: '裝備預約', avatar_url: X.spUrl(st.cls, st.spec), content: body, allowed_mentions: { parse: [] } }) })).ok; } catch (e) {}
     }
     if (ok && !same) try { localStorage.setItem('softres_body_' + C.key, body); localStorage.setItem('softres_sent_' + C.key, JSON.stringify({ char: n, key: C.key, cls: X.CLSZ[st.cls] + '／' + st.spec, ids: st.ids, at: new Date().toISOString() })); } catch (e) {}
     $('formBox').hidden = true; $('bar').hidden = true; $('done').hidden = false; window.scrollTo(0, 0);
-    $('doneH').textContent = ok ? '預約成功 (Reserve submitted)' : '沒有送出去 (Not sent)';
+    $('doneH').innerHTML = ok ? T('預約成功', 'Reserve submitted') : T('沒有送出去', 'Not sent');
     $('doneH').style.color = ok ? 'var(--ok)' : 'var(--bad)';
-    $('doneT').textContent = ok ? C.title + '｜' + n + '：' + st.ids.map(i => X.name(X.byId[i])).join('、') + '。名單已經更新；截止前都可以回來修改。(You are on the list. You can change it any time before reserves close.)' : '可能是網路問題。可以按「修改我的預約」再送一次；還是不行就複製下面這段貼給團長。(This may be a network problem. Press Edit my reserve and submit again. If it still fails, copy the text below and send it to the raid leader.)';
+    $('doneT').innerHTML = ok ? T(esc(C.title + '｜' + n), esc(C.titleEn + ' | ' + n)) + '<br><span class="nm">' + names(st.ids) + '</span><br>' + T('名單已經更新；截止前都可以回來修改。', 'You are on the list. You can change it any time before reserves close.') : T('可能是網路問題。可以按「修改我的預約」再送一次；還是不行就複製下面這段貼給團長。', 'This may be a network problem. Press Edit my reserve and submit again. If it still fails, copy the text below and send it to the raid leader.');
     $('txt').hidden = $('copy').hidden = ok; $('txt').value = body;
   });
-  $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('txt').value); } catch (e) { $('txt').select(); document.execCommand('copy'); } $('copy').textContent = '已複製 (Copied)'; };
+  $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('txt').value); } catch (e) { $('txt').select(); document.execCommand('copy'); } $('copy').innerHTML = T('已複製', 'Copied'); };
   $('again').onclick = () => { $('done').hidden = true; $('formBox').hidden = false; draw(); };
   // 團長在名單頁按「移除」會送一則「預約：[0]」。這台裝置如果還留著被移除前選的，要清掉並講一聲。
   async function kicked(){
@@ -226,7 +229,7 @@
     if (!gone) return false;
     try { if (last) localStorage.setItem('softres_kick_' + C.key, last.at); localStorage.removeItem('softres_sent_' + C.key); localStorage.removeItem('softres_body_' + C.key); } catch (e) {}
     st.ids = []; sure = ''; save(); $('done').hidden = true; $('formBox').hidden = false; draw();
-    bar('你這一場的預約已經被團長移除，名單上沒有你了。還要的話請重新選再送出。(The raid leader removed your reserve for this raid. Pick again and submit if you still want one.)', true);
+    bar(T('你這一場的預約已經被團長移除，名單上沒有你了。還要的話請重新選再送出。', 'The raid leader removed your reserve for this raid. Pick again and submit if you still want one.'), true);
     return true;
   }
   setInterval(() => { if (!document.hidden && !$('formBox').hidden && !st.edit) kicked(); }, 20000);
@@ -234,10 +237,10 @@
   const raidsCheck = async () => { if (document.hidden || st.edit || $('formBox').hidden) return; const v = await X.liveGet(); if (v.status === 200 && X.liveRaids(v.raids)) return location.reload(); if (X.PT.set(v.pity)) myPt(); };
   raidsCheck(); setInterval(raidsCheck, 15000);
   $('closed').hidden = !closed();
-  if (C.locked) $('closed').innerHTML = '團長已經鎖定預約，不能再送出或修改。臨時補進來的人，請團長解除鎖定。<span class="en" style="color:inherit">The raid leader locked reserves. If you just joined, ask the raid leader to unlock them.</span>';
-  if (C.bad) { $('closed').innerHTML = C.title !== '連結不完整' ? esc(C.title) + '。<span class="en" style="color:inherit">' + esc(C.titleEn) + '</span>' : '這個連結不完整，請跟團長要完整的連結。<span class="en" style="color:inherit">This link is incomplete. Ask the raid leader for the full link.</span>'; $('formBox').hidden = $('bar').hidden = $('rules').hidden = $('pity').hidden = true; }
+  if (C.locked) $('closed').innerHTML = '<span class="zh">團長已經鎖定預約，不能再送出或修改。臨時補進來的人，請團長解除鎖定。</span><span class="en" style="color:inherit">The raid leader locked reserves. If you just joined, ask the raid leader to unlock them.</span>';
+  if (C.bad) { $('closed').innerHTML = C.title !== '連結不完整' ? T(esc(C.title) + '。', esc(C.titleEn) + '.') : '<span class="zh">這個連結不完整，請跟團長要完整的連結。</span><span class="en" style="color:inherit">This link is incomplete. Ask the raid leader for the full link.</span>'; $('formBox').hidden = $('bar').hidden = $('rules').hidden = $('pity').hidden = true; }
   draw(); kicked();
-  if (carried && st.ids.length) { save(); bar('已帶入你在「' + carried + '」選的 ' + st.ids.length + ' 件，這一場還沒送出。確認或修改後請按「送出預約」。(Copied your picks from another raid. Not submitted for this raid yet: check them and press Submit.)', true); }
+  if (carried && st.ids.length) { save(); bar(T('已帶入你在「' + esc(carried.title) + '」選的 ' + st.ids.length + ' 件，這一場還沒送出。確認或修改後請按「送出預約」。', 'Copied your picks from ' + esc(carried.titleEn) + '. Not submitted for this raid yet: check them and press Submit.'), true); }
   document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('formBox').hidden) kicked(); });
 })();
 </script>
