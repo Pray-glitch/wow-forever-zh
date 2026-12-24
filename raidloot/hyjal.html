@@ -304,7 +304,7 @@ const B=[
  vids:[['tc50Sj2xeik','Kathris 攻略','Stoyven 6:09'],['wkiOBBLtROo','首夜擊殺：Naowh 團','實戰 3:53']]},
 {k:'Council of Thorns',zh:'荊棘議會',en:'Council of Thorns',wing:'最後三王・Rootspire',wc:'#e8c26b',pos:[79,45],time:'今晚不打',wipe:'91%',kill:'4:50',guilds:15,nerf:'12/16 大砍、12/17 出房間會重置',pic:'lhdXJECPwfc',cls:'skip',tav:false,tonight:'今晚不打（九王全清才開）',
  key:'四隻王共用血量，4 個人各扛一隻。預設 A：牧師王＋戰士王＋獵人王三隻疊一起順劈，法師王單獨拉走，防騎扛獵人王兼拉樹人。備案 B：把戰士王拉到右下柱子後。寧靜每次都斷。',
- mech:[['方案 A｜預設','三隻疊左邊柱子旁，一人扛一隻。坦 1 防騎：獵人王，奉獻拉住樹人；樹人不會自己消失，堆兩波就 AoE 清掉。坦 2 防戰或熊：戰士王，最強的補顧他。坦 3 戰士：牧師王，打得最輕，兼斷寧靜。坦 4 術士：法師王單獨拉左上，離其他人 20 碼以上。代價：大團吃獵人王光環，受到的治療 −15%。12/23 查熱修後 340 場擊殺：97 場這樣疊，最多團用，中位數 4:43。'],
+ mech:[['方案 A｜預設','三隻疊左邊柱子旁，一人扛一隻。疊在空地、不要死貼柱子，颶風來了三個坦一起往旁邊挪。坦 1 防騎：獵人王，奉獻拉住樹人；樹人不會自己消失，第 2 波（0:51）落地後一起 AoE 清掉，之後見波就清。坦 2 防戰或熊：戰士王，最強的補顧他。坦 3 戰士：牧師王，打得最輕，兼斷寧靜。坦 4 術士：法師王單獨拉左上，離其他人 20 碼以上。代價：大團吃獵人王光環，受到的治療 −15%。12/23 查熱修後 340 場擊殺：97 場這樣疊，最多團用，中位數 4:43。'],
  ['方案 B｜備案','戰士王的坦撐不住才換，只有他動：把戰士王單獨拉到右下柱子後，擋住強化咆哮的視線。其他三個坦和大團不動。340 場有 40 場這樣疊，中位數 5:08。卡點不出樹人的 bug 不要指望，91 個公會的擊殺全部有樹人。'],
  ['熱修後一定要守','法師王不能再卡視線（12/16）：她的坦站開 20 碼外單坦，不用找柱子。四隻王都不能拉出翡翠前廳，出去就重置（12/17）。'],
  ['每隻要處理的事','牧師王：寧靜 1.5 秒讀條，每次都斷。獵人王：樹皮術給一隻議會成員受傷 −75%，打另一隻；颶風腳下馬上走。戰士王：獵人寧神射擊驅猛虎之怒；強化咆哮 +5% 可疊。法師王：月火秒驅、坦走出紫水；群體蟲群 5 人，解毒。'],
@@ -424,7 +424,7 @@ function guide(b){
 function draw(){
   const b=B[cur];
   let h='<div class="hd"><span class="pic" style="background-image:url('+YT(b.pic)+')"></span><div><h2>'+(cur+1)+'. '+esc(b.zh)+'</h2><div class="en">'+esc(b.en)+'・<span style="color:'+b.wc+'">'+esc(b.wing)+'</span></div></div></div>';
-  h+='<div class="stats"><span class="st">今晚：<b>'+esc(b.tonight||b.time)+'</b></span><span class="st">滅團率 <b>'+b.wipe+'</b></span><span class="st">擊殺時間 <b>'+b.kill+'</b></span><span class="st">過王公會 <b>'+b.guilds+'</b></span><span class="st">12/10 熱修：'+esc(b.nerf)+'</span></div>';
+  h+='<div class="stats"><span class="st">今晚：<b>'+esc(b.tonight||b.time)+'</b></span><span class="st">滅團率 <b>'+b.wipe+'</b></span><span class="st">擊殺時間 <b>'+b.kill+'</b></span><span class="st">過王公會 <b>'+b.guilds+'</b></span><span class="st">'+(/^12\/1/.test(b.nerf)?'熱修：':'12/10 熱修：')+esc(b.nerf)+'</span></div>';
   h+='<div class="tabs">'+[['guide','📖 攻略'],['loot','🎁 掉落'],['vid','🎬 影片／NGA']].map(t=>'<div class="tab '+(tab===t[0]?'on':'')+'" onclick="setTab(\''+t[0]+'\')">'+t[1]+'</div>').join('')+'</div>';
   h+=tab==='guide'?guide(b):tab==='loot'?loot(b):vids(b);
   $('#detail').innerHTML=h;ngFix();
