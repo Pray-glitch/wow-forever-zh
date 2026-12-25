@@ -176,9 +176,18 @@ window.SRX = (function(){
   const spLabel = (c, z) => { const a = specOf(c, z); return a ? [a[0].replace('（', '－').replace('）', ''), a[1].replace(/[()]/g, '')] : [z || '', '']; };
   // ===== +15 許願保底（SR+）：規則只寫在這裡，畫面文案、結算、Gargul 匯出都用同一組數字 =====
   // 只有固定團員有；綁角色不綁裝備；全程出席、有預約但都沒拿到 → +15，封頂 +60；拿到任一件預約裝 → +0；公海裝不影響
-  const PT = { step: 15, max: 60 };
+  // 缺席：連續第 1 場不扣（grace），之後每場 -15，最低 +0；有出席（含沒全程、候補）就重新計算
+  const PT = { step: 15, max: 60, grace: 1, decay: 15 };
   PT.levels = Array.from({ length: PT.max / PT.step + 1 }, (_, i) => i * PT.step);
-  PT.next = (p, full, won) => won ? 0 : full ? Math.min(PT.max, p + PT.step) : p;
+  // 結算一個人：a = { p 點數, miss 連續缺席 }，how = full 全程／part 未全程或候補／abs 缺席，has = 這場有預約，won = 拿到預約裝
+  PT.next = (a, how, has, won) => {
+    if (won) return { p: 0, miss: 0 };
+    if (how === 'abs') { const m = Math.min(99, (a.miss || 0) + 1); return { p: m > PT.grace ? Math.max(0, a.p - PT.decay) : a.p, miss: m }; }
+    return { p: how === 'full' && has ? Math.min(PT.max, a.p + PT.step) : a.p, miss: 0 };
+  };
+  // 存檔格式：名字=點數，有缺席才加 :次數（舊的 名字=15 就是沒缺席）
+  PT.pack = a => a.n + '=' + a.p + (a.miss ? ':' + a.miss : '');
+  PT.parse = s => { const m = /^(.+)=(\d+)(?::(\d{1,2}))?$/.exec(s); return m && PT.levels.includes(+m[2]) ? { n: m[1], p: +m[2], miss: +(m[3] || 0) } : null; };
   PT.range = p => (p + 1) + '–' + (p + 100); // 跟 Gargul 的 Boosted Roll 一樣：+15 是 /rnd 16-115
   PT.btn = p => p ? 'BR' : 'MS';
   PT.cmd = p => '/roll ' + (p + 1) + '-' + (p + 100);
@@ -198,7 +207,7 @@ window.SRX = (function(){
     const x = CFG.pity && (L || []).filter(a => a.pool === CFG.z).sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0];
     if (!x || (pit.at && Date.parse(x.at) <= Date.parse(pit.at))) return false;
     const map = {};
-    x.list.forEach(s => { const i = s.lastIndexOf('='), n = s.slice(0, i), p = +s.slice(i + 1); if (i > 0 && PT.levels.includes(p)) map[nameKey(n)] = { n: n, p: p }; });
+    x.list.forEach(s => { const a = PT.parse(s); if (a) map[nameKey(a.n)] = a; });
     pit = { at: x.at, done: x.done || [], map: map }; return true;
   };
   PT.get = () => pit;
@@ -212,6 +221,7 @@ window.SRX = (function(){
       + '<li><span class="zh">保底<b>跟著角色，不跟著裝備</b>：下次換預約別件，加成還在。分身不能用本尊的保底。</span><span class="en">The bonus belongs to one character, not to an item. It stays if you reserve something else next time. Alts do not share it.</span></li>'
       + '<li><span class="zh">拿到<b>任 1 件</b>自己預約的裝備（不論有沒有用保底、有沒有人搶），保底馬上<b>歸零 (+0)</b>，同一場後面的預約裝皆以 +0 計算。</span><span class="en">Winning any 1 of your reserved items (whether you used your bonus or not, contested or uncontested) resets your bonus to +0 right away for the rest of that raid.</span></li>'
       + '<li><span class="zh">沒全程出席：沒拿到預約裝，保底不變；有拿到，一樣歸零。</span><span class="en">Did not stay for the full raid: the bonus stays the same if you won no reserve, and still resets if you did.</span></li>'
+      + '<li><span class="zh">缺席規則：連續缺席第 1 場不扣分（留 1 場緩衝），連續缺席第 2 場起每次 <b>-' + PT.decay + '</b>（最低到 +0），回來出團就重新計算；公會休團或滿團讓位候補不算缺席。</span><span class="en">Absence decay: 1 missed raid is a free grace period. From the 2nd consecutive missed raid onward, -' + PT.decay + ' per raid (down to +0). Attending again resets the absence count. Cancelled raids and voluntary benching do not count as absences.</span></li>'
       + '<li><span class="zh">拿再多沒人預約的裝備（主天賦、副天賦都算）<b>完全不影響</b>保底。</span><span class="en">Unreserved items, main spec or off spec, never affect it.</span></li>'
       + '<li><span class="zh"><b>外喊／野人</b>固定 +0，其他規則都一樣。</span><span class="en">Guests (PUG) always roll at +0. All other rules are the same.</span></li>'
       + '<li><span class="zh">保底依團本分開算：這裡累積的只用在' + esc(CFG.name) + '。</span><span class="en">Each raid has its own bonus. This one only counts in ' + esc(CFG.nameEn) + '.</span></li></ul>'

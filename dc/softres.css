@@ -60,6 +60,7 @@ textarea.x{height:90px;font:13px/1.4 monospace;word-break:break-all}
 .pb{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:5px;padding:0 6px;margin-left:6px;font-size:12px;line-height:1.5;font-weight:700;white-space:nowrap}.pb.z{border-color:var(--line);color:var(--dim);font-weight:400}
 .pr{border-top:1px solid var(--line);padding:10px 0}.pr .r{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:6px}.pr label{font-size:14px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 .pr select{background:#120f0b;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;font-size:15px;padding:5px 8px}.pr .nx{color:var(--gold);font-weight:700;font-size:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.seg button{background:none;border:0;border-left:1px solid var(--line);color:var(--dim);font:inherit;font-size:14px;line-height:1.4;padding:7px 11px;cursor:pointer}.seg button:first-child{border-left:0}.seg button[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink);font-weight:700}.seg button:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
 @media(max-width:420px){.pt th,.pt td{padding:4px 7px;font-size:13px}.pt td{white-space:nowrap}}
 
 /* 12/24 語言切換：預約頁、名單頁的 <html data-lang> 只顯示一種語言（開團頁沒有 data-lang，照舊兩種都列） */
