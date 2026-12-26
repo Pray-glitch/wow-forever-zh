@@ -189,7 +189,7 @@ window.SRX = (function(){
   PT.pack = a => a.n + '=' + a.p + (a.miss ? ':' + a.miss : '');
   PT.parse = s => { const m = /^(.+)=(\d+)(?::(\d{1,2}))?$/.exec(s); return m && PT.levels.includes(+m[2]) ? { n: m[1], p: +m[2], miss: +(m[3] || 0) } : null; };
   PT.range = p => (p + 1) + '–' + (p + 100); // 跟 Gargul 的 Boosted Roll 一樣：+15 是 /rnd 16-115
-  PT.btn = p => p ? 'BR' : 'MS';
+  PT.btn = p => p ? 'SR+' : 'MS'; // 12/26：Gargul 保底按鈕改名 SR+（PrayGargulEN 1.4.6）
   PT.cmd = p => '/roll ' + (p + 1) + '-' + (p + 100);
   // 固定名單收的名字：英文「名 姓」，或中文名
   PT.nameOk = n => /^(?:[A-Za-zÀ-ÖØ-öø-ÿ]{2,12} [A-Za-zÀ-ÖØ-öø-ÿ]{2,12}|[\u4e00-\u9fff]{2,12})$/.test(n);
@@ -220,6 +220,7 @@ window.SRX = (function(){
       + '<li><span class="zh"><b>固定團員</b>全程出席，而且預約的裝備一件都沒拿到，下次 <b>+' + PT.step + '</b>，最多 <b>+' + PT.max + '</b>。那一場沒預約任何裝備就不累計。</span><span class="en">Core raiders who attend the full raid and win none of their reserved items get +' + PT.step + ' next time, up to +' + PT.max + '. No reserves that raid, no bonus added.</span></li>'
       + '<li><span class="zh">保底<b>跟著角色，不跟著裝備</b>：下次換預約別件，加成還在。分身不能用本尊的保底。</span><span class="en">The bonus belongs to one character, not to an item. It stays if you reserve something else next time. Alts do not share it.</span></li>'
       + '<li><span class="zh">拿到<b>任 1 件</b>自己預約的裝備（不論有沒有用保底、有沒有人搶），保底馬上<b>歸零 (+0)</b>，同一場後面的預約裝皆以 +0 計算。</span><span class="en">Winning any 1 of your reserved items (whether you used your bonus or not, contested or uncontested) resets your bonus to +0 right away for the rest of that raid.</span></li>'
+      + '<li><span class="zh">每件裝一律只認<b>第 1 骰</b>，重複骰不算；有保底卻誤按 MS（1–100）請勿重骰，團長直接依第 1 骰加上保底分。</span><span class="en">First roll only — rerolls do not count. If you accidentally roll MS (1-100) with a bonus, do not reroll; the raid leader will add your bonus to your first roll.</span></li>'
       + '<li><span class="zh">沒全程出席：沒拿到預約裝，保底不變；有拿到，一樣歸零。</span><span class="en">Did not stay for the full raid: the bonus stays the same if you won no reserve, and still resets if you did.</span></li>'
       + '<li><span class="zh">缺席規則：連續缺席第 1 場不扣分（留 1 場緩衝），連續缺席第 2 場起每次 <b>-' + PT.decay + '</b>（最低到 +0），回來出團就重新計算；公會休團或滿團讓位候補不算缺席。</span><span class="en">Absence decay: 1 missed raid is a free grace period. From the 2nd consecutive missed raid onward, -' + PT.decay + ' per raid (down to +0). Attending again resets the absence count. Cancelled raids and voluntary benching do not count as absences.</span></li>'
       + '<li><span class="zh">拿再多沒人預約的裝備（主天賦、副天賦都算）<b>完全不影響</b>保底。</span><span class="en">Unreserved items, main spec or off spec, never affect it.</span></li>'
