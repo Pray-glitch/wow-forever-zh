@@ -88,6 +88,7 @@ main a.it:hover{border-bottom-style:solid}
 main img.ic{width:18px;height:18px;vertical-align:-4px;margin-right:3px;border-radius:3px;border:1px solid #000}
 main h2 img.ic,main h3 img.ic,main h4 img.ic{width:1.1em;height:1.1em;vertical-align:-.15em;margin-right:6px}
 main code{white-space:pre-wrap}
+main pre.code{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0 14px;max-height:220px;overflow:auto;font-size:13px;white-space:pre-wrap;word-break:break-all}
 .tabs{margin:12px 0 18px}
 .tabbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
 .tabbar .tab{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
@@ -164,7 +165,7 @@ details.sec.sub>.body{padding:0 12px 6px}
 <label>你的名字（選填）</label><input id="rpName" maxlength="40">
 <div class="rp-row"><span class="msg" id="rpMsg"></span><button id="rpCancel">取消</button><button class="go" id="rpSend">送出</button></div>
 </div></div>
-<script src="data.js?v=fb5dbfb0"></script>
+<script src="data.js?v=95d04896"></script>
 <script>
 (function(){
   const G = window.GUIDES || [];
@@ -612,9 +613,13 @@ details.sec.sub>.body{padding:0 12px 6px}
       curTab = name.replace(/\*\*/g, '').replace(/（[A-Za-z][^）]*）/g, '').trim();
     };
     const finishTab = () => { if (tabs) { flushP(); closeList(); closeTable(); tabs.list[tabs.list.length - 1].html = html.slice(tabs.cursor); } };
-    let firstH1 = true;
+    let firstH1 = true, inCode = false, codeBuf = [];
+    // 12/28 夜間驗收：獨立成行的三個反引號＝程式碼框（UI 匯出碼），以前畫面露出符號、匯出碼變一般段落
+    const closeCode = () => { html += '<pre class="code"><code>' + esc(codeBuf.join('\n')) + '</code></pre>'; inCode = false; codeBuf = []; };
     for (let raw of lines) {
       const l = raw.trim();
+      if (inCode) { if (/^\x60{3}\s*$/.test(l)) closeCode(); else codeBuf.push(l); continue; }
+      if (/^\x60{3}[A-Za-z]*\s*$/.test(l)) { flushP(); closeList(); closeTable(); inCode = true; continue; }
       if (firstH1 && /^#\s+/.test(l)) { firstH1 = false; html += '<h1>' + esc(g.title) + '</h1>'; continue; }
       let sm;
       if ((sm = l.match(/^\[\[MEDIA:(\d+)\]\]$/))) { flushP(); closeList(); closeTable(); html += mediaHTML(MEDIA[+sm[1]]); continue; }
@@ -656,6 +661,7 @@ details.sec.sub>.body{padding:0 12px 6px}
       if (l.startsWith('> ')) { flushP(); closeList(); closeTable(); html += '<blockquote>' + inline(l.slice(2)) + '</blockquote>'; continue; }
       closeList(); closeTable(); para.push(l);
     }
+    if (inCode) closeCode();
     flushP(); closeList(); closeTable();
     if (tabs) { finishTab(); closeTabs(); }
     return html;
