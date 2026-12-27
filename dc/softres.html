@@ -208,7 +208,7 @@
     $('formBox').hidden = true; $('bar').hidden = true; $('done').hidden = false; window.scrollTo(0, 0);
     $('doneH').innerHTML = ok ? T('預約成功', 'Reserve submitted') : T('沒有送出去', 'Not sent');
     $('doneH').style.color = ok ? 'var(--ok)' : 'var(--bad)';
-    $('doneT').innerHTML = ok ? T(esc(C.title + '｜' + n), esc(C.titleEn + ' | ' + n)) + '<br><span class="nm">' + names(st.ids) + '</span><br>' + T('名單已經更新；截止前都可以回來修改。', 'You are on the list. You can change it any time before reserves close.') : T('可能是網路問題。可以按「修改我的預約」再送一次；還是不行就複製下面這段貼給團長。', 'This may be a network problem. Press Edit my reserve and submit again. If it still fails, copy the text below and send it to the raid leader.');
+    $('doneT').innerHTML = ok ? T(esc(C.title + '｜' + n), esc(C.titleEn + ' | ' + n)) + '<br><span class="nm">' + names(st.ids) + '</span><br>' + T('名單已經更新；截止前都可以回來修改。', 'You are on the list. You can change it any time before reserves close.') : T('你的瀏覽器沒連上 Discord。最常見的原因是<b>擋廣告外掛</b>（uBlock、AdGuard）或 <b>Brave 的防護</b>把它擋掉了：請在這一頁關掉擋廣告，或換一個瀏覽器，再按「修改我的預約」送一次。還是不行就複製下面這段貼給團長，團長會幫你填。', 'Your browser could not reach Discord. The usual cause is an <b>ad blocker</b> (uBlock, AdGuard) or <b>Brave shields</b> blocking it: turn it off for this page or use another browser, then press Edit my reserve and submit again. If it still fails, copy the text below and send it to the raid leader, who will enter it for you.');
     $('txt').hidden = $('copy').hidden = ok; $('txt').value = body;
   });
   $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('txt').value); } catch (e) { $('txt').select(); document.execCommand('copy'); } $('copy').innerHTML = T('已複製', 'Copied'); };
