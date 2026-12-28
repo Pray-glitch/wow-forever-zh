@@ -42,6 +42,10 @@ window.SRX = (function(){
   const hardIds = new Set(CFG.hard.map(h => h.id));
   const pool = RL.items.filter(it => CFG.raids.includes(it.r || '') && !hardIds.has(it.id));
   const byId = Object.fromEntries(RL.items.map(it => [it.id, it]));
+  // 王的順序：海加爾山照公會攻略頁的擊殺順序（一王～十三王），其餘照掉落表原本的順序接在後面
+  const KILL = ['Bandalar', 'Ancient of Decay', 'Time-Lost Battalion', 'Sylvestris Dusksong', 'Anara Chillwind', 'Elder Minderel', 'Tracker Stillwind', 'Old Gloomlurker', 'Gharalis the Abyssal', 'Kathris the Haunted', 'Council of Thorns', 'Nythus the Dreambound', 'The Wild King'];
+  const bossOrder = () => KILL.filter(b => RL.order.includes(b)).concat(RL.order.filter(b => !KILL.includes(b)));
+  const bossHead = b => { const n = KILL.indexOf(b) + 1; return b ? T((n ? n + '. ' : '') + esc(RL.bosses[b] || b), (n ? n + '. ' : '') + esc(b)) : ''; };
   const bossOf = it => it.b ? (RL.bosses[it.b] || it.b) : '還沒確認哪隻王掉 (Boss unknown)';
   const quest = it => !it.s && !it.ty && !token(it);
   const sub = it => [SLOTZ[it.s] || (token(it) ? '套裝兌換物' : quest(it) ? '任務物品' : ''), TYZ[it.ty] || '', (it.c || []).map(c => CLSZ[c] || c).join('、')].filter(Boolean).join('・');
@@ -230,5 +234,5 @@ window.SRX = (function(){
   // 兩頁共用的場次摘要：團本、開打與截止（台灣時間）、每人幾件
   const lead = () => CFG.bad || !CFG.sumZh ? '<span class="zh"><b>' + esc(CFG.title) + '</b>，' + esc(CFG.deadlineText) + '</span><span class="en" style="margin-top:4px"><b>' + esc(CFG.titleEn) + '</b>, ' + esc(CFG.deadlineEn) + '</span>'
     : '<span class="zh"><b>' + esc(CFG.name) + '</b>　' + esc(CFG.sumZh) + '・每人可選 ' + CFG.limit + ' 件</span><span class="en" style="margin-top:4px"><b>' + esc(CFG.nameEn) + '</b>. ' + esc(CFG.sumEn) + ' ' + plural(CFG.limit, 'item') + ' per player.</span>';
-  return { T, nameH, KIND, PT, spLabel, plural, lead, liveGet, liveRaids, clsPic, spPic, spUrl, tip, loadEn, SPECS, specOf, suits, core, tag, kind, EXTRA, tabs, link, RL, CFG, CLS, CLSZ, CLSE, SLOTS, esc, usable, ownArmor, slotOk, pool, byId, bossOf, sub, subEn, name, SLOTE, icon, nameKey, cleanName };
+  return { bossOrder, bossHead, T, nameH, KIND, PT, spLabel, plural, lead, liveGet, liveRaids, clsPic, spPic, spUrl, tip, loadEn, SPECS, specOf, suits, core, tag, kind, EXTRA, tabs, link, RL, CFG, CLS, CLSZ, CLSE, SLOTS, esc, usable, ownArmor, slotOk, pool, byId, bossOf, sub, subEn, name, SLOTE, icon, nameKey, cleanName };
 })();

@@ -104,3 +104,7 @@ html[data-lang] .tip.en{display:block;font-size:14px;line-height:1.5}html[data-l
 .flow .mbar{display:flex;justify-content:space-between;margin-top:8px;padding:2px 8px;border-radius:3px;background:linear-gradient(90deg,#3fae3f,#7fd66a);font-size:13px}.flow .mbar u{color:#5a1a8a;text-decoration:none;font-weight:700}.flow .mbar em{font-style:normal;color:#fff;font-weight:700}
 .flow .mcap{font-size:12.5px;color:var(--dim);margin-top:3px}
 .flow .mock+.mock{margin-top:6px}
+#items h3{margin:22px 0 2px;font-size:16px}#items h3:first-child{margin-top:6px}
+#items .it img{width:46px;height:46px}#items .nmb{font-size:17px}
+#items .who{font-size:12.5px;padding:0 8px;margin:2px 3px 1px 0}#items .who .ci{width:16px;height:16px;vertical-align:-3px;margin:0 4px 0 -4px}
+#items .cnt{font-size:12.5px}
