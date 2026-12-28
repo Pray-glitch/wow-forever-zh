@@ -183,7 +183,7 @@ window.SRX = (function(){
   // 顯示用的天賦名稱（資料裡的「野性（貓）」不能改，會對不到已經送出的預約；只改畫面上的寫法）
   const spLabel = (c, z) => { const a = specOf(c, z); return a ? [a[0].replace('（', '－').replace('）', ''), a[1].replace(/[()]/g, '')] : [z || '', '']; };
   // ===== +15 許願保底（SR+）：規則只寫在這裡，畫面文案、結算、Gargul 匯出都用同一組數字 =====
-  // 只有固定團員有；綁角色不綁裝備；全程出席、有預約但都沒拿到 → +15，封頂 +60；拿到任一件預約裝 → +0；公海裝不影響
+  // 12/28：有預約來打的人結算時自動列入（不再分固定／外喊）；綁角色不綁裝備；全程出席、有預約但都沒拿到 → +15，封頂 +60；拿到任一件預約裝 → +0；公海裝不影響
   // 缺席：連續第 1 場不扣（grace），之後每場 -15，最低 +0；有出席（含沒全程、候補）就重新計算
   const PT = { step: 15, max: 60, grace: 1, decay: 15 };
   PT.levels = Array.from({ length: PT.max / PT.step + 1 }, (_, i) => i * PT.step);
@@ -224,12 +224,12 @@ window.SRX = (function(){
   // 規則說明：依這一場自動換
   PT.rules = () => CFG.bad || !CFG.z ? '' : !CFG.pity
     ? '<b>' + T('+15 許願保底 (SR+)：這一場沒有', 'SR+ bonus: not used in this raid') + '</b><p><span class="zh">' + esc(CFG.name) + '不累積保底，也不會用掉或歸零別的團本的保底。預約裝大家都骰 1–101（按 SR+ 或打 /roll 101）。</span><span class="en">No SR+ bonus in ' + esc(CFG.nameEn) + ' — it neither builds nor resets bonuses from other raids. Everyone rolls 1–101 on reserved items (SR+ button or /roll 101).</span></p>'
-    : '<b>' + T('預約沒拿到？固定團員「+' + PT.step + ' 保底 (SR+)」', "Didn't win a reserve? Core raider +" + PT.step + ' bonus (SR+)') + '</b><ul>'
-      + '<li><span class="zh"><b>累積</b>：固定團員全程打完、預約裝一件沒拿到 → 下次 <b>+' + PT.step + '</b>（' + PT.range(PT.step) + '），最高 <b>+' + PT.max + '</b>（' + PT.range(PT.max) + '）。</span><span class="en"><b>Build</b>: Full raid, 0 reserved wins → <b>+' + PT.step + '</b> next raid (' + PT.range(PT.step) + '), max <b>+' + PT.max + '</b> (' + PT.range(PT.max) + ').</span></li>'
+    : '<b>' + T('預約沒拿到？連續出團「+' + PT.step + ' 保底 (SR+)」', "Didn't win a reserve? Keep raiding: +" + PT.step + ' bonus (SR+)') + '</b><ul>'
+      + '<li><span class="zh"><b>累積</b>：有預約、全程打完、預約裝一件沒拿到 → 下次 <b>+' + PT.step + '</b>（' + PT.range(PT.step) + '），最高 <b>+' + PT.max + '</b>（' + PT.range(PT.max) + '）。</span><span class="en"><b>Build</b>: Reserved, full raid, 0 reserved wins → <b>+' + PT.step + '</b> next raid (' + PT.range(PT.step) + '), max <b>+' + PT.max + '</b> (' + PT.range(PT.max) + ').</span></li>'
       + '<li><span class="zh"><b>歸零</b>：拿到任 1 件預約裝，保底<b>馬上歸零</b>（沒人搶、沒用保底也算），這場後面都算 +0。<b>想把保底留給特定大裝，就只預約那 1 件</b>；約 2 件就是掉了就骰。</span><span class="en"><b>Reset</b>: Winning any 1 reserved item resets you to <b>+0</b> right away (uncontested or no bonus used still counts). <b>To save your bonus for one big item, reserve only that 1 item</b>. If you reserve 2, roll on whichever drops.</span></li>'
       + '<li><span class="zh"><b>跟角色走・按錯別重骰</b>：換約別件裝或拿非預約裝都不影響保底；沒裝插件打 /roll 101 或誤按 MS，團長會自動加回保底分。</span><span class="en"><b>Character-bound &amp; forgiving</b>: Switching reserves or winning unreserved gear never affects it. If you type /roll 101 or hit MS by mistake, do not reroll — the raid leader adds your bonus.</span></li></ul>'
-      + '<details class="more"><summary><span class="zh">點我看詳細規定與骰點對照表（外喊／缺席／中途離開／指令）</span><span class="en">More details &amp; roll table (guests, absences, leaving early, commands)</span></summary><ul>'
-      + '<li><span class="zh"><b>外喊</b>：固定 +0，其餘規則相同。</span><span class="en"><b>Guests</b>: Always +0; same rules otherwise.</span></li>'
+      + '<details class="more"><summary><span class="zh">點我看詳細規定與骰點對照表（第一次來／缺席／中途離開／指令）</span><span class="en">More details &amp; roll table (first raid, absences, leaving early, commands)</span></summary><ul>'
+      + '<li><span class="zh"><b>第一次來</b>：這場 +0；有預約、打完這場就自動列入名單，下一場開始照一樣的規則累積。</span><span class="en"><b>First raid</b>: +0 this time. Reserve and finish the raid and you are added automatically; the same rules apply from your next raid.</span></li>'
       + '<li><span class="zh"><b>缺席</b>：連缺第 1 場不扣，第 2 場起每場 <b>-' + PT.decay + '</b>（最低 +0），回來打就重算；休團或讓位候補不算。</span><span class="en"><b>Absences</b>: 1st miss is free; 2nd consecutive miss onward <b>-' + PT.decay + '</b> each (min +0). Attending resets it; cancelled raids/benching excluded.</span></li>'
       + '<li><span class="zh"><b>中途離開</b>：沒打完且沒拿到預約裝，保底不變；有拿到一樣歸零。沒預約就不累計。</span><span class="en"><b>Leaving early</b>: Bonus stays if you won no reserve, resets if you did. No reserves, no bonus.</span></li>'
       + '<li><span class="zh"><b>綁角色與團本</b>：不跟分身共用、各團本分開算（只用在' + esc(CFG.name) + '）。</span><span class="en"><b>Per character &amp; raid</b>: Not shared with alts; ' + esc(CFG.nameEn) + ' only.</span></li></ul>'
