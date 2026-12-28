@@ -73,7 +73,8 @@ html[data-lang] .tip.en{display:block;font-size:14px;line-height:1.5}html[data-l
 .lang button:first-child{border-radius:999px 0 0 999px;border-right:0}.lang button:last-child{border-radius:0 999px 999px 0}
 .lang button[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink);font-weight:700}
 .rules details.more{margin:10px 0 0;border:1px solid var(--line);border-radius:8px;padding:0 12px}
-.rules details.more>summary{cursor:pointer;padding:9px 0;color:var(--gold);font-weight:600;line-height:1.4;user-select:none}
+.rules details.more>summary{cursor:pointer;padding:9px 0;color:var(--gold);font-weight:600;line-height:1.4;user-select:none;outline:none;border-radius:6px}
+.rules details.more>summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .rules details.more>summary:hover{text-decoration:underline}
 .rules details.more[open]{padding-bottom:12px}.rules details.more[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}
 .rules details.more>ul{margin-top:0}.rules details.more .pt{max-width:100%}
