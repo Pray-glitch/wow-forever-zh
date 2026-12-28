@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="65">
+<html lang="zh-Hant" data-v="66">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裝備預約名單 Soft Reserves｜一輩子玩魔獸</title>
-<script src="softres_lang.js?v=65"></script>
-<link rel="stylesheet" href="softres.css?v=65">
+<script src="softres_lang.js?v=66"></script>
+<link rel="stylesheet" href="softres.css?v=66">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314110d'/%3E%3Cpath d='M16 5l9 3v7c0 6-4 10-9 12-5-2-9-6-9-12V8z' fill='%23e0b34a'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -23,6 +23,11 @@
     <label class="f"><span><span class="zh">加固定團員：遊戲角色全名，一行一個</span><span class="en">Add core raiders: full character names, one per line</span></span><textarea class="x" id="ptAdd" style="font:inherit" placeholder="Pray Pray"></textarea></label>
     <button type="button" class="ghost" id="ptAddGo"><span class="zh">加進名單</span><span class="en">Add to list</span></button>
     <div id="ptList" style="margin-top:12px"></div>
+    <div id="ptImpBox" hidden style="margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line,#3a3326)">
+      <label class="f"><span><span class="zh">選用：貼上 Gargul 分配紀錄，自動勾「拿到預約裝」（遊戲內打 <b>/gl export</b>，全選複製貼到這裡）</span><span class="en">Optional: paste the Gargul loot export to tick "Won a reserve" automatically (type <b>/gl export</b> in game, copy all, paste here)</span></span><textarea class="x" id="ptImp" style="font:inherit;min-height:90px" placeholder="dateTime,character,itemID,offspec,id"></textarea></label>
+      <button type="button" class="ghost" id="ptImpGo"><span class="zh">從 Gargul 紀錄自動勾選預約得主</span><span class="en">Tick reserve winners from Gargul export</span></button>
+      <p class="hint" id="ptImpMsg" role="status" style="margin:8px 0 0"></p>
+    </div>
     <p style="margin:14px 0 0"><button type="button" class="btn" id="ptSave"><span class="zh">儲存名單</span><span class="en">Save list</span></button> <button type="button" class="ghost" id="ptDone"><span class="zh">結算這一場</span><span class="en">Settle this raid</span></button></p>
     <p class="hint" id="ptMsg" role="status"></p>
   </section>
@@ -183,7 +188,7 @@
       return '<div class="pr" data-k="' + esc(k) + '" data-n="' + esc(n) + '"><b>' + esc(n) + '</b>' + (r ? ' <span class="s">' + spec(r) + '</span>' : ' <span class="s">' + T('這一場沒預約', 'No reserve this raid') + '</span>') + (like ? '<div class="warn" style="margin:4px 0 0">⚠ ' + T('跟固定團員「' + esc(like) + '」很像，是不是打錯名字?', 'Very close to core raider ' + esc(like) + '. Typo?') + '</div>' : '') + (m ? missTip(m, settled()) : '') + '<div class="r"><label><input type="checkbox" data-a="core"' + (m ? ' checked' : '') + '>' + T('列入保底', 'Listed') + '</label>'
         + (m ? '<label>' + T('保底', 'Bonus') + ' <select data-a="p">' + PT.levels.map(p => '<option value="' + p + '"' + (p === m.p ? ' selected' : '') + '>+' + p + '</option>').join('') + '</select></label><label>' + T('連續缺席', 'Missed in a row') + ' <select data-a="miss">' + [...new Set([0, 1, 2, 3, m.miss])].sort((a, b) => a - b).map(v => '<option value="' + v + '"' + (v === m.miss ? ' selected' : '') + '>' + v + '</option>').join('') + '</select></label>' : '')
         + '</div>' + (m && st ? '<div class="r"><span class="seg" role="group">' + ways.map(a => '<button type="button" data-h="' + a[0] + '" aria-pressed="' + (h === a[0]) + '">' + T(a[1], a[2]) + '</button>').join('') + '</span>' + (r ? '<label><input type="checkbox" data-a="won"' + (won[k] && h !== 'abs' ? ' checked' : '') + (h === 'abs' ? ' disabled' : '') + '>' + T('拿到預約裝', 'Won a reserve') + '</label>' : '') + '<span class="nx">' + T('下次', 'Next') + ' +' + x.p + (x.miss ? T('・連續缺席 ' + x.miss + ' 場', ' · missed ' + x.miss + ' in a row') : '') + '</span></div>' : '') + '</div>'; }).join('') || '<p class="hint">' + T('還沒有人。', 'Nobody yet.') + '</p>';
-    $('ptSave').disabled = busy || !ed; $('ptDone').hidden = !st; $('ptDone').disabled = busy || !loaded;
+    $('ptSave').disabled = busy || !ed; $('ptDone').hidden = !st; $('ptImpBox').hidden = !st; $('ptDone').disabled = busy || !loaded;
     $('ptDone').innerHTML = sure ? T('確定結算? 再按一次', 'Press again to confirm') : T('結算這一場', 'Settle this raid');
   }
   $('ptList').addEventListener('click', ev => {
@@ -225,6 +230,46 @@
     }
     busy = false; sure = false; draw();
   }
+  // 12/28：貼 Gargul 匯出（/gl export：TMB CSV「dateTime,character,itemID,offspec,id」、自訂「@ID;@DATE @TIME;@WINNER」、DFT、RRobin、JSON 都吃）→ 找出「拿到自己預約裝」的人
+  function gargulParse(text){
+    const out = [], src = String(text || '').trim(); let bad = 0; if (!src) return { list: out, bad: 0, empty: true };
+    const day = s => { let m = /(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s); if (m) return Date.UTC(+m[1], +m[2] - 1, +m[3]); m = /(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s); return m ? [Date.UTC(+m[3], +m[1] - 1, +m[2]), Date.UTC(+m[3], +m[2] - 1, +m[1])] : null; };
+    if (/^[\[{]/.test(src)) { let j = null; try { j = JSON.parse(src); } catch (e) {}
+      if (j) { (function walk(o){ if (!o || typeof o !== 'object') return; const n = o.awardedTo || o.winner || o.character || o.player, id = +(o.itemID || o.itemId || o.item_id || 0); if (typeof n === 'string' && id > 0) out.push({ name: n, id: id, day: o.timestamp > 1e9 ? Math.floor(o.timestamp * 1000 / 864e5) * 864e5 : null }); else Object.values(o).forEach(walk); })(j); return { list: out, bad: 0 }; } }
+    src.split(/\r?\n/).map(l => l.trim()).filter(Boolean).forEach(l => {
+      if (/character/i.test(l) && /itemid/i.test(l)) return; // 標題列
+      const f = l.split(/[;,\t]/).map(x => x.trim()), idF = f.find(x => /^\[?\d{3,7}\]?$/.test(x)), d = f.map(day).find(Boolean) || null;
+      const nm = f.find(x => /[^\W\d_]/u.test(x) && !/^(true|false|nil|ms|os|sr)$/i.test(x) && !day(x) && !/^\[?\d+\]?$/.test(x) && !/^[\d:\s./-]+$/.test(x));
+      if (!idF || !nm) { bad++; return; } out.push({ name: nm, id: +idF.replace(/[\[\]]/g, ''), day: d });
+    });
+    return { list: out, bad: bad };
+  }
+  function gargulMatch(text){
+    const P = gargulParse(text), res = { ticks: [], miss: [], other: 0, old: 0, bad: P.bad, empty: !!P.empty, total: P.list.length };
+    const t0 = Date.parse(C.start), lo = t0 - 2 * 864e5, hi = t0 + 2 * 864e5, seen = new Set();
+    P.list.forEach(e => {
+      if (e.day != null && ![].concat(e.day).some(d => d >= lo && d <= hi)) { res.old++; return; } // 別場（日期差太多）的紀錄不看
+      const resv = rows.filter(r => r.ids.includes(e.id)); if (!resv.length) { res.other++; return; } // 沒人預約的裝：不影響保底
+      const ks = [X.nameKey(e.name), X.nameKey(e.name.replace(/-[^-\s]+$/, ''))], hit = resv.find(r => ks.includes(X.nameKey(r.char)));
+      if (!hit) { const near = resv.map(r => r.char).find(n => ks.some(k => PT.near(k, n))); res.miss.push({ name: e.name, id: e.id, near: near || '' }); return; }
+      const k = X.nameKey(hit.char); if (!seen.has(k)) { seen.add(k); res.ticks.push({ k: k, n: hit.char, id: e.id }); }
+    });
+    return res;
+  }
+  window.__srGargul = { parse: gargulParse, match: gargulMatch };
+  $('ptImpGo').onclick = () => {
+    const r = gargulMatch($('ptImp').value), M = cur(), nm = id => { const it = X.byId[id]; return it ? T(esc(it.zh || it.en), esc(it.en || it.zh)) : '#' + id; };
+    if (r.empty) { $('ptImpMsg').innerHTML = T('還沒貼東西。遊戲內打 /gl export，把視窗裡的文字全選複製貼上來。', 'Nothing pasted yet. Type /gl export in game, copy everything in the window and paste it here.'); return; }
+    if (!r.total) { $('ptImpMsg').innerHTML = '<span class="warn">⚠ ' + T('看不懂這段文字，沒有勾任何人。請確認貼的是 /gl export 視窗裡的內容。', 'Could not read this text, nothing was ticked. Make sure it is the content of the /gl export window.') + '</span>'; return; }
+    const done = [], skip = [];
+    r.ticks.forEach(t => { if (!M[t.k]) { skip.push(esc(t.n) + T('（不在保底名單）', ' (not listed)')); return; } if (how[t.k] === 'abs') { skip.push(esc(t.n) + T('（你標了缺席）', ' (marked absent)')); return; } won[t.k] = true; done.push(esc(t.n) + '（' + nm(t.id) + '）'); });
+    sure = false; drawPt();
+    $('ptImpMsg').innerHTML = T('已自動勾選 <b>' + done.length + '</b> 位拿到預約裝的團員', 'Ticked <b>' + done.length + '</b> reserve winner(s)') + (done.length ? '：' + done.join('、') : '') + T('。', '.')
+      + (skip.length ? '<br><span class="warn">⚠ ' + T('沒勾：', 'Not ticked: ') + skip.join('、') + '</span>' : '')
+      + (r.miss.length ? '<br><span class="warn">⚠ ' + T('有人預約的裝給了名單對不上的人 ' + r.miss.length + ' 筆，請自己確認：', r.miss.length + ' reserved item(s) went to a name that does not match a reserver, please check: ') + r.miss.map(m => esc(m.name) + '（' + nm(m.id) + (m.near ? T('，很像預約者 ', ', close to reserver ') + esc(m.near) : '') + '）').join('、') + '</span>' : '')
+      + '<br>' + T('沒人預約的裝 ' + r.other + ' 筆（不影響保底）', r.other + ' unreserved item(s), no effect') + (r.old ? T('、日期不是這一場的 ' + r.old + ' 筆（沒看）', ', ' + r.old + ' from another date (ignored)') : '') + (r.bad ? T('、看不懂的 ' + r.bad + ' 行', ', ' + r.bad + ' unreadable line(s)') : '')
+      + T('。<b>還沒結算</b>：請看過上面的勾選和候補／早退，再按「結算這一場」。', '. <b>Not settled yet</b>: check the ticks and partial / benched players above, then press Settle.');
+  };
   $('ptSave').onclick = () => commit(false);
   $('ptDone').onclick = () => { if (settled()) return; if (!sure) { sure = true; return drawPt(); } commit(true); };
   // 先問 GitHub 最新的檔案（不用等網站部署）；問不到（同一個網路一小時限 60 次）就讀網站上的
