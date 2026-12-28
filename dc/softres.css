@@ -93,4 +93,5 @@ html[data-lang] .tip.en{display:block;font-size:14px;line-height:1.5}html[data-l
 .flow .fyes{background:var(--gold);color:var(--gold-ink)}.flow .fno{background:var(--line);color:var(--ink)}
 .flow .fnote{margin:12px 0 0;color:var(--dim);text-align:left}
 @media(max-width:600px){.flow .fcols{grid-template-columns:1fr;gap:18px}.flow .fcols.fin{grid-template-columns:1fr 1fr}}
-
+.flow .fshot{margin:8px 0 0}.flow .fshot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+.flow .fshot figcaption{font-size:12.5px;color:var(--dim);margin-top:3px}
