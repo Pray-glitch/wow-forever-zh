@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="44">
+<html lang="zh-Hant" data-v="47">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>開預約 Create Soft Reserve｜一輩子玩魔獸</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314110d'/%3E%3Cpath d='M16 5l9 3v7c0 6-4 10-9 12-5-2-9-6-9-12V8z' fill='%23e0b34a'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="softres.css?v=46">
+<link rel="stylesheet" href="softres.css?v=47">
 <style>.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}input[type=date],input[type=time]{width:100%;min-width:0;background:#120f0b;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;padding:10px 11px;color-scheme:dark}textarea.x{height:230px;font:14px/1.5 inherit;word-break:break-word}#hits{max-height:300px;overflow:auto}</style>
 </head>
 <body>
@@ -24,7 +24,7 @@
     <p class="hint" id="eh">手動鎖定：開打後還能預約，組滿了到名單頁按「🔒 鎖定預約」再匯入 Gargul。忘記鎖的話，開打 3 小時後自動截止。<span class="en">Manual lock: reserves stay open until you press Lock on the list page, right before the Gargul import. If you forget, they close 3 hours after the start.</span></p>
     <label class="f"><span>每人幾件 (Reserves per player)</span></label><div class="chips" id="n"></div>
     <label class="f"><span>+15 許願保底，只給固定團員 (SR+ bonus, core raiders only)</span></label><div class="chips" id="b" style="margin:0"></div>
-    <p class="hint">選「有」：這一場會用到、也會累積這個團本自己的保底。選「沒有」：大家都骰 1–100，累積的保底不會動。<span class="en">On: this raid uses and builds its own bonus. Off: everyone rolls 1–100 and no bonus changes.</span></p>
+    <p class="hint">選「有」：這一場會用到、也會累積這個團本自己的保底。選「沒有」：預約的裝大家都骰 1–101，累積的保底不會動。<span class="en">On: this raid uses and builds its own bonus. Off: everyone rolls 1–101 on reserved items and no bonus changes.</span></p>
   </section>
   <section>
     <h2>團長保留 (Hard reserve)<small>選填，保留的不能預約</small></h2>
@@ -99,8 +99,8 @@
   function show(q, scroll){
     const c = window.SRMAKE(new URLSearchParams(q)), base = location.href.replace(/softres_new\.html.*$/, ''), u = base + 'softres.html?' + q, H = c.hard.map(h => item(h.id)).filter(Boolean);
     $('a1').href = u; $('a2').href = base + 'softres_result.html?' + q; $('oh').textContent = c.title;
-    $('txt').value = '【' + c.title + ' 裝備預約】\n開打：' + c.when + '（台灣時間）\n每人預約 ' + c.limit + ' 件，' + c.deadlineText + '，不用登入：\n' + u + '\n' + (c.pity ? '固定團員有 +15 許願保底（最多 +60），外喊固定 +0' : '這場沒有 +15 保底，大家都骰 1–100') + (H.length ? '\n團長保留：' + H.map(i => i.zh || i.en).join('、') : '')
-      + '\n\n[Soft Reserve] ' + window.SRRAID[new URLSearchParams(q).get('z')][1] + '\nStart: ' + c.whenEn + '\n' + c.limit + ' per player, no login, ' + c.deadlineEn + '. Same link as above.' + (c.pity ? '\nSR+ bonus for core raiders (+15 per dry raid, max +60). Guests roll at +0.' : '\nNo SR+ bonus in this raid. Everyone rolls 1–100.') + (H.length ? '\nHard reserved: ' + H.map(i => i.en).join(', ') : '');
+    $('txt').value = '【' + c.title + ' 裝備預約】\n開打：' + c.when + '（台灣時間）\n每人預約 ' + c.limit + ' 件，' + c.deadlineText + '，不用登入：\n' + u + '\n' + (c.pity ? '固定團員有 +15 許願保底（最多 +60），外喊固定 +0' : '這場沒有 +15 保底，預約的裝大家都骰 1–101') + (H.length ? '\n團長保留：' + H.map(i => i.zh || i.en).join('、') : '')
+      + '\n\n[Soft Reserve] ' + window.SRRAID[new URLSearchParams(q).get('z')][1] + '\nStart: ' + c.whenEn + '\n' + c.limit + ' per player, no login, ' + c.deadlineEn + '. Same link as above.' + (c.pity ? '\nSR+ bonus for core raiders (+15 per dry raid, max +60). Guests roll at +0.' : '\nNo SR+ bonus in this raid. Everyone rolls 1–101 on reserved items.') + (H.length ? '\nHard reserved: ' + H.map(i => i.en).join(', ') : '');
     $('out').hidden = false; $('copy').textContent = '複製公告 (Copy)';
     if (scroll) $('out').scrollIntoView({ behavior: 'smooth' });
   }
