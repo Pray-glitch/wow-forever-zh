@@ -1,6 +1,6 @@
 // 瀏覽器還存著舊頁面就自動換新的：改了 softres*.html 就把這裡和三個 html 的 data-v 一起加 1
 (function(){
-  const V = '50', u = new URL(location.href);
+  const V = '51', u = new URL(location.href);
   if (document.documentElement.dataset.v !== V && u.searchParams.get('v') !== V) { u.searchParams.set('v', V); location.replace(u); }
 })();
 
@@ -25,14 +25,14 @@ window.SRMAKE = function(q){
   // l＝團長按下鎖定的時間（Unix 秒，用 Discord 伺服器的時間），有 l 就以它為準，不看 e
   const lk = /^\d{10}$/.test(q.get('l') || '') ? new Date(+q.get('l') * 1000).toISOString() : '', manual = q.get('ml') === '1' || Date.parse(e) - Date.parse(t) >= 108e5;
   // 頂部摘要用：開打、截止都寫台灣時間，英文再附美東／美西
-  const sameDay = day(t) === day(e), TW = d => f(d, 'Asia/Taipei', H), us = d => f(d, 'America/New_York', Object.assign({ weekday: 'short' }, H)) + ' ET / ' + f(d, 'America/Los_Angeles', H) + ' PT';
+  const sameDay = day(t) === day(e), TW = d => f(d, 'Asia/Taipei', H), SV = 'America/Chicago', us = d => f(d, SV, Object.assign({ weekday: 'short' }, H)) + ' server time / ' + f(d, 'America/New_York', H) + ' ET / ' + f(d, 'America/Los_Angeles', H) + ' PT';  // 伺服器時間＝美中（團長 12/27：台灣 21:00 開打＝遊戲內 7:00）
   const lockZh = '已鎖定預約（' + (lk && day(lk) !== day(t) ? day(lk) + ' ' : '') + (lk ? hm(lk) : '') + ' 鎖表）', manZh = '組滿開打、匯入 Gargul 前鎖定（手動鎖表）', manEn = 'when the raid starts and imports into Gargul';
   const st = 'Starts ' + f(t, 'Asia/Taipei', Object.assign({ weekday: 'short' }, O)) + ', ' + TW(t) + ' Taiwan time (' + us(t) + '). ';
   const sumZh = lk || manual ? day(t) + ' ' + hm(t) + ' 開打（台灣時間）・' + (lk ? lockZh : manZh) : day(t) + ' ' + hm(t) + ' 開打・' + (sameDay ? '' : day(e) + ' ') + hm(e) + ' 截止預約（台灣時間）';
   const sumEn = lk ? st + 'Reserves locked at ' + TW(lk) + ' Taiwan time.' : manual ? st + 'Locks ' + manEn + '.' : st + 'Reserves close ' + (sameDay ? '' : f(e, 'Asia/Taipei', Object.assign({ weekday: 'short' }, O)) + ', ') + TW(e) + ' Taiwan time (' + us(e) + ').';
   return { z: z, start: t, pity: q.get('b') ? q.get('b') === '1' : !!window.SRPITY[z], name: window.SRRAID[z][0], nameEn: window.SRRAID[z][1], sumZh: sumZh, sumEn: sumEn, key: q.get('r'), title: window.SRRAID[z][0] + ' ' + day(t), titleEn: window.SRRAID[z][1] + ', ' + f(t, 'Asia/Taipei', { weekday: 'short', month: 'short', day: 'numeric' }) + ' (Taiwan)',
-    when: day(t) + ' ' + hm(t), whenEn: f(t, 'America/New_York', Object.assign({ weekday: 'short' }, O, H)) + ' ET / ' + f(t, 'America/Los_Angeles', H) + ' PT',
-    deadline: lk || e, close: e, locked: !!lk, manual: manual, deadlineText: lk ? lockZh : manual ? manZh : day(e) + hm(e) + ' 截止', deadlineEn: lk ? 'reserves locked' : manual ? 'locks ' + manEn : 'closes ' + f(e, 'America/New_York', Object.assign({}, O, H)) + ' ET / ' + f(e, 'America/Los_Angeles', H) + ' PT',
+    when: day(t) + ' ' + hm(t), whenEn: f(t, SV, Object.assign({ weekday: 'short' }, O, H)) + ' server time / ' + f(t, 'America/New_York', H) + ' ET / ' + f(t, 'America/Los_Angeles', H) + ' PT',
+    deadline: lk || e, close: e, locked: !!lk, manual: manual, deadlineText: lk ? lockZh : manual ? manZh : day(e) + hm(e) + ' 截止', deadlineEn: lk ? 'reserves locked' : manual ? 'locks ' + manEn : 'closes ' + f(e, SV, Object.assign({}, O, H)) + ' server time / ' + f(e, 'America/New_York', H) + ' ET / ' + f(e, 'America/Los_Angeles', H) + ' PT',
     limit: Math.floor(n), raids: z === 'hs' ? [z, ''] : [z], /* 還沒確認哪隻王掉的那幾件都是海加爾山的，其他團本不列 */ hard: (q.get('h') || '').split('.').map(Number).filter(x => x > 0).map(id => ({ id: id })), query: q.toString() };
 };
 
