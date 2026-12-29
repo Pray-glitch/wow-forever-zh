@@ -75,7 +75,7 @@ function load(){var s=document.createElement('script');s.src='data.js?'+Date.now
 function price(en){var x=BY[en];return x&&x.m>0?x.m:null}
 function init(){A=window.AH;if(!A){$('view').innerHTML='<div class="dim">拍賣場資料還沒載入</div>';return}
  A.items.forEach(function(it){if(it.e)BY[it.e]=it});
- $('upd').textContent='拍賣場資料：'+new Date(A.updated*1000).toLocaleString('zh-TW',{hour12:false})+'・'+(A.title||'');
+ $('upd').textContent='拍賣場資料：'+new Date(A.updated*1000).toLocaleString('zh-TW',{hour12:false,timeZone:'Asia/Taipei'})+'（台灣時間）・'+(A.title||'');
  W.split('\n').forEach(function(l){var p=l.split('|');if(p.length<5)return;var w=BY["Craftsman's Writ: "+p[1]],it=BY[p[1]];
   var wp=w&&w.m>0?w.m:null,ip=it&&it.m>0?it.m:null,net=(wp!=null&&ip!=null)?wp+ip-POUCH[p[0]]:null;
   WR.push({t:p[0],en:p[1],zh:(it&&it.n)||(w&&w.n?w.n.replace('工匠令狀：',''):p[1]),prof:p[2],npc:p[3],z:p[4],wp:wp,ip:ip,wn:w?w.t:0,inn:it?it.t:0,net:net,pay:(wp!=null&&ip!=null)?wp+ip:null,back:POUCH[p[0]],rep:REP[p[0]],d:DIST[p[3]]!=null?DIST[p[3]]:null,per:net!=null?net/REP[p[0]]*1000:null})});
