@@ -70,7 +70,7 @@ function prep(key){var C=(window.CRAFTS||{})[key];if(!C)return null;if(C._p)retu
 function init(){
  var t='<span class="chip" data-t="overview">🏆 總覽</span>'+CRAFT.map(function(p){return '<span class="chip" data-t="'+p[0]+'">'+p[1]+'</span>'}).join('')+GATHER.map(function(p){return '<span class="chip" data-t="'+p[0]+'">'+p[1]+'</span>'}).join('');
  $('tabs').innerHTML=t;$('tabs').onclick=function(e){var c=e.target.closest('.chip');if(!c)return;go(c.getAttribute('data-t'),1)};
- var A=window.AH;$('upd').textContent=A?'拍賣場資料：'+new Date(A.updated*1000).toLocaleString('zh-TW',{hour12:false})+'・US PvP 聯盟':'';
+ var A=window.AH;$('upd').textContent=A?'拍賣場資料：'+new Date(A.updated*1000).toLocaleString('zh-TW',{hour12:false,timeZone:'Asia/Taipei'})+'（台灣時間）・US PvP 聯盟':'';
  go(cur)}
 window.addEventListener('popstate',function(e){if(e.state&&e.state.md)return;var k=(e.state&&e.state.tab)||(location.hash||'#overview').slice(1);if(k!=cur&&window.CRAFTS)go(k)}); // 手機返回鍵回到上一個分頁
 function go(k,push){if(push&&k!=cur){history.pushState({tab:k},'','#'+k);window.scrollTo(0,0)}else history.replaceState({tab:k},'','#'+k);cur=k;[].forEach.call($('tabs').children,function(c){c.classList.toggle('on',c.getAttribute('data-t')==k)});
