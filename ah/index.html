@@ -138,7 +138,7 @@ h2.fold .tg{margin-left:auto;font-family:"Noto Sans TC",sans-serif;font-size:13p
 (function(){
 var A=window.AH||{items:[],summary:[]};
 // 手機瀏覽器留著舊版網頁時：資料裡的版本號跟這頁不一樣，就自動換成新版（每個版本只試一次）
-var PV="a08c7149";
+var PV="2c329828";
 try{if(A.pv&&A.pv!=PV&&sessionStorage.ahR!=A.pv){sessionStorage.ahR=A.pv;location.replace(location.pathname+'?v='+A.pv+location.hash);return}}catch(e){}
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -154,11 +154,16 @@ function dstr(d){d=String(d);return d.slice(4,6)+'/'+d.slice(6,8)}
 A.items.forEach(function(it){it.p=it.w?it.m:it.k});
 A.items.forEach(function(it){var h=it.h||[];it.ch=null;var prev=h.slice(Math.max(0,h.length-8),h.length-1).map(function(p){return p[3]}).filter(function(v){return v>0}).sort(function(x,y){return x-y});if(prev.length>=2){var med=prev[prev.length>>1];it.avg=med;it.ch=(it.k-med)/med*100}});
 // 頂部
-var up=new Date((A.updated||0)*1000);$('upd').textContent=A.updated?up.toLocaleString('zh-TW',{hour12:false}):'尚未有資料';
+// 12/29：時間一律顯示台灣時間（UTC+8），不看瀏覽器時區（在美國、或用代理／AI 工具看也一樣），並加「幾分鐘前」
+function tw(t){var d=new Date(t*1000+8*3600000);return {y:d.getUTCFullYear(),mo:d.getUTCMonth()+1,d:d.getUTCDate(),h:d.getUTCHours(),mi:d.getUTCMinutes()}}
+function p2(n){return ('0'+n).slice(-2)}
+function agoTxt(t){var m=Math.max(0,Math.round((Date.now()/1000-t)/60));return m<1?'剛剛':m<60?m+' 分鐘前':m<1440?Math.floor(m/60)+' 小時 '+(m%60)+' 分鐘前':Math.floor(m/1440)+' 天前'}
+function drawUpd(){if(!A.updated){$('upd').textContent='尚未有資料';return}var u=tw(A.updated);$('upd').textContent=u.y+'/'+p2(u.mo)+'/'+p2(u.d)+' '+p2(u.h)+':'+p2(u.mi)+'（台灣時間，'+agoTxt(A.updated)+'）'}
+drawUpd();setInterval(drawUpd,60000);
 $('tags').innerHTML=(A.title||'').split('・').map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join('');
 $('cA').textContent=(A.auctions||0).toLocaleString();$('cG').innerHTML=goldShort(A.gold||0)+' 金';$('cI').textContent=A.items.length.toLocaleString();
 var S=A.summary||[];
-if(S.length){var days={};S.forEach(function(x){days[new Date(x.t*1000).toDateString()]=1});$('cD').textContent=Object.keys(days).length+' 天';
+if(S.length){var days={};S.forEach(function(x){var w=tw(x.t);days[w.y+'-'+w.mo+'-'+w.d]=1});$('cD').textContent=Object.keys(days).length+' 天';
  var dayAgo=null;for(var i=S.length-1;i>=0;i--){if(S[S.length-1].t-S[i].t>=20*3600){dayAgo=S[i];break}}
  if(dayAgo){var da=S[S.length-1].a-dayAgo.a,dg=(S[S.length-1].g-dayAgo.g);if(!dayAgo.g)$('cG2').textContent='已排除天價掛單';$('cA2').innerHTML='比一天前 <span class="'+(da>=0?'up':'down')+'">'+(da>=0?'+':'')+da.toLocaleString()+'</span>';if(dayAgo.g)$('cG2').innerHTML='比一天前 <span class="'+(dg>=0?'up':'down')+'">'+(dg>=0?'+':'-')+goldShort(Math.abs(dg))+' 金</span>'}}
 // 總覽走勢
@@ -170,7 +175,7 @@ function lineChart(pts,opt){opt=opt||{};var W=opt.w||700,H=opt.h||160,P=34;if(pt
  var lab='<text x="2" y="'+(Y(y1)+4)+'">'+esc(opt.fmt?opt.fmt(y1):y1)+'</text><text x="2" y="'+(Y(y0)+4)+'">'+esc(opt.fmt?opt.fmt(y0):y0)+'</text>';
  lab+='<text x="'+P+'" y="'+(H-4)+'">'+esc(opt.xfmt(x0))+'</text><text x="'+(W-10)+'" y="'+(H-4)+'" text-anchor="end">'+esc(opt.xfmt(x1))+'</text>';
  return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" preserveAspectRatio="none" style="display:block"><path d="'+area+'" fill="#e8c26b22"/><path d="'+d+'" fill="none" stroke="#e8c26b" stroke-width="2"/>'+lab+'</svg>'}
-$('trend').innerHTML='<h3 style="margin:0 0 6px;color:var(--gold);font-size:15px">市場總值走勢（金）</h3>'+lineChart(S.filter(function(x){return x.g>0}).map(function(x){return [x.t,x.g/10000]}),{minSpan:3*3600,wait:'累積 3 小時',fmt:function(v){return Math.round(v).toLocaleString()},xfmt:function(t){var d=new Date(t*1000);return (d.getMonth()+1)+'/'+d.getDate()+' '+d.getHours()+':00'}});
+$('trend').innerHTML='<h3 style="margin:0 0 6px;color:var(--gold);font-size:15px">市場總值走勢（金）</h3>'+lineChart(S.filter(function(x){return x.g>0}).map(function(x){return [x.t,x.g/10000]}),{minSpan:3*3600,wait:'累積 3 小時',fmt:function(v){return Math.round(v).toLocaleString()},xfmt:function(t){var d=tw(t);return d.mo+'/'+d.d+' '+d.h+':00'}});
 // 焦點清單
 function soldTxt(it){if(it.s==null)return '<span style="color:var(--dim)">'+(it.hr>=6?'很少':'累積中')+'</span>';if(it.s>=1)return (it.s>=10?Math.round(it.s):it.s)+' 個';if(it.s>0){if(it.hr&&it.hr<24)return '<span style="color:var(--dim)">近'+it.hr+'時</span> '+(it.sq||1)+' 個';return '<span style="color:var(--dim)">每天約</span> '+Math.max(1,Math.round(it.s*24))+' 個'}return '<span style="color:var(--dim)">很少</span>'}
 function soldFull(it){if(!it.s&&it.sq>0&&it.hr)return '最近 '+it.hr+' 小時賣出 '+it.sq+' 個';if(it.s==null)return '<span style="color:var(--dim)">'+(it.hr>=6?'最近 '+it.hr+' 小時幾乎沒有成交':'累積中（資料不滿 6 小時）')+'</span>';var sn=it.sn||0;if(it.s>=1)return '每小時 '+(it.s>=10?Math.round(it.s):it.s)+' 個（'+(sn>=10?Math.round(sn):sn)+' 筆）';if(it.s>0){if(it.hr&&it.hr<24)return '最近 '+it.hr+' 小時賣出 '+(it.sq||1)+' 個（資料還少，僅供參考）';return '每天約 '+Math.max(1,Math.round(it.s*24))+' 個（約 '+Math.max(1,Math.round(sn*24))+' 筆）'}return '最近幾乎沒有成交'}
@@ -308,14 +313,20 @@ function drawWRow(id){var b=$('wrow');if(!b)return;var on=WATCH.hasOwnProperty(i
  var t=$('wtg');if(t)t.onchange=function(){var v=parseFloat(t.value);WATCH[id]=v>0?Math.round(v*10000):0;saveW()}}
 $('wbox').addEventListener('click',function(e){var u=e.target.closest('[data-unw]');if(u){e.stopPropagation();delete WATCH[u.getAttribute('data-unw')];saveW()}});
 drawW();
-function open(id){var it=byId[id];if(!it)return;var h=it.h||[];
+// 12/29：data.js 只帶最近 9 天，完整 30 天在 hist.js，打開物品視窗才載入；還沒載到先畫手上的 9 天
+var histLoading=0,histCur=0;
+function histHtml(id){var it=byId[id]||{},h=(window.HIST&&window.HIST[id])||it.h||[];
  var chart=lineChart(h.map(function(p,i){return [i,p[1]/10000]}),{h:180,wait:'明天開始',fmt:function(v){return v>=1?v.toFixed(1)+'金':Math.round(v*100)+'銀'},xfmt:function(i){return h[i]?dstr(h[i][0]):''}});
  var lo=null,hi=null;h.forEach(function(p){if(lo==null||p[1]<lo)lo=p[1];if(hi==null||p[1]>hi)hi=p[1]});
+ return chart+(h.length?'<div style="color:var(--dim);font-size:12px;margin-top:6px">紀錄 '+h.length+' 天，最低 '+money(lo)+'，最高 '+money(hi)+'</div>':'')}
+function showHist(id){histCur=id;function draw(){var b=$('histbox');if(b&&histCur==id)b.innerHTML=histHtml(id)}
+ if(window.HIST)return draw();if(histLoading){var w=setInterval(function(){if(window.HIST){clearInterval(w);draw()}},200);return}
+ histLoading=1;var s=document.createElement('script');s.src='hist.js?'+(A.updated||Date.now());s.onload=function(){draw()};s.onerror=function(){histLoading=0};document.body.appendChild(s)}
+function open(id){var it=byId[id];if(!it)return;
  $('dlg').innerHTML='<div class="hd">'+icon(it,1)+'<div><div style="font-size:20px;font-weight:700;color:'+qcol(it.q)+'">'+esc(it.n)+'</div>'+(it.e?'<div class="en" style="font-size:13px">'+esc(it.e)+'</div>':'')+'<div style="color:var(--dim);font-size:12px">'+esc(it.c||'')+' · ID '+it.id+'</div></div><button class="x" onclick="document.getElementById(\'md\').classList.remove(\'on\')">×</button></div>'+
  '<div class="stats"><div><span class="lb">'+(it.w?'最便宜的一件':'最低價')+'</span>'+money(it.m)+'</div><div><span class="lb">行情價</span>'+money(it.k)+'<span class="hint">排除亂開價後的正常價位</span>'+(it.sp?'<div style="color:#ff9f43;font-size:12px">⚠ 剛暴漲，前幾天約 '+money(it.sp)+'，可能有人掃貨後高價重掛</div>':'')+'</div><div><span class="lb">上週行情</span>'+(it.avg?money(it.avg):'—')+'<span class="hint">前 7 天的行情價，拿來比現在貴還是便宜</span></div><div><span class="lb">架上</span>'+(it.w&&it.a==it.t?it.t.toLocaleString()+' 件':it.a+' 筆，共 '+it.t.toLocaleString()+' 個')+'</div>'+(it.mk?'<div><span class="lb">誰做得出來</span>'+esc(it.mk)+'</div>':'')+'</div>'+
- '<div class="wrow" id="wrow"></div><div id="srcbox"></div><div id="tipbox"></div><div id="lstbox"></div>'+'<h3 style="margin:6px 0;color:var(--gold);font-size:15px">每日最低單價</h3>'+chart+
- (h.length?'<div style="color:var(--dim);font-size:12px;margin-top:6px">紀錄 '+h.length+' 天，最低 '+money(lo)+'，最高 '+money(hi)+'</div>':'');
- $('md').classList.add('on');drawWRow(it.id);showList(it.id);showTip(it.id)}
+ '<div class="wrow" id="wrow"></div><div id="srcbox"></div><div id="tipbox"></div><div id="lstbox"></div>'+'<h3 style="margin:6px 0;color:var(--gold);font-size:15px">每日最低單價</h3><div id="histbox">'+histHtml(it.id)+'</div>';
+ $('md').classList.add('on');drawWRow(it.id);showList(it.id);showTip(it.id);showHist(it.id)}
 var listLoading=0,listCur=0;
 function srcHtml(id){var S=(window.SRC||{})[id],it=byId[id]||{};if(!S||!S.length){return it.w&&!it.mk?'<div class="srcb"><span class="lb">怎麼拿</span><div style="color:var(--dim);font-size:13px">資料庫查不到來源（多半是永恆新加的物品、世界掉落或製作）</div></div>':''}
  return '<div class="srcb"><span class="lb">怎麼拿</span>'+S.map(function(l){var i=l.indexOf('：');return '<div style="font-size:14px;margin:3px 0">'+(i>0?'<b style="color:var(--gold)">'+esc(l.slice(0,i))+'</b>：'+esc(l.slice(i+1)):esc(l))+'</div>'}).join('')+'<div style="color:var(--dim);font-size:11px;margin-top:4px">資料來源：Questie 插件的永恆資料庫，永恆新加的東西可能還沒收錄</div></div>'}
@@ -326,7 +337,7 @@ function salesHtml(id){var S=(window.SALES||{})[id],h='<h3 style="margin:14px 0 
  // 同一個小時的合成一列：[時間, 筆數, 個數, 金額合計, 最低單價, 最高單價]
  var G=[];S.forEach(function(r){var g=G[G.length-1];if(!g||g[0]!=r[0]){g=[r[0],0,0,0,r[1],r[1]];G.push(g)}g[1]++;g[2]+=r[2];g[3]+=r[1]*r[2];if(r[1]<g[4])g[4]=r[1];if(r[1]>g[5])g[5]=r[1]});
  h+='<div style="font-size:13px;margin-bottom:4px">最近 '+S.length+' 筆共 '+n.toLocaleString()+' 個，平均每個 '+money(Math.round(sum/n))+'</div><div style="overflow-x:auto"><table class="lst"><tr><th>時間</th><th>成交</th><th>平均單價</th></tr>';
- var sp=Math.ceil(G.length/LPP)||1;if(salePg>=sp)salePg=sp-1;G.slice(salePg*LPP,(salePg+1)*LPP).forEach(function(g){var d=new Date(g[0]*1000);h+='<tr><td>'+(d.getMonth()+1)+'/'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':00 前後</td><td>'+g[1]+' 筆 '+g[2].toLocaleString()+' 個</td><td>'+money(Math.round(g[3]/g[2]))+(g[4]!=g[5]?'<div style="color:var(--dim);font-size:11px">'+money(g[4])+' ～ '+money(g[5])+'</div>':'')+'</td></tr>'});
+ var sp=Math.ceil(G.length/LPP)||1;if(salePg>=sp)salePg=sp-1;G.slice(salePg*LPP,(salePg+1)*LPP).forEach(function(g){var d=tw(g[0]);h+='<tr><td>'+d.mo+'/'+d.d+' '+p2(d.h)+':00 前後</td><td>'+g[1]+' 筆 '+g[2].toLocaleString()+' 個</td><td>'+money(Math.round(g[3]/g[2]))+(g[4]!=g[5]?'<div style="color:var(--dim);font-size:11px">'+money(g[4])+' ～ '+money(g[5])+'</div>':'')+'</td></tr>'});
  return h+'</table></div>'+(sp>1?'<div class="pager" style="margin-top:6px;font-size:13px"><button id="spPrev"'+(salePg==0?' disabled':'')+'>上一頁</button><span style="align-self:center;color:var(--dim)">'+(salePg+1)+' / '+sp+'</span><button id="spNext"'+(salePg>=sp-1?' disabled':'')+'>下一頁</button></div>':'')+'<div style="color:var(--dim);font-size:12px;margin-top:4px">暴雪不公開成交紀錄；這裡是掛單在時限內消失、之後也沒有同數量重掛，就當作賣掉。少數可能是賣家自己下架。</div>'}
 var listPg=0,salePg=0,LPP=8;
 function showList(id){listCur=id;listPg=0;salePg=0;function bind(){[['lpPrev',function(){listPg--}],['lpNext',function(){listPg++}],['spPrev',function(){salePg--}],['spNext',function(){salePg++}]].forEach(function(x){var e=$(x[0]);if(e)e.onclick=function(){x[1]();draw()}})}
