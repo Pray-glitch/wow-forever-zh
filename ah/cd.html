@@ -150,7 +150,7 @@ function card(x,i,long){
  '<div class="nums"><span>冷卻 <b>'+cdTxt(x.h)+'</b></span><span>材料 <b>'+money(x.cost)+'</b></span><span>賣價'+(x.qty>1?'（單個）':'')+' <b>'+money(x.ah)+'</b></span>'+(long?'<span>做一次淨賺 <b class="'+cls+'">'+money(x.p)+'</b></span><span>每週 <b class="'+cls+'">'+gday(x.day*7)+'</b></span>':'')+'<span>'+perDay(x.sold)+'</span><span>架上 <b>'+x.ah_n+'</b> 筆</span></div>'+
  '<div class="mats">材料：'+esc(x.mats)+(x.src?'・配方：'+esc(x.src):'')+(x.extra?'・'+esc(x.extra):'')+(x.sold>0&&x.sold*24<5?'・<span class="warn">賣得慢，小心滯銷</span>':'')+'</div></div>'}
 function init(){
- var A=window.AH;$('upd').textContent=A?'拍賣場資料：'+new Date(A.updated*1000).toLocaleString('zh-TW',{hour12:false})+'・US PvP 聯盟':'';
+ var A=window.AH;$('upd').textContent=A?'拍賣場資料：'+new Date(A.updated*1000).toLocaleString('zh-TW',{hour12:false,timeZone:'Asia/Taipei'})+'（台灣時間）・US PvP 聯盟':'';
  var all=build();
  if(!all.length){$('rank').innerHTML='<div class="dim">資料還在準備中（機器人每小時更新一次）</div>';return}
  var L=all.filter(function(x){return x.h>=23}).sort(function(a,b){return b.day-a.day});
