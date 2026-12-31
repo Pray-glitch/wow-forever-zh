@@ -194,19 +194,35 @@ window.SRX = (function(){
   // 顯示用的天賦名稱（資料裡的「野性（貓）」不能改，會對不到已經送出的預約；只改畫面上的寫法）
   const spLabel = (c, z) => { const a = specOf(c, z); return a ? [a[0].replace('（', '－').replace('）', ''), a[1].replace(/[()]/g, '')] : [z || '', '']; };
   // ===== +15 許願保底（SR+）：規則只寫在這裡，畫面文案、結算、Gargul 匯出都用同一組數字 =====
-  // 12/28：有預約來打的人結算時自動列入（不再分固定／外喊）；綁角色不綁裝備；全程出席、有預約但都沒拿到 → +15，封頂 +60；拿到任一件預約裝 → +0；公海裝不影響
-  // 缺席：連續第 1 場不扣（grace），之後每場 -15，最低 +0；有出席（含沒全程、候補）就重新計算
+  // 12/28：有預約來打的人結算時自動列入（不再分固定／外喊）；綁角色；公海裝不影響
+  // 12/31 起綁裝備：每個角色、每件裝各存各的分數。全程出席 → 這場有預約但沒拿到的那幾件各 +15，封頂 +60；拿到的那件歸零，另一件不受影響；這場沒預約的那幾件留著不動
+  // 缺席（算人）：連續第 1 場不扣（grace），之後每場每件都 -15，最低 +0；有出席（含沒全程、候補）就重新計算
   const PT = { step: 15, max: 60, grace: 1, decay: 15 };
   PT.levels = Array.from({ length: PT.max / PT.step + 1 }, (_, i) => i * PT.step);
-  // 結算一個人：a = { p 點數, miss 連續缺席 }，how = full 全程／part 未全程或候補／abs 缺席，has = 這場有預約，won = 拿到預約裝
-  PT.next = (a, how, has, won) => {
-    if (won) return { p: 0, miss: 0 };
-    if (how === 'abs') { const m = Math.min(99, (a.miss || 0) + 1); return { p: m > PT.grace ? Math.max(0, a.p - PT.decay) : a.p, miss: m }; }
-    return { p: how === 'full' && has ? Math.min(PT.max, a.p + PT.step) : a.p, miss: 0 };
+  // 一個人的資料 a = { n 名字, it { 物品ID: 分數 }, miss 連續缺席 }。it[0]＝改制前綁人的舊分數：還沒綁到裝備，下次有預約來打時，他預約的那幾件都帶這個分數（只搬這一次）
+  PT.bind = (it, ids) => { it = Object.assign({}, it); if (it[0] && ids.length) { ids.forEach(i => { it[i] = Math.max(it[i] || 0, it[0]); }); delete it[0]; } return it; };
+  PT.at = (a, id) => a ? Math.max(a.it[id] || 0, a.it[0] || 0) : 0; // 這個人骰這件時的分數
+  // 結算一個人：how = full 全程／part 未全程或候補／abs 缺席，ids = 這場預約的物品，won = 其中拿到的
+  PT.next = (a, how, ids, won) => {
+    ids = ids || []; won = won || [];
+    if (how === 'abs') {
+      const m = Math.min(99, (a.miss || 0) + 1), it = {};
+      Object.keys(a.it).forEach(i => { const p = m > PT.grace ? a.it[i] - PT.decay : a.it[i]; if (p > 0) it[i] = p; });
+      return { it: it, miss: m };
+    }
+    const it = PT.bind(a.it, ids);
+    ids.forEach(i => { if (won.includes(i)) delete it[i]; else if (how === 'full') it[i] = Math.min(PT.max, (it[i] || 0) + PT.step); });
+    return { it: it, miss: 0 };
   };
-  // 存檔格式：名字=點數，有缺席才加 :次數（舊的 名字=15 就是沒缺席）
-  PT.pack = a => a.n + '=' + a.p + (a.miss ? ':' + a.miss : '');
-  PT.parse = s => { const m = /^(.+)=(\d+)(?::(\d{1,2}))?$/.exec(s); return m && PT.levels.includes(+m[2]) ? { n: m[1], p: +m[2], miss: +(m[3] || 0) } : null; };
+  // 存檔格式：名字=物品ID.分數,物品ID.分數，有缺席才加 :次數；沒有分數寫 名字=0。改制前的 名字=15 照讀（當成 it[0]），沒動過也照原樣寫回去
+  PT.pack = a => { const k = Object.keys(a.it).filter(i => a.it[i] > 0); return a.n + '=' + (!k.length ? '0' : k.length === 1 && k[0] === '0' ? a.it[0] : k.map(i => i + '.' + a.it[i]).join(',')) + (a.miss ? ':' + a.miss : ''); };
+  PT.parse = s => {
+    const m = /^(.+)=([\d.,]+)(?::(\d{1,2}))?$/.exec(s); if (!m) return null;
+    const it = {};
+    if (/^\d+$/.test(m[2])) { if (!PT.levels.includes(+m[2])) return null; if (+m[2]) it[0] = +m[2]; }
+    else for (const x of m[2].split(',')) { const q = /^(\d{1,7})\.(\d+)$/.exec(x); if (!q || !PT.levels.includes(+q[2])) return null; if (+q[2]) it[+q[1]] = +q[2]; }
+    return { n: m[1], it: it, miss: +(m[3] || 0) };
+  };
   PT.range = p => p ? (p + 1) + '–' + (p + 100) : '1–101'; // 有保底跟 Gargul 的 Boosted Roll 一樣（+15 是 16-115）；12/27 起 +0 的預約骰 1-101（/roll 101），跟 MS 的 1-100 分開
   PT.btn = p => 'SR+'; // 12/27：有預約的人不論保底多少都按 SR+（PrayGargulEN 1.6）
   PT.cmd = p => '/roll 101'; // 12/27：沒裝 Gargul 一律 /roll 101，有保底的由團長插件照第 1 骰加回
@@ -230,19 +246,22 @@ window.SRX = (function(){
     pit = { at: x.at, done: x.done || [], map: map }; return true;
   };
   PT.get = () => pit;
-  PT.of = n => { const a = CFG.pity && pit.map[nameKey(n)]; return { core: !!a, p: a ? a.p : 0 }; };
+  // 某個角色骰某件裝的分數；id 不給就只問「在不在名單上」。all＝他存著的全部（it[0] 是還沒綁裝備的舊分數）
+  PT.of = (n, id) => { const a = CFG.pity && pit.map[nameKey(n)]; return { core: !!a, p: a ? PT.at(a, id) : 0, all: a ? a.it : {} }; };
   PT.set((window.SOFTRES || {}).pity);
   // 規則說明：依這一場自動換
   PT.rules = () => CFG.bad || !CFG.z ? '' : !CFG.pity
     ? '<b>' + T('+15 許願保底 (SR+)：這一場沒有', 'SR+ bonus: not used in this raid') + '</b><p><span class="zh">' + esc(CFG.name) + '不累積保底，也不會用掉或歸零別的團本的保底。預約裝大家都骰 1–101（按 SR+ 或打 /roll 101）。</span><span class="en">No SR+ bonus in ' + esc(CFG.nameEn) + ' — it neither builds nor resets bonuses from other raids. Everyone rolls 1–101 on reserved items (SR+ button or /roll 101).</span></p>'
-    : '<b>' + T('預約沒拿到？連續出團「+' + PT.step + ' 保底 (SR+)」', "Didn't win a reserve? Keep raiding: +" + PT.step + ' bonus (SR+)') + '</b><ul>'
-      + '<li><span class="zh"><b>累積</b>：有預約、全程打完、預約裝一件沒拿到 → 下次 <b>+' + PT.step + '</b>（' + PT.range(PT.step) + '），最高 <b>+' + PT.max + '</b>（' + PT.range(PT.max) + '）。</span><span class="en"><b>Build</b>: Reserved, full raid, 0 reserved wins → <b>+' + PT.step + '</b> next raid (' + PT.range(PT.step) + '), max <b>+' + PT.max + '</b> (' + PT.range(PT.max) + ').</span></li>'
-      + '<li><span class="zh"><b>歸零</b>：拿到任 1 件預約裝，保底<b>馬上歸零</b>（沒人搶、沒用保底也算），這場後面都算 +0。<b>想把保底留給特定大裝，就只預約那 1 件</b>；約 2 件就是掉了就骰。</span><span class="en"><b>Reset</b>: Winning any 1 reserved item resets you to <b>+0</b> right away, for the rest of the raid (uncontested or no bonus used still counts). <b>To save your bonus for one big item, reserve only that 1 item</b>. If you reserve 2, roll on whichever drops.</span></li>'
-      + '<li><span class="zh"><b>跟角色走・按錯別重骰</b>：換約別件裝或拿非預約裝都不影響保底；沒裝插件打 /roll 101 或誤按 MS，團長會自動加回保底分。</span><span class="en"><b>Character-bound &amp; forgiving</b>: Switching reserves or winning unreserved gear never affects it. If you type /roll 101 or hit MS by mistake, do not reroll — the raid leader adds your bonus.</span></li></ul>'
-      + '<details class="more"><summary><span class="zh">點我看詳細規定與骰點對照表（第一次來／缺席／中途離開／指令）</span><span class="en">More details &amp; roll table (first raid, absences, leaving early, commands)</span></summary><ul>'
-      + '<li><span class="zh"><b>第一次來</b>：這場 +0；有預約且全程打完沒拿到預約裝，結算自動列入名單，<b>下一場直接 +15</b>。</span><span class="en"><b>First raid</b>: +0 this time; reserve, finish the raid with 0 reserved wins, and you are added automatically with <b>+15 next raid</b>.</span></li>'
-      + '<li><span class="zh"><b>缺席</b>：連缺第 1 場不扣，第 2 場起每場 <b>-' + PT.decay + '</b>（最低 +0），回來打就重算；休團或讓位候補不算。</span><span class="en"><b>Absences</b>: 1st miss is free; 2nd consecutive miss onward <b>-' + PT.decay + '</b> each (min +0). Attending resets it; cancelled raids/benching excluded.</span></li>'
-      + '<li><span class="zh"><b>中途離開</b>：沒打完且沒拿到預約裝，保底不變；有拿到一樣歸零。沒預約就不累計。</span><span class="en"><b>Leaving early</b>: Bonus stays if you won no reserve, resets if you did. No reserves, no bonus.</span></li>'
+    : '<b>' + T('預約沒拿到？那一件下次「+' + PT.step + ' 保底 (SR+)」', "Didn't win a reserve? That item gets +" + PT.step + ' next time (SR+)') + '</b><ul>'
+      + '<li><span class="zh"><b>累積</b>：有預約、全程打完、那件沒拿到 → <b>那一件</b>下次 <b>+' + PT.step + '</b>（' + PT.range(PT.step) + '），最高 <b>+' + PT.max + '</b>（' + PT.range(PT.max) + '）。預約 2 件就各存各的。</span><span class="en"><b>Build</b>: Reserve it, finish the raid, do not win it → <b>that item</b> gets <b>+' + PT.step + '</b> next time (' + PT.range(PT.step) + '), max <b>+' + PT.max + '</b> (' + PT.range(PT.max) + '). Two reserves are tracked separately.</span></li>'
+      + '<li><span class="zh"><b>歸零</b>：拿到哪件，只有<b>那件歸零</b>（沒人搶、沒用保底也算），另一件的保底不受影響。</span><span class="en"><b>Reset</b>: Winning an item resets <b>only that item</b> to +0 (uncontested or no bonus used still counts). Your other item keeps its bonus.</span></li>'
+      + '<li><span class="zh"><b>換預約</b>：保底跟著裝備，改約別件就從 <b>+0</b> 開始；原本那件的分數會留著，下次再約同一件接著用。</span><span class="en"><b>Switching</b>: The bonus stays with the item. A new item starts at <b>+0</b>; the old one keeps its bonus until you reserve it again.</span></li>'
+      + '<li><span class="zh"><b>按錯別重骰</b>：沒裝插件打 /roll 101 或誤按 MS，團長會自動加回那件的保底分。</span><span class="en"><b>Do not reroll</b>: If you type /roll 101 or hit MS by mistake, the raid leader adds that item’s bonus.</span></li></ul>'
+      + '<details class="more"><summary><span class="zh">點我看詳細規定與骰點對照表（舊分數／缺席／中途離開／指令）</span><span class="en">More details &amp; roll table (old bonus, absences, leaving early, commands)</span></summary><ul>'
+      + '<li><span class="zh"><b>之前累積的舊保底</b>：改成綁裝備後，你下一次有預約來打時，預約的每一件都帶著原本的分數，之後就各算各的。<b>只搬這一次。</b></span><span class="en"><b>Bonus from before this change</b>: The next time you reserve and attend, every item you reserved carries your old bonus. After that each item is tracked on its own. <b>This happens once.</b></span></li>'
+      + '<li><span class="zh"><b>第一次來</b>：這場 +0；有預約且全程打完，沒拿到的那件<b>下一場直接 +15</b>，結算自動列入。</span><span class="en"><b>First raid</b>: +0 this time; reserve and finish the raid, and each item you did not win starts at <b>+15 next raid</b>. You are added automatically.</span></li>'
+      + '<li><span class="zh"><b>缺席</b>：連缺第 1 場不扣，第 2 場起每場<b>每件 -' + PT.decay + '</b>（最低 +0），回來打就重算；休團或讓位候補不算。</span><span class="en"><b>Absences</b>: 1st miss is free; 2nd consecutive miss onward <b>-' + PT.decay + ' on every item</b> each (min +0). Attending resets it; cancelled raids/benching excluded.</span></li>'
+      + '<li><span class="zh"><b>中途離開</b>：沒打完，沒拿到的那件保底不變；拿到的一樣歸零。</span><span class="en"><b>Leaving early</b>: Items you did not win keep their bonus; the one you won still resets.</span></li>'
       + '<li><span class="zh"><b>綁角色與團本</b>：不跟分身共用、各團本分開算（只用在' + esc(CFG.name) + '）。</span><span class="en"><b>Per character &amp; raid</b>: Not shared with alts; ' + esc(CFG.nameEn) + ' only.</span></li></ul>'
       + '<table class="pt"><tr><th><span class="zh">保底</span><span class="en">Bonus</span></th><th><span class="zh">骰點</span><span class="en">Roll</span></th><th><span class="zh">Gargul 按鈕</span><span class="en">Button</span></th><th><span class="zh">沒裝 Gargul</span><span class="en">No addon</span></th></tr>' + PT.levels.map(p => '<tr><td>+' + p + (p === PT.max ? T(' 封頂', ' (max)') : '') + '</td><td>' + PT.range(p) + '</td><td>' + PT.btn(p) + '</td><td>' + PT.cmd(p) + '</td></tr>').join('') + '</table><p><span class="zh">Gargul 請更新到最新版。密團長 <b>!sr</b> 查預約、<b>!br</b> 查保底。</span><span class="en">Update Gargul to the latest version. Whisper the raid leader <b>!sr</b> (reserves) or <b>!br</b> (roll range).</span></p></details>';
   const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
