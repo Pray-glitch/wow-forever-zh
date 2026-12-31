@@ -40,15 +40,29 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .kpi .card{margin:0}
 .kpi b{display:block;font-size:20px;color:var(--gold)}
 input[type=number]{width:110px;background:#0b0907;border:1px solid var(--line);color:var(--text);border-radius:6px;padding:6px 8px;font-size:15px}
-label{font-size:14px;color:var(--dim);margin-right:14px;white-space:nowrap}
+label{font-size:14px;color:var(--dim);white-space:nowrap;max-width:100%}
+label.ck{display:flex;align-items:flex-start;gap:6px;white-space:normal;flex-basis:100%}
+label.ck input{flex:none;margin-top:4px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:10px 0}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.free{color:var(--up);font-weight:700}
+.ct th:first-child,.ct td:first-child{white-space:nowrap}
 .steps li{margin:4px 0}
 </style></head><body><div class="wrap">
+<style>
+.ahnav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:560px;margin:0 auto 12px}
+.ahnav a{display:block;text-align:center;padding:7px 2px;border:1px solid #3a2e20;border-radius:8px;background:#1f1913;color:#a8998a;font-size:14px;line-height:1.3;text-decoration:none;white-space:nowrap;overflow:hidden}
+.ahnav a:hover{color:#e8c26b;border-color:#b8913f}
+.ahnav[data-p=ah] a[data-k=ah],.ahnav[data-p=craft] a[data-k=craft],.ahnav[data-p=cd] a[data-k=cd],.ahnav[data-p=rep] a[data-k=rep]{color:#e8c26b;border-color:#b8913f;background:#2b2014;font-weight:700}
+.ahnav i{font-style:normal}
+@media(max-width:480px){.ahnav a{font-size:13px}.ahnav i{display:none}}
+@media(max-width:340px){.ahnav a{font-size:12px}}
+</style><nav class="ahnav" data-p="rep"><a data-k="ah" href="index.html"><i>💰 </i>拍賣場</a><a data-k="craft" href="craft.html"><i>🔨 </i>專業獲利</a><a data-k="cd" href="cd.html"><i>⏳ </i>冷卻製作</a><a data-k="rep" href="rep.html"><i>📦 </i>貿易局聲望</a></nav>
 <h1>貿易局聲望 CP 值</h1>
 <div class="dim" id="upd"></div>
-<div class="dim"><a href="index.html">← 拍賣場</a>・<a href="craft.html">專業獲利表</a></div>
 <div class="note">艾澤拉斯商業管理局（赤脊山・三角路口）：<b>聲望</b>決定能不能買圖紙（不會扣），<b>商人青睞</b>是錢（買東西會扣）。
 聲望靠「工匠令狀」或「空箱子＋偽造收據」；青睞只能靠交填好的運送箱。價格都是拍賣場最新的最低價，每小時更新。</div>
-<div class="bar"><label>目前聲望 <input type="number" id="cur" value="2000" readonly tabindex="-1" style="opacity:.55;pointer-events:none"></label><label>還要的青睞 <input type="number" id="fav" value="630" readonly tabindex="-1" style="opacity:.55;pointer-events:none"></label><label>想幾天到尊敬 <input type="number" id="days" value="7" min="1" max="30" step="1"></label><label>預算 <input type="number" id="bud" placeholder="不限" min="0" step="1" style="width:6em"> 金</label><label><input type="checkbox" id="near" checked> 只挑飛行點附近的顧客（下飛機騎 1 分鐘內）</label><label><input type="checkbox" id="more" checked> 順路多交：路線上要去的區域裡，離飛行點 1 分鐘內的令狀也一起交</label></div>
+<div class="bar"><label>目前聲望 <input type="number" id="cur" value="2000" readonly tabindex="-1" style="opacity:.55;pointer-events:none"></label><label>還要的青睞 <input type="number" id="fav" value="630" readonly tabindex="-1" style="opacity:.55;pointer-events:none"></label><label>想幾天到尊敬 <input type="number" id="days" value="7" min="1" max="30" step="1"></label><label>預算 <input type="number" id="bud" placeholder="不限" min="0" step="1" style="width:6em"> 金</label><label class="ck"><input type="checkbox" id="near" checked> <span>只挑飛行點附近的顧客（下飛機騎 1 分鐘內）</span></label><label class="ck"><input type="checkbox" id="more" checked> <span>順路多交：路線上要去的區域裡，離飛行點 1 分鐘內的令狀也一起交</span></label></div>
 <div class="tabs" id="tabs"><span class="chip on" data-t="sum">怎麼衝最划算</span><span class="chip" data-t="writ">令狀（依區域）</span><span class="chip" data-t="crate">青睞：填箱子</span></div>
 <div id="view"></div>
 </div>
@@ -58,6 +72,11 @@ function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function money(cp){if(cp==null||isNaN(cp))return '<span class="miss">沒行情</span>';var neg=cp<0;cp=Math.abs(Math.round(cp));var g=Math.floor(cp/10000),s=Math.floor(cp%10000/100),c=cp%100,o='';
  if(g)o+='<span class="g">'+g.toLocaleString()+'金</span> ';if(s)o+='<span class="s">'+s+'銀</span> ';if(!g&&(c||!s))o+='<span class="c">'+c+'銅</span>';return (neg?'-':'')+o.trim()}
+// 12/31：倒賺的令狀（令狀＋物品比錢袋便宜）以前在合計裡歸零，畫面印成「0銅」看不懂。
+// 合計仍然保守地把倒賺當 0（最低價那張通常只有一兩張，不一定天天買得到），但畫面寫清楚：net＝單張、cost＝合計（c 是歸零後的合計，raw 是照最低價算的實際合計）
+function net(v){if(v==null||isNaN(v))return money(v);return Math.round(v)<0?'<span class="free">倒賺 '+money(-v)+'</span>':Math.round(v)==0?'<span class="free">免費</span>':money(v)}
+function cost(c,raw){if(c==null||isNaN(c))return money(c);if(Math.round(c)>0)return money(c);return '<span class="free">免費</span>'+(raw!=null&&Math.round(raw)<0?'<span class="dim">（倒賺 '+money(-raw)+'）</span>':'')}
+function rawSum(list,need){var a=0,rep=0;list.forEach(function(r){a+=r.net;rep+=r.rep});if(!rep)return {day:0,tot:0};if(need==null)return {day:a,tot:a};var lf=need,fu=Math.floor(need/rep),t=fu*a;lf-=fu*rep;for(var q=0;q<list.length&&lf>0;q++){t+=list[q].net;lf-=list[q].rep}return {day:a,tot:t}}
 var REP={J:75,E:125,A:200},TN={J:'中級 75',E:'高級 125',A:'專家級 200'},POUCH={J:3300,E:7000,A:7500};
 var ZN={"Badlands":"荒蕪之地","Searing Gorge":"灼熱峽谷","Swamp of Sorrows":"悲傷沼澤","Blasted Lands":"詛咒之地","Deadwind Pass":"逆風小徑","Burning Steppes":"燃燒平原","Tanaris":"塔納利斯","Un'Goro Crater":"安戈洛環形山","Felwood":"費伍德森林","Moonglade":"月光林地","Desolace":"淒涼之地","Dustwallow Marsh":"塵泥沼澤","Feralas":"菲拉斯","The Hinterlands":"辛特蘭","Riverglades":"Riverglades","Stonetalon Mountains":"石爪山脈","Wetlands":"濕地","Duskwood":"暮色森林","Thousand Needles":"千針石林","Arathi Highlands":"阿拉希高地","Ashenvale":"梣谷","Stranglethorn Vale":"荊棘谷","Alterac Mountains":"奧特蘭克山脈","Hillsbrad Foothills":"希爾斯布萊德丘陵","Eastern Plaguelands":"東瘟疫之地","Western Plaguelands":"西瘟疫之地","Silithus":"希利蘇斯","Azshara":"艾薩拉"};
 // 等級|物品（英文）|專業|顧客|區域
@@ -79,7 +98,7 @@ function init(){A=window.AH;if(!A){$('view').innerHTML='<div class="dim">拍賣�
  W.split('\n').forEach(function(l){var p=l.split('|');if(p.length<5)return;var w=BY["Craftsman's Writ: "+p[1]],it=BY[p[1]];
   var wp=w&&w.m>0?w.m:null,ip=it&&it.m>0?it.m:null,net=(wp!=null&&ip!=null)?wp+ip-POUCH[p[0]]:null;
   WR.push({t:p[0],en:p[1],zh:(it&&it.n)||(w&&w.n?w.n.replace('工匠令狀：',''):p[1]),prof:p[2],npc:p[3],z:p[4],wp:wp,ip:ip,wn:w?w.t:0,inn:it?it.t:0,net:net,pay:(wp!=null&&ip!=null)?wp+ip:null,back:POUCH[p[0]],rep:REP[p[0]],d:DIST[p[3]]!=null?DIST[p[3]]:null,per:net!=null?net/REP[p[0]]*1000:null})});
- var zm={};WR.forEach(function(r){(zm[r.z]=zm[r.z]||{z:r.z,rows:[],rep:0,cost:0,ok:0}).rows.push(r);if(r.net!=null){zm[r.z].rep+=r.rep;zm[r.z].cost+=Math.max(0,r.net);zm[r.z].ok++}});
+ var zm={};WR.forEach(function(r){(zm[r.z]=zm[r.z]||{z:r.z,rows:[],rep:0,cost:0,raw:0,ok:0}).rows.push(r);if(r.net!=null){zm[r.z].rep+=r.rep;zm[r.z].cost+=Math.max(0,r.net);zm[r.z].raw+=r.net;zm[r.z].ok++}});
  ZONES=Object.keys(zm).map(function(k){var z=zm[k];z.per=z.rep?z.cost/z.rep*1000:1e12;z.rows.sort(function(a,b){return (a.per==null?1e12:a.per)-(b.per==null?1e12:b.per)});return z}).sort(function(a,b){return (NEAR[b.z]||0)-(NEAR[a.z]||0)||a.per-b.per});
  CRATES=CR.map(function(c){var cp=price(c[2]),mp=price(c[3]);var tot=(cp!=null&&mp!=null)?cp+mp*c[4]:null;return {zh:c[0],fav:c[1],en:c[2],mat:c[3],matzh:(BY[c[3]]||{}).n||c[3],q:c[4],cp:cp,mp:mp,tot:tot,pf:tot!=null?tot/c[1]:null,avail:BY[c[3]]?BY[c[3]].t:0,cn:BY[c[2]]?BY[c[2]].t:0}}).sort(function(a,b){return (a.pf==null?1e12:a.pf)-(b.pf==null?1e12:b.pf)});
  draw()}
@@ -92,7 +111,8 @@ function planFor(D,need,near,more){
  var a=0,rep=0;top.forEach(function(r){a+=Math.max(0,r.net);rep+=r.rep});if(!rep)return null;
  var lf=need,fu=Math.floor(need/rep),t=fu*a;lf-=fu*rep;
  var srt=top.slice().sort(function(x,y){return x.per-y.per});for(var q=0;q<srt.length&&lf>0;q++){t+=Math.max(0,srt[q].net);lf-=srt[q].rep}
- return {days:Math.ceil(need/rep),tot:t,n:top.length,day:a}}
+ var rw=rawSum(srt,need);
+ return {days:Math.ceil(need/rep),tot:t,n:top.length,day:a,rtot:rw.tot,rday:rw.day}}
 function ladder(need,near,only){var by={};(only==null?[false,true]:[only]).forEach(function(mo){for(var d=1;d<=21;d++){var p=planFor(d,need,near,mo);if(!p)continue;p.want=d;p.mo=mo;if(!by[p.days]||p.tot<by[p.days].tot)by[p.days]=p}});
  var rows=Object.keys(by).map(Number).sort(function(a,b){return a-b}).map(function(k){return by[k]});
  return rows.filter(function(p){return !rows.some(function(q){return q.days<p.days&&q.tot<=p.tot})})}
@@ -106,10 +126,10 @@ function choiceTable(need,near,more,D){
  var best=null;if(hasB)rows.forEach(function(p){if(p.tot>bcp)return;if(!best||p.days<best.days||(p.days==best.days&&p.tot<best.tot))best=p});
  var cheap=rows.reduce(function(m,p){return !m||p.tot<m.tot?p:m},null);
  var h='<h2>天數和花費自己挑</h2><div class="note">照目前「只挑飛行點附近」的設定，把每種天數的「路線一」都算一次（有沒有順路多交都算進來）。天數越長，每天交的越少、只交最便宜的，總花費越低。點一列就會照那一列重排下面的清單。'+
-  (hasB?(best?'<br>預算 <b>'+bud+' 金</b>內最快：<b>'+best.days+' 天</b>，約 '+money(best.tot)+'（標 ★）。':'<br><b>預算 '+bud+' 金不夠</b>，最便宜也要 '+money(cheap.tot)+'（'+cheap.days+' 天）。'):'<br>上面填「預算」會標出預算內最快的那一列。')+'</div>';
+  (hasB?(best?'<br>預算 <b>'+bud+' 金</b>內最快：<b>'+best.days+' 天</b>，約 '+cost(best.tot,best.rtot)+'（標 ★）。':'<br><b>預算 '+bud+' 金不夠</b>，最便宜也要 '+cost(cheap.tot,cheap.rtot)+'（'+cheap.days+' 天）。'):'<br>上面填「預算」會標出預算內最快的那一列。')+'</div>';
  h+='<table class="ct"><tr><th>天數</th><th class="n">總花費</th><th class="n">每天花</th><th class="n">每天交</th><th></th></tr>';
  rows.forEach(function(p){var over=hasB&&p.tot>bcp;
-  var cur=p.want==D&&p.mo==more;h+='<tr data-d="'+p.want+'" data-m="'+(p.mo?1:0)+'" style="cursor:pointer'+(over?';opacity:.4':'')+(cur?';background:#2b2014':'')+'"><td><b>'+p.days+' 天</b>'+(p.mo?'<div class="dim">含順路多交</div>':'')+'</td><td class="n">'+money(p.tot)+'</td><td class="n">'+money(p.day)+'</td><td class="n">'+p.n+' 張</td><td>'+(best&&p===best?'★ 預算內最快':'')+(p===cheap?' 最省':'')+(over?' 超過預算':'')+(cur?' ← 目前':'')+'</td></tr>'});
+  var cur=p.want==D&&p.mo==more;h+='<tr data-d="'+p.want+'" data-m="'+(p.mo?1:0)+'" style="cursor:pointer'+(over?';opacity:.4':'')+(cur?';background:#2b2014':'')+'"><td><b>'+p.days+' 天</b>'+(p.mo?'<div class="dim">含順路多交</div>':'')+'</td><td class="n">'+cost(p.tot,p.rtot)+'</td><td class="n">'+cost(p.day,p.rday)+'</td><td class="n">'+p.n+' 張</td><td>'+(best&&p===best?'★ 預算內最快':'')+(p===cheap?' 最省':'')+(over?' 超過預算':'')+(cur?' ← 目前':'')+'</td></tr>'});
  return h+'</table>'}
 function sum(){var cur=+$('cur').value||0,fav=+$('fav').value||0,lab=true,near=$('near').checked,more=$('more').checked,D=Math.min(30,Math.max(1,Math.round(+$('days').value||7)));
  var need=Math.max(0,9000-cur-(lab?0:2000)),toF=Math.max(0,3000-cur-(lab?0:2000));
@@ -130,10 +150,11 @@ function sum(){var cur=+$('cur').value||0,fav=+$('fav').value||0,lab=true,near=$
  var days=wRep?Math.ceil(need/wRep):null,wTot=null;
  if(wRep){var left=need,full=Math.floor(need/wRep);wTot=full*wAvg;left-=full*wRep;for(var k=0;k<top.length&&left>0;k++){wTot+=Math.max(0,top[k].net);left-=top[k].rep}}
  var aTot=(wTot!=null&&first!=null)?wTot+first:null;
+ var RW=rawSum(top,need),rAvg=RW.day,rTot=RW.tot+(first||0),rExtra=rawSum(extra).day;
  // 對照：不挑地點
- var alt=null;if(near){var gA=pick(WR.filter(function(r){return r.per!=null}).sort(function(a,b){return a.per-b.per})),aA=0,rA=0;gA.forEach(function(r){aA+=Math.max(0,r.net);rA+=r.rep});if(rA&&first!=null){var lf=need,fu=Math.floor(need/rA),tA=fu*aA;lf-=fu*rA;for(var q=0;q<gA.length&&lf>0;q++){tA+=Math.max(0,gA[q].net);lf-=gA[q].rep}alt={days:Math.ceil(need/rA),tot:tA+first}}}
+ var alt=null;if(near){var gA=pick(WR.filter(function(r){return r.per!=null}).sort(function(a,b){return a.per-b.per})),aA=0,rA=0;gA.forEach(function(r){aA+=Math.max(0,r.net);rA+=r.rep});if(rA&&first!=null){var lf=need,fu=Math.floor(need/rA),tA=fu*aA;lf-=fu*rA;for(var q=0;q<gA.length&&lf>0;q++){tA+=Math.max(0,gA[q].net);lf-=gA[q].rep}alt={days:Math.ceil(need/rA),tot:tA+first,rtot:rawSum(gA,need).tot+first}}}
  // 對照用：只挑飛行點附近、不含順路多交的那一版
- var bD=null,bT=null;(function(){var a=0,r=0;base.forEach(function(x){a+=Math.max(0,x.net);r+=x.rep});if(r&&first!=null){var lf=need,fu=Math.floor(need/r),t=fu*a;lf-=fu*r;for(var q=0;q<base.length&&lf>0;q++){t+=Math.max(0,base[q].net);lf-=base[q].rep}bD=Math.ceil(need/r);bT=t+first}})();
+ var bD=null,bT=null;(function(){var a=0,r=0;base.forEach(function(x){a+=Math.max(0,x.net);r+=x.rep});if(r&&first!=null){var lf=need,fu=Math.floor(need/r),t=fu*a;lf-=fu*r;for(var q=0;q<base.length&&lf>0;q++){t+=Math.max(0,base[q].net);lf-=base[q].rep}bD=Math.ceil(need/r);bT=t+first}})();var rbT=rawSum(base,need).tot+(first||0);
  // 路線二：空箱＋偽造收據，一天衝完
  var rcpt=(favCost!=null&&ecp!=null)?favCost*15+ecp:null; // 一張收據＋空箱 = 50 聲望
  var nR=Math.ceil(Math.max(0,need-toF)/50),nF=Math.ceil(toF/125);
@@ -141,26 +162,26 @@ function sum(){var cur=+$('cur').value||0,fav=+$('fav').value||0,lab=true,near=$
  var bTot=(rcpt!=null&&first!=null)?first+fCost+nR*rcpt:null;
  // 圖紙要的青睞（兩條路都要，另外算；第一箱會先給一些青睞）
  var favLeft=Math.max(0,fav-(lab||!bc?0:bc.fav+50)),nP=bc?Math.ceil(favLeft/bc.fav):0,pTot=(bc&&bc.tot!=null)?nP*bc.tot:null;
- var h=(BP?'<div class="note" style="border-left-color:#4fc46a">'+(BP.best?'照你填的預算 <b>'+BP.bud+' 金</b>，已自動選預算內最快的：<b>'+BP.best.days+' 天</b>、約 '+money(BP.best.tot)+(BP.best.mo?'（含順路多交）':'（不含順路多交）')+'，下面全部照這個排。想自己挑天數，把預算清空。':'<b>預算 '+BP.bud+' 金不夠</b>：最便宜的走法也要約 '+money(BP.cheap.tot)+'（'+BP.cheap.days+' 天），下面先照這個排。'+(more?'取消「順路多交」會便宜很多。':'')+(near?'取消「只挑飛行點附近」也會更便宜。':''))+'</div>':'')+'<div class="kpi">'+
+ var h=(BP?'<div class="note" style="border-left-color:#4fc46a">'+(BP.best?'照你填的預算 <b>'+BP.bud+' 金</b>，已自動選預算內最快的：<b>'+BP.best.days+' 天</b>、約 '+cost(BP.best.tot,BP.best.rtot)+(BP.best.mo?'（含順路多交）':'（不含順路多交）')+'，下面全部照這個排。想自己挑天數，把預算清空。':'<b>預算 '+BP.bud+' 金不夠</b>：最便宜的走法也要約 '+cost(BP.cheap.tot,BP.cheap.rtot)+'（'+BP.cheap.days+' 天），下面先照這個排。'+(more?'取消「順路多交」會便宜很多。':'')+(near?'取消「只挑飛行點附近」也會更便宜。':''))+'</div>':'')+'<div class="kpi">'+
   '<div class="card">到尊敬還差<b>'+need.toLocaleString()+' 聲望</b><span class="dim">（尊敬＝累計 9,000；目前聲望預設 2,000，就是大家都會先拿的出貨標籤）</span></div>'+
-  '<div class="card">路線一：交令狀（推薦）<b>'+money(aTot)+'</b><span class="dim">'+(days==null?'—':days+' 天')+'・每 1,000 聲望 '+money(wRep?wAvg/wRep*1000:null)+'</span></div>'+
+  '<div class="card">路線一：交令狀（推薦）<b>'+cost(aTot,rTot)+'</b><span class="dim">'+(days==null?'—':days+' 天')+'・每 1,000 聲望 '+(wRep?cost(wAvg/wRep*1000,rAvg/wRep*1000):money(null))+'</span></div>'+
   '<div class="card">路線二：一天衝完<b>'+money(bTot)+'</b><span class="dim">每 1,000 聲望 '+money(rcpt!=null?rcpt*20:null)+'（'+(function(){if(!wRep||!rcpt||!wAvg)return '—';var x=rcpt*20/(wAvg/wRep*1000);return x>=1.5?'比路線一貴約 '+Math.round(x)+' 倍':x>=0.8?'跟路線一差不多':'比路線一便宜'})()+'）</span></div>'+
   '<div class="card">圖紙要的 '+fav+' 青睞<b>'+money(pTot)+'</b><span class="dim">兩條路都要另外買（'+nP+' 個'+(bc?esc(bc.zh)+'箱':'')+'）</span></div></div>';
  h+=choiceTable(need,near,more,D);
- h+='<h2>路線一（推薦）：每天交最便宜的 '+top.length+' 張令狀'+(near?'（只挑飛行點附近）':'')+'</h2><div class="note">照你填的 '+D+' 天排：每天交到約 '+Math.ceil(need/D).toLocaleString()+' 聲望就停，只交最便宜的那幾張。天數拉長，貴的令狀就不用交，總花費會少很多；改上面的天數就會重算。'+(days!=null&&days>D?'<br><b>附近的令狀不夠多，最快也要 '+days+' 天。</b>':'')+(extra.length?'<br>另外<b>順路多交 '+extra.length+' 張</b>（標「順路」的）：路線上已經要飛去的區域裡、下飛機 1 分鐘內就到的顧客。每天多 '+extra.reduce(function(a,r){return a+r.rep},0).toLocaleString()+' 聲望、多花約 '+money(extra.reduce(function(a,r){return a+Math.max(0,r.net)},0))+'，所以比 '+D+' 天更快到。不想多花就取消上面「順路多交」的勾。':'')+'</div>'+(near?'<div class="note">只列下飛機騎 1 分鐘內（離飛行點 '+NEARYD+' 碼內）的顧客，像塵泥沼澤、淒涼之地、費伍德森林南邊這種離飛行點很遠的不列。取消上面的勾選就回到全部的令狀裡挑。顧客位置是用 Questie 永恆資料庫算的，資料庫還沒有的顧客（例如 Riverglades 的 Spek）算位置不明、不列。'+(alt&&bT!=null?'<br>代價：不挑地點的話 '+alt.days+' 天、約 '+money(alt.tot)+'；只挑飛行點附近要 '+bD+' 天、約 '+money(bT)+'，多花約 '+money(bT-alt.tot)+'，換不用騎遠路。'+(extra.length&&aTot!=null?'再加上順路多交：'+(days==null?'—':days+' 天')+'、約 '+money(aTot)+'。':''):'')+'</div>':'')+'<ol class="steps">';
+ h+='<h2>路線一（推薦）：每天交最便宜的 '+top.length+' 張令狀'+(near?'（只挑飛行點附近）':'')+'</h2><div class="note">照你填的 '+D+' 天排：每天交到約 '+Math.ceil(need/D).toLocaleString()+' 聲望就停，只交最便宜的那幾張。天數拉長，貴的令狀就不用交，總花費會少很多；改上面的天數就會重算。'+(days!=null&&days>D?'<br><b>附近的令狀不夠多，最快也要 '+days+' 天。</b>':'')+(extra.length?'<br>另外<b>順路多交 '+extra.length+' 張</b>（標「順路」的）：路線上已經要飛去的區域裡、下飛機 1 分鐘內就到的顧客。每天多 '+extra.reduce(function(a,r){return a+r.rep},0).toLocaleString()+' 聲望、'+(function(){var c=extra.reduce(function(a,r){return a+Math.max(0,r.net)},0);return Math.round(c)>0?'多花約 '+money(c):'不用多花錢'+(Math.round(rExtra)<0?'（還倒賺 '+money(-rExtra)+'）':'')})()+'，所以比 '+D+' 天更快到。不想多花就取消上面「順路多交」的勾。':'')+'</div>'+(near?'<div class="note">只列下飛機騎 1 分鐘內（離飛行點 '+NEARYD+' 碼內）的顧客，像塵泥沼澤、淒涼之地、費伍德森林南邊這種離飛行點很遠的不列。取消上面的勾選就回到全部的令狀裡挑。顧客位置是用 Questie 永恆資料庫算的，資料庫還沒有的顧客（例如 Riverglades 的 Spek）算位置不明、不列。'+(alt&&bT!=null?'<br>代價：不挑地點的話 '+alt.days+' 天、約 '+cost(alt.tot,alt.rtot)+'；只挑飛行點附近要 '+bD+' 天、約 '+cost(bT,rbT)+'，'+(Math.round(bT-alt.tot)>0?'多花約 '+money(bT-alt.tot):'沒有多花')+'，換不用騎遠路。'+(extra.length&&aTot!=null?'再加上順路多交：'+(days==null?'—':days+' 天')+'、約 '+cost(aTot,rTot)+'。':''):'')+'</div>':'')+'<ol class="steps">';
  if(!lab)h+='<li>先填 1 個運送箱交出去（最便宜的是'+(bc?esc(bc.zh)+'箱 '+money(bc.tot):'—')+'），觸發<b>出貨標籤</b>任務：+2,000 聲望、+50 青睞。</li>';
- h+='<li>每天把下面 '+top.length+' 張交一輪：<b>'+wRep.toLocaleString()+' 聲望</b>，約 '+money(wAvg)+'。同一張訂單一天只能交一次，隔天再交同一批。</li>';
- h+='<li><b>'+(days==null?'—':days+' 天')+'</b>到尊敬（'+need.toLocaleString()+' ÷ '+wRep.toLocaleString()+'），總花費約 <b>'+money(aTot)+'</b>。要跑各地 NPC，順路的先交。</li>';
+ h+='<li>每天把下面 '+top.length+' 張交一輪：<b>'+wRep.toLocaleString()+' 聲望</b>，約 '+cost(wAvg,rAvg)+'。同一張訂單一天只能交一次，隔天再交同一批。</li>';
+ h+='<li><b>'+(days==null?'—':days+' 天')+'</b>到尊敬（'+need.toLocaleString()+' ÷ '+wRep.toLocaleString()+'），總花費約 <b>'+cost(aTot,rTot)+'</b>。要跑各地 NPC，順路的先交。</li>';
  h+='<li>圖紙要的青睞：買 '+nP+' 個'+(bc?esc(bc.zh)+'箱＋'+(nP*bc.q)+' 個'+esc(bc.matzh):'')+'填好交出去，約 '+money(pTot)+'。</li></ol>';
  h+='<table><tr><th>#</th><th>訂單</th><th>區域・顧客</th><th class="n">淨成本</th><th class="n">聲望</th><th class="n">每千聲望</th></tr>'+
-  top.map(function(r,i){var short=r.wn<1||r.inn<1;return '<tr><td>'+(i+1)+'</td><td><span class="t t'+r.t+'">'+TN[r.t]+'</span>'+esc(r.zh)+(r.prof=='鍛造'?' <span class="bs">鍛造</span>':'')+'<div class="dim">'+esc(r.en)+'・'+r.prof+(short?'・<span style="color:#e06c6c">架上缺貨</span>':'')+'</div></td><td>'+esc(ZN[r.z]||r.z)+(r.extra?' <span class="t" style="color:#6cb4e0">順路</span>':'')+(NEAR[r.z]?' <span class="t" style="color:#4fc46a">近</span>':'')+'<div class="dim">'+esc(r.npc)+'・'+dtxt(r)+'</div></td><td class="n">'+money(r.net)+'<div class="dim">先付 '+money(r.pay)+'</div></td><td class="n">'+r.rep+'</td><td class="n">'+money(r.per)+'</td></tr>'}).join('')+
-  '<tr><td></td><td><b>一天合計</b></td><td></td><td class="n">'+money(wAvg)+'</td><td class="n">'+wRep.toLocaleString()+'</td><td class="n">'+money(wRep?wAvg/wRep*1000:null)+'</td></tr></table>';
- h+='<div class="note">令狀本身也要在拍賣場買。淨成本＝令狀價＋物品價－交完拿回的錢袋（中級 33 銀、高級 70 銀、專家級 75 銀），所以出門要先帶「先付」那麼多錢。'+'</div>';
+  top.map(function(r,i){var short=r.wn<1||r.inn<1;return '<tr><td>'+(i+1)+'</td><td><span class="t t'+r.t+'">'+TN[r.t]+'</span>'+esc(r.zh)+(r.prof=='鍛造'?' <span class="bs">鍛造</span>':'')+'<div class="dim">'+esc(r.en)+'・'+r.prof+(short?'・<span style="color:#e06c6c">架上缺貨</span>':'')+'</div></td><td>'+esc(ZN[r.z]||r.z)+(r.extra?' <span class="t" style="color:#6cb4e0">順路</span>':'')+(NEAR[r.z]?' <span class="t" style="color:#4fc46a">近</span>':'')+'<div class="dim">'+esc(r.npc)+'・'+dtxt(r)+'</div></td><td class="n">'+net(r.net)+'<div class="dim">先付 '+money(r.pay)+'</div></td><td class="n">'+r.rep+'</td><td class="n">'+net(r.per)+'</td></tr>'}).join('')+
+  '<tr><td></td><td><b>一天合計</b></td><td></td><td class="n">'+cost(wAvg,rAvg)+'</td><td class="n">'+wRep.toLocaleString()+'</td><td class="n">'+(wRep?cost(wAvg/wRep*1000,rAvg/wRep*1000):money(null))+'</td></tr></table>';
+ h+='<div class="note">令狀本身也要在拍賣場買。淨成本＝令狀價＋物品價－交完拿回的錢袋（中級 33 銀、高級 70 銀、專家級 75 銀），所以出門要先帶「先付」那麼多錢。<br><span class="free">倒賺</span>＝令狀＋物品比錢袋還便宜，交了反而賺。合計把倒賺的當 0 算（保守估：最低價那張常常只有一兩張，不一定天天買得到），所以全部都是倒賺時會寫「免費」，括號是照現在最低價算的實際數字。'+'</div>';
  h+='<div class="note">排序是每千聲望由便宜到貴；架上缺貨的那張當天跳過、改交下一張便宜的（看「令狀」分頁）。</div>';
  h+=routeMap(top);
  h+='<h2>路線二：趕時間，一天衝完（空箱＋偽造收據）</h2><ol class="steps">';
  if(!lab)h+='<li>先填 1 個運送箱交出去，觸發<b>出貨標籤</b>任務：+2,000 聲望、+50 青睞。</li>';
- if(toF>0)h+='<li>偽造收據要<b>友好</b>（3,000）才買得到：先交 '+nF+' 張最便宜的高級令狀補到友好，約 '+money(fCost)+'。</li>';
+ if(toF>0)h+='<li>偽造收據要<b>友好</b>（3,000）才買得到：先交 '+nF+' 張最便宜的高級令狀補到友好，約 '+cost(fCost,rawSum(fW).day)+'。</li>';
  h+='<li>拍賣場買 <b>'+nR+'</b> 個最便宜的空箱子（現在 '+(ec?esc(ec.n)+' '+money(ec.m):'—')+'），在營地向無照文書買 '+nR+' 張偽造收據（15 青睞一張，共 '+(nR*15).toLocaleString()+' 青睞），交出去 +'+(nR*50).toLocaleString()+' 聲望。</li>';
  var nC=bc?Math.ceil(nR*15/bc.fav):0;
  h+='<li>收據要的 '+(nR*15).toLocaleString()+' 青睞：買 <b>'+nC+'</b> 個'+(bc?esc(bc.zh)+'箱＋'+(nC*bc.q)+' 個'+esc(bc.matzh):'')+'，填好交出去。</li>';
@@ -169,9 +190,9 @@ function sum(){var cur=+$('cur').value||0,fav=+$('fav').value||0,lab=true,near=$
  if(ec&&nR>ec.t)h+='<div class="note">⚠ 最便宜的空箱子架上只有 '+ec.t+' 個，其他種類的空箱子也可以用（偽造收據不挑種類）。</div>';
  return h}
 function writs(){var h='<div class="note">一張令狀的成本＝令狀＋要交的東西－交完拿到的錢袋（中級約 33 銀、高級約 70 銀、專家級約 75 銀）。同一張訂單一天只能交一次，不同的一天交幾張都可以。離赤脊山營地近的區域排前面，其次依每千聲望的成本排；點標題展開。<span class="bs">鍛造</span>＝你可以自己做。</div>';
- ZONES.forEach(function(z,i){h+='<div class="card"><div class="hd" data-z="'+i+'"><h3>'+esc(ZN[z.z]||z.z)+' <span class="dim">'+esc(z.z)+'</span>'+(NEAR[z.z]?' <span class="t" style="color:#4fc46a">離赤脊山營地近</span>':'')+'</h3><span>'+z.ok+' 張・<span class="big">'+z.rep.toLocaleString()+'</span> 聲望・'+money(z.cost)+'・每千 '+money(z.rep?z.per:null)+'</span></div>'+
+ ZONES.forEach(function(z,i){h+='<div class="card"><div class="hd" data-z="'+i+'"><h3>'+esc(ZN[z.z]||z.z)+' <span class="dim">'+esc(z.z)+'</span>'+(NEAR[z.z]?' <span class="t" style="color:#4fc46a">離赤脊山營地近</span>':'')+'</h3><span>'+z.ok+' 張・<span class="big">'+z.rep.toLocaleString()+'</span> 聲望・'+cost(z.cost,z.raw)+'・每千 '+(z.rep?cost(z.per,z.raw/z.rep*1000):money(null))+'</span></div>'+
   '<table id="z'+i+'" style="display:'+(i<3?'table':'none')+'"><tr><th>訂單</th><th>顧客</th><th class="n">令狀</th><th class="n">東西</th><th class="n">淨成本</th><th class="n">每千聲望</th></tr>'+
-  z.rows.map(function(r){return '<tr><td><span class="t t'+r.t+'">'+TN[r.t]+'</span>'+esc(r.zh)+(r.prof=='鍛造'?' <span class="bs">鍛造</span>':'')+'<div class="dim">'+esc(r.en)+'・'+r.prof+'</div></td><td>'+esc(r.npc)+'<div class="dim">'+dtxt(r)+'</div></td><td class="n">'+money(r.wp)+'<div class="dim">'+r.wn+' 個</div></td><td class="n">'+money(r.ip)+'<div class="dim">'+r.inn+' 個</div></td><td class="n">'+money(r.net)+'</td><td class="n">'+money(r.per)+'</td></tr>'}).join('')+'</table></div>'});
+  z.rows.map(function(r){return '<tr><td><span class="t t'+r.t+'">'+TN[r.t]+'</span>'+esc(r.zh)+(r.prof=='鍛造'?' <span class="bs">鍛造</span>':'')+'<div class="dim">'+esc(r.en)+'・'+r.prof+'</div></td><td>'+esc(r.npc)+'<div class="dim">'+dtxt(r)+'</div></td><td class="n">'+money(r.wp)+'<div class="dim">'+r.wn+' 個</div></td><td class="n">'+money(r.ip)+'<div class="dim">'+r.inn+' 個</div></td><td class="n">'+net(r.net)+'</td><td class="n">'+net(r.per)+'</td></tr>'}).join('')+'</table></div>'});
  h+='<div class="dim">還有 6 張高級、32 張專家級令狀還不知道顧客在哪，沒列進來。顧客與區域整理自 ConquestCapped（11/18），遊戲裡以任務說明為準。</div>';return h}
 function crates(){var ec=emptyCrate();var h='<div class="note">運送箱只要填其中一組材料；這裡列的是目前已知最便宜的一組（outof.games 整理），其他組合看箱子說明。空箱子自己打怪也會掉。最便宜的空箱子現在是 '+(ec?esc(ec.n)+' '+money(ec.m):'—')+'（拿來配偽造收據用）。</div><table><tr><th>箱子</th><th>材料</th><th class="n">箱子</th><th class="n">材料</th><th class="n">一箱合計</th><th class="n">青睞</th><th class="n">每點青睞</th></tr>'+
  CRATES.map(function(c){return '<tr><td>'+esc(c.zh)+'</td><td>'+esc(c.matzh)+' ×'+c.q+'<div class="dim">架上 '+c.avail+' 個</div></td><td class="n">'+money(c.cp)+'</td><td class="n">'+money(c.mp!=null?c.mp*c.q:null)+'</td><td class="n">'+money(c.tot)+'</td><td class="n">'+c.fav+'</td><td class="n">'+money(c.pf)+'</td></tr>'}).join('')+'</table>';return h}
@@ -197,11 +218,12 @@ function routeMap(list){var by={};list.forEach(function(r){(by[r.z]=by[r.z]||[])
  seq.forEach(function(z,i){var p=ZPOS[z],n=by[z].length;s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="13" class="stop"/><text x="'+p[0]+'" y="'+(p[1]+5)+'" class="sn">'+(i+1)+'</text><text x="'+(LEFT[z]?p[0]-17:p[0]+17)+'" y="'+(p[1]+5)+'" class="sl"'+(LEFT[z]?' text-anchor="end"':'')+'>'+esc(ZN[z]||z)+'（'+n+'）</text>'});
  s+='</svg>';
  var h='<h2>跑單路線圖</h2><div class="note">從赤脊山的貿易局營地出發，照號碼跑。括號是那一站要交幾張；'+(hasEK&&hasK?'東部王國跑完到米奈希爾港坐船去塞拉摩，再跑卡林多。':'')+'地圖是示意圖，位置大概就好；顧客在區域裡的位置用 <b>/tar 顧客英文名</b> 找。飛行點是經典版的，永恆可能有新增。</div>'+s;
- h+='<ol class="route">'+seq.map(function(z,i){return '<li><b>'+(i+1)+'. '+esc(ZN[z]||z)+'</b> <span class="dim">'+esc(z)+'・飛行點：'+esc(FP[z]||'—')+'</span><ul>'+by[z].map(function(r){return '<li><span class="t t'+r.t+'">'+TN[r.t]+'</span>'+esc(r.zh)+(r.extra?' <span class="t" style="color:#6cb4e0">順路</span>':'')+' → <b>'+esc(r.npc)+'</b> <span class="dim">'+dtxt(r)+'・'+esc(r.en)+'・先付 '+money(r.pay)+'（令狀＋物品），交完拿回 '+money(r.back)+'，淨 '+money(r.net)+'</span></li>'}).join('')+'</ul></li>'}).join('')+'</ol>';
+ h+='<ol class="route">'+seq.map(function(z,i){return '<li><b>'+(i+1)+'. '+esc(ZN[z]||z)+'</b> <span class="dim">'+esc(z)+'・飛行點：'+esc(FP[z]||'—')+'</span><ul>'+by[z].map(function(r){return '<li><span class="t t'+r.t+'">'+TN[r.t]+'</span>'+esc(r.zh)+(r.extra?' <span class="t" style="color:#6cb4e0">順路</span>':'')+' → <b>'+esc(r.npc)+'</b> <span class="dim">'+dtxt(r)+'・'+esc(r.en)+'・先付 '+money(r.pay)+'（令狀＋物品），交完拿回 '+money(r.back)+'，'+(Math.round(r.net)>0?'淨 '+money(r.net):net(r.net))+'</span></li>'}).join('')+'</ul></li>'}).join('')+'</ol>';
  return h}
 document.addEventListener('click',function(e){var tr=e.target.closest&&e.target.closest('table.ct tr[data-d]');if(!tr)return;$('days').value=tr.getAttribute('data-d');$('more').checked=tr.getAttribute('data-m')=='1';try{localStorage.setItem('rep_days',$('days').value);localStorage.setItem('rep_more',$('more').checked?'1':'')}catch(x){}draw();var h=document.querySelector('#view h2:nth-of-type(2)');if(h)h.scrollIntoView({behavior:'smooth'})});
 function draw(){[].forEach.call($('tabs').querySelectorAll('.chip'),function(x){x.classList.toggle('on',x.getAttribute('data-t')==TAB)});
- $('view').innerHTML=TAB=='sum'?sum():TAB=='writ'?writs():crates()}
+ $('view').innerHTML=TAB=='sum'?sum():TAB=='writ'?writs():crates();
+ [].forEach.call($('view').querySelectorAll('table'),function(t){var w=document.createElement('div');w.className='tw';t.parentNode.insertBefore(w,t);w.appendChild(t)})}
 $('tabs').onclick=function(e){var t=e.target.closest('.chip');if(!t)return;TAB=t.getAttribute('data-t');draw()};
 $('view').onclick=function(e){var t=e.target.closest('.hd');if(!t)return;var tb=$('z'+t.getAttribute('data-z'));tb.style.display=tb.style.display=='none'?'table':'none'};
 ['near','more','days','bud'].forEach(function(i){$(i).oninput=$(i).onchange=function(){if(i=='days'&&$('bud').value){$('bud').value='';try{localStorage.setItem('rep_bud','')}catch(x){}}try{localStorage.setItem('rep_'+i,$(i).type=='checkbox'?($(i).checked?'1':''):$(i).value)}catch(e){}if(TAB=='sum')draw()}});
