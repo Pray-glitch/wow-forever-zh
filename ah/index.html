@@ -91,14 +91,23 @@ h2.fold .tg{margin-left:auto;font-family:"Noto Sans TC",sans-serif;font-size:13p
 .morebtn{display:block;width:100%;margin-top:6px;background:var(--panel2);color:var(--gold);border:1px solid var(--line);border-radius:6px;padding:7px;font-size:13px;cursor:pointer}
 .foot{color:var(--dim);font-size:12px;text-align:center;margin-top:30px}
 </style></head><body><div class="wrap">
+<style>
+.ahnav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:560px;margin:0 auto 12px}
+.ahnav a{display:block;text-align:center;padding:7px 2px;border:1px solid #3a2e20;border-radius:8px;background:#1f1913;color:#a8998a;font-size:14px;line-height:1.3;text-decoration:none;white-space:nowrap;overflow:hidden}
+.ahnav a:hover{color:#e8c26b;border-color:#b8913f}
+.ahnav[data-p=ah] a[data-k=ah],.ahnav[data-p=craft] a[data-k=craft],.ahnav[data-p=cd] a[data-k=cd],.ahnav[data-p=rep] a[data-k=rep]{color:#e8c26b;border-color:#b8913f;background:#2b2014;font-weight:700}
+.ahnav i{font-style:normal}
+@media(max-width:480px){.ahnav a{font-size:13px}.ahnav i{display:none}}
+@media(max-width:340px){.ahnav a{font-size:12px}}
+</style><nav class="ahnav" data-p="ah"><a data-k="ah" href="index.html"><i>💰 </i>拍賣場</a><a data-k="craft" href="craft.html"><i>🔨 </i>專業獲利</a><a data-k="cd" href="cd.html"><i>⏳ </i>冷卻製作</a><a data-k="rep" href="rep.html"><i>📦 </i>貿易局聲望</a></nav>
 <div class="hero">
  <small>WORLD OF WARCRAFT: FOREVER</small>
  <h1>拍賣場</h1>
  <span class="pill">資料更新：<b id="upd">—</b></span>
- <span class="pill"><a href="../index.html" style="text-decoration:none">📖 永恆攻略網</a></span> <span class="pill"><a href="../dc/index.html" style="text-decoration:none">💬 DC 重點</a></span> <span class="pill"><a href="../tools/index.html" style="text-decoration:none">🧰 翻譯工具</a></span> <span class="pill"><a href="cd.html" style="text-decoration:none">⏳ 冷卻製作獲利</a></span> <span class="pill"><a href="../raidloot/index.html" style="text-decoration:none">⚔️ 團本掉落</a></span>
+ <span class="pill"><a href="../index.html" style="text-decoration:none">📖 永恆攻略網</a></span> <span class="pill"><a href="../dc/index.html" style="text-decoration:none">💬 DC 重點</a></span> <span class="pill"><a href="../tools/index.html" style="text-decoration:none">🧰 翻譯工具</a></span> <span class="pill"><a href="../raidloot/index.html" style="text-decoration:none">⚔️ 團本掉落</a></span>
  <div class="tags" id="tags"></div>
 </div>
-<div class="bar sbar"><input type="search" id="q" placeholder="🔍 搜尋物品（中文或英文），例如：初級治療、銅礦、Linen"><div class="nav" id="nav"><span data-s="foc">今日焦點</span><span data-s="mat">常用材料</span><span data-s="rank">分類排行</span><span data-s="all">全部物品</span></div></div>
+<div class="bar sbar"><input type="search" id="q" placeholder="🔍 搜尋物品（中文或英文）"><div class="nav" id="nav"><span data-s="foc">今日焦點</span><span data-s="mat">常用材料</span><span data-s="rank">分類排行</span><span data-s="all">全部物品</span></div></div>
 <div id="dash">
 <div class="box" id="wbox" style="display:none;margin-bottom:12px"></div>
 <div class="cards">
@@ -138,7 +147,7 @@ h2.fold .tg{margin-left:auto;font-family:"Noto Sans TC",sans-serif;font-size:13p
 (function(){
 var A=window.AH||{items:[],summary:[]};
 // 手機瀏覽器留著舊版網頁時：資料裡的版本號跟這頁不一樣，就自動換成新版（每個版本只試一次）
-var PV="2c329828";
+var PV="1b7537a9";
 try{if(A.pv&&A.pv!=PV&&sessionStorage.ahR!=A.pv){sessionStorage.ahR=A.pv;location.replace(location.pathname+'?v='+A.pv+location.hash);return}}catch(e){}
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
