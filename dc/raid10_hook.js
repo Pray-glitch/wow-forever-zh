@@ -1,2 +1,2 @@
-// 十人團本調查的 webhook（機器人 12-17 09:46 自動建的，頻道「十人團本調查」）。調查結束後在 DC 把這個 webhook 刪掉就失效。
-window.RAID10_HOOK = "https://discord.com/api/webhooks/1582937045653782724/WupHopYAl2jrjVHKxZ2WVQwcU-LS1xRLwpHzBOD2KWc2FFaZ2Ey--BCUTdxH98I_zJ-b";
+// 12/31：預約、調查的送出改走 Cloudflare Worker 轉發（程式在 dc/cf-worker/worker.js）。真正的 Discord webhook 只放在 Worker 的 Secret 和機器人資料夾的「團本調查webhook.txt」，不再寫在這裡。
+window.RAID10_HOOK = "https://feibi-sr.godchinuin.workers.dev";
