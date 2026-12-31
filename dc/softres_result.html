@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="73">
+<html lang="zh-Hant" data-v="74">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裝備預約名單 Soft Reserves｜一輩子玩魔獸</title>
-<script src="softres_lang.js?v=73"></script>
-<link rel="stylesheet" href="softres.css?v=73">
+<script src="softres_lang.js?v=74"></script>
+<link rel="stylesheet" href="softres.css?v=74">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314110d'/%3E%3Cpath d='M16 5l9 3v7c0 6-4 10-9 12-5-2-9-6-9-12V8z' fill='%23e0b34a'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -14,8 +14,9 @@
   <nav class="tabs" id="tabs" aria-label="場次 Raid" hidden></nav>
   <p class="lead" id="lead"></p>
   <p class="jump"><a class="ghost" id="toForm" href="softres.html"><span class="zh">我要預約／修改我的預約</span><span class="en">Reserve, or edit my reserve</span></a></p>
-  <div class="note" id="rollLock"><span class="zh">🎲 <b>防誤重骰插件</b>（有裝 Gargul 建議裝）：<a href="PrayRollLock.zip" download>下載 PrayRollLock</a>，解壓縮丟進 <b>Interface\AddOns</b> 重開遊戲即可，骰一次按鈕就會鎖住。</span><span class="en" style="color:inherit">🎲 <b>No-reroll addon</b> (recommended with Gargul): <a href="PrayRollLock.zip" download>Download PrayRollLock</a>, unzip to <b>Interface\AddOns</b>, restart WoW — roll buttons lock after your first roll.</span></div>
-  <section><h2><span class="zh">依裝備看</span><span class="en">By item</span><small id="c1"></small></h2><p class="hint" style="margin:-6px 0 8px"><span class="zh">點王的頭像看那隻王的預約。多人預約同一件，掉了就一起骰。點裝備名稱看數值。</span><span class="en">If several players reserved the same item, Tap a boss to see its reserves. If several players reserved the same item, they roll against each other. Tap an item name for stats.</span></p><div id="items"></div></section>
+  <div class="note" id="rollLock">🎲 <span class="zh"><b>防誤重骰插件</b>（有裝 Gargul 建議裝）：</span><span class="en" style="color:inherit"><b>No-reroll addon</b> (recommended with Gargul): </span><a href="PrayRollLock.zip" download><span class="zh">下載 PrayRollLock</span><span class="en">Download PrayRollLock</span></a><span class="zh">，解壓縮丟進 <b>Interface\AddOns</b> 重開遊戲即可，骰一次按鈕就會鎖住。</span><span class="en" style="color:inherit">, unzip to <b>Interface\AddOns</b>, restart WoW. Roll buttons lock after your first roll.</span></div>
+  <div class="rules" id="quick"></div>
+  <section><h2><span class="zh">依裝備看</span><span class="en">By item</span><small id="c1"></small></h2><p class="hint" style="margin:-6px 0 8px"><span class="zh">點王的頭像看那隻王的預約。多人預約同一件，掉了就一起骰。點裝備名稱看數值。</span><span class="en">Tap a boss to see its reserves. If several players reserved the same item, they roll against each other. Tap an item name for stats.</span></p><div id="items"></div></section>
   <section><details class="fold" id="peopleFold"><summary><h2><span class="zh">依人看</span><span class="en">By player</span><small id="c2"></small></h2><span class="fhint"><span class="zh">點一下展開／收合</span><span class="en">Tap to expand / collapse</span></span></summary><div id="people"></div></details></section>
   <section id="ptBox" hidden>
     <h2><span class="zh">團長專用：保底名單</span><span class="en">Raid leader only: SR+ list</span><small id="ptN"></small></h2>
@@ -36,7 +37,7 @@
     <p class="hint" style="margin:-6px 0 10px"><span class="zh">這一段是給團長把名單帶進遊戲用的，只有輸入過團長密碼的裝置看得到。</span><span class="en">This section loads the list into the game. It only shows on devices where the raid leader password was entered.</span></p>
     <ol style="margin:0 0 12px;padding-left:22px"><li><span class="zh">人到齊、準備開打時，按「🔒 鎖定預約」。</span><span class="en">When the raid is full and ready, press Lock reserves.</span></li><li><span class="zh">按「複製給 Gargul」。</span><span class="en">Tap Copy for Gargul.</span></li><li><span class="zh">遊戲裡打 <b>/gl sr</b>，把整段貼進去，按匯入。</span><span class="en">In game type /gl sr, paste it and import.</span></li><li><span class="zh">裝備掉了，滑鼠指上去就會看到誰有預約。</span><span class="en">Hover an item to see who reserved it.</span></li></ol>
     <p class="hint" style="margin:0 0 10px"><span class="zh">Gargul 請先<b>更新到最新版</b>。切換不同副本匯入前，建議先在遊戲內 <b>/gl sr</b> 按 Clear 再貼新字串。</span><span class="en"><b>Update Gargul to the latest version</b> first. When switching raids, press Clear in <b>/gl sr</b> before pasting the new text.</span></p>
-    <p class="hint" style="margin:0 0 10px"><span class="zh"><b>負責分裝的人</b>另外裝插件 <a href="PrayGargulEN.zip" download>PrayGargulEN（下載，1.7.1）</a>：解壓縮後把 PrayGargulEN 資料夾放進 <b>Interface\AddOns</b>，進遊戲打 <b>/gl locale</b> 選 zhTW。它會把團隊頻道的分裝訊息變成中英並排，預約裝不加 +1，漏按 SR+ 會提醒。一般團員不用裝。</span><span class="en"><b>Loot master only:</b> also install the <a href="PrayGargulEN.zip" download>PrayGargulEN addon (download, 1.7.1)</a>. Unzip it, put the PrayGargulEN folder in <b>Interface\AddOns</b>, then type <b>/gl locale</b> in game and pick zhTW. It posts loot messages in Chinese and English, skips +1 on reserved items and flags a missed SR+ roll. Regular raiders do not need it.</span></p>
+    <p class="hint" style="margin:0 0 10px"><span class="zh"><b>負責分裝的人</b>另外裝插件 </span><span class="en"><b>Loot master only:</b> also install the </span><a href="PrayGargulEN.zip" download><span class="zh">PrayGargulEN（下載，1.7.1）</span><span class="en">PrayGargulEN addon (download, 1.7.1)</span></a><span class="zh">：解壓縮後把 PrayGargulEN 資料夾放進 <b>Interface\AddOns</b>，進遊戲打 <b>/gl locale</b> 選 zhTW。它會把團隊頻道的分裝訊息變成中英並排，預約裝不加 +1，漏按 SR+ 會提醒。一般團員不用裝。</span><span class="en">. Unzip it, put the PrayGargulEN folder in <b>Interface\AddOns</b>, then type <b>/gl locale</b> in game and pick zhTW. It posts loot messages in Chinese and English, skips +1 on reserved items and flags a missed SR+ roll. Regular raiders do not need it.</span></p>
     <div id="gPt" hidden><p class="hint" style="margin:0 0 4px"><span class="zh">保底會一起匯進去：</span><span class="en">The SR+ bonus is imported too:</span></p><ul class="hint" style="margin:0 0 12px;padding-left:20px"><li><span class="zh"><b>有預約這件的人</b>，擲骰視窗會多一個 <b>SR+</b> 按鈕：有保底的骰點自動加好，+0 的就是骰 1–101。有預約一律按 SR+，沒裝 Gargul 的打 /roll 101。有保底的團員也要裝 Gargul。</span><span class="en"><b>Players who reserved the item</b> get an extra <b>SR+</b> button in the roll window: the range includes any bonus, and at +0 it rolls 1–101. Reservers always press SR+, or type /roll 101 without the addon. Raiders with a bonus need Gargul too.</span></li><li><span class="zh">Gargul 設定 → Roll Tracking：<b>Sort rolls by Softres status 打開</b>、<b>Sort by +1 選 No</b>。不關的話，骰預約裝時 +1 少的人會被排到前面。關了之後，公海裝的 +1 要自己看欄位比。</span><span class="en">Gargul settings → Roll Tracking: turn <b>Sort rolls by Softres status</b> on and set <b>Sort by +1</b> to No. Otherwise players with a lower +1 are listed first on reserved items. With it off, compare the +1 column yourself for unreserved items.</span></li><li><span class="zh">骰完插件會自動選好建議得主（名字前有綠色 ★），確認後按「分配」。用 <b>SR+</b> 骰贏的，Gargul 會自己把保底歸零；預約裝的 +1 插件會自動不勾。</span><span class="en">After the roll the addon pre-selects the suggested winner (green ★ before the name). Check it and press Award. An <b>SR+</b> win resets the bonus in Gargul by itself, and the addon leaves +1 unticked for reserved items.</span></li><li><span class="zh"><b>保底團員一個人預約直接拿走，或按 MS 骰到預約裝</b>：有裝 PrayGargulEN 會<b>自動歸零</b>，聊天框會印出原本的點數（誤分時到 <b>/gl br</b> 改回去）。沒裝插件就要自己打 <b>/gl br</b>，選他，把點數改成 <b>100</b>（100 就是 +0）。</span><span class="en"><b>If a player with a bonus gets a reserved item without rolling, or wins it with an MS roll</b>, PrayGargulEN <b>resets it automatically</b> and prints the old value in chat (use <b>/gl br</b> to restore it after a mistake). Without the addon, type <b>/gl br</b>, select the player and set the value to <b>100</b> (100 means +0).</span></li><li><span class="zh">開打後不要再匯入一次，不然已歸零的保底會回來。</span><span class="en">Do not import again after the raid starts, or bonuses that were already reset will come back.</span></li></ul></div>
     <p class="hint bad" id="gWarn" hidden></p>
     <p class="hint" id="lkState" style="margin:0 0 6px"></p>
@@ -72,6 +73,14 @@
   $('lead').innerHTML = X.lead();
   if (window.SRTITLE) C.bad ? SRTITLE('裝備預約名單', 'Soft Reserve List') : SRTITLE(C.title + '｜裝備預約名單', C.titleEn + ' | Soft Reserve List');
   $('toForm').href = X.link('softres.html');
+  // 12/31：名單頁的規則速查（野團、外國玩家不用跳去預約頁）；有沒有保底照這一場的設定寫
+  $('quick').hidden = !!C.bad; if (!C.bad) $('quick').innerHTML = '<details class="more"><summary><span class="zh">📋 分裝規則速查（點我展開）</span><span class="en">📋 Loot rules at a glance (tap to open)</span></summary><ul>'
+    + '<li><span class="zh"><b>有人預約的裝</b>：只有預約的人骰。按 <b>SR+</b>，沒裝 Gargul 打 <b>/roll 101</b>。' + (C.pity ? '有保底會自動加分。' : '這一場沒有保底，大家都骰 1–101。') + '不記 +1。</span><span class="en"><b>Reserved item</b>: only reservers roll. Press <b>SR+</b>, or type <b>/roll 101</b> without Gargul. ' + (C.pity ? 'Any SR+ bonus is added automatically. ' : 'No SR+ bonus in this raid, so everyone rolls 1–101. ') + 'No +1.</span></li>'
+    + '<li><span class="zh"><b>沒人預約的裝</b>：主天賦 <b>/roll</b>、副天賦 <b>/roll 99</b>。<b>MS &gt; OS +1</b>：主天賦優先於副天賦；都是主天賦時 +1 少的人優先，一樣多才比點數，拿到的人記 +1。</span><span class="en"><b>Unreserved item</b>: main spec <b>/roll</b>, off spec <b>/roll 99</b>. <b>MS &gt; OS +1</b>: main spec beats off spec. Among main-spec rolls the fewest +1 wins, dice only break ties, and the winner gets +1.</span></li>'
+    + '<li><span class="zh"><b>只認第 1 骰</b>：每件裝重骰都不算，按錯也別重骰。</span><span class="en"><b>First roll only</b>: rerolls never count, even after a misclick.</span></li>'
+    + '<li><span class="zh"><b>分裝時機</b>：預約裝清小怪時立刻骰；沒預約的留到尾王一起骰。</span><span class="en"><b>Timing</b>: reserved items roll on trash right away. Unreserved loot rolls at the end of the raid.</span></li>'
+    + '<li><span class="zh"><b>密語指令</b>：密團長 <b>!sr</b> 查自己的預約' + (C.pity ? '、<b>!br</b> 查保底和骰點範圍' : '') + '。</span><span class="en"><b>Whisper commands</b>: whisper the raid leader <b>!sr</b> for your reserves' + (C.pity ? ', or <b>!br</b> for your bonus and roll range' : '') + '.</span></li></ul>'
+    + '<p><a href="' + esc(X.link('softres.html')) + '#rules"><span class="zh">看完整規則和圖解</span><span class="en">Full rules with screenshots</span></a></p></details>';
   function calc(all){ // 同一個角色以截止前最後一次為準（團長的移除 [0] 鎖定後也算）；超過件數、團長保留的不算
     const m = {}, hard = new Set(C.hard.map(h => h.id));
     (all || []).filter(r => r.key === C.key && (Date.parse(r.at) <= Date.parse(C.deadline) || !(r.ids || []).some(i => i > 0)) && X.CLSE[String(r.cls).split('／')[0]]).map(r => Object.assign({}, r, { cls: r.cls.split('／')[0], spec: r.cls.split('／')[1] || '' })).sort((a, b) => Date.parse(a.at) - Date.parse(b.at)).forEach(r => { m[X.nameKey(r.char)] = r; });
@@ -79,7 +88,7 @@
   }
   const spec = r => { const a = X.specOf(X.CLSE[r.cls], r.spec), l = X.spLabel(X.CLSE[r.cls], r.spec); return a ? T(esc(l[0] + r.cls), esc(l[1] + ' ' + X.CLSE[r.cls])) : T(esc(r.cls), X.CLSE[r.cls]); }; // 回傳 HTML
   const off = (r, i) => X.suits(X.byId[i], X.CLSE[r.cls], r.spec) ? '' : '<span class="warn">⚠ ' + T('可能是副天賦', 'May be off-spec') + '</span>';
-  const pb = r => { if (!C.pity) return ''; const a = X.PT.of(r.char); return a.core ? '<span class="pb">' + T('保底', 'Bonus') + ' +' + a.p + T('・', ' · ') + X.PT.range(a.p) + '</span>' : '<span class="pb z">' + T('第一次來 +0', 'New +0') + '</span>'; };
+  const pb = r => { if (!C.pity) return ''; const a = X.PT.of(r.char); return a.core ? '<span class="pb">' + T('保底', 'Bonus') + ' +' + a.p + T('・', ' · ') + X.PT.range(a.p) + '</span>' : '<span class="pb z">' + T('第一次來 +0', 'New +0') + T('・', ' · ') + X.PT.range(0) + '</span>'; };
   const who = (r, i) => '<span class="who">' + X.spPic(X.CLSE[r.cls], r.spec) + esc(r.char) + T('・', ' · ') + spec(r) + pb(r) + '</span>' + (i ? off(r, i) : '');
   const time = t => new Date(t).toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
   const open = new Set(); // 展開中的裝備數值
@@ -305,7 +314,9 @@
   }
   async function git(){
     let all = null, api = false; lastGit = Date.now();
-    if (Date.now() > ban) try {
+    // 12/31：GitHub API 沒登入一小時只能打 60 次。還沒截止、或剛鎖定／剛截止的 30 分鐘內（網站那份可能還沒更新）才打；舊場次一律讀站內的 softres_data.js
+    const fresh = Date.now() < Date.parse(C.deadline) + 18e5;
+    if (fresh && Date.now() > ban) try {
       const q = await fetch('https://api.github.com/repos/pray-glitch/wow-forever-zh/contents/dc/softres_data.js', { headers: { Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' });
       if (q.ok) { all = await q.text(); api = true; } else ban = Date.now() + 6e5;
     } catch (e) {}

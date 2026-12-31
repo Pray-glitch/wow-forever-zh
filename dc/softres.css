@@ -108,12 +108,12 @@ html[data-lang] .tip.en{display:block;font-size:14px;line-height:1.5}html[data-l
 #items .it img{width:46px;height:46px}#items .nmb{font-size:17px}
 #items .who{font-size:12.5px;padding:0 8px;margin:2px 3px 1px 0}#items .who .ci{width:16px;height:16px;vertical-align:-3px;margin:0 4px 0 -4px}
 #items .cnt{font-size:12.5px}
-.bsel{display:grid;grid-template-columns:232px minmax(0,1fr);gap:14px;align-items:start}
+.bsel{display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px;align-items:start}
 .bmenu{display:flex;flex-direction:column;gap:2px}
 .bb{display:flex;gap:8px;align-items:center;text-align:left;background:none;border:1px solid transparent;border-radius:8px;padding:4px 8px;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
 .bb:hover{background:#221d14}.bb.on{border-color:var(--gold);background:#2c2516}.bb.none{opacity:.4;cursor:default}.bb.none:hover{background:none}
 .bb .pic,.bhd .pic{width:34px;height:34px;border-radius:50%;border:2px solid var(--gold);background:#222 center/cover;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:12px;color:var(--dim)}
-.bb .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bb .n{flex:1;min-width:0;line-height:1.25;overflow-wrap:anywhere}
 .bb .c{font-size:12.5px;color:var(--dim);min-width:1em;text-align:right}.bb .c.hot{color:var(--gold);font-weight:700}
 .bhd{display:flex;gap:12px;align-items:center;margin:2px 0 4px}.bhd .pic.big{width:56px;height:56px;border-width:3px}
 .bhd b{display:block;font-size:17px;color:var(--gold)}.bhd small{color:var(--dim);font-size:13px}
@@ -121,7 +121,7 @@ html[data-lang] .tip.en{display:block;font-size:14px;line-height:1.5}html[data-l
 @media(max-width:700px){.bsel{grid-template-columns:minmax(0,1fr);gap:8px}
 .bmenu{flex-direction:row;overflow-x:auto;gap:2px;padding-bottom:6px;scrollbar-width:thin}
 .bb{flex:none;flex-direction:column;gap:2px;width:62px;padding:4px 2px;text-align:center;position:relative}
-.bb .n{white-space:normal;font-size:11.5px;line-height:1.25;max-height:2.5em;width:100%}
+.bb .n{white-space:normal;font-size:11.5px;line-height:1.25;max-height:2.5em;width:100%;overflow:hidden}
 .bb .c{position:absolute;top:0;right:4px;background:var(--panel);border-radius:999px;padding:0 5px;font-size:11px;min-width:0}}
 details.fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;outline:none;border-radius:6px}
 details.fold>summary::-webkit-details-marker{display:none}

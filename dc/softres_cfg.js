@@ -1,6 +1,6 @@
 // 瀏覽器還存著舊頁面就自動換新的：改了 softres*.html 就把這裡和三個 html 的 data-v 一起加 1
 (function(){
-  const V = '73', u = new URL(location.href);
+  const V = '74', u = new URL(location.href);
   if (document.documentElement.dataset.v !== V && u.searchParams.get('v') !== V) { u.searchParams.set('v', V); location.replace(u); }
 })();
 
@@ -26,9 +26,12 @@ window.SRMAKE = function(q){
   const lk = /^\d{10}$/.test(q.get('l') || '') ? new Date(+q.get('l') * 1000).toISOString() : '', manual = q.get('ml') === '1' || Date.parse(e) - Date.parse(t) >= 108e5;
   // 頂部摘要用：開打、截止都寫台灣時間，英文再附美東／美西
   const sameDay = day(t) === day(e), TW = d => f(d, 'Asia/Taipei', H), SV = 'America/Chicago', us = d => f(d, SV, Object.assign({ weekday: 'short' }, H)) + ' server time / ' + f(d, 'America/New_York', H) + ' ET / ' + f(d, 'America/Los_Angeles', H) + ' PT';  // 伺服器時間＝美中（團長 12/27：台灣 21:00 開打＝遊戲內 7:00）
-  const lockZh = '已鎖定預約（' + (lk && day(lk) !== day(t) ? day(lk) + ' ' : '') + (lk ? hm(lk) : '') + ' 鎖表）', manZh = '組滿開打、匯入 Gargul 前鎖定（手動鎖表）', manEn = 'when the raid starts and imports into Gargul';
+  const lockZh = '已鎖定預約（' + (lk && day(lk) !== day(t) ? day(lk) + ' ' : '') + (lk ? hm(lk) : '') + ' 鎖表）', manZh = '組滿開打、匯入 Gargul 前鎖定（手動鎖表）', manEn = 'manually when the raid is full, right before the Gargul import';
+  // 12/31：中文摘要也附伺服器／美東／美西時間（跟英文對齊）；星期跟台灣不同才寫星期
+  const z24 = (d, tz) => { const w = x => new Intl.DateTimeFormat('zh-TW', { timeZone: x, weekday: 'short' }).format(new Date(d)), h = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(d)); return (w(tz) !== w('Asia/Taipei') ? w(tz) + ' ' : '') + h; };
+  const usZh = d => '伺服器 ' + z24(d, SV) + '／美東 ' + z24(d, 'America/New_York') + '／美西 ' + z24(d, 'America/Los_Angeles');
   const st = 'Starts ' + f(t, 'Asia/Taipei', Object.assign({ weekday: 'short' }, O)) + ', ' + TW(t) + ' Taiwan time (' + us(t) + '). ';
-  const sumZh = lk || manual ? day(t) + ' ' + hm(t) + ' 開打（台灣時間）・' + (lk ? lockZh : manZh) : day(t) + ' ' + hm(t) + ' 開打・' + (sameDay ? '' : day(e) + ' ') + hm(e) + ' 截止預約（台灣時間）';
+  const sumZh = lk || manual ? day(t) + ' ' + hm(t) + ' 開打（台灣時間；' + usZh(t) + '）・' + (lk ? lockZh : manZh) : day(t) + ' ' + hm(t) + ' 開打（台灣時間；' + usZh(t) + '）・' + (sameDay ? '' : day(e) + ' ') + hm(e) + ' 截止預約';
   const sumEn = lk ? st + 'Reserves locked at ' + TW(lk) + ' Taiwan time.' : manual ? st + 'Locks ' + manEn + '.' : st + 'Reserves close ' + (sameDay ? '' : f(e, 'Asia/Taipei', Object.assign({ weekday: 'short' }, O)) + ', ') + TW(e) + ' Taiwan time (' + us(e) + ').';
   return { z: z, start: t, pity: q.get('b') ? q.get('b') === '1' : !!window.SRPITY[z], name: window.SRRAID[z][0], nameEn: window.SRRAID[z][1], sumZh: sumZh, sumEn: sumEn, key: q.get('r'), title: window.SRRAID[z][0] + ' ' + day(t), titleEn: window.SRRAID[z][1] + ', ' + f(t, 'Asia/Taipei', { weekday: 'short', month: 'short', day: 'numeric' }) + ' (Taiwan)',
     when: day(t) + ' ' + hm(t), whenEn: f(t, SV, Object.assign({ weekday: 'short' }, O, H)) + ' server time / ' + f(t, 'America/New_York', H) + ' ET / ' + f(t, 'America/Los_Angeles', H) + ' PT',
