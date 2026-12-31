@@ -52,12 +52,14 @@ const pass = async (r, pick) => {
 
 export default {
   async fetch(req, env, ctx) {
-    const hook = String((env && env.DISCORD_WEBHOOK_URL) || '').trim().replace(/\/+$/, '');
+    // Secret 貼的時候多帶了引號、分號或整行也沒關係，這裡只挑出裡面那串 Discord webhook 網址
+    const raw = String((env && env.DISCORD_WEBHOOK_URL) || '');
+    const hook = (/https:\/\/(?:[a-z]+\.)?discord(?:app)?\.com\/api\/webhooks\/\d+\/[\w-]+/.exec(raw) || [''])[0];
     const url = new URL(req.url), origin = req.headers.get('Origin');
     if (req.method === 'OPTIONS') return origin === ORIGIN ? new Response(null, { status: 204, headers: cors }) : err(403, 'origin');
     // 瀏覽器一定會帶 Origin；不是我們網站的一律不收（擋別的網頁盜用。直接用程式偽造 Origin 擋不住，所以下面還有前綴白名單）
     if (origin !== ORIGIN) return err(403, 'origin');
-    if (!/^https:\/\/discord\.com\/api\/webhooks\/\d+\/[\w-]+$/.test(hook)) return err(500, 'not_configured');
+    if (!hook) return out(500, { error: 'not_configured', secret_length: raw.length });
     const path = url.pathname.replace(/\/+$/, '') || '/';
     const mm = /^\/messages\/([^/]+)$/.exec(path);
     const J = { 'Content-Type': 'application/json' };
