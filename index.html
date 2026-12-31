@@ -165,7 +165,7 @@ details.sec.sub>.body{padding:0 12px 6px}
 <label>你的名字（選填）</label><input id="rpName" maxlength="40">
 <div class="rp-row"><span class="msg" id="rpMsg"></span><button id="rpCancel">取消</button><button class="go" id="rpSend">送出</button></div>
 </div></div>
-<script src="data.js?v=e989bcd3"></script>
+<script src="data.js?v=fc402fc6"></script>
 <script>
 (function(){
   const G = window.GUIDES || [];
@@ -680,7 +680,11 @@ details.sec.sub>.body{padding:0 12px 6px}
   function classOf(g){
     const cls = ['術士','法師','獵人','牧師','聖騎士','德魯伊','薩滿','盜賊','戰士'];
     for (const c of cls) if (g.title.indexOf(c) >= 0) return c;
-    return '';
+    // 12/31：標題沒寫職業全名的（「電擊聖騎」「Hydra's Disc/Holy PvP」）看網址和英文標題，不然選單會多一個沒名字的分類
+    const en = ((g.slug || '') + ' ' + (g.en || '')).toLowerCase();
+    const EN = [['warlock','術士'],['mage','法師'],['hunter','獵人'],['priest','牧師'],['paladin','聖騎士'],['shockadin','聖騎士'],['druid','德魯伊'],['shaman','薩滿'],['rogue','盜賊'],['warrior','戰士']];
+    for (const [k, c] of EN) if (en.indexOf(k) >= 0) return c;
+    return '其他';
   }
   const CLASS = {
     '戰士':{i:'⚔️',c:'#C69B6D'},'聖騎士':{i:'🛡️',c:'#F48CBA'},'獵人':{i:'🏹',c:'#AAD372'},'盜賊':{i:'🗡️',c:'#FFF468'},'牧師':{i:'✨',c:'#FFFFFF'},
