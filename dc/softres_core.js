@@ -195,7 +195,7 @@ window.SRX = (function(){
   const spLabel = (c, z) => { const a = specOf(c, z); return a ? [a[0].replace('（', '－').replace('）', ''), a[1].replace(/[()]/g, '')] : [z || '', '']; };
   // ===== +15 許願保底（SR+）：規則只寫在這裡，畫面文案、結算、Gargul 匯出都用同一組數字 =====
   // 12/28：有預約來打的人結算時自動列入（不再分固定／外喊）；綁角色；公海裝不影響
-  // 12/31 起綁裝備：每個角色、每件裝各存各的分數。全程出席 → 這場有預約但沒拿到的那幾件各 +15，封頂 +60；拿到的那件歸零，另一件不受影響；這場沒預約的那幾件留著不動
+  // 12/31 起綁裝備：每個角色、每件裝各存各的分數。全程出席 → 這場有預約但沒拿到的那幾件各 +15，封頂 +60；拿到的那件歸零，另一件不受影響；換約別件＝這場有預約、但沒約到的舊那幾件直接歸零（1/1 團長決定；整場沒預約或缺席的不算換約）
   // 缺席（算人）：連續第 1 場不扣（grace），之後每場每件都 -15，最低 +0；有出席（含沒全程、候補）就重新計算
   const PT = { step: 15, max: 60, grace: 1, decay: 15 };
   PT.levels = Array.from({ length: PT.max / PT.step + 1 }, (_, i) => i * PT.step);
@@ -212,6 +212,7 @@ window.SRX = (function(){
     }
     const it = PT.bind(a.it, ids);
     ids.forEach(i => { if (won.includes(i)) delete it[i]; else if (how === 'full') it[i] = Math.min(PT.max, (it[i] || 0) + PT.step); });
+    if (ids.length) Object.keys(it).forEach(i => { if (!ids.includes(+i)) delete it[i]; }); // 換約別件：原本那件歸零
     return { it: it, miss: 0 };
   };
   // 存檔格式：名字=物品ID.分數,物品ID.分數，有缺席才加 :次數；沒有分數寫 名字=0。改制前的 名字=15 照讀（當成 it[0]），沒動過也照原樣寫回去
@@ -255,7 +256,7 @@ window.SRX = (function(){
     : '<b>' + T('保底 (SR+) 跟著裝備算：哪件沒拿到，那件下次 +' + PT.step, 'SR+ bonus is per item: each reserve you miss gets +' + PT.step + ' next time') + '</b><ul>'
       + '<li><span class="zh"><b>累積</b>：有預約、全程打完、那件沒拿到 → <b>只有那一件</b>下次 <b>+' + PT.step + '</b>（' + PT.range(PT.step) + '），最高 <b>+' + PT.max + '</b>（' + PT.range(PT.max) + '）。預約 2 件就各存各的。</span><span class="en"><b>Build</b>: Reserve it, finish the raid, do not win it → <b>that item</b> gets <b>+' + PT.step + '</b> next time (' + PT.range(PT.step) + '), max <b>+' + PT.max + '</b> (' + PT.range(PT.max) + '). Two reserves are tracked separately.</span></li>'
       + '<li><span class="zh"><b>歸零</b>：拿到哪件，只有<b>那件歸零</b>（沒人搶、沒用保底也算），另一件的保底不受影響。</span><span class="en"><b>Reset</b>: Winning an item resets <b>only that item</b> to +0 (uncontested or no bonus used still counts). Your other item keeps its bonus.</span></li>'
-      + '<li><span class="zh"><b>換預約</b>：保底跟著裝備，改約別件就從 <b>+0</b> 開始；原本那件的分數會留著，下次再約同一件接著用。</span><span class="en"><b>Switching</b>: The bonus stays with the item. A new item starts at <b>+0</b>; the old one keeps its bonus until you reserve it again.</span></li>'
+      + '<li><span class="zh"><b>換預約</b>：改約別件，<b>原本那件的保底直接歸零</b>，新的那件從 +0 開始。想一直累積就每次都約同一件。</span><span class="en"><b>Switching</b>: If you reserve a different item, <b>the old item’s bonus is lost</b> and the new one starts at +0. Keep reserving the same item to keep building.</span></li>'
       + '<li><span class="zh"><b>按錯別重骰</b>：沒裝插件打 /roll 101 或誤按 MS，團長會自動加回那件的保底分。</span><span class="en"><b>Do not reroll</b>: If you type /roll 101 or hit MS by mistake, the raid leader adds that item’s bonus.</span></li></ul>'
       + '<details class="more"><summary><span class="zh">點我看詳細規定與骰點對照表（舊分數／缺席／中途離開／指令）</span><span class="en">More details &amp; roll table (old bonus, absences, leaving early, commands)</span></summary><ul>'
       + '<li><span class="zh"><b>之前累積的舊保底</b>：改成綁裝備後，你下一次有預約來打時，預約的每一件都帶著原本的分數，之後就各算各的。<b>只搬這一次。</b></span><span class="en"><b>Bonus from before this change</b>: The next time you reserve and attend, every item you reserved carries your old bonus. After that each item is tracked on its own. <b>This happens once.</b></span></li>'
