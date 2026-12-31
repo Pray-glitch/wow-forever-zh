@@ -236,14 +236,14 @@
   }
 
   // webhook 網址：頁面載入時讀一次；送出時如果還沒有，再抓一次最新的（手機常快取舊的空檔）
-  const HOOK_RE = /^https:\/\/(?:[a-z]+\.)?discord(?:app)?\.com\/api\/webhooks\/\d+\/[\w-]+$/;
+  const HOOK_RE = /^https:\/\/[\w.-]+(?:\/[\w.\/-]*)?$/; // 12/31：Discord Webhook 或我們的轉發網址都可以
   async function getHook(){
-    let h = (window.RAID10_HOOK || '').trim();
+    let h = (window.RAID10_HOOK || '').trim().replace(/\/+$/, '');
     if (HOOK_RE.test(h)) return h;
     try {
       const t = await (await fetch('raid10_hook.js?t=' + Date.now(), { cache: 'no-store' })).text();
-      const m = /https:\/\/(?:[a-z]+\.)?discord(?:app)?\.com\/api\/webhooks\/\d+\/[\w-]+/.exec(t);
-      if (m) { window.RAID10_HOOK = m[0]; return m[0]; }
+      const m = /RAID10_HOOK\s*=\s*"(https:\/\/[\w.\/-]+?)\/*"/.exec(t);
+      if (m) { window.RAID10_HOOK = m[1]; return m[1]; }
     } catch (e) {}
     return '';
   }

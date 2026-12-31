@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="74">
+<html lang="zh-Hant" data-v="75">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>開預約 Create Soft Reserve｜一輩子玩魔獸</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314110d'/%3E%3Cpath d='M16 5l9 3v7c0 6-4 10-9 12-5-2-9-6-9-12V8z' fill='%23e0b34a'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="softres.css?v=74">
+<link rel="stylesheet" href="softres.css?v=75">
 <style>.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}input[type=date],input[type=time]{width:100%;min-width:0;background:#120f0b;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;padding:10px 11px;color-scheme:dark}textarea.x{height:230px;font:14px/1.5 inherit;word-break:break-word}#hits{max-height:300px;overflow:auto}</style>
 </head>
 <body>
@@ -111,12 +111,13 @@
   const pub = () => { const S = new Set(((window.SOFTRES || {}).raids || []).map(x => new URLSearchParams(x.q).get('r'))); try { (sessionStorage.getItem('softres_lr') || '').split('\n').filter(Boolean).forEach(q => S.add(new URLSearchParams(q).get('r'))); } catch (e) {} (window.SRSEED || []).forEach(q => S.add(new URLSearchParams(q).get('r'))); return S; };
   const unreg = c => !pub().has(c.key) && !regRecent(c.key) && Date.parse(c.deadline) > Date.now();
   // 登記到 DC 調查頻道，機器人收了之後大家的名單頁都會列出這團
+  let regWhy = '';
   async function register(q){
-    const m = /https:\/\/(?:[a-z]+\.)?discord(?:app)?\.com\/api\/webhooks\/\d+\/[\w-]+/.exec(window.RAID10_HOOK || ''), c = window.SRMAKE(new URLSearchParams(q));
-    if (!m) return false;
+    const c = window.SRMAKE(new URLSearchParams(q));
+    if (!X.hookBase()) return false;
     // 12/28：送 DC 偶爾會失敗（網路、Discord 限流），失敗就再試，最多 3 次；成功的記下來（15 分鐘內不再提醒「沒登記」）
     for (let n = 0; n < 3; n++) {
-      try { const r = await fetch(m[0], { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: '裝備預約', content: '【開預約】' + c.title + (/&x=1/.test(q) ? '（取消）' : '') + '\n設定：' + q, allowed_mentions: { parse: [] } }) }); if (r.ok) { regOk(c.key); return true; } } catch (e) {}
+      { const r = await X.hookSend({ username: '裝備預約', content: '【開預約】' + c.title + (/&x=1/.test(q) ? '（取消）' : '') + '\n設定：' + q, allowed_mentions: { parse: [] } }); if (r.ok) { regOk(c.key); return true; } regWhy = r.why; }
       await new Promise(r => setTimeout(r, 1500 * (n + 1)));
     }
     return false;
@@ -132,7 +133,7 @@
     const q = p.toString();
     store([q].concat(local().filter(x => new URLSearchParams(x).get('r') !== st.key)));
     $('go').disabled = true; $('msg').textContent = '建立中…'; const ok = await register(q); $('go').disabled = false;
-    $('msg').style.color = ok ? 'var(--ok)' : 'var(--bad)'; $('msg').style.fontWeight = ok ? '' : '700'; $('msg').textContent = !ok ? '⚠ 沒登記成功（試了 3 次）：這團目前只有你這台看得到，團員看不到。請再按一次；還是不行就截圖給 Claude。' : edit ? '已更新，約 2 分鐘後生效，公告不用重貼。已經送出的預約會留著。' : '建好了，約 2 分鐘後大家的名單頁也會列出這團。';
+    $('msg').style.color = ok ? 'var(--ok)' : 'var(--bad)'; $('msg').style.fontWeight = ok ? '' : '700'; $('msg').textContent = !ok ? '⚠ 沒登記成功（試了 3 次）：這團目前只有你這台看得到，團員看不到。請再按一次；還是不行就截圖給 Claude。' + (regWhy ? '（' + regWhy + '）' : '') : edit ? '已更新，約 2 分鐘後生效，公告不用重貼。已經送出的預約會留著。' : '建好了，約 2 分鐘後大家的名單頁也會列出這團。';
     drawHist(); mode(window.SRMAKE(p).title); show(q, true);
   };
   $('hl').addEventListener('click', ev => {

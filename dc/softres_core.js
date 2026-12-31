@@ -158,8 +158,19 @@ window.SRX = (function(){
   const tip = it => '<div class="tip zh">' + (it.h || '沒有資料') + '</div><div class="tip en" data-en="' + it.id + '">' + (EN[it.id] || 'Loading stats…') + '</div><p class="hint" style="margin:-4px 0 10px"><a class="zh" href="https://www.wowhead.com/forever/tw/item=' + it.id + '" target="_blank" rel="noopener">到 Wowhead 看這件</a><a class="en" href="https://www.wowhead.com/forever/item=' + it.id + '" target="_blank" rel="noopener">View on Wowhead</a></p>';
   // 即時名單：機器人寫在 DC 頻道一則固定訊息裡（id 在 softres_data.js 的 live），一行一筆「角色|場次|職業／天賦|id,id|時間」，場次設定是「R|設定」。
   // 回傳 { status, rows, raids }；讀不到或太長（FULL）時 rows 是 null。
+  // 12/31：送 DC 的網址（raid10_hook.js 的 RAID10_HOOK）可以是 Discord Webhook，也可以是我們的 Cloudflare Worker 轉發網址；路徑規則一樣，頁面不用知道是哪一種
+  const hookBase = () => { const h = String(window.RAID10_HOOK || '').trim().replace(/\/+$/, ''); return /^https:\/\/[\w.-]+(?:\/[\w.\/-]*)?$/.test(h) ? h : ''; };
+  // 送一則（或改一則）。回 { ok, status, why, res }；why 是失敗原因代碼，顯示在「沒有送出去」下面，之後有人失敗看得出原因
+  const hookSend = async (pay, opt) => {
+    opt = opt || {}; const b = hookBase();
+    if (!b) return { ok: false, status: 0, why: '沒有設定送出網址 no hook' };
+    try {
+      const r = await fetch(b + (opt.path || '') + (opt.wait ? '?wait=true' : ''), { method: opt.method || 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(pay) });
+      return { ok: r.ok, status: r.status, why: r.ok ? '' : 'HTTP ' + r.status, res: r };
+    } catch (e) { return { ok: false, status: -1, why: navigator.onLine === false ? '沒有網路 offline' : '網路被擋 blocked' }; }
+  };
   const liveGet = async id => {
-    const hk = (/https:\/\/(?:[a-z]+\.)?discord(?:app)?\.com\/api\/webhooks\/\d+\/[\w-]+/.exec(window.RAID10_HOOK || '') || [''])[0];
+    const hk = hookBase();
     id = id || (window.SOFTRES || {}).live;
     if (!hk || !id) return { status: 0, rows: null, raids: [], pity: [] };
     try {
@@ -238,5 +249,5 @@ window.SRX = (function(){
   // 兩頁共用的場次摘要：團本、開打與截止（台灣時間）、每人幾件
   const lead = () => CFG.bad || !CFG.sumZh ? '<span class="zh"><b>' + esc(CFG.title) + '</b>，' + esc(CFG.deadlineText) + '</span><span class="en" style="margin-top:4px"><b>' + esc(CFG.titleEn) + '</b>, ' + esc(CFG.deadlineEn) + '</span>'
     : '<span class="zh"><b>' + esc(CFG.name) + '</b>　' + esc(CFG.sumZh) + '・每人可選 ' + CFG.limit + ' 件</span><span class="en" style="margin-top:4px"><b>' + esc(CFG.nameEn) + '</b>. ' + esc(CFG.sumEn) + ' ' + plural(CFG.limit, 'item') + ' per player.</span>';
-  return { bossOrder, bossHead, bossPic, bossNo, T, nameH, KIND, PT, spLabel, plural, lead, liveGet, liveRaids, clsPic, spPic, spUrl, tip, loadEn, SPECS, specOf, suits, core, tag, kind, EXTRA, tabs, link, RL, CFG, CLS, CLSZ, CLSE, SLOTS, esc, usable, ownArmor, slotOk, pool, byId, bossOf, sub, subEn, name, SLOTE, icon, nameKey, cleanName };
+  return { bossOrder, bossHead, bossPic, bossNo, T, nameH, KIND, PT, spLabel, plural, lead, liveGet, liveRaids, hookBase, hookSend, clsPic, spPic, spUrl, tip, loadEn, SPECS, specOf, suits, core, tag, kind, EXTRA, tabs, link, RL, CFG, CLS, CLSZ, CLSE, SLOTS, esc, usable, ownArmor, slotOk, pool, byId, bossOf, sub, subEn, name, SLOTE, icon, nameKey, cleanName };
 })();
