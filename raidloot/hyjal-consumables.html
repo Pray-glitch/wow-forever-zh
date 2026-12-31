@@ -17,9 +17,10 @@ h1{color:var(--gold);margin:4px 0 0;font-size:24px}
 .rb.on{background:#2b2014;border-color:var(--gold);color:var(--gold)}
 .pack{border:1px solid var(--gold);background:#2b2014;border-radius:12px;padding:12px 14px}
 .pack h2{margin:0;color:var(--gold);font-size:18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.pack ul{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:2px 18px}
+.pack ul{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px 18px}
 .pack li{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed var(--line)}
 .pack li b{color:var(--gold);white-space:nowrap}
+.extra{border-color:var(--line);background:var(--panel);margin-top:10px}.extra h2{color:var(--text);font-size:16px}
 .g{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
 .g h3{margin:0;padding:8px 12px;background:var(--panel2);font-size:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .chip{font-size:13px;font-weight:700;border-radius:999px;padding:1px 10px;border:1px solid}
@@ -37,6 +38,7 @@ h1{color:var(--gold);margin:4px 0 0;font-size:24px}
 <div class="rolebar modebar" id="modebar"></div>
 <div class="rolebar" id="rolebar"></div>
 <div class="pack" id="pack"></div>
+<div class="pack extra" id="extra"></div>
 <div id="groups"></div>
 <div class="boss">
 <p><b>6、11、13 王</b>：最缺魔。補師、法系把極效法力藥水留到這三隻，黑暗符文也在這時吃。</p>
@@ -47,7 +49,7 @@ h1{color:var(--gold);margin:4px 0 0;font-size:24px}
 <script>
 const $=s=>document.querySelector(s);
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-// 一列：[物品名, 效果, [穩農 3 小時數量, 拓荒 4 小時數量], 內建單價(金), [物品編號…挑最便宜的算], 說明, 1=必帶/0=有錢再加]
+// 一列：[物品名, 效果, [穩農 3 小時數量, 拓荒 4 小時數量], 內建單價(金), [物品編號…挑最便宜的算], 說明, 1=一定要帶/0=有錢再買/2=二選一]
 // 分組：[組名, 'all' 可全部同時疊 | 'one' 只能選 1 種, 規則字, [列…]]
 const FLASK='只能喝 1 種，2 小時',FOOD='只能吃 1 種，15 分鐘',POT='共用 2 分鐘冷卻，一次 1 瓶',ALL='可全部同時疊';
 const HEALP=['極效治療藥水','回 1050～1750 血',[3,5],0.31,[13446],'保命備用',1];
@@ -130,8 +132,10 @@ function draw(){
   $('#modebar').innerHTML=['穩農 3 小時','拓荒 4 小時'].map((t,m)=>'<button type="button" class="rb'+(m===MODE?' on':'')+'" aria-pressed="'+(m===MODE)+'" onclick="setMode('+m+')">'+t+'</button>').join('');
   $('#qnote').textContent=MODE?'數量照 4 小時打 13 王算，含滅團補喝的份【推測】。藥劑死了會掉，合劑死了不會掉。':'數量照 3 小時打 13 王算。藥劑死了會掉，合劑死了不會掉。';
   const s=sums(crole);
-  $('#pack').innerHTML='<h2><span>🎒 '+crole+'：出團必帶</span><span>共 '+Math.round(s.g)+' 金</span></h2><ul>'+rows(crole).filter(c=>c[6]===1).map(c=>'<li><span>'+esc(c[0])+'</span><b>× '+c[2][MODE]+'</b></li>').join('')+'</ul><div class="dim" style="margin-top:6px">「加購」全買再多 '+Math.round(s.y)+' 金。</div>';
-  $('#groups').innerHTML=CONS[crole].map(g=>'<div class="g"><h3>'+g[0]+' <span class="chip '+g[1]+'">'+g[2]+'</span></h3>'+g[3].map(c=>'<div class="r"><div><b>'+esc(c[0])+'</b>'+(c[6]===0?'<span class="opt">加購</span>':c[6]===2?'<span class="opt">替換</span>':'')+'</div><div class="e">'+esc(c[1])+'</div><div class="p">× '+c[2][MODE]+'　'+f2(priceOf(c)*c[2][MODE])+' 金</div><div class="n">'+esc(c[5])+'</div></div>').join('')+'</div>').join('');
+  const li=k=>'<ul>'+rows(crole).filter(c=>c[6]===k).map(c=>'<li><span>'+esc(c[0])+' <span style="white-space:nowrap">× '+c[2][MODE]+'</span></span><b>'+f2(priceOf(c)*c[2][MODE])+' 金</b></li>').join('')+'</ul>';
+  $('#pack').innerHTML='<h2><span>🎒 '+crole+'：一定要帶</span><span>共 '+Math.round(s.g)+' 金</span></h2>'+li(1);
+  $('#extra').innerHTML='<h2><span>💰 有錢再買，不買也能打</span></h2>'+li(0);
+  $('#groups').innerHTML=CONS[crole].map(g=>'<div class="g"><h3>'+g[0]+' <span class="chip '+g[1]+'">'+g[2]+'</span></h3>'+g[3].map(c=>'<div class="r"><div><b>'+esc(c[0])+'</b>'+(c[6]===0?'<span class="opt">可不買</span>':c[6]===2?'<span class="opt">二選一</span>':'')+'</div><div class="e">'+esc(c[1])+'</div><div class="p">× '+c[2][MODE]+'　'+f2(priceOf(c)*c[2][MODE])+' 金</div><div class="n">'+esc(c[5])+'</div></div>').join('')+'</div>').join('');
   drawSrc();
 }
 draw();
