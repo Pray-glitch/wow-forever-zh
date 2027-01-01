@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-v="77">
+<html lang="zh-Hant" data-v="78">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裝備預約名單 Soft Reserves｜一輩子玩魔獸</title>
-<script src="softres_lang.js?v=77"></script>
-<link rel="stylesheet" href="softres.css?v=77">
+<script src="softres_lang.js?v=78"></script>
+<link rel="stylesheet" href="softres.css?v=78">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314110d'/%3E%3Cpath d='M16 5l9 3v7c0 6-4 10-9 12-5-2-9-6-9-12V8z' fill='%23e0b34a'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -19,17 +19,22 @@
   <section><h2><span class="zh">依裝備看</span><span class="en">By item</span><small id="c1"></small></h2><p class="hint" style="margin:-6px 0 8px"><span class="zh">點王的頭像看那隻王的預約。多人預約同一件，掉了就一起骰。點裝備名稱看數值。</span><span class="en">Tap a boss to see its reserves. If several players reserved the same item, they roll against each other. Tap an item name for stats.</span></p><div id="items"></div></section>
   <section><details class="fold" id="peopleFold"><summary><h2><span class="zh">依人看</span><span class="en">By player</span><small id="c2"></small></h2><span class="fhint"><span class="zh">點一下展開／收合</span><span class="en">Tap to expand / collapse</span></span></summary><div id="people"></div></details></section>
   <section id="ptBox" hidden>
-    <h2><span class="zh">團長專用：保底名單</span><span class="en">Raid leader only: SR+ list</span><small id="ptN"></small></h2>
-    <p class="hint" id="ptState" style="margin:-6px 0 8px"></p>
-    <label class="f"><span><span class="zh">手動加進保底名單：遊戲角色全名，一行一個</span><span class="en">Add raiders to the SR+ list: full character names, one per line</span></span><textarea class="x" id="ptAdd" style="font:inherit" placeholder="Pray Pray"></textarea></label>
-    <button type="button" class="ghost" id="ptAddGo"><span class="zh">加進名單</span><span class="en">Add to list</span></button>
-    <div id="ptList" style="margin-top:12px"></div>
+    <h2><span class="zh">團長專用：保底分數與結算</span><span class="en">Raid leader only: SR+ scores &amp; settle</span><small id="ptN"></small></h2>
+    <p class="hint" id="ptState" style="margin:-6px 0 10px"></p>
+    <details class="fold" id="ptFold"><summary><b><span class="zh">每個人的保底分數</span><span class="en" style="font-size:inherit;color:inherit;font-weight:inherit">Scores by player</span></b><span class="fhint"><span class="zh">點一下展開／收合</span><span class="en">Tap to expand / collapse</span></span></summary>
+      <div id="ptList"></div>
+      <p style="margin:10px 0 0"><button type="button" class="ghost" id="ptAll" hidden></button></p>
+    </details>
+    <details class="fold" id="ptMan" style="margin-top:14px"><summary><b><span class="zh">手動新增角色補登分數</span><span class="en" style="font-size:inherit;color:inherit;font-weight:inherit">Add a player manually</span></b></summary>
+      <label class="f"><span><span class="zh">遊戲角色全名，一行一個。加進來後在上面把分數調好再儲存，全部 +0 的不會存。</span><span class="en">Full character names, one per line. Then set their scores above and save. Players with +0 on everything are not saved.</span></span><textarea class="x" id="ptAdd" style="font:inherit" placeholder="Pray Pray"></textarea></label>
+      <button type="button" class="ghost" id="ptAddGo"><span class="zh">新增</span><span class="en">Add</span></button>
+    </details>
     <div id="ptImpBox" hidden style="margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line,#3a3326)">
       <label class="f"><span><span class="zh">選用：貼上 Gargul 分配紀錄，自動勾「拿到這件」（遊戲內打 <b>/gl export</b>，左邊日期把<b>開打當天和隔天都點起來</b>，全選複製貼到這裡）</span><span class="en">Optional: paste the Gargul loot export to tick "Won it" automatically (type <b>/gl export</b> in game, select <b>both the raid day and the next day</b> on the left, copy all, paste here)</span></span><textarea class="x" id="ptImp" style="font:inherit;min-height:90px" placeholder="dateTime,character,itemID,offspec,id"></textarea></label>
       <button type="button" class="ghost" id="ptImpGo"><span class="zh">從 Gargul 紀錄自動勾選預約得主</span><span class="en">Tick reserve winners from Gargul export</span></button>
       <p class="hint" id="ptImpMsg" role="status" style="margin:8px 0 0"></p>
     </div>
-    <p style="margin:14px 0 0"><button type="button" class="btn" id="ptSave"><span class="zh">儲存名單</span><span class="en">Save list</span></button> <button type="button" class="ghost" id="ptDone"><span class="zh">結算這一場</span><span class="en">Settle this raid</span></button></p>
+    <p style="margin:14px 0 0"><button type="button" class="btn" id="ptSave" hidden><span class="zh">儲存分數</span><span class="en">Save scores</span></button> <button type="button" class="ghost" id="ptDone"><span class="zh">結算這一場</span><span class="en">Settle this raid</span></button></p>
     <p class="hint" id="ptMsg" role="status"></p>
   </section>
   <section id="gBox" hidden>
@@ -172,66 +177,77 @@
   // ===== 保底名單（12/28 起不分固定／外喊）：改在草稿 ed 裡，按儲存／結算才送出「【保底】」（機器人 softres.go softresPityParse 收） =====
   let ed = null, base = '', busy = false, sure = false, loaded = false; const how = {}, won = {}; // won[角色] = { 物品ID: true }；loaded：這場的預約名單讀到了，沒讀到不能結算（沒預約的人預設算缺席）
   const PT = X.PT, started = () => Date.now() > Date.parse(C.start), settled = () => PT.get().done.includes(C.key);
-  const dropped = new Set(); // 團長自己取消「列入保底」的人，不要又自動加回去
+  // 1/2 v78：帳本只存「有保底分」的人。全部 +0 的人不管下次出席還是缺席，算出來都跟沒列一樣，所以送出時自動拿掉（sendPt）
+  const pts = a => !!a && Object.values(a.it).some(v => v > 0);
+  const forced = new Set(), keep = new Set(); let showAll = false, wasSt = false; // forced：名字很像但團長說不是同一人；keep：剛改過、剛手動加的，調成 +0 也先留在畫面上，存檔才收掉
+  // 名字跟「有保底分、但這場沒預約」的人很像 → 可能打錯，不自動算，等團長確認
+  const likeOf = (M, n) => { const has = new Set(rows.map(r => X.nameKey(r.char))), v = Object.values(M).find(v => pts(v) && !has.has(X.nameKey(v.n)) && PT.near(v.n, n)); return v ? v.n : ''; };
   const cur = () => { const M = ed || Object.fromEntries(Object.entries(PT.get().map).map(([k, v]) => [k, { n: v.n, it: Object.assign({}, v.it), miss: v.miss }]));
-    // 12/28 v70：草稿 ed 也要補（之前有草稿就不補，名單還沒讀到就動過的話會漏人）
-    // 12/28：打完還沒結算 → 這場有預約的人自動列入（連續出團就累積，不再分固定／外喊）；名字跟名單上沒預約的人很像的不自動加，留給團長看是不是打錯
-    if (loaded && started() && !settled()) { const has = new Set(rows.map(r => X.nameKey(r.char))); rows.forEach(r => { const k = X.nameKey(r.char); if (!M[k] && !dropped.has(k) && !Object.values(M).some(v => !has.has(X.nameKey(v.n)) && PT.near(v.n, r.char))) M[k] = { n: r.char, it: {}, miss: 0 }; }); }
+    // 12/28：打完還沒結算 → 這場有預約的人自動算進來（不分固定／外喊）。草稿 ed 也要補，不然名單還沒讀到就動過的話會漏人
+    if (loaded && started() && !settled()) rows.forEach(r => { const k = X.nameKey(r.char); if (!M[k] && (forced.has(k) || !likeOf(M, r.char))) M[k] = { n: r.char, it: {}, miss: 0 }; });
     return M; };
   const ways = [['full', '全程出席', 'Full raid'], ['part', '未全程或候補', 'Partial / benched'], ['abs', '缺席', 'Absent']];
   const howOf = (k, has) => how[k] || (has ? 'full' : 'abs'), nextOf = (k, a, r) => { const h = howOf(k, !!r), ids = r ? r.ids : []; return PT.next(a, h, ids, h === 'abs' ? [] : ids.filter(i => (won[k] || {})[i])); };
   // 缺席提示：結算前講這場，結算後講下一場
-  const missTip = (a, end) => !a.miss ? '' : '<div class="warn" style="margin:4px 0 0;display:block">⚠ ' + (a.miss === 1 ? T('上次缺席', 'Missed last raid') : T('已連續缺席 ' + a.miss + ' 場', 'Missed ' + a.miss + ' raids in a row')) + (Object.keys(a.it).length ? T('，' + (end ? '下一場' : '這場') + '再缺每件 -' + PT.decay, '; next miss -' + PT.decay + ' per item') : T('（保底已是 +0，不會再扣）', ' (already +0, nothing to lose)')) + '</div>';
+  const missTip = (a, end) => !a.miss || !pts(a) ? '' : '<div class="warn" style="margin:4px 0 0;display:block">⚠ ' + (a.miss === 1 ? T('上次缺席', 'Missed last raid') : T('已連續缺席 ' + a.miss + ' 場', 'Missed ' + a.miss + ' raids in a row')) + T('，' + (end ? '下一場' : '這場') + '再缺每件 -' + PT.decay, '; next miss -' + PT.decay + ' per item') + '</div>';
   const edit = () => { if (!ed) { ed = cur(); base = PT.get().at; } sure = false; return ed; };
   // 同一個團本更早、已經打過還沒結算的場次：先結算那場，這場匯出的保底才對
   const owed = () => !C.pity ? [] : window.SRLIST.filter(x => x.pity && x.z === C.z && x.key !== C.key && Date.parse(x.start) < Date.parse(C.start) && Date.parse(x.start) < Date.now() && !PT.get().done.includes(x.key) && ((window.SOFTRES || {}).rows || []).some(r => r.key === x.key));
   function drawPt(){
     const o = owed(); $('gPt').hidden = !C.pity; $('gWarn').hidden = !o.length && !ed && shut();
-    $('gWarn').innerHTML = ed ? T('上面的保底名單改了還沒儲存，先儲存再複製。', 'Save the SR+ list above before copying.') : o.length ? T(o.map(x => esc(x.title)).join('、') + ' 還沒結算，保底可能還是舊的。先到那一場結算再匯出。', o.map(x => esc(x.titleEn)).join('; ') + ' is not settled yet, so bonuses may be outdated. Settle it first.') : T('還沒鎖定，之後送出的預約不會在這次複製的內容裡。', 'Not locked yet. Later reserves will not be in this copy.');
+    $('gWarn').innerHTML = ed ? T('上面的保底分數改了還沒儲存，先儲存再複製。', 'Save the SR+ scores above before copying.') : o.length ? T(o.map(x => esc(x.title)).join('、') + ' 還沒結算，保底可能還是舊的。先到那一場結算再匯出。', o.map(x => esc(x.titleEn)).join('; ') + ' is not settled yet, so bonuses may be outdated. Settle it first.') : T('還沒鎖定，之後送出的預約不會在這次複製的內容裡。', 'Not locked yet. Later reserves will not be in this copy.');
     $('ptBox').hidden = !RL || !C.pity || C.bad; if ($('ptBox').hidden || $('ptList').contains(document.activeElement) && document.activeElement.tagName === 'SELECT') return;
     const M = cur(), R = Object.fromEntries(rows.map(r => [X.nameKey(r.char), r])), st = started() && !settled();
-    const keys = [...new Set(Object.keys(M).concat(Object.keys(R)))].sort((a, b) => (!!M[b] - !!M[a]) || (a < b ? -1 : 1));
-    $('ptN').innerHTML = T(Object.keys(M).length + ' 人在保底名單', Object.keys(M).length + ' listed');
+    // 開打後未結算：這場有預約的＋有保底分的。其他時候只列有保底分的，按「全部」才連 +0 的預約者一起列
+    const some = Object.keys(M).filter(k => pts(M[k]) || keep.has(k)), every = [...new Set(some.concat(Object.keys(R)))], hold = k => st && !M[k];
+    const keys = (st || showAll ? every : some).slice().sort((a, b) => hold(b) - hold(a) || (st ? !!R[b] - !!R[a] : 0) || (a < b ? -1 : 1)), nHold = keys.filter(hold).length, nPts = Object.values(M).filter(pts).length;
+    if (st && !wasSt) $('ptFold').open = true; wasSt = st; // 開打後沒結算：一律自動展開
+    $('ptN').innerHTML = T(nPts + ' 人目前有保底分', X.plural(nPts, 'player') + ' with a bonus');
+    $('ptAll').hidden = st || every.length === some.length; $('ptAll').innerHTML = showAll ? T('只看有保底分的', 'Only players with a bonus') : T('顯示全部（含這場預約、目前 +0 的）', 'Show all (include reservers at +0)');
     $('ptState').innerHTML = settled() ? '<span class="zh">這一場已經結算，下面是<b>下一次</b>要用的保底。結算錯了可以直接改點數再儲存。</span><span class="en">This raid is settled. Values below are for the next raid. Fix mistakes by editing and saving.</span>'
-      : st ? '<span class="zh">打完了：<b>這場有預約的人已自動列入</b>，先當全程出席；名單上沒預約的先當缺席。遲到早退、滿團讓位的改成「未全程或候補」，沒預約但有來的也要改；<b>拿到哪件預約裝就勾哪件</b>（不論有沒有用保底、有沒有人搶），只有那件歸零，沒拿到的那件照樣 +15。看過「下次」的點數，再按「結算這一場」。每場只能結算一次。</span><span class="en">After the raid: everyone with a reserve is added automatically and starts as Full raid; listed players without a reserve start as Absent. Switch anyone who came late, left early or was benched to Partial / benched, including players who came without a reserve. Tick each reserved item that was won (only that item resets; the other still gains +15), check the Next values, then press Settle. Once per raid.</span>'
-      : '<span class="zh">名單上的人才有保底。開打後，這場有預約的人會自動列入，這裡也會多出結算用的勾選。</span><span class="en">Only listed players have a bonus. After the raid starts, everyone with a reserve is added automatically and settle options appear.</span>';
-    $('ptList').innerHTML = keys.map(k => { const m = M[k], r = R[k], n = r ? r.char : m.n, like = m ? '' : Object.values(M).filter(v => !R[X.nameKey(v.n)] && PT.near(v.n, n)).map(v => v.n)[0], h = howOf(k, !!r), x = m && nextOf(k, m, r);
-      return '<div class="pr" data-k="' + esc(k) + '" data-n="' + esc(n) + '"><b>' + esc(n) + '</b>' + (r ? ' <span class="s">' + spec(r) + '</span>' : ' <span class="s">' + T('這一場沒預約', 'No reserve this raid') + '</span>') + (like ? '<div class="warn" style="margin:4px 0 0">⚠ ' + T('跟保底名單上的「' + esc(like) + '」很像，是不是打錯名字?', 'Very close to ' + esc(like) + ' on the SR+ list. Typo?') + '</div>' : '') + (m ? missTip(m, settled()) : '') + '<div class="r"><label><input type="checkbox" data-a="core"' + (m ? ' checked' : '') + '>' + T('列入保底', 'Listed') + '</label>'
-        + (m ? '<label>' + T('連續缺席', 'Missed in a row') + ' <select data-a="miss">' + [...new Set([0, 1, 2, 3, m.miss])].sort((a, b) => a - b).map(v => '<option value="' + v + '"' + (v === m.miss ? ' selected' : '') + '>' + v + '</option>').join('') + '</select></label>' : '') + '</div>'
-        + (m && st ? '<div class="r"><span class="seg" role="group">' + ways.map(a => '<button type="button" data-h="' + a[0] + '" aria-pressed="' + (h === a[0]) + '">' + T(a[1], a[2]) + '</button>').join('') + '</span>' + (x.miss ? '<span class="nx">' + T('連續缺席 ' + x.miss + ' 場', 'missed ' + x.miss + ' in a row') + '</span>' : '') + '</div>' : '')
-        + (m ? ptRows(k, m, r, st, h, x) : '') + '</div>'; }).join('') || '<p class="hint">' + T('還沒有人。', 'Nobody yet.') + '</p>';
-    $('ptSave').disabled = busy || !ed; $('ptDone').hidden = !st; $('ptImpBox').hidden = !st; $('ptDone').disabled = busy || !loaded;
+      : st ? '<span class="zh">打完了：<b>這場有預約的人都在下面</b>，先當全程出席；有保底分但這場沒預約的先當缺席。遲到早退、滿團讓位的改成「未全程或候補」，沒預約但有來的也要改；<b>拿到哪件預約裝就勾哪件</b>（不論有沒有用保底、有沒有人搶），只有那件歸零，沒拿到的那件照樣 +15。看過「下次」的點數，再按「結算這一場」。每場只能結算一次。</span><span class="en">After the raid: everyone with a reserve is below and starts as Full raid. Players with a bonus but no reserve start as Absent. Switch anyone who came late, left early or was benched to Partial / benched, including players who came without a reserve. Tick each reserved item that was won (only that item resets; the other still gains +15), check the Next values, then press Settle. Once per raid.</span>'
+      : '<span class="zh">目前有保底分的角色如下（開打後會自動展開結算區，有預約打完自動 +15；全 +0 者不需另列）。</span><span class="en">Players who currently have a bonus are listed below. After the raid starts this opens for settling, and everyone who reserved and finished gets +15 automatically. Players at +0 do not need to be listed.</span>';
+    $('ptList').innerHTML = (nHold ? '<p class="warn" style="display:block;margin:0 0 8px">⚠ ' + T(nHold + ' 人的名字要先確認，沒確認的不會結算。', X.plural(nHold, 'name') + ' to confirm first. Unconfirmed players are not settled.') + '</p>' : '') + keys.map(k => { const r = R[k], q = hold(k), m = M[k] || { n: r.char, it: {}, miss: 0 }, n = r ? r.char : m.n, like = M[k] ? '' : likeOf(M, n), h = howOf(k, !!r), x = nextOf(k, m, r);
+      return '<div class="pr" data-k="' + esc(k) + '" data-n="' + esc(n) + '"><b>' + esc(n) + '</b>' + (r ? ' <span class="s">' + spec(r) + '</span>' : ' <span class="s">' + T('這一場沒預約', 'No reserve this raid') + '</span>') + (like ? '<div class="warn" style="margin:4px 0 0">⚠ ' + T('跟有保底分的「' + esc(like) + '」很像，是不是打錯名字?', 'Very close to ' + esc(like) + ', who has a bonus. Typo?') + '</div>' : '')
+        + (q ? '<div class="r"><button type="button" class="ghost" data-ok="1" style="padding:6px 12px;font-size:14px">' + T('不是同一人，照樣結算', 'Different player, settle as normal') + '</button></div></div>'
+        : missTip(m, settled()) + (pts(m) ? '<div class="r"><label>' + T('連續缺席', 'Missed in a row') + ' <select data-a="miss">' + [...new Set([0, 1, 2, 3, m.miss])].sort((a, b) => a - b).map(v => '<option value="' + v + '"' + (v === m.miss ? ' selected' : '') + '>' + v + '</option>').join('') + '</select></label></div>' : '')
+        + (st ? '<div class="r"><span class="seg" role="group">' + ways.map(a => '<button type="button" data-h="' + a[0] + '" aria-pressed="' + (h === a[0]) + '">' + T(a[1], a[2]) + '</button>').join('') + '</span>' + (x.miss && pts(x) ? '<span class="nx">' + T('連續缺席 ' + x.miss + ' 場', 'missed ' + x.miss + ' in a row') + '</span>' : '') + '</div>' : '')
+        + ptRows(k, m, r, st, h, x) + '</div>'); }).join('') || '<p class="hint">' + T('目前沒有人有保底分。', 'Nobody has a bonus yet.') + '</p>';
+    $('ptSave').hidden = !ed; $('ptSave').disabled = busy; $('ptDone').hidden = !st; $('ptImpBox').hidden = !st; $('ptDone').disabled = busy || !loaded;
     $('ptDone').innerHTML = sure ? T('確定結算? 再按一次', 'Press again to confirm') : T('結算這一場', 'Settle this raid');
   }
   // 每件裝一列：這場預約的排前面（可改分數、勾拿到、看下次），再來是以前存著、這場沒預約的；0＝還沒綁到裝備的舊分數
   function ptRows(k, m, r, st, h, x){
     const mine = r ? r.ids : [], rest = Object.keys(m.it).map(Number).filter(i => !mine.includes(i) && (i || !mine.length));
-    return mine.concat(rest).map(i => {
-      const on = mine.includes(i), p = on ? PT.at(m, i) : m.it[i], it = X.byId[i], w = on && h !== 'abs' && !!(won[k] || {})[i];
-      return '<div class="r pi"><span class="nm">' + (i ? it ? X.nameH(it) : '#' + i : T('舊保底（下次預約才綁到裝備）', 'Old bonus (binds to the next reserves)')) + (on || !i ? '' : ' <span class="s">' + T('這場沒預約', 'not reserved now') + '</span>') + '</span><label>' + T('保底', 'Bonus') + ' <select data-a="p" data-i="' + i + '">' + PT.levels.map(v => '<option value="' + v + '"' + (v === p ? ' selected' : '') + '>+' + v + '</option>').join('') + '</select></label>'
+    const ids = mine.concat(rest); if (!ids.length) ids.push(0); // 手動加的人還沒預約：給一格「還沒綁裝備」的分數，下次預約時帶入
+    return ids.map(i => {
+      const on = mine.includes(i), p = on ? PT.at(m, i) : m.it[i] || 0, it = X.byId[i], w = on && h !== 'abs' && !!(won[k] || {})[i];
+      return '<div class="r pi"><span class="nm">' + (i ? it ? X.nameH(it) : '#' + i : T('還沒綁裝備的保底（下次預約時帶入）', 'Bonus not tied to an item yet (applies to the next reserves)')) + (on || !i ? '' : ' <span class="s">' + T('這場沒預約', 'not reserved now') + '</span>') + '</span><label>' + T('保底', 'Bonus') + ' <select data-a="p" data-i="' + i + '">' + PT.levels.map(v => '<option value="' + v + '"' + (v === p ? ' selected' : '') + '>+' + v + '</option>').join('') + '</select></label>'
         + (st && on ? '<label><input type="checkbox" data-a="won" data-i="' + i + '"' + (w ? ' checked' : '') + (h === 'abs' ? ' disabled' : '') + '>' + T('拿到這件', 'Won it') + '</label>' : '') + (st ? '<span class="nx">' + T('下次', 'Next') + ' +' + PT.at(x, i) + '</span>' : '') + '</div>'; }).join('');
   }
+  $('ptAll').onclick = () => { showAll = !showAll; drawPt(); };
   $('ptList').addEventListener('click', ev => {
+    const y = ev.target.closest('[data-ok]'); if (y) { forced.add(y.closest('.pr').dataset.k); sure = false; return drawPt(); }
     const b = ev.target.closest('[data-h]'), d = b && b.closest('.pr'); if (!d) return; const k = d.dataset.k;
     how[k] = b.dataset.h; if (how[k] === 'abs') won[k] = {}; sure = false; drawPt();
     const e = [...$('ptList').children].find(p => p.dataset.k === k); if (e) e.querySelector('[data-h="' + how[k] + '"]').focus({ preventScroll: true });
   });
   $('ptList').addEventListener('change', ev => {
     const x = ev.target.dataset.a, d = ev.target.closest('.pr'); if (!x || !d) return; const k = d.dataset.k;
-    if (x === 'core') { const m = edit(); if (ev.target.checked) { dropped.delete(k); { const o = PT.get().map[k]; m[k] = { n: d.dataset.n, it: Object.assign({}, o && o.it), miss: o ? o.miss : 0 }; } } else { dropped.add(k); delete m[k]; } }
-    else if (x === 'miss') edit()[k].miss = +ev.target.value;
-    else if (x === 'p') { const m = edit()[k], i = +ev.target.dataset.i, r = rows.find(r => X.nameKey(r.char) === k); if (i) m.it = PT.bind(m.it, r ? r.ids : []); if (+ev.target.value) m.it[i] = +ev.target.value; else delete m.it[i]; } // 改單件：舊分數先綁到這場預約的幾件上，再改這一件
+    if (x === 'miss') edit()[k].miss = +ev.target.value;
+    else if (x === 'p') { const M = edit(), m = M[k] = M[k] || { n: d.dataset.n, it: {}, miss: 0 }, i = +ev.target.dataset.i, r = rows.find(r => X.nameKey(r.char) === k); keep.add(k); if (i) m.it = PT.bind(m.it, r ? r.ids : []); if (+ev.target.value) m.it[i] = +ev.target.value; else delete m.it[i]; } // 改單件：舊分數先綁到這場預約的幾件上，再改這一件
     else { (won[k] = won[k] || {})[ev.target.dataset.i] = ev.target.checked; sure = false; }
     ev.target.blur(); $('ptMsg').innerHTML = ed ? T('改了還沒儲存。', 'Not saved yet.') : ''; drawPt();
   });
   $('ptAddGo').onclick = () => {
-    const bad = [], m = edit();
-    $('ptAdd').value.split(/[\n,;，、]+/).map(X.cleanName).filter(Boolean).forEach(n => { if (!PT.nameOk(n)) bad.push(n); else if (!m[X.nameKey(n)]) m[X.nameKey(n)] = { n: n, it: {}, miss: 0 }; });
-    $('ptAdd').value = bad.join('\n'); $('ptMsg').innerHTML = bad.length ? T('這幾個不是「名＋空格＋姓」的英文全名，沒加進去：' + esc(bad.join('、')), 'Not added, these are not full names: ' + esc(bad.join(', '))) : T('加好了，還沒儲存。', 'Added, not saved yet.'); drawPt();
+    const all = $('ptAdd').value.split(/[\n,;，、]+/).map(X.cleanName).filter(Boolean), bad = all.filter(n => !PT.nameOk(n)), good = all.filter(PT.nameOk);
+    if (!all.length) { $('ptMsg').innerHTML = T('還沒打名字。', 'No names entered.'); return; }
+    if (good.length) { const m = edit(); good.forEach(n => { const k = X.nameKey(n); keep.add(k); if (!m[k]) m[k] = { n: n, it: {}, miss: 0 }; }); $('ptFold').open = true; }
+    $('ptAdd').value = bad.join('\n'); $('ptMsg').innerHTML = (good.length ? T('加好了，在上面把分數調好再儲存。全部 +0 的不會存。', 'Added. Set their scores above, then save. Players at +0 are not saved.') : '') + (bad.length ? T('這幾個不是「名＋空格＋姓」的英文全名，沒加進去：' + esc(bad.join('、')), ' Not added, these are not full names: ' + esc(bad.join(', '))) : ''); drawPt();
   };
   let ptWhy = '';
   async function sendPt(M, done, note){
-    const list = Object.values(M).map(PT.pack);
+    const list = Object.values(M).filter(pts).map(PT.pack); // 全部 +0 的不寫（省字數，Discord 一則上限 2000）
     const body = '【保底】' + C.name + '（' + note + '）\n池：' + C.z + '\n名單：' + list.join(';') + '\n已結算：' + done.slice(-12).join(',');
     if (!X.hookBase() || body.length > 1950) { ptWhy = body.length > 1950 ? '名單太長 too long: ' + body.length + '/1950' : 'no hook'; return false; }
     { const r = await X.hookSend({ username: '裝備預約', content: body, allowed_mentions: { parse: [] } }); if (!r.ok) { ptWhy = r.why; return false; } }
@@ -247,7 +263,7 @@
       const M = JSON.parse(JSON.stringify(cur())), R = Object.fromEntries(rows.map(r => [X.nameKey(r.char), r]));
       if (settle) Object.keys(M).forEach(k => Object.assign(M[k], nextOf(k, M[k], R[k]))); // 名單內每個人都結算，沒預約的也算
       const ok = await sendPt(M, settle ? PT.get().done.concat(C.key) : PT.get().done, settle ? C.title + ' 結算' : '團長修改');
-      if (ok) ed = null;
+      if (ok) { ed = null; keep.clear(); }
       $('ptMsg').innerHTML = ok ? (settle ? T('結算好了。', 'Settled.') : T('存好了，幾秒內大家就看得到。', 'Saved.')) : T('沒存成功，請再試一次。' + (ptWhy ? '（' + esc(ptWhy) + '）' : ''), 'Save failed, try again.' + (ptWhy ? ' (' + esc(ptWhy) + ')' : ''));
     }
     busy = false; sure = false; draw();
@@ -286,7 +302,7 @@
     if (r.empty) { $('ptImpMsg').innerHTML = T('還沒貼東西。遊戲內打 /gl export，把視窗裡的文字全選複製貼上來。', 'Nothing pasted yet. Type /gl export in game, copy everything in the window and paste it here.'); return; }
     if (!r.total) { $('ptImpMsg').innerHTML = '<span class="warn">⚠ ' + T('看不懂這段文字，沒有勾任何人。請確認貼的是 /gl export 視窗裡的內容。', 'Could not read this text, nothing was ticked. Make sure it is the content of the /gl export window.') + '</span>'; return; }
     const done = [], skip = [];
-    r.ticks.forEach(t => { if (!M[t.k]) { skip.push(esc(t.n) + T('（不在保底名單）', ' (not listed)')); return; } if (how[t.k] === 'abs') { skip.push(esc(t.n) + T('（你標了缺席）', ' (marked absent)')); return; } (won[t.k] = won[t.k] || {})[t.id] = true; done.push(esc(t.n) + '（' + nm(t.id) + '）'); });
+    r.ticks.forEach(t => { if (!M[t.k]) { skip.push(esc(t.n) + T('（名字還沒確認）', ' (name not confirmed)')); return; } if (how[t.k] === 'abs') { skip.push(esc(t.n) + T('（你標了缺席）', ' (marked absent)')); return; } (won[t.k] = won[t.k] || {})[t.id] = true; done.push(esc(t.n) + '（' + nm(t.id) + '）'); });
     sure = false; drawPt();
     $('ptImpMsg').innerHTML = (r.noDay0 ? '<span class="warn" style="display:block;font-weight:700">⚠ ' + T('貼的內容裡沒有開打當天（' + r.day0 + '）的紀錄。Gargul 是一天一天分開的，跨午夜的團要在 /gl export 左邊把 <b>兩天都點起來</b>再複製。', 'Nothing from the raid day (' + r.day0 + ') in this paste. Gargul exports one day at a time: for a raid that runs past midnight, select <b>both dates</b> on the left of /gl export before copying.') + '</span>' : '') + T('已自動勾選 <b>' + done.length + '</b> 件拿到的預約裝', 'Ticked <b>' + done.length + '</b> reserved item(s) won') + (done.length ? '：' + done.join('、') : '') + T('。', '.')
       + (skip.length ? '<br><span class="warn">⚠ ' + T('沒勾：', 'Not ticked: ') + skip.join('、') + '</span>' : '')
