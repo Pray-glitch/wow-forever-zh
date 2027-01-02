@@ -165,7 +165,7 @@ details.sec.sub>.body{padding:0 12px 6px}
 <label>你的名字（選填）</label><input id="rpName" maxlength="40">
 <div class="rp-row"><span class="msg" id="rpMsg"></span><button id="rpCancel">取消</button><button class="go" id="rpSend">送出</button></div>
 </div></div>
-<script src="data.js?v=411729dd"></script>
+<script src="data.js?v=1dba771a"></script>
 <script>
 (function(){
   const G = window.GUIDES || [];
@@ -196,9 +196,9 @@ details.sec.sub>.body{padding:0 12px 6px}
   // 同時是技能和物品、攻略裡指的是物品（施法材料）→ 物品色
   const ITEMKIND = new Set(['Blinding Powder', 'Flash Powder', "Thieves' Tools"]);
   // 12/4 夜間驗收：同時是技能和物品、攻略裡指的是技能（獵人鷹眼術，語庫另有灰色物品「鷹眼」）→ 技能色、不連物品
-  const SPELLKIND = new Set(['Eagle Eye']);
+  const SPELLKIND = new Set(['Eagle Eye', 'Weakened Soul']); // 1/3 夜間驗收：虛弱靈魂（減益）原站圖示沒給顏色 → 技能金黃
   // 12/6 夜間驗收：任務名跟物品同名（阿爾卡茲「血紅頭巾」任務，語庫有單數物品 Blood Red Bandana）→ 跟其他任務一樣用一般連結樣式，不掛物品圖示
-  const QUESTKIND = new Set(['Blood Red Bandanas', 'Love Hurts', 'The Princess Saved?', 'For the Horde!']); // 12/13 夜間驗收：「愛會傷人」的「會」被當動詞拆掉、英文帶 ?! 的任務名沒連結
+  const QUESTKIND = new Set(['Blood Red Bandanas', 'Love Hurts', 'The Princess Saved?', 'For the Horde!', "Lethtendris's Web", 'The Greatest Race of Hunters', 'Legplates of the Chromatic Defier']); // 1/3 夜間驗收：獵人攻略「來自任務 蕾瑟塔蒂絲的網／最偉大的獵手／多彩挑戰者腿甲」跟任務起始物品同名，連成物品（物品色、圖示） // 12/13 夜間驗收：「愛會傷人」的「會」被當動詞拆掉、英文帶 ?! 的任務名沒連結
   function questA(en, txt){ return '<a class="w it fb" href="https://www.wowhead.com/forever/search?q=' + encodeURIComponent(en) + '" target="_blank" rel="noopener" title="在 Wowhead 查「' + en.replace(/"/g, '') + '」">' + txt + '</a>'; }
   // 12/8 夜間驗收：英文實詞數（扣掉 of、the、a…）。「值得學習的一課（A Lesson to Learn）」：「的」前面只有 4 字、後面只剩 1–2 字、英文有 2 個以上實詞、語庫查不到 → 整段是名字，不拆
   function cwords(en){ return (en || '').split(/[\s:\-]+/).filter(w => w && !/^(?:of|the|a|an|to|and|in|on|for|from|with|at|by)$/i.test(w)).length || 1; }
@@ -259,7 +259,7 @@ details.sec.sub>.body{padding:0 12px 6px}
     // 11/15 夜間驗收：Mobalytics 預設的金色（#f2bf43）不是品質色 → 永恆新物品（inv_ 圖示、語庫沒有品質）用白色；沒圖示的（首領名）不上色
     // 12/3 夜間驗收：原站給的物品品質色（遊戲原色 #0070dd…）→ 換成本站配色（藍色在深色底改亮一點）
     if (!kc && MQCOL[(col || '').toLowerCase()] !== undefined && (/^inv_/.test(icon || '') || /\/icons\/items\//.test(v.split('|')[2] || ''))) col = QCOL[MQCOL[(col || '').toLowerCase()]];
-    if (!kc && /^#f2bf43$/i.test(col || '')) { if (/^inv_/.test(icon || '') || /\/icons\/items\//.test(v.split('|')[2] || '')) col = QCOL[1]; /* 11/17：原站物品路徑的圖示（Riptear's Spare Arm 用 spell_ 圖）也算物品 */ else if (!icon) col = ''; else if (/\/icons\/bosses\//.test(v.split('|')[2] || '')) col = ''; /* 11/29 夜間驗收：首領頭像（Interrogator Vishas）不是技能，不上金色 */ }
+    if (!kc && /^#f2bf43$/i.test(col || '')) { if (/\/talent-trees\//.test(v.split('|')[2] || '')) { /* 1/3 夜間驗收：專精名（防護 Protection，原站天賦樹圖示 inv_shield_06）不是物品 → 保留金黃 */ } else if (/^inv_/.test(icon || '') || /\/icons\/items\//.test(v.split('|')[2] || '')) col = QCOL[1]; /* 11/17：原站物品路徑的圖示（Riptear's Spare Arm 用 spell_ 圖）也算物品 */ else if (!icon) col = ''; else if (/\/icons\/bosses\//.test(v.split('|')[2] || '')) col = ''; /* 11/29 夜間驗收：首領頭像（Interrogator Vishas）不是技能，不上金色 */ }
     col = kc || col;
     // 圖示直接引用 Wowhead 圖庫（不存到本站）
     // Wowhead 圖庫沒有的（天裔精靈、坦克/輸出圖示）→ 改用原文（Mobalytics）的圖
@@ -582,6 +582,7 @@ details.sec.sub>.body{padding:0 12px 6px}
     // 整理翻譯時亂掉的星號：「**中文**（English）」→「**中文（English）**」，多餘的 ** / **** 拿掉
     md = md.replace(/（\*\*([^*（）\n]+)\*\*）/g, '（$1）').replace(/\*\*([^*\n]+?)\*\*（([A-Za-z][^（）\n]{1,40})）/g, '**$1（$2）**')
       .replace(/）\*\*\*\*(?=[^*\s])/g, '）**\u2060**')
+      .replace(/([：:])\*\*\*\*(?=[^*\s])/g, '$1**\u2060**') // 1/3 夜間驗收：「- **12–16 級：****雙生戒律（…）**5/5」→ 收成 ** 後整行粗體錯位（暗言術：«痛»、<b>5/5，提升</b>）
       .replace(/\*{3,}/g, '**')
       // 11/12：「- **武器更換：** 說明」的收尾 ** 前面是冒號、後面是空白，會被下一條當成多餘星號拿掉，整行粗體錯位 → 先用 \u2060 隔開
       .replace(/(^|[\s\-|])(\*\*[^*\n]{1,40}?[：:])\*\*(?=[ \t])/gm, '$1$2**\u2060')
